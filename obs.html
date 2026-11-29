@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>地面可观测范围 · 火箭云预报</title>
+<meta name="theme-color" content="#05060a">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="map_view.css">
+</head>
+<body>
+<header>
+  <div class="h-main">
+    <div class="h-kicker">Ground Visibility · Rocket Cloud</div>
+    <h1 id="m-title">—</h1>
+    <div class="h-sub" id="m-sub">—</div>
+  </div>
+  <span class="badge" id="m-badge">—</span>
+</header>
+<div id="map"></div>
+<div id="legend">
+  <div class="lg-t">VISIBILITY · 可观测性</div>
+  <div class="bar"></div>
+  <div class="sc"><span>弱</span><span>强</span></div>
+  <div class="txt" id="cover">—</div>
+</div>
+<div id="note" hidden></div>
+<script src="forecast_data.js"></script>
+<script>window.MAP_VIEW = 'obs';</script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="map_view.js"></script>
+</body>
+</html>

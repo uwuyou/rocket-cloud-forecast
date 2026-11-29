@@ -1,0 +1,105 @@
+:root{
+  --bg:#05060a; --panel:#080c16; --line:rgba(120,140,180,.16);
+  --ink:#eef2ff; --muted:#a5b9e1; --dim:#59627c;
+  --cloud:#61f2d6; --amber:#ffbf74;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  --body:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{height:100%;margin:0;}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--body);
+  display:flex;flex-direction:column;overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+header{
+  flex:0 0 auto;display:flex;align-items:center;gap:14px;
+  padding:12px 18px 11px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(10,15,26,.96),rgba(5,6,10,.92));
+}
+.h-main{min-width:0;flex:1;}
+.h-kicker{
+  font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:var(--dim);
+  text-transform:uppercase;margin-bottom:4px;
+}
+h1{
+  font-size:16px;font-weight:500;letter-spacing:.02em;margin:0 0 3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.h-sub{
+  font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.badge{
+  flex:0 0 auto;font-family:var(--mono);font-size:10px;letter-spacing:.06em;
+  color:var(--cloud);border:1px solid rgba(97,242,214,.35);
+  background:rgba(97,242,214,.08);padding:5px 9px;border-radius:2px;white-space:nowrap;
+}
+.badge.lv-a{color:var(--cloud);border-color:rgba(97,242,214,.45);background:rgba(97,242,214,.1);}
+.badge.lv-b{color:#c9e8a8;border-color:rgba(190,230,150,.35);background:rgba(190,230,150,.08);}
+.badge.lv-c{color:var(--amber);border-color:rgba(255,191,116,.38);background:rgba(255,191,116,.08);}
+.badge.lv-d,.badge.lv-e{color:#f0a1a1;border-color:rgba(240,140,140,.35);background:rgba(240,140,140,.08);}
+
+#map{flex:1 1 auto;min-height:0;background:#070b12;}
+
+#legend{
+  position:fixed;left:16px;bottom:16px;z-index:500;
+  background:rgba(5,8,15,.82);border:1px solid var(--line);border-radius:3px;
+  padding:10px 12px 9px;backdrop-filter:blur(6px);max-width:min(360px,calc(100vw - 32px));
+}
+#legend .lg-t{
+  font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--dim);margin-bottom:7px;
+}
+#legend .bar{
+  height:8px;border-radius:1px;
+  background:linear-gradient(90deg,#6f5bd6,#a86fc9,#e29a63,#ffbf74,#a9e3a2,#e8ffd8);
+}
+#legend .sc{
+  display:flex;justify-content:space-between;margin-top:5px;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--dim);
+}
+#legend .txt{
+  font-size:10px;color:var(--muted);line-height:1.55;margin-top:8px;max-width:320px;
+}
+#note{
+  position:fixed;left:16px;right:16px;bottom:16px;z-index:500;
+  text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+  color:var(--amber);background:rgba(5,8,15,.86);border:1px solid rgba(255,191,116,.28);
+  border-radius:3px;padding:7px 12px;
+}
+.empty{
+  display:flex;height:100%;align-items:center;justify-content:center;
+  color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+}
+
+/* Leaflet 暗色适配 */
+.leaflet-container{background:#070b12;font-family:var(--body);}
+.leaflet-control-zoom a{
+  background:rgba(5,8,15,.86)!important;color:var(--muted)!important;
+  border-color:var(--line)!important;
+}
+.leaflet-control-attribution{
+  background:rgba(5,8,15,.72)!important;color:#68718c!important;font-size:8px!important;
+}
+.leaflet-control-attribution a{color:#8a94ad!important;}
+
+.pad-tip{
+  background:rgba(5,8,15,.9);border:1px solid rgba(255,191,116,.4);color:var(--amber);
+  font-family:var(--mono);font-size:9px;letter-spacing:.1em;padding:2px 6px;border-radius:2px;
+  box-shadow:none;
+}
+.pad-tip::before{display:none;}
+.notam-num{
+  background:rgba(5,8,15,.88);border:1px solid rgba(97,242,214,.55);color:var(--cloud);
+  font-family:var(--mono);font-size:9px;line-height:14px;text-align:center;border-radius:2px;
+}
+
+@media (max-width:640px){
+  header{padding:10px 12px;gap:10px;}
+  h1{font-size:14px;}
+  .h-sub{font-size:9px;}
+  .badge{font-size:9px;padding:4px 7px;}
+  #legend{left:10px;bottom:10px;padding:8px 10px;max-width:calc(100vw - 20px);}
+  #legend .txt{display:none;}
+  #note{left:10px;right:10px;bottom:10px;}
+}

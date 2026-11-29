@@ -205,9 +205,14 @@
   .vizgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-bottom:1px solid var(--line);}
   .viz{padding:20px 22px 8px;min-width:0;}
   .viz + .viz{border-left:1px solid var(--line);}
-  .viz-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
-  .viz-h .zh{font-size:12.5px;color:var(--ink);letter-spacing:.04em;}
+  .viz-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;}
+  .viz-h .zh{font-size:12.5px;color:var(--ink);letter-spacing:.04em;margin-right:auto;}
   .viz-h .en{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--dim);}
+  .share-link{
+    font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--cloud);
+    text-decoration:none;border-bottom:1px solid rgba(97,242,214,.35);white-space:nowrap;
+  }
+  .share-link:hover{border-bottom-color:var(--cloud);}
   .viz svg{display:block;width:100%;height:auto;overflow:visible;}
 
   .reasonrow{padding:16px 26px 20px;display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:start;}
@@ -769,7 +774,7 @@
     return `<div class="notamrow">
       <div class="notam-map"><div class="obs-map" id="notam-map-host">${notamMap(m)}</div></div>
       <div class="notam-body">
-        <div class="viz-h"><span class="zh">NOTAM · ${isRet?'着陆区':'弹道方向'}</span><span class="en">${esc(src)}</span></div>
+        <div class="viz-h"><span class="zh">NOTAM · ${isRet?'着陆区':'弹道方向'}</span><span class="en">${esc(src)}</span><a class="share-link" href="notam.html?id=${m.id}" target="_blank" rel="noopener">独立页 ↗</a></div>
         <div class="kv"><span>${isRet?'返回时刻':'发射窗口'}</span><div>${wins}</div></div>
         ${dirRow}
         ${zoneRow}
@@ -837,7 +842,7 @@
     return `<div class="notamrow">
       <div class="notam-map"><div class="obs-map" id="obs-map">${map.svg}</div></div>
       <div class="notam-body">
-        <div class="viz-h"><span class="zh">地面可观测范围 · 火箭云</span><span class="en">TWILIGHT VISIBILITY</span></div>
+        <div class="viz-h"><span class="zh">地面可观测范围 · 火箭云</span><span class="en">TWILIGHT VISIBILITY</span><a class="share-link" href="obs.html?id=${m.id}" target="_blank" rel="noopener">独立页 ↗</a></div>
         <div class="obs-scale"><span>弱</span><i></i><span>强</span></div>
         <div class="kv"><span>覆盖</span><div>${map.cells ? map.cells + ' 个网格单元' : '当前时刻发射场附近不满足'}</div></div>
         <p class="caveat">颜色由紫到绿表示可观测性由弱到强，综合天空暗度与距离；未考虑云量、地形遮挡与实际羽流亮度。</p>
