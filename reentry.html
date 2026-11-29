@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>神舟二十三号再入 · 三维轨迹与昼夜</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Widgets/widgets.css">
+<style>
+  :root{
+    --bg:#05060a; --panel:rgba(12,17,29,.86); --line:rgba(150,165,200,.15);
+    --ink:#eef2ff; --muted:#8b95ad; --dim:#59627c;
+    --cyan:#61f2d6; --amber:#ffbf74; --blue:#8fb8ff; --violet:#c792ea;
+    --mono:"JetBrains Mono","SFMono-Regular",Consolas,ui-monospace,monospace;
+    --body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --display:"Noto Serif SC","Songti SC",serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);
+    background-image:
+      radial-gradient(1000px 600px at 80% -10%, rgba(97,242,214,.06), transparent 60%),
+      radial-gradient(900px 600px at 0% 110%, rgba(143,184,255,.07), transparent 60%);
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  header{
+    flex:none;display:flex;align-items:center;gap:18px;padding:12px 20px;
+    border-bottom:1px solid var(--line);background:rgba(6,9,16,.72);backdrop-filter:blur(8px);z-index:5;
+  }
+  .back{color:var(--muted);text-decoration:none;font-size:12px;border:1px solid var(--line);padding:5px 9px;border-radius:2px;}
+  .back:hover{color:var(--ink);border-color:rgba(97,242,214,.45);}
+  .brand{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.06em;}
+  .brand span{font-family:var(--mono);font-weight:400;font-size:9px;letter-spacing:.24em;color:var(--dim);margin-left:10px;}
+  .mission-pick select{background:rgba(8,12,22,.7);color:var(--ink);border:1px solid var(--line);padding:5px 8px;border-radius:2px;font-family:var(--body);font-size:11px;max-width:230px;}
+  .clock{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:right;line-height:1.55;}
+  .clock b{color:var(--ink);font-weight:500;font-size:12.5px;}
+  main{flex:1;min-height:0;display:grid;grid-template-columns:330px minmax(0,1fr);}
+  aside{border-right:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:16px 18px 24px;scrollbar-width:thin;z-index:4;}
+  .sec + .sec{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);}
+  .sec-h{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--dim);margin-bottom:9px;}
+  .m-title{font-family:var(--display);font-size:19px;font-weight:700;line-height:1.35;margin:0 0 4px;}
+  .m-sub{font-size:11px;color:var(--muted);line-height:1.7;}
+  .m-rows{margin-top:10px;display:flex;flex-direction:column;gap:4px;}
+  .kv{display:flex;gap:10px;font-size:11.5px;color:var(--muted);}
+  .kv span{flex:none;width:64px;color:var(--dim);font-family:var(--mono);font-size:9px;letter-spacing:.08em;padding-top:2px;}
+  .kv b{color:var(--ink);font-weight:500;}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .ro{border:1px solid var(--line);background:rgba(255,255,255,.02);padding:8px 10px;border-radius:2px;}
+  .ro .t{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--dim);}
+  .ro .v{font-family:var(--mono);font-size:17px;color:var(--cyan);margin-top:2px;}
+  .ro .v small{font-size:9px;color:var(--muted);margin-left:2px;}
+  .events{display:flex;flex-direction:column;gap:1px;}
+  .ev{display:grid;grid-template-columns:52px 1fr;gap:8px;text-align:left;background:transparent;border:0;border-left:2px solid transparent;color:var(--muted);padding:5px 6px;font-family:inherit;font-size:10.5px;cursor:pointer;line-height:1.45;}
+  .ev:hover{background:rgba(255,255,255,.03);color:var(--ink);}
+  .ev.on{color:var(--ink);border-left-color:var(--cyan);background:rgba(97,242,214,.07);}
+  .ev .tm{font-family:var(--mono);font-size:9.5px;color:var(--dim);}
+  .ev.on .tm{color:var(--cyan);}
+  .ev.major .lb{color:var(--ink);}
+  .note{font-size:10.5px;color:var(--dim);line-height:1.8;margin:10px 0 0;}
+  .stage{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;background:#03050a;}
+  #cesium{flex:1;min-height:0;width:100%;position:relative;}
+  #cesium .cesium-viewer,#cesium .cesium-viewer-cesiumWidgetContainer,#cesium canvas{width:100%;height:100%;}
+  .overlay{position:absolute;left:14px;top:14px;display:flex;gap:6px;align-items:center;z-index:3;}
+  .ov-btn{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);background:rgba(8,12,22,.78);border:1px solid var(--line);padding:5px 9px;border-radius:2px;cursor:pointer;}
+  .ov-btn:hover{color:var(--ink);border-color:var(--line-strong,rgba(165,185,225,.32));}
+  .ov-btn.on{color:var(--ink);border-color:rgba(97,242,214,.5);background:rgba(97,242,214,.08);}
+  .phase-tag{position:absolute;right:14px;top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--cyan);background:rgba(8,12,22,.78);border:1px solid var(--line);padding:5px 9px;border-radius:2px;z-index:3;}
+  .legend{position:absolute;left:14px;bottom:92px;display:flex;gap:10px;flex-wrap:wrap;background:rgba(8,12,22,.72);border:1px solid var(--line);border-radius:2px;padding:6px 9px;z-index:3;font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;color:var(--muted);}
+  .legend i{display:inline-block;width:14px;height:2px;margin-right:4px;vertical-align:middle;}
+  .controls{flex:none;border-top:1px solid var(--line);background:rgba(6,9,16,.86);padding:10px 16px 12px;display:grid;grid-template-columns:38px minmax(0,1fr) 96px 150px;gap:12px;align-items:center;z-index:3;}
+  .play{width:34px;height:34px;border-radius:50%;border:1px solid rgba(97,242,214,.45);background:rgba(97,242,214,.1);color:var(--cyan);font-size:12px;cursor:pointer;}
+  input[type=range]{width:100%;accent-color:#61f2d6;}
+  select{background:#0c1014;color:var(--ink);border:1px solid var(--line);padding:6px;border-radius:2px;font-family:var(--mono);font-size:10.5px;}
+  .tlabel{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:right;line-height:1.5;}
+  .tlabel b{color:var(--ink);font-weight:500;}
+  .ticks{position:absolute;left:0;right:0;bottom:64px;height:20px;pointer-events:none;z-index:2;}
+  .ticks span{position:absolute;bottom:0;transform:translateX(-50%);font-family:var(--mono);font-size:8.5px;color:rgba(139,149,173,.75);white-space:nowrap;}
+  .cesium-widget-credits{font-size:9px !important;opacity:.55;text-shadow:none !important;}
+  .cesium-viewer-bottom{bottom:2px;right:6px;left:auto;}
+  .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#05060a;z-index:6;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted);transition:opacity .6s;pointer-events:none;}
+  .loading.hide{opacity:0;}
+  .err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:30px;text-align:center;color:var(--amber);font-size:13px;line-height:2;z-index:7;background:#05060a;}
+  footer{flex:none;padding:7px 20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--dim);display:flex;justify-content:space-between;gap:12px;}
+  @media(max-width:900px){
+    main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);}
+    aside{max-height:40vh;border-right:0;border-bottom:1px solid var(--line);}
+    .controls{grid-template-columns:38px minmax(0,1fr) 80px;}
+    .tlabel{display:none;}
+    .legend{display:none;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">← 火箭云预报</a>
+  <div class="brand" id="brand">神舟二十三号再入<span>CESIUM · LOCAL MODEL</span></div>
+  <div class="mission-pick"><select id="mission-select" aria-label="选择返回任务"></select></div>
+  <div class="clock"><b id="clock-utc">—</b><br><span id="clock-local">—</span></div>
+</header>
+<main>
+  <aside>
+    <section class="sec">
+      <div class="sec-h">MISSION</div>
+      <h1 class="m-title" id="m-title">神舟二十三号再入</h1>
+      <div class="m-sub" id="m-sub">—</div>
+      <div class="m-rows" id="m-rows"></div>
+    </section>
+    <section class="sec">
+      <div class="sec-h">TELEMETRY</div>
+      <div class="readout">
+        <div class="ro"><div class="t">高度 ALT</div><div class="v" id="ro-alt">—<small>km</small></div></div>
+        <div class="ro"><div class="t">速度 VEL</div><div class="v" id="ro-vel">—<small>km/s</small></div></div>
+        <div class="ro"><div class="t">MACH</div><div class="v" id="ro-mach">—</div></div>
+        <div class="ro"><div class="t">过载 G</div><div class="v" id="ro-g">—<small>g</small></div></div>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-h">EVENTS</div>
+      <div class="events" id="events"></div>
+    </section>
+    <p class="note" id="note">轨迹与事件时刻来自 Shenzhou Reentry 公开模型数据（本地副本），以 Cesium 三维地球渲染；底图为 Cesium ion Bing 影像，昼夜由真实太阳位置实时计算。</p>
+  </aside>
+  <section class="stage">
+    <div id="cesium"></div>
+    <div class="loading" id="loading">正在加载三维地球…</div>
+    <div class="err" id="err">Cesium 加载失败：请检查网络是否能访问 cdn.jsdelivr.net，或本地预览时允许外部脚本。</div>
+    <div class="overlay">
+      <button class="ov-btn" data-view="world">全球</button>
+      <button class="ov-btn on" data-view="corridor">再入走廊</button>
+      <button class="ov-btn" data-view="landing">落区</button>
+    </div>
+    <div class="phase-tag" id="phase-tag">—</div>
+    <div class="legend" id="legend"></div>
+    <div class="ticks" id="ticks"></div>
+    <div class="controls">
+      <button class="play" id="play">❚❚</button>
+      <input type="range" id="seek" min="0" max="1" step="0.1" value="0">
+      <select id="speed">
+        <option value="30">30×</option>
+        <option value="120" selected>120×</option>
+        <option value="600">600×</option>
+      </select>
+      <div class="tlabel"><b id="tl-utc">—</b><br><span id="tl-local">—</span></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>DATA · Shenzhou Reentry model (local copy) / Cesium ion · Bing</span>
+  <span id="gen">—</span>
+</footer>
+
+<script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/';</script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Cesium.js"></script>
+<script src="reentry_data.js"></script>
+<script>
+(function(){
+  'use strict';
+  const DB = window.REENTRIES;
+  if(!DB || !DB.missions){
+    document.body.innerHTML = '<div style="padding:40px;color:#ffbf74">未找到 reentry_data.js，请先运行 python3 rocket_cloud.py --site</div>';
+    return;
+  }
+  const qs = new URLSearchParams(location.search);
+  let key = qs.get('id');
+  if(!DB.missions[key]) key = (DB.order || [])[0];
+  const R = DB.missions[key];
+  const loading = document.getElementById('loading');
+  const errBox = document.getElementById('err');
+  if(!window.Cesium){
+    loading.style.display = 'none';
+    errBox.style.display = 'flex';
+    return;
+  }
+
+  /* Cesium ion token：客户端可见。请在 ion.cesium.com 的 Token 设置中把
+     Allowed URLs 限制为本站域名，避免被其他站点复用。 */
+  Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6InBjQzd5dm9CMGVHX0xEdG0iLCJqdGkiOiJhMWExZjllZi0yNzM1LTQ3ODAtYWJmMS00YzMxODZkOWJjNTUiLCJpZCI6NDg0OTM1LCJzdWIiOiJ1d3V5b3UiLCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoiZWFydGgzZCIsImlhdCI6MTc4ODk1MzIyNH0.Ibr514GpPiUQ2ldGOm1-ks7pBxqetO8FZYCUKn-_3Qk';
+
+  const PHASES = {
+    orbit:   {name:'轨道段', color:'#6ea8ff'},
+    deorbit: {name:'离轨段', color:'#8fb8ff'},
+    entry:   {name:'再入段', color:'#ffb15e'},
+    descent: {name:'降落段', color:'#61f2d6'}
+  };
+  const TRACK_LABEL = {orbit:'在轨飞行', deorbit:'离轨制动', entry:'再入大气', descent:'开伞降落'};
+
+  const t0 = new Date(R.t0);
+  const t0ms = t0.getTime();
+  const minMet = R.met_range[0], maxMet = R.met_range[1];
+  const landing = R.landing;
+
+  /* ---------------- 三维地球 ---------------- */
+  let viewer;
+  try{
+    viewer = new Cesium.Viewer('cesium', {
+      animation:false, timeline:false, baseLayerPicker:false, geocoder:false,
+      homeButton:false, sceneModePicker:false, navigationHelpButton:false,
+      fullscreenButton:false, infoBox:false, selectionIndicator:false,
+      scene3DOnly:true, shouldAnimate:false, baseLayer:false,
+      contextOptions:{ webgl:{ alpha:false, antialias:true } }
+    });
+  }catch(e){
+    loading.style.display = 'none';
+    errBox.innerHTML = '三维地球初始化失败：当前浏览器未启用 WebGL。<br>请使用支持 WebGL 的浏览器，或在系统设置中开启硬件加速后重试。';
+    errBox.style.display = 'flex';
+    console.error(e);
+    return;
+  }
+  viewer.scene.backgroundColor = Cesium.Color.fromCssColorString('#03050a');
+  viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString('#0a1020');
+  viewer.scene.globe.enableLighting = true;
+  viewer.scene.globe.nightAlpha = 0.15;
+  viewer.scene.globe.dayAlpha = 1.0;
+  viewer.scene.globe.showGroundAtmosphere = true;
+  viewer.scene.globe.depthTestAgainstTerrain = false;
+  viewer.scene.screenSpaceCameraController.minimumZoomDistance = 3000;
+  viewer.scene.screenSpaceCameraController.maximumZoomDistance = 45000000;
+  viewer.cesiumWidget.creditContainer.style.opacity = '0.55';
+
+  Cesium.IonImageryProvider.fromAssetId(3).then(function(p){
+    const layer = viewer.imageryLayers.addImageryProvider(p);
+    layer.brightness = 0.62;
+    layer.contrast = 1.08;
+    layer.saturation = 0.55;
+    layer.gamma = 1.15;
+  }).catch(function(e){
+    console.warn('Cesium ion imagery failed', e);
+    Cesium.IonImageryProvider.fromAssetId(2).then(function(p){
+      viewer.imageryLayers.addImageryProvider(p);
+    }).catch(function(){});
+  });
+  try{
+    if(Cesium.createWorldTerrainAsync){
+      Cesium.createWorldTerrainAsync({ requestVertexNormals:false, requestWaterMask:false }).then(function(tp){
+        viewer.terrainProvider = tp;
+        window.__terrainOk = true;
+      }).catch(function(e){ console.warn('Cesium world terrain failed', e); });
+    }
+  }catch(e){ console.warn('terrain unavailable', e); }
+
+  viewer.clock.shouldAnimate = false;
+  const tmpJD = new Cesium.JulianDate();
+  const t0jd = Cesium.JulianDate.fromDate(t0);
+
+  /* ---------------- 轨迹 ---------------- */
+  const trackById = {};
+  R.tracks.forEach(function(tr){ trackById[tr.id] = tr; });
+
+  function flatPositions(points, altFactor){
+    const arr = [];
+    points.forEach(function(p){ arr.push(p[2], p[1], (p[3] || 0) * 1000 * (altFactor === undefined ? 1 : altFactor)); });
+    return Cesium.Cartesian3.fromDegreesArrayHeights(arr);
+  }
+
+  R.tracks.forEach(function(tr){
+    const ph = PHASES[tr.id] || {color:'#8fb8ff'};
+    const col = Cesium.Color.fromCssColorString(ph.color);
+    if(tr.points.length > 1){
+      viewer.entities.add({
+        polyline:{
+          positions: flatPositions(tr.points),
+          width: tr.id === 'entry' ? 3.5 : 2.6,
+          material: new Cesium.PolylineGlowMaterialProperty({ glowPower:0.18, taperPower:1.0, color: col.withAlpha(0.95) }),
+          arcType: Cesium.ArcType.NONE
+        }
+      });
+      viewer.entities.add({
+        polyline:{
+          positions: flatPositions(tr.points, 0),
+          width: 1,
+          material: new Cesium.PolylineDashMaterialProperty({ color: col.withAlpha(0.3), dashLength: 10 }),
+          arcType: Cesium.ArcType.NONE
+        }
+      });
+    }
+  });
+
+  // 黑障段加粗高亮
+  const entryTr = trackById.entry;
+  if(entryTr && R.plasma){
+    const seg = entryTr.points.filter(function(p){ return p[0] >= R.plasma[0] && p[0] <= R.plasma[1]; });
+    if(seg.length > 1){
+      viewer.entities.add({
+        polyline:{
+          positions: flatPositions(seg),
+          width: 9,
+          material: new Cesium.PolylineGlowMaterialProperty({ glowPower:0.45, color: Cesium.Color.fromCssColorString('#ff7a4d') })
+        }
+      });
+    }
+  }
+
+  /* ---------------- 着陆区与 NOTAM ---------------- */
+  viewer.entities.add({
+    position: Cesium.Cartesian3.fromDegrees(landing.lon, landing.lat, 0),
+    point:{ pixelSize:10, color: Cesium.Color.fromCssColorString('#ffbf74'), outlineColor: Cesium.Color.fromCssColorString('#05060a'), outlineWidth:2, disableDepthTestDistance:Number.POSITIVE_INFINITY },
+    label:{
+      text: landing.name || '着陆场',
+      font:'13px "Noto Sans SC", "Microsoft YaHei", sans-serif',
+      fillColor: Cesium.Color.fromCssColorString('#ffbf74'),
+      style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+      outlineColor: Cesium.Color.fromCssColorString('#05060a'),
+      outlineWidth:3,
+      pixelOffset:new Cesium.Cartesian2(0, -20),
+      disableDepthTestDistance:Number.POSITIVE_INFINITY
+    }
+  });
+
+  if(R.notam && R.notam.polygons){
+    const amber = Cesium.Color.fromCssColorString('#ffbf74');
+    R.notam.polygons.forEach(function(ring, idx){
+      if(!ring || ring.length < 3) return;
+      const flat = [];
+      let slat = 0, slon = 0;
+      ring.forEach(function(pt){ flat.push(pt[1], pt[0]); slat += pt[0]; slon += pt[1]; });
+      viewer.entities.add({
+        polygon:{
+          hierarchy: new Cesium.PolygonHierarchy(Cesium.Cartesian3.fromDegreesArray(flat)),
+          material: amber.withAlpha(0.12),
+          outline: true,
+          outlineColor: amber.withAlpha(0.75),
+          outlineWidth: 2,
+          height: 0
+        }
+      });
+      viewer.entities.add({
+        position: Cesium.Cartesian3.fromDegrees(slon / ring.length, slat / ring.length, 0),
+        label:{
+          text: (idx === 0 ? 'NOTAM ' : '') + (R.notam.id || ''),
+          font:'10px monospace',
+          fillColor: amber,
+          showBackground:true,
+          backgroundColor: Cesium.Color.fromCssColorString('#05060a').withAlpha(0.7),
+          backgroundPadding:new Cesium.Cartesian2(5, 3),
+          pixelOffset:new Cesium.Cartesian2(0, 16),
+          disableDepthTestDistance:Number.POSITIVE_INFINITY
+        }
+      });
+    });
+  }
+
+  // 起点
+  const firstPts = R.tracks[0] && R.tracks[0].points[0];
+  if(firstPts){
+    viewer.entities.add({
+      position: Cesium.Cartesian3.fromDegrees(firstPts[2], firstPts[1], firstPts[3] * 1000),
+      point:{ pixelSize:6, color: Cesium.Color.fromCssColorString('#6ea8ff').withAlpha(0.9) },
+      label:{
+        text:'轨迹起点', font:'10px "Noto Sans SC", sans-serif',
+        fillColor: Cesium.Color.fromCssColorString('#8fb8ff'),
+        pixelOffset:new Cesium.Cartesian2(0, -14), disableDepthTestDistance:Number.POSITIVE_INFINITY
+      }
+    });
+  }
+
+  /* ---------------- 飞船 ---------------- */
+  let capPos = Cesium.Cartesian3.fromDegrees(landing.lon, landing.lat, 0);
+  const capsule = viewer.entities.add({
+    position: new Cesium.CallbackProperty(function(){ return capPos; }, false),
+    point:{ pixelSize:11, color: Cesium.Color.fromCssColorString('#eef2ff'), outlineColor: Cesium.Color.fromCssColorString('#61f2d6'), outlineWidth:3, disableDepthTestDistance:Number.POSITIVE_INFINITY },
+    label:{
+      text:'返回舱',
+      font:'11px "Noto Sans SC", sans-serif',
+      fillColor: Cesium.Color.fromCssColorString('#61f2d6'),
+      showBackground:true,
+      backgroundColor: Cesium.Color.fromCssColorString('#05060a').withAlpha(0.72),
+      backgroundPadding:new Cesium.Cartesian2(5, 3),
+      pixelOffset:new Cesium.Cartesian2(0, -18),
+      disableDepthTestDistance:Number.POSITIVE_INFINITY
+    }
+  });
+
+  /* ---------------- 插值 ---------------- */
+  function at(met){
+    const pts = [];
+    R.tracks.forEach(function(tr){ tr.points.forEach(function(p){ pts.push(p); }); });
+    pts.sort(function(a, b){ return a[0] - b[0]; });
+    if(met <= pts[0][0]) return pts[0];
+    if(met >= pts[pts.length - 1][0]) return pts[pts.length - 1];
+    let lo = 0, hi = pts.length - 1;
+    while(hi - lo > 1){
+      const mid = (lo + hi) >> 1;
+      if(pts[mid][0] <= met) lo = mid; else hi = mid;
+    }
+    const a = pts[lo], b = pts[hi];
+    const f = b[0] === a[0] ? 0 : (met - a[0]) / (b[0] - a[0]);
+    const out = [];
+    for(let i = 0; i < 7; i++) out.push(a[i] + (b[i] - a[i]) * f);
+    out[0] = met;
+    return out;
+  }
+
+  /* ---------------- 视图 ---------------- */
+  let b = { s:90, n:-90, w:180, e:-180 };
+  const viewTracks = (R.tracks || []).filter(function(t){
+    return t.id !== 'orbit' && t.points && t.points.length > 1;
+  });
+  (viewTracks.length ? viewTracks : (R.tracks || [])).forEach(function(tr){
+    (tr.points || []).forEach(function(p){
+      if(p[0] < -600) return;
+      b.s = Math.min(b.s, p[1]); b.n = Math.max(b.n, p[1]);
+      b.w = Math.min(b.w, p[2]); b.e = Math.max(b.e, p[2]);
+    });
+  });
+  if(!isFinite(b.s) || b.s > b.n){ b = {s:20, n:50, w:40, e:110}; }
+  const midLat = (b.s + b.n) / 2, midLon = (b.w + b.e) / 2;
+  const widthKm = Math.max(200, (b.e - b.w) * 111.32 * Math.cos(midLat * Math.PI / 180));
+  const heightKm = Math.max(200, (b.n - b.s) * 111.32);
+  const corridorRadius = Math.max(widthKm, heightKm) * 500 * 1.2 + 120000;
+  const corridorSphere = new Cesium.BoundingSphere(
+    Cesium.Cartesian3.fromDegrees(midLon, midLat, 0), corridorRadius);
+
+  const VIEWS = {
+    world: Cesium.Rectangle.fromDegrees(-179, -78, 179, 78)
+  };
+  function setView(name, fly){
+    document.querySelectorAll('.ov-btn').forEach(function(btn){ btn.classList.toggle('on', btn.dataset.view === name); });
+    if(name === 'landing'){
+      const dest = Cesium.Cartesian3.fromDegrees(landing.lon, landing.lat - 0.8, 260000);
+      const opt = { destination:dest, orientation:{ heading:0, pitch:-1.35, roll:0 } };
+      if(fly) viewer.camera.flyTo(Object.assign({ duration:1.6 }, opt));
+      else viewer.camera.setView(opt);
+      return;
+    }
+    if(name === 'world'){
+      if(fly) viewer.camera.flyTo({ destination:VIEWS.world, duration:1.4 });
+      else viewer.camera.setView({ destination:VIEWS.world });
+      return;
+    }
+    viewer.camera.flyToBoundingSphere(corridorSphere, {
+      offset: new Cesium.HeadingPitchRange(0, -Math.PI / 2, corridorRadius * 1.75),
+      duration: fly ? 1.4 : 0
+    });
+  }
+  document.querySelectorAll('.ov-btn').forEach(function(b){
+    b.addEventListener('click', function(){ setView(b.dataset.view, true); });
+  });
+  setView('corridor', false);
+
+  /* ---------------- 任务选择与标题 ---------------- */
+  const title = (R.title || '再入轨迹').replace(' · 再入轨迹', '');
+  document.title = R.title || title;
+  document.getElementById('m-title').textContent = title;
+  const brand = document.getElementById('brand');
+  brand.innerHTML = title + '<span>CESIUM · ' + (R.synthetic ? 'SYNTHETIC MODEL' : 'LOCAL MODEL') + '</span>';
+  const sel = document.getElementById('mission-select');
+  (DB.order || []).forEach(function(k){
+    const o = document.createElement('option');
+    o.value = k;
+    o.textContent = (DB.missions[k].title || k).replace(' · 再入轨迹', '');
+    if(k === key) o.selected = true;
+    sel.appendChild(o);
+  });
+  sel.addEventListener('change', function(){
+    location.search = '?id=' + encodeURIComponent(sel.value);
+  });
+  if(R.synthetic){
+    document.getElementById('note').textContent = '该任务没有现成再入模型，页面按着陆点、轨道倾角与标准再入剖面合成示意轨迹，仅用于三维可视化，不代表真实飞行路径。';
+    document.querySelector('footer span').textContent = 'DATA · 合成示意轨迹 / Cesium ion · Bing';
+  } else if(R.tle){
+    document.getElementById('note').textContent = '在轨段由 CelesTrak 公开 TLE（' + R.tle.name + '，NORAD ' + R.tle.norad + '，历元 ' + R.tle.epoch + '）经 SGP4 推算；再入段来自上游公开模型。';
+    document.querySelector('footer span').textContent = 'DATA · TLE 在轨段 + 上游模型 / Cesium ion · Bing';
+  }
+
+  /* ---------------- 侧栏 ---------------- */
+  document.getElementById('m-sub').textContent = (R.vehicle ? R.vehicle + ' · ' : '') + (R.subtitle || '');
+  document.getElementById('m-rows').innerHTML = [
+    ['离轨点火', fmtLocal(new Date(t0ms)) + ' / ' + fmtUTC(new Date(t0ms))],
+    [R.past ? '着陆时刻' : '预测着陆', fmtLocal(new Date(t0ms + maxMet * 1000)) + ' / ' + fmtUTC(new Date(t0ms + maxMet * 1000))],
+    ['着陆场', (landing.name || '') + '（' + landing.lat.toFixed(2) + '°N, ' + landing.lon.toFixed(2) + '°E）'],
+    ['黑障', R.plasma ? 'MET ' + fmtMMSS(R.plasma[0]) + ' – ' + fmtMMSS(R.plasma[1]) : '—']
+  ].map(function(r){ return '<div class="kv"><span>' + r[0] + '</span><div><b>' + r[1] + '</b></div></div>'; }).join('');
+
+  document.getElementById('legend').innerHTML = Object.keys(PHASES).map(function(k){
+    return '<span><i style="background:' + PHASES[k].color + '"></i>' + PHASES[k].name + '</span>';
+  }).join('') + '<span><i style="background:#ff7a4d"></i>黑障</span>';
+
+  document.getElementById('gen').textContent = 'BUILD ' + new Date(R.generated_at).toLocaleString('zh-CN', { hour12:false });
+
+  const clockUtc = document.getElementById('clock-utc');
+  const clockLocal = document.getElementById('clock-local');
+  clockUtc.textContent = '离轨 ' + fmtUTC(t0);
+  clockLocal.textContent = '北京时间 ' + fmtLocal(t0) + '（UTC+08:00）';
+
+  /* ---------------- 时间格式 ---------------- */
+  function pad(n){ return String(n).padStart(2, '0'); }
+  function fmtUTC(d){ return pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + 'Z'; }
+  function fmtLocal(d){
+    const x = new Date(d.getTime() + 8 * 3600 * 1000);
+    return pad(x.getUTCMonth() + 1) + '-' + pad(x.getUTCDate()) + ' ' + pad(x.getUTCHours()) + ':' + pad(x.getUTCMinutes()) + ':' + pad(x.getUTCSeconds());
+  }
+  function fmtMMSS(sec){
+    const s = Math.round(sec);
+    const m = Math.floor(Math.abs(s) / 60), ss = Math.abs(s) % 60;
+    return (s < 0 ? '-' : '') + pad(m) + ':' + pad(ss);
+  }
+
+  /* ---------------- 播放控制 ---------------- */
+  const state = { t:-300, playing:true, speed:120 };
+  const seek = document.getElementById('seek');
+  const playBtn = document.getElementById('play');
+  const speedSel = document.getElementById('speed');
+  seek.min = String(minMet); seek.max = String(maxMet);
+  seek.value = String(state.t);
+
+  playBtn.addEventListener('click', function(){
+    if(state.t >= maxMet - 0.5){ state.t = minMet; }
+    state.playing = !state.playing;
+    playBtn.textContent = state.playing ? '❚❚' : '▶';
+  });
+  seek.addEventListener('input', function(){
+    state.t = parseFloat(seek.value);
+  });
+  speedSel.addEventListener('change', function(){ state.speed = parseFloat(speedSel.value); });
+
+  const evList = document.getElementById('events');
+  const evBtns = [];
+  R.events.forEach(function(e){
+    const b = document.createElement('button');
+    b.className = 'ev' + (e.major ? ' major' : '');
+    b.innerHTML = '<span class="tm">' + fmtMMSS(e.met) + '</span><span class="lb">' + e.label + '</span>';
+    b.addEventListener('click', function(){
+      state.t = e.met;
+      seek.value = String(state.t);
+    });
+    evList.appendChild(b);
+    evBtns.push({ el:b, met:e.met });
+  });
+
+  // 时间刻度
+  const ticksEl = document.getElementById('ticks');
+  for(let i = 0; i <= 5; i++){
+    const met = minMet + (maxMet - minMet) * i / 5;
+    const s = document.createElement('span');
+    s.textContent = fmtUTC(new Date(t0ms + met * 1000));
+    if(i === 0){ s.style.left = '6px'; s.style.transform = 'none'; }
+    else if(i === 5){ s.style.right = '8px'; s.style.left = 'auto'; s.style.transform = 'none'; }
+    else { s.style.left = (i * 20) + '%'; }
+    ticksEl.appendChild(s);
+  }
+
+  const roAlt = document.getElementById('ro-alt');
+  const roVel = document.getElementById('ro-vel');
+  const roMach = document.getElementById('ro-mach');
+  const roG = document.getElementById('ro-g');
+  const tlUtc = document.getElementById('tl-utc');
+  const tlLocal = document.getElementById('tl-local');
+  const phaseTag = document.getElementById('phase-tag');
+
+  function sync(){
+    const p = at(state.t);
+    const met = p[0], lat = p[1], lon = p[2], alt = p[3], vel = p[4], mach = p[5], g = p[6];
+    capPos = Cesium.Cartesian3.fromDegrees(lon, lat, Math.max(0, alt) * 1000);
+    Cesium.JulianDate.addSeconds(t0jd, met, tmpJD);
+    viewer.clock.currentTime = Cesium.JulianDate.clone(tmpJD, new Cesium.JulianDate());
+
+    roAlt.innerHTML = (alt >= 0 ? alt.toFixed(alt < 100 ? 1 : 0) : '0') + '<small>km</small>';
+    roVel.innerHTML = (vel || 0).toFixed(2) + '<small>km/s</small>';
+    roMach.textContent = mach > 0.05 ? mach.toFixed(1) : '—';
+    roG.innerHTML = (g || 0).toFixed(1) + '<small>g</small>';
+
+    const d = new Date(t0ms + met * 1000);
+    tlUtc.textContent = fmtUTC(d);
+    tlLocal.textContent = '北京 ' + fmtLocal(d);
+    try { seek.value = String(met); } catch(e){}
+
+    let curPhase = TRACK_LABEL.orbit;
+    for(let i = R.tracks.length - 1; i >= 0; i--){
+      const tr = R.tracks[i];
+      if(tr.points.length && tr.points[0][0] <= met){ curPhase = TRACK_LABEL[tr.id] || curPhase; break; }
+    }
+    let label = curPhase;
+    let activeIdx = -1;
+    R.events.forEach(function(e, i){
+      if(e.met <= met){ label = e.label; activeIdx = i; }
+    });
+    phaseTag.textContent = label;
+    evBtns.forEach(function(b, i){ b.el.classList.toggle('on', i === activeIdx); });
+  }
+
+  let last = performance.now();
+  function frame(now){
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    if(state.playing){
+      state.t += dt * state.speed;
+      if(state.t >= maxMet){
+        state.t = maxMet;
+        state.playing = false;
+        playBtn.textContent = '▶';
+      }
+    }
+    sync();
+    requestAnimationFrame(frame);
+  }
+
+  let firstRender = true;
+  viewer.scene.postRender.addEventListener(function(){
+    if(firstRender){
+      firstRender = false;
+      loading.classList.add('hide');
+      setTimeout(function(){ loading.style.display = 'none'; }, 700);
+    }
+  });
+
+  sync();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

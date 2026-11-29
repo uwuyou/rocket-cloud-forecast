@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>火箭云预报 · Rocket Cloud Forecast</title>
+<style>
+  :root{
+    --bg:#05060a;
+    --panel:rgba(12,17,29,.82);
+    --panel-2:rgba(17,24,40,.72);
+    --ink:#eef2ff;
+    --muted:#8b95ad;
+    --dim:#59627c;
+    --line:rgba(150,165,200,.15);
+    --line-strong:rgba(165,185,225,.32);
+    --sun:#ffbf74;
+    --sun-soft:rgba(255,191,116,.15);
+    --cloud:#61f2d6;
+    --yes:#61f2d6;
+    --maybe:#ffc46b;
+    --no:#7381a1;
+    --unknown:#a99ce0;
+    --display:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;
+    --body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:"JetBrains Mono","SFMono-Regular","Cascadia Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(1200px 620px at 82% -12%, rgba(97,242,214,.07), transparent 62%),
+      radial-gradient(900px 520px at 6% -4%, rgba(255,191,116,.06), transparent 60%),
+      radial-gradient(1000px 800px at 50% 120%, rgba(60,80,140,.10), transparent 70%);
+    overflow-x:hidden;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+  .wrap{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:0 34px 80px;}
+
+  /* ---------- header ---------- */
+  header{
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    padding:22px 0 18px;border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:14px;}
+  .brand svg{width:38px;height:38px;flex:none;}
+  .brand .cn{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.08em;}
+  .brand .en{font-family:var(--mono);font-size:9.5px;letter-spacing:.28em;color:var(--dim);margin-top:3px;}
+  .srcbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;}
+  .chip{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);
+    border:1px solid var(--line);padding:5px 9px;border-radius:2px;background:rgba(255,255,255,.02);
+  }
+  .chip b{color:var(--ink);font-weight:500;}
+  .live{display:inline-flex;align-items:center;gap:6px;color:var(--cloud);}
+  .live i{width:6px;height:6px;border-radius:50%;background:var(--cloud);box-shadow:0 0 8px var(--cloud);animation:pulse 2.4s infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:end;padding:54px 0 40px;}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--cloud);margin:0 0 18px;text-transform:uppercase;}
+  h1{
+    font-family:var(--display);font-weight:700;font-size:clamp(52px,7.4vw,108px);
+    line-height:.98;letter-spacing:.01em;margin:0;
+    background:linear-gradient(180deg,#ffffff 0%,#dfe6f7 55%,#9aa6c4 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  h1 em{font-style:normal;color:var(--sun);-webkit-text-fill-color:var(--sun);}
+  .lede{max-width:560px;margin:22px 0 0;color:var(--muted);font-size:14.5px;line-height:1.9;}
+  .lede b{color:var(--ink);font-weight:500;}
+  .verdict{
+    border:1px solid var(--line);background:linear-gradient(180deg,var(--panel-2),rgba(8,11,20,.6));
+    padding:24px 26px;border-radius:3px;position:relative;
+  }
+  .verdict::before,.verdict::after{content:"";position:absolute;width:12px;height:12px;border:1px solid var(--cloud);opacity:.55;}
+  .verdict::before{top:-1px;left:-1px;border-right:0;border-bottom:0;}
+  .verdict::after{bottom:-1px;right:-1px;border-left:0;border-top:0;}
+  .verdict .k{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--dim);}
+  .verdict .big{display:flex;align-items:baseline;gap:10px;margin:12px 0 6px;}
+  .verdict .big strong{font-family:var(--mono);font-size:58px;font-weight:500;line-height:1;color:var(--cloud);}
+  .verdict .big span{color:var(--muted);font-size:13px;}
+  .verdict .sub{color:var(--muted);font-size:12.5px;line-height:1.8;}
+  .verdict .sub em{color:var(--maybe);font-style:normal;}
+  .verdict .rule{height:1px;background:var(--line);margin:16px 0;}
+  .legend{display:flex;flex-wrap:wrap;gap:12px 18px;font-size:11.5px;color:var(--muted);}
+  .legend span{display:inline-flex;align-items:center;gap:7px;}
+  .dot{width:7px;height:7px;border-radius:50%;display:inline-block;}
+  .dot.yes{background:var(--yes);box-shadow:0 0 8px rgba(97,242,214,.7);}
+  .dot.maybe{background:var(--maybe);box-shadow:0 0 8px rgba(255,196,107,.6);}
+  .dot.no{background:var(--no);}
+  .dot.unknown{background:var(--unknown);}
+  .dot.return{background:#8fb8ff;box-shadow:0 0 8px rgba(143,184,255,.55);}
+
+  /* ---------- console ---------- */
+  .console{display:grid;grid-template-columns:370px minmax(0,1fr);gap:18px;align-items:start;}
+  .panel{border:1px solid var(--line);background:var(--panel);border-radius:3px;backdrop-filter:blur(8px);}
+  .rail{position:sticky;top:16px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden;}
+  .rail-head{padding:16px 16px 12px;border-bottom:1px solid var(--line);}
+  .rail-head .t{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim);}
+  .filters{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;}
+  .filters[hidden]{display:none;}
+  .scopes{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;margin-top:11px;}
+  .scope-btn{flex:1;background:transparent;border:0;color:var(--muted);font-family:var(--body);font-size:11px;padding:6px 8px;cursor:pointer;transition:.18s;}
+  .scope-btn + .scope-btn{border-left:1px solid var(--line);}
+  .scope-btn:hover{color:var(--ink);}
+  .scope-btn.on{background:rgba(97,242,214,.09);color:var(--ink);box-shadow:inset 0 -2px 0 var(--cloud);}
+  .filter{
+    font-family:var(--body);font-size:11.5px;color:var(--muted);background:transparent;border:1px solid var(--line);
+    padding:5px 10px;border-radius:2px;cursor:pointer;transition:.18s;display:inline-flex;gap:6px;align-items:center;
+  }
+  .filter:hover{color:var(--ink);border-color:var(--line-strong);}
+  .filter.on{color:var(--ink);border-color:rgba(97,242,214,.5);background:rgba(97,242,214,.08);}
+  .filter .n{font-family:var(--mono);font-size:9.5px;color:var(--dim);}
+  .hfilters{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);}
+  .hfilters[hidden]{display:none;}
+  .hf-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+  .hf-grid label{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .hf-grid label>span{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--dim);}
+  .hf-grid select{
+    width:100%;background:rgba(8,12,22,.72);color:var(--ink);border:1px solid var(--line);
+    border-radius:2px;padding:5px 6px;font-family:var(--body);font-size:10.5px;cursor:pointer;
+  }
+  .hf-reset{margin-top:7px;background:none;border:1px solid var(--line);color:var(--dim);
+    font-family:var(--body);font-size:10px;padding:4px 9px;border-radius:2px;cursor:pointer;}
+  .hf-reset:hover{color:var(--ink);border-color:var(--line-strong);}
+  .mission-list{overflow-y:auto;padding:6px 0 10px;scrollbar-width:thin;scrollbar-color:rgba(140,160,200,.25) transparent;}
+  .mission-list::-webkit-scrollbar{width:6px;}
+  .mission-list::-webkit-scrollbar-thumb{background:rgba(140,160,200,.22);border-radius:3px;}
+  .m-item{
+    width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(150,165,200,.07);
+    padding:13px 16px;display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;
+    cursor:pointer;color:inherit;font-family:inherit;position:relative;transition:background .16s;
+  }
+  .m-item:hover{background:rgba(255,255,255,.025);}
+  .m-item.on{background:linear-gradient(90deg,rgba(97,242,214,.09),rgba(97,242,214,0) 70%);}
+  .m-item.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cloud);box-shadow:0 0 10px rgba(97,242,214,.6);}
+  .m-date{font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.5;}
+  .m-date b{display:block;font-size:14px;font-weight:500;color:var(--ink);}
+  .m-name{font-size:13px;line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .m-site{font-size:10.5px;color:var(--dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .m-badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:3px 6px;border-radius:2px;border:1px solid;white-space:nowrap;}
+  .m-tags{display:flex;flex-direction:column;gap:5px;align-items:flex-end;}
+  .m-chase{font-family:var(--mono);font-size:9px;letter-spacing:.06em;padding:2px 5px;border-radius:2px;border:1px solid;white-space:nowrap;}
+  .m-chase.g-S{color:#61f2d6;border-color:rgba(97,242,214,.45);background:rgba(97,242,214,.07);}
+  .m-chase.g-A{color:#a9e3a2;border-color:rgba(169,227,162,.4);background:rgba(169,227,162,.07);}
+  .m-chase.g-B{color:#ffbf74;border-color:rgba(255,191,116,.4);background:rgba(255,191,116,.06);}
+  .m-chase.g-C{color:#b0a3e0;border-color:rgba(176,163,224,.38);background:rgba(176,163,224,.06);}
+  .m-chase.g-D{color:#8b95ad;border-color:rgba(139,149,173,.35);background:rgba(139,149,173,.05);}
+  .badge-yes{color:var(--yes);border-color:rgba(97,242,214,.45);background:rgba(97,242,214,.08);}
+  .badge-maybe{color:var(--maybe);border-color:rgba(255,196,107,.4);background:rgba(255,196,107,.07);}
+  .badge-no{color:var(--no);border-color:rgba(115,129,161,.35);}
+  .badge-unknown{color:var(--unknown);border-color:rgba(169,156,224,.35);}
+  .badge-return{color:#8fb8ff;border-color:rgba(143,184,255,.42);background:rgba(143,184,255,.08);}
+  .rail-foot{padding:10px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:.05em;}
+
+  /* ---------- detail ---------- */
+  .detail{padding:0;overflow:hidden;}
+  .detail-head{padding:24px 26px 20px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;}
+  .dh-left{min-width:0;}
+  .level-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;padding:5px 9px;border:1px solid;border-radius:2px;}
+  .dh-title{font-family:var(--display);font-size:clamp(24px,2.6vw,34px);font-weight:700;margin:13px 0 6px;line-height:1.24;letter-spacing:.01em;}
+  .dh-meta{font-size:12px;color:var(--muted);line-height:1.7;}
+  .dh-meta b{color:var(--ink);font-weight:500;}
+  .dh-right{text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
+  .dh-time{font-family:var(--mono);font-size:26px;color:var(--ink);letter-spacing:.02em;}
+  .dh-time small{display:block;font-size:10.5px;color:var(--dim);letter-spacing:.12em;margin-top:5px;}
+  .tagrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+  .tag{font-family:var(--mono);font-size:9.5px;color:var(--muted);border:1px solid var(--line);padding:3px 7px;border-radius:2px;letter-spacing:.1em;}
+
+  .vizgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-bottom:1px solid var(--line);}
+  .viz{padding:20px 22px 8px;min-width:0;}
+  .viz + .viz{border-left:1px solid var(--line);}
+  .viz-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+  .viz-h .zh{font-size:12.5px;color:var(--ink);letter-spacing:.04em;}
+  .viz-h .en{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--dim);}
+  .viz svg{display:block;width:100%;height:auto;overflow:visible;}
+
+  .reasonrow{padding:16px 26px 20px;display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:start;}
+  .reason{font-size:13px;line-height:1.85;color:var(--muted);}
+  .reason .lead{color:var(--ink);font-weight:500;margin-right:6px;}
+  .altchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+  .alt{
+    border:1px solid var(--line);border-radius:2px;padding:9px 6px;min-width:0;text-align:center;background:rgba(255,255,255,.015);
+  }
+  .alt .a{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.1em;}
+  .alt .v{font-size:12.5px;margin-top:5px;font-weight:500;}
+  .alt.lit{border-color:rgba(255,191,116,.4);background:rgba(255,191,116,.07);}
+  .alt.lit .v{color:var(--sun);}
+  .alt.dark .v{color:var(--no);}
+  .note{
+    margin-top:4px;border-left:2px solid var(--maybe);padding:8px 12px;background:rgba(255,196,107,.05);
+    font-size:12px;color:var(--maybe);line-height:1.7;
+  }
+  .note.hidden{display:none;}
+
+  /* ---------- notam ---------- */
+  .notamrow{display:grid;grid-template-columns:320px minmax(0,1fr);border-bottom:1px solid var(--line);}
+  .notam-map{padding:14px 16px;border-right:1px solid var(--line);min-width:0;}
+  .notam-body{padding:16px 24px 18px;display:flex;flex-direction:column;gap:7px;min-width:0;}
+  .obs-map{position:relative;height:190px;background:#0a0f18;border:1px solid var(--line);overflow:hidden;}
+  .obs-map .leaflet-container{background:#0a0f18;}
+  .obs-none{position:absolute;left:9px;bottom:9px;z-index:500;background:rgba(5,8,15,.76);
+    border:1px solid rgba(150,165,200,.22);color:#8a94ad;padding:5px 8px;font-size:10px;
+    font-family:var(--mono);letter-spacing:.04em;pointer-events:none;}
+  .obs-scale{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:.08em;margin-top:2px;}
+  .obs-scale i{flex:1;height:7px;border:1px solid rgba(255,255,255,.08);
+    background:linear-gradient(90deg,#6f5bd6,#a86fc9,#e29a63,#ffbf74,#a9e3a2,#e8ffd8);}
+  .obs-map .leaflet-control-attribution{background:rgba(5,8,15,.72);color:#68718c;font-size:8px;}
+  .obs-map .leaflet-control-attribution a{color:#8a94ad;}
+  .notam-num{background:transparent!important;border:0!important;color:#61f2d6;font-family:var(--mono);
+    font-size:8.5px;line-height:14px;text-align:center;text-shadow:0 0 3px #05060a,0 0 3px #05060a;}
+  .kv{display:flex;gap:12px;font-size:12px;color:var(--muted);line-height:1.65;}
+  .kv>span{flex:none;width:78px;color:var(--dim);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;padding-top:2px;}
+  .kv b{color:var(--ink);font-weight:500;}
+  .notam-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px;}
+  .caveat{font-size:11px;color:var(--dim);margin:3px 0 0;line-height:1.75;}
+  .dh-orig{display:block;color:var(--dim);font-size:11px;font-weight:400;margin-top:5px;letter-spacing:.02em;}
+  /* ---------- reentry ---------- */
+  .reentryblock{padding:16px 24px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(143,184,255,.05),transparent);}
+  .reentrygrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px;}
+  .reentrygrid .t{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--dim);}
+  .reentrygrid .v{font-family:var(--mono);font-size:13.5px;color:#8fb8ff;margin-top:4px;}
+  .reentrygrid .u{font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:2px;}
+  .reentry-link{display:inline-block;margin-top:14px;font-size:11.5px;color:#8fb8ff;text-decoration:none;border-bottom:1px dashed rgba(143,184,255,.45);}
+  .reentry-link:hover{color:#d6e7ff;}
+  /* ---------- rocket cloud chase ---------- */
+  .cloudbox{display:flex;gap:16px;align-items:flex-start;padding:16px 26px;border-bottom:1px solid var(--line);
+    border-left:3px solid var(--sun);background:linear-gradient(90deg,rgba(255,255,255,.02),transparent);}
+  .cloud-grade{flex:none;width:62px;height:62px;border:1px solid;border-radius:3px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;}
+  .cloud-grade b{font-family:var(--mono);font-size:25px;line-height:1;font-weight:600;}
+  .cloud-grade span{font-size:9px;letter-spacing:.12em;opacity:.85;}
+  .cloud-main{min-width:0;flex:1;}
+  .cloud-h{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap;}
+  .cloud-h .zh{font-size:13px;color:var(--ink);letter-spacing:.04em;}
+  .cloud-h .en{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--dim);}
+  .cloud-fuel{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.6;}
+  @media(max-width:760px){
+    .cloudbox{padding:14px 18px;gap:12px;}
+    .cloud-grade{width:52px;height:52px;}
+    .cloud-grade b{font-size:21px;}
+  }
+  @media(max-width:760px){
+    .reentrygrid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media(max-width:700px){
+    .notamrow{grid-template-columns:1fr;}
+    .notam-map{border-right:0;border-bottom:1px solid var(--line);}
+  }
+
+  /* ---------- model ---------- */
+  .model{margin-top:26px;border:1px solid var(--line);border-radius:3px;background:rgba(10,14,24,.6);overflow:hidden;}
+  .model-head{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;}
+  .model-head h2{font-family:var(--display);font-size:20px;margin:0;letter-spacing:.04em;font-weight:700;}
+  .model-head .en{font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:var(--dim);}
+  .model-body{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:0;}
+  .model-col{padding:22px 24px;}
+  .model-col + .model-col{border-left:1px solid var(--line);}
+  .model-col h3{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim);margin:0 0 14px;font-weight:500;}
+  .formula{font-family:var(--mono);font-size:15px;color:var(--sun);line-height:2;}
+  .formula small{display:block;color:var(--muted);font-family:var(--body);font-size:11.5px;line-height:1.8;margin-top:8px;}
+  .bands{display:flex;flex-direction:column;gap:8px;}
+  .band-row{display:grid;grid-template-columns:104px 1fr 42px;gap:10px;align-items:center;font-size:11.5px;color:var(--muted);}
+  .band-row>span:last-child{text-align:right;color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.08em;}
+  .band-bar{height:16px;border-radius:2px;border:1px solid var(--line);position:relative;overflow:hidden;}
+  .band-bar i{position:absolute;inset:0;}
+  .model-col p{font-size:12px;line-height:1.9;color:var(--muted);margin:0 0 10px;}
+  .model-col p b{color:var(--ink);font-weight:500;}
+  footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--dim);}
+
+  .fade-up{opacity:0;transform:translateY(14px);animation:fu .7s cubic-bezier(.2,.7,.2,1) forwards;}
+  @keyframes fu{to{opacity:1;transform:none;}}
+  .d1{animation-delay:.05s}.d2{animation-delay:.14s}.d3{animation-delay:.24s}.d4{animation-delay:.34s}
+
+  @media(max-width:1080px){
+    .hero{grid-template-columns:1fr;gap:26px;align-items:start;}
+    .console{grid-template-columns:1fr;}
+    .rail{position:static;max-height:420px;}
+    .detail-head{grid-template-columns:1fr;}
+    .dh-right{text-align:left;align-items:flex-start;}
+    .tagrow{justify-content:flex-start;}
+    .vizgrid{grid-template-columns:1fr;}
+    .viz + .viz{border-left:0;border-top:1px solid var(--line);}
+    .reasonrow{grid-template-columns:1fr;}
+    .altchips{justify-content:flex-start;}
+    .model-body{grid-template-columns:1fr;}
+    .model-col + .model-col{border-left:0;border-top:1px solid var(--line);}
+  }
+  @media(max-width:640px){
+    .wrap{padding:0 16px 60px;}
+    header{flex-direction:column;align-items:flex-start;gap:14px;}
+    .srcbar{justify-content:flex-start;}
+  }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="wrap">
+
+  <header class="fade-up">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="term" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffbf74"/><stop offset="100%" stop-color="#61f2d6"/>
+          </linearGradient>
+        </defs>
+        <circle cx="20" cy="20" r="17.5" fill="none" stroke="rgba(150,165,200,.35)"/>
+        <path d="M20 2.5 A17.5 17.5 0 0 1 20 37.5 Z" fill="url(#term)" opacity=".85"/>
+        <circle cx="20" cy="20" r="17.5" fill="none" stroke="rgba(238,242,255,.25)" stroke-dasharray="1 3"/>
+      </svg>
+      <div>
+        <div class="cn">火箭云预报</div>
+        <div class="en">ROCKET CLOUD FORECAST</div>
+      </div>
+    </div>
+    <div class="srcbar">
+      <span class="chip live"><i></i>数据快照</span>
+      <span class="chip">FAA <b>TFR</b></span>
+      <span class="chip">LL2 <b>Launch Library</b></span>
+      <span class="chip">NOTAM <b>Whisper</b></span>
+      <span class="chip">更新 <b id="gen">—</b></span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="fade-up d1">
+      <p class="eyebrow">Twilight Phenomenon · 发射观测条件</p>
+      <h1>下一朵<br>火箭<em>云</em></h1>
+      <p class="lede">
+        当发射场已入地影、而高空羽流仍被阳光照亮，就会在暮色中展开发光的「火箭云」。
+        本站逐条计算 <b>发射时刻的太阳高度角</b> 与 <b>地影顶高</b>，判定每次任务是否具备这种条件。
+      </p>
+    </div>
+    <div class="verdict fade-up d2">
+      <div class="k">本批任务 / MISSIONS</div>
+      <div class="big"><strong id="v-total">—</strong><span>次任务进入预报</span></div>
+      <div class="sub" id="v-sub">—</div>
+      <div class="rule"></div>
+      <div class="legend">
+        <span><i class="dot yes"></i>满足</span>
+        <span><i class="dot maybe"></i>可能</span>
+        <span><i class="dot no"></i>不满足</span>
+        <span><i class="dot unknown"></i>时间未定</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="console">
+    <aside class="panel rail fade-up d3">
+      <div class="rail-head">
+        <div class="t"><span>发射序列 / SEQUENCE</span><span id="rail-count">—</span></div>
+        <div class="scopes" id="scopes">
+          <button class="scope-btn on" data-scope="future">未来预报</button>
+          <button class="scope-btn" data-scope="history">历史记录</button>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="hfilters" id="hfilters" hidden></div>
+      </div>
+      <div class="mission-list" id="list"></div>
+      <div class="rail-foot">未来按时间正序 · 历史按时间倒序 · 历史可按出现条件/型号/发射场/月份/云追击筛选</div>
+    </aside>
+
+    <article class="panel detail fade-up d4" id="detail"></article>
+  </section>
+
+  <section class="model">
+    <div class="model-head">
+      <h2>判定模型</h2>
+      <span class="en">GEOMETRIC TWILIGHT CRITERION</span>
+    </div>
+    <div class="model-body">
+      <div class="model-col">
+        <h3>地影顶高</h3>
+        <div class="formula">
+          z = R · (1 / cos h₀ − 1)
+          <small>R 为地球半径 6371 km，h₀ 为发射场太阳几何高度角（负值）。<br>羽流高度 A 高于 z 时才会被阳光照亮。</small>
+        </div>
+      </div>
+      <div class="model-col">
+        <h3>太阳高度角区间</h3>
+        <div class="bands">
+          <div class="band-row"><span>h₀ ≥ −0.83°</span><div class="band-bar"><i style="background:rgba(255,191,116,.35)"></i></div><span>白天</span></div>
+          <div class="band-row"><span>−4° &lt; h₀ &lt; −0.83°</span><div class="band-bar"><i style="background:rgba(255,196,107,.28)"></i></div><span>可能</span></div>
+          <div class="band-row"><span>−10° ≤ h₀ ≤ −4°</span><div class="band-bar"><i style="background:rgba(97,242,214,.4)"></i></div><span>满足</span></div>
+          <div class="band-row"><span>−13° &lt; h₀ &lt; −10°</span><div class="band-bar"><i style="background:rgba(169,156,224,.3)"></i></div><span>可能</span></div>
+          <div class="band-row"><span>h₀ ≤ −13°</span><div class="band-bar"><i style="background:rgba(115,129,161,.28)"></i></div><span>不满足</span></div>
+        </div>
+      </div>
+      <div class="model-col">
+        <h3>数据与限制</h3>
+        <p><b>LL2</b> 提供任务、发射场坐标与预报时刻；<b>FAA TFR</b> 文本提供经授权的发射窗口、危险区多边形与地面时间（本地时区自动换算）。</p>
+        <p>弹道方向优先取 FAA TFR 危险区质心方位；其余任务用 <b>notam-whisper</b> 全球 NOTAM 的残骸/危险区按时间、距离与方位匹配推断，并标注置信度。</p>
+        <p>判定为纯几何近似，未计入<b>云量、能见度、地形遮挡</b>与观测者位置。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>DATA · FAA TFR / The Space Devs Launch Library 2 / notam-whisper</span>
+    <span id="foot-gen">—</span>
+  </footer>
+</div>
+
+<script src="forecast_data.js"></script>
+<script>
+(function(){
+  const D = window.FORECAST;
+  if(!D){ document.getElementById('detail').innerHTML = '<div style="padding:40px;color:#ffc46b">未找到 forecast_data.js，请先运行 python3 rocket_cloud.py --days 365 --site</div>'; return; }
+
+  const LV = {
+    '满足':   {cls:'yes',    color:'#61f2d6', badge:'badge-yes'},
+    '可能':   {cls:'maybe',  color:'#ffc46b', badge:'badge-maybe'},
+    '不满足': {cls:'no',     color:'#7381a1', badge:'badge-no'},
+    '时间未定':{cls:'unknown', color:'#a99ce0', badge:'badge-unknown'},
+    '返回':   {cls:'return', color:'#8fb8ff', badge:'badge-return'}
+  };
+  const state = {filter:'全部', scope:'future', selected:null};
+
+  const fmtGen = s => {
+    const d = new Date(s);
+    return d.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+  };
+  document.getElementById('gen').textContent = fmtGen(D.generated_at);
+  document.getElementById('foot-gen').textContent = '生成于 ' + fmtGen(D.generated_at) + ' CST · 数据快照';
+
+  // 统计（仅未来，历史单独计数）
+  const futureRows = D.missions.filter(m => !m.past);
+  const total = futureRows.length;
+  const near = futureRows.filter(m => (m.reason||'').includes('窗口内') || (m.level==='时间未定' && m.twilight && m.twilight.length));
+  document.getElementById('v-total').textContent = total;
+  const sy = D.summary['满足'], sm = D.summary['可能'];
+  document.getElementById('v-sub').innerHTML =
+    `满足 <b style="color:var(--yes)">${sy}</b> · 可能 <b style="color:var(--maybe)">${sm}</b> · 不满足 <b>${D.summary['不满足']}</b> · 返回 <b>${D.summary['返回']||0}</b><br>` +
+    `其中 <em>${near.length}</em> 次临近暮光窗口 · 另有 <b>${D.history_count||0}</b> 次历史任务`;
+
+  // 过滤
+  const scopesEl = document.getElementById('scopes');
+  const filters = document.getElementById('filters');
+  const hfilters = document.getElementById('hfilters');
+  const HIST = {level:'全部', grade:'全部', model:'全部', site:'全部', month:'全部'};
+  const scopeRows = () => D.missions.filter(m => !!m.past === (state.scope==='history'));
+  const rocketLabel = m => (m.cloud && m.cloud.model) || m.rocketZh || m.rocket || '—';
+
+  function visibleItems(){
+    const lvFilter = state.scope==='history' ? HIST.level : state.filter;
+    let items = scopeRows().filter(m => lvFilter==='全部' || m.level===lvFilter);
+    if(state.scope === 'history'){
+      items = items.filter(m =>
+        (HIST.grade==='全部' || ((m.cloud && m.cloud.grade) || '')===HIST.grade) &&
+        (HIST.model==='全部' || rocketLabel(m)===HIST.model) &&
+        (HIST.site==='全部' || (m.siteZh||m.site||'')===HIST.site) &&
+        (HIST.month==='全部' || (m.date||'').slice(0,7)===HIST.month)
+      );
+      items = items.slice().sort((a,b)=> String(b.localFull||b.date).localeCompare(String(a.localFull||a.date)));
+    }
+    return items;
+  }
+
+  function grouped(rows, fn){
+    const c = new Map();
+    rows.forEach(m=>{ const k = fn(m) || '—'; c.set(k, (c.get(k)||0)+1); });
+    return [...c.entries()].sort((a,b)=> b[1]-a[1] || String(a[0]).localeCompare(String(b[0]),'zh'));
+  }
+
+  function hfSelect(key, label, opts, cur){
+    const html = opts.map(([v,n])=>
+      `<option value="${esc(v)}"${v===cur?' selected':''}>${esc(v)}${v==='全部'?'':' · '+n}</option>`).join('');
+    return `<label><span>${label}</span><select data-h="${key}">${html}</select></label>`;
+  }
+
+  function buildHistoryFilters(ms){
+    hfilters.hidden = false;
+    const levels = [['全部', ms.length], ...['满足','可能','不满足','返回','时间未定']
+      .map(k=>[k, ms.filter(m=>m.level===k).length]).filter(x=>x[1])];
+    const gcount = {};
+    ms.forEach(m=>{ const g=(m.cloud && m.cloud.grade)||''; if(g) gcount[g]=(gcount[g]||0)+1; });
+    const grades = [['全部', ms.length], ...['S','A','B','C','D'].filter(g=>gcount[g]).map(g=>[g, gcount[g]])];
+    const models = [['全部', ms.length], ...grouped(ms, rocketLabel)];
+    const sites = [['全部', ms.length], ...grouped(ms, m=>m.siteZh||m.site||'—')];
+    const mcount = new Map();
+    ms.forEach(m=>{ const k=(m.date||'').slice(0,7); if(k) mcount.set(k,(mcount.get(k)||0)+1); });
+    const months = [['全部', ms.length], ...[...mcount.entries()].sort((a,b)=> b[0].localeCompare(a[0]))];
+    hfilters.innerHTML = `
+      <div class="hf-grid">
+        ${hfSelect('level','火箭云条件',levels,HIST.level)}
+        ${hfSelect('model','型号',models,HIST.model)}
+        ${hfSelect('site','发射场',sites,HIST.site)}
+        ${hfSelect('month','月份',months,HIST.month)}
+        ${hfSelect('grade','云追击',grades,HIST.grade)}
+      </div>
+      <button class="hf-reset" id="hf-reset">重置筛选</button>`;
+    hfilters.querySelectorAll('select').forEach(s=>{
+      s.onchange = ()=>{
+        HIST[s.dataset.h]=s.value;
+        if(s.dataset.h==='level') state.filter=s.value;
+        applyHistoryFilter();
+      };
+    });
+    document.getElementById('hf-reset').onclick = ()=>{
+      Object.keys(HIST).forEach(k=>HIST[k]='全部');
+      buildHistoryFilters(ms);
+      applyHistoryFilter();
+    };
+  }
+
+  function applyHistoryFilter(){
+    const arr = visibleItems();
+    state.selected = arr.length ? arr[0].id : null;
+    renderList();
+    if(arr.length){
+      renderDetail(arr[0]);
+    }else{
+      document.getElementById('detail').innerHTML = '<div style="padding:40px;color:var(--dim);font-size:13px">该筛选下暂无历史任务</div>';
+    }
+    document.getElementById('list').scrollTop = 0;
+  }
+
+  function updateFilters(){
+    const ms = scopeRows();
+    filters.innerHTML = '';
+    filters.hidden = state.scope === 'history';
+    if(state.scope === 'history') state.filter = HIST.level;
+    ['全部','满足','可能','不满足','返回','时间未定'].forEach(k=>{
+      const n = k==='全部' ? ms.length : ms.filter(m=>m.level===k).length;
+      const b = document.createElement('button');
+      b.className = 'filter' + (k===state.filter?' on':'');
+      b.innerHTML = `${k}<span class="n">${n}</span>`;
+      b.onclick = ()=>{
+        state.filter=k;
+        if(state.scope==='history') applyHistoryFilter(); else renderList();
+      };
+      b.dataset.k=k;
+      filters.appendChild(b);
+    });
+    if(state.scope === 'history'){
+      buildHistoryFilters(ms);
+    }else{
+      hfilters.hidden = true;
+      hfilters.innerHTML = '';
+    }
+  }
+  [...scopesEl.children].forEach(b=>{
+    b.onclick = ()=>{
+      if(state.scope === b.dataset.scope) return;
+      state.scope = b.dataset.scope;
+      state.filter = '全部';
+      [...scopesEl.children].forEach(x=>x.classList.toggle('on', x===b));
+      updateFilters();
+      const arr = visibleItems();
+      if(arr.length){
+        state.selected = arr[0].id;
+        renderList(); renderDetail(arr[0]);
+      }else{
+        state.selected = null;
+        renderList();
+        document.getElementById('detail').innerHTML = '<div style="padding:40px;color:var(--dim);font-size:13px">该范围暂无任务</div>';
+      }
+      const listEl = document.getElementById('list');
+      listEl.scrollTop = 0;
+    };
+  });
+
+  function missionTitle(m){
+    return {
+      rocket: m.rocketZh || m.rocket || '',
+      rocketRaw: m.rocket || '',
+      name: m.missionZh || m.mission || '',
+      nameRaw: m.mission || ''
+    };
+  }
+
+  const CHASE_COLORS = {S:'#61f2d6', A:'#a9e3a2', B:'#ffbf74', C:'#b0a3e0', D:'#8b95ad'};
+  function cloudSection(m){
+    const c = m.cloud;
+    const col = CHASE_COLORS[c.grade] || '#8b95ad';
+    return `<div class="cloudbox" style="border-left-color:${col}">
+      <div class="cloud-grade" style="color:${col};border-color:${col}55;background:${col}12">
+        <b>${c.grade}</b><span>${esc(c.label)}</span>
+      </div>
+      <div class="cloud-main">
+        <div class="cloud-h">
+          <span class="zh">火箭云追击指数</span>
+          <span class="en">ROCKET-CLOUD CHASE · ${c.score}/100${c.estimated?' · 估算':''}</span>
+        </div>
+        <div class="cloud-fuel">${esc(c.model)} · ${esc(c.fuel)}</div>
+        <p class="caveat">${esc(c.summary)}</p>
+      </div>
+    </div>`;
+  }
+
+  function renderList(){
+    [...filters.children].forEach(b=>b.classList.toggle('on', b.dataset.k===state.filter));
+    const list = document.getElementById('list');
+    const items = visibleItems();
+    document.getElementById('rail-count').textContent = String(items.length).padStart(2,'0');
+    list.innerHTML = '';
+    items.forEach(m=>{
+      const t = missionTitle(m);
+      const el = document.createElement('button');
+      el.className = 'm-item' + (state.selected===m.id?' on':'');
+      const time = m.time || '待定';
+      const [,mm,dd] = (m.date||'').split('-');
+      el.title = `${m.localFull||m.date} ${m.tzAbbr||''} ${m.tzOffset||''}`;
+      el.innerHTML = `
+        <div class="m-date"><b>${dd||'--'}.${mm||'--'}</b>${time}</div>
+        <div>
+          <div class="m-name">${esc(t.name||t.rocket||m.mission)}</div>
+          <div class="m-site">${esc(m.siteZh||shortSite(m.site))}</div>
+        </div>
+        <span class="m-tags"><span class="m-badge ${LV[m.level].badge}">${m.level}</span>${
+          (!m.past && m.cloud) ? `<span class="m-chase g-${m.cloud.grade}" title="火箭云追击指数">云 ${m.cloud.grade}</span>` : ''
+        }</span>`;
+      el.onclick = ()=>{ state.selected = m.id; renderList(); renderDetail(m); scrollDetail(); };
+      list.appendChild(el);
+    });
+    if(!items.length){
+      list.innerHTML = '<div style="padding:26px 16px;color:var(--dim);font-size:12px">该分类下没有任务</div>';
+    }
+  }
+
+  function shortSite(s){
+    return (s||'').replace(', USA','').replace(', People\'s Republic of China','').replace(', French Guiana','').replace(/, FL$/,'').replace(/, CA$/,'');
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+  function scrollDetail(){ if(window.innerWidth<=1080){ document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'start'}); } }
+
+  // ---------------- 太阳高度角图 ----------------
+  function tmin(s){const [h,m]=s.split(':').map(Number);return h*60+m;}
+  function sunChart(m){
+    const W=760,H=318,ml=44,mr=48,mt=18,mb=32;
+    const x = t => ml + t/1440*(W-ml-mr);
+    const y = h => mt + (90-h)/180*(H-mt-mb);
+    const bands = [
+      [90,0,'rgba(255,191,116,.055)'],
+      [0,-4,'rgba(255,196,107,.05)'],
+      [-4,-10,'rgba(97,242,214,.13)'],
+      [-10,-13,'rgba(169,156,224,.07)'],
+      [-13,-90,'rgba(90,105,140,.05)']
+    ];
+    let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" id="sunchart">
+      <defs>
+        <linearGradient id="cgrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#61f2d6" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="#61f2d6" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="lgrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#61f2d6"/><stop offset="100%" stop-color="#ffbf74"/>
+        </linearGradient>
+      </defs>`;
+    bands.forEach(([a,b,c])=>{ s += `<rect x="${ml}" y="${y(a)}" width="${W-ml-mr}" height="${y(b)-y(a)}" fill="${c}"/>`; });
+    // 暮光窗口
+    (m.twilight||[]).forEach(([a,b])=>{
+      const x1=x(tmin(a)), x2=x(tmin(b));
+      s += `<rect x="${x1}" y="${mt}" width="${Math.max(1,x2-x1)}" height="${H-mt-mb}" fill="rgba(97,242,214,.10)"/>`;
+      s += `<line x1="${x1}" y1="${H-mb}" x2="${x1}" y2="${H-mb+6}" stroke="rgba(97,242,214,.6)" stroke-width="1"/>`;
+      s += `<line x1="${x2}" y1="${H-mb}" x2="${x2}" y2="${H-mb+6}" stroke="rgba(97,242,214,.6)" stroke-width="1"/>`;
+    });
+    // 网格与标高
+    [[90,'90°'],[0,'0°'],[-90,'−90°']].forEach(([h,l])=>{
+      s += `<line x1="${ml}" y1="${y(h)}" x2="${W-mr}" y2="${y(h)}" stroke="rgba(150,165,200,.10)"/>`;
+      s += `<text x="${ml-8}" y="${y(h)+3}" text-anchor="end" fill="#59627c" font-size="11" font-family="monospace">${l}</text>`;
+    });
+    [[0,''],[ -4,'−4°'],[-10,'−10°'],[-13,'']].forEach(([h,l])=>{
+      s += `<line x1="${ml}" y1="${y(h)}" x2="${W-mr}" y2="${y(h)}" stroke="${h===-4||h===-10?'rgba(97,242,214,.45)':'rgba(150,165,200,.2)'}" stroke-dasharray="3 4"/>`;
+      if(l){
+        const dy = h===-4 ? -6 : 13;
+        s += `<text x="${W-mr+2}" y="${y(h)+dy}" text-anchor="start" fill="#61f2d6" font-size="10" font-family="monospace">${l}</text>`;
+      }
+    });
+    // x 轴
+    [0,360,720,1080,1440].forEach(t=>{
+      s += `<line x1="${x(t)}" y1="${mt}" x2="${x(t)}" y2="${H-mb}" stroke="rgba(150,165,200,.06)"/>`;
+      s += `<text x="${x(t)}" y="${H-mb+20}" text-anchor="middle" fill="#59627c" font-size="11" font-family="monospace">${String(Math.floor(t/60)).padStart(2,'0')}:00</text>`;
+    });
+    // 曲线
+    const pts = m.curve||[];
+    if(pts.length){
+      const dpath = pts.map((p,i)=>`${i?'L':'M'}${x(tmin(p[0])).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ');
+      s += `<path d="${dpath} L${x(1440)},${y(0)} L${x(0)},${y(0)} Z" fill="url(#cgrad)" opacity=".22"/>`;
+      s += `<path d="${dpath}" fill="none" stroke="url(#lgrad)" stroke-width="2" stroke-linejoin="round" class="drawline"/>`;
+      s += `<style>.drawline{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw2 1.5s cubic-bezier(.3,.8,.3,1) forwards}@keyframes draw2{to{stroke-dashoffset:0}}</style>`;
+    }
+    // 发射时刻
+    if(m.time && pts.length){
+      const tm = tmin(m.time), h = nearestH(pts, tm);
+      s += `<line x1="${x(tm)}" y1="${mt}" x2="${x(tm)}" y2="${H-mb}" stroke="#ffbf74" stroke-width="1.2" stroke-dasharray="4 3" opacity=".9"/>`;
+      s += `<circle cx="${x(tm)}" cy="${y(h)}" r="4" fill="#ffbf74" stroke="#05060a" stroke-width="1.5"/>`;
+      s += `<text x="${x(tm)}" y="${mt-4}" text-anchor="middle" fill="#ffbf74" font-size="11" font-family="monospace">${m.time}</text>`;
+    }
+    // 带内标注
+    s += `<text x="${ml+10}" y="${y(-7)+3}" fill="rgba(97,242,214,.75)" font-size="10.5" font-family="monospace" letter-spacing="1">火箭云带 −4° ~ −10°</text>`;
+    s += `<rect x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}" fill="transparent" id="hoverzone"/>`;
+    s += `<g id="hoverg" opacity="0"><line id="hvl" y1="${mt}" y2="${H-mb}" stroke="rgba(238,242,255,.35)" stroke-dasharray="2 3"/><circle id="hvd" r="3.5" fill="#eef2ff"/><text id="hvt" fill="#eef2ff" font-size="11" font-family="monospace" text-anchor="middle"></text></g>`;
+    s += `</svg>`;
+    return s;
+  }
+  function nearestH(pts, tm){
+    let best=pts[0];
+    pts.forEach(p=>{ if(Math.abs(tmin(p[0])-tm)<Math.abs(tmin(best[0])-tm)) best=p; });
+    return best[1];
+  }
+
+  // ---------------- NOTAM / 弹道方向 ----------------
+  function notamSection(m){
+    const f = m.faa, d = m.dir;
+    const isRet = m.kind === 'return';
+    const hasWin = f && f.windows && f.windows.length;
+    const hasDir = !!(d && ((d.bearing !== undefined && d.bearing !== null) || d.landing));
+    if(!hasWin && !hasDir){
+      return `<div class="notamrow">
+        <div class="notam-map" style="display:flex;align-items:center;justify-content:center;min-height:92px;color:var(--dim);font-size:10px;font-family:var(--mono);letter-spacing:.14em">NO NOTAM DATA</div>
+        <div class="notam-body">
+          <div class="viz-h"><span class="zh">NOTAM · ${isRet?'着陆区':'弹道方向'}</span><span class="en">NOTAM-WHISPER</span></div>
+          <div class="caveat">${m.past?'历史任务：当时的临时限制区 NOTAM 已过期，未保留可回溯的危险区数据。':(isRet?'未匹配到着陆点附近的临时限制区 NOTAM。':'未匹配到可用于推断弹道方向的 NOTAM（发射场所在区域尚未发布或数据未覆盖）。')}</div>
+        </div>
+      </div>`;
+    }
+    const wins = hasWin
+      ? f.windows.map(w => `${w.local}${m.tzAbbr?' '+m.tzAbbr:''}（${w.utc}）`).join('<br>')
+      : (d && d.window ? `${d.window.start}–${d.window.end} UTC` : `${m.localFull||m.date} ${m.tzAbbr||''}（${m.utc}Z）`);
+    const st = d || {};
+    const span = st.span ? `${st.span[0]}°–${st.span[1]}°` : '—';
+    const conf = hasDir ? d.confidence : '—';
+    const confCls = conf === '高' ? 'badge-yes' : (conf === '中' ? 'badge-maybe' : 'badge-unknown');
+    const tags = ((hasDir ? d.notams : []) || []).map(n=>`<span class="tag">${esc(n)}</span>`).join('')
+               + ((f && f.notams) ? f.notams.map(n=>`<span class="tag">FDC ${esc(n)}</span>`).join('') : '');
+    const src = hasDir ? d.source : 'FAA TFR';
+    const polys = ((hasDir && d.polygons) || []).filter(p=>p && p.length>=3);
+    const caveat = isRet
+      ? '返回/着陆任务不适用弹道方向；此处为着陆点附近的临时限制区范围，供观测与避让参考。'
+      : (src === 'FAA TFR'
+        ? 'FAA TFR 仅定义危险区范围，未直接公布射向；方向按危险区质心方位近似，仅供观测参考。'
+        : (src === 'LOCAL NOTAM'
+          ? '本地补充的 NOTAM 危险区；方向按危险区质心方位近似，仅供观测参考。'
+          : '方向由 notam-whisper 全球 NOTAM 危险区匹配推断：高=时间与方位一致的残骸区链，中=单区且窗口贴近 T-0，低=长期/区域危险区。'));
+    const dirRow = isRet
+      ? `<div class="kv"><span>着陆区</span><div><b>${esc(m.direction||'—')}</b> <span class="m-badge ${confCls}" style="margin-left:6px">置信度 ${conf}</span></div></div>`
+      : `<div class="kv"><span>弹道方向</span><div><b>${esc(m.direction||'—')}</b> <span class="m-badge ${confCls}" style="margin-left:6px">置信度 ${conf}</span></div></div>`;
+    const zoneRow = isRet
+      ? `<div class="kv"><span>限制区</span><div>${polys.length||0} 区，距着陆点 ${st.max_km||'—'} km</div></div>`
+      : `<div class="kv"><span>危险区</span><div>外缘方位 ${span}，最远 ${st.max_km||'—'} km</div></div>`;
+    return `<div class="notamrow">
+      <div class="notam-map"><div class="obs-map" id="notam-map-host">${notamMap(m)}</div></div>
+      <div class="notam-body">
+        <div class="viz-h"><span class="zh">NOTAM · ${isRet?'着陆区':'弹道方向'}</span><span class="en">${esc(src)}</span></div>
+        <div class="kv"><span>${isRet?'返回时刻':'发射窗口'}</span><div>${wins}</div></div>
+        ${dirRow}
+        ${zoneRow}
+        ${hasDir && d.note ? `<div class="kv"><span>依据</span><div>${esc(d.note)}</div></div>` : ''}
+        <div class="notam-tags">${tags}</div>
+        <p class="caveat">${caveat}</p>
+      </div>
+    </div>`;
+  }
+
+  function notamMap(m){
+    const d = m.dir || {};
+    const isRet = m.kind === 'return' || !!d.landing;
+    const polys = (d.polygons || []).filter(p => p && p.length >= 3);
+    if(!polys.length) return '';
+    const pad = [m.lat, m.lon];
+    const pts = polys.reduce((a,p)=>a.concat(p), []).concat([pad]);
+    const lats = pts.map(p=>p[0]), lons = pts.map(p=>p[1]);
+    const minla = Math.min.apply(null,lats), maxla = Math.max.apply(null,lats);
+    const minlo = Math.min.apply(null,lons), maxlo = Math.max.apply(null,lons);
+    const k = Math.cos((minla+maxla)/2*Math.PI/180);
+    const W=288,H=168,padpx=18;
+    const sx=Math.max((maxlo-minlo)*k,1e-6), sy=Math.max(maxla-minla,1e-6);
+    const s=Math.min((W-padpx*2)/sx,(H-padpx*2)/sy);
+    const ox=(W-sx*s)/2, oy=(H-sy*s)/2;
+    const X=lo=>ox+(lo-minlo)*k*s, Y=la=>oy+(maxla-la)*s;
+    const paths = polys.map(p => p.map((q,i)=>`${i?'L':'M'}${X(q[1]).toFixed(1)},${Y(q[0]).toFixed(1)}`).join(' ')+' Z')
+      .map(p=>`<path d="${p}" fill="rgba(97,242,214,.10)" stroke="rgba(97,242,214,.55)" stroke-width="1"/>`).join('');
+    const marks = polys.map((p,i)=>{
+      const cla=p.reduce((a,q)=>a+q[0],0)/p.length, clo=p.reduce((a,q)=>a+q[1],0)/p.length;
+      const cx=X(clo), cy=Y(cla);
+      return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.5" fill="#61f2d6" stroke="#05060a" stroke-width="1"/>
+        <text x="${cx.toFixed(1)}" y="${(cy-7).toFixed(1)}" text-anchor="middle" fill="#61f2d6" font-size="8" font-family="monospace">${i+1}</text>`;
+    }).join('');
+    const px=X(pad[1]), py=Y(pad[0]);
+    let arrow='';
+    if(d.bearing!==undefined && d.bearing!==null){
+      const rad=d.bearing*Math.PI/180;
+      const ex=px+Math.sin(rad)*58, ey=py-Math.cos(rad)*58;
+      const ang=Math.atan2(ey-py,ex-px), a1=ang+2.55, a2=ang-2.55;
+      const h1=[ex+Math.cos(a1)*7, ey+Math.sin(a1)*7], h2=[ex+Math.cos(a2)*7, ey+Math.sin(a2)*7];
+      arrow=`<line x1="${px}" y1="${py}" x2="${ex}" y2="${ey}" stroke="#ffbf74" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <path d="M${ex},${ey} L${h1[0].toFixed(1)},${h1[1].toFixed(1)} L${h2[0].toFixed(1)},${h2[1].toFixed(1)} Z" fill="#ffbf74"/>`;
+    }
+    const nv = polys.reduce((a,p)=>a+p.length,0);
+    return `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto">
+      <rect x="0" y="0" width="${W}" height="${H}" fill="rgba(8,12,22,.5)" stroke="rgba(150,165,200,.14)"/>
+      ${paths}
+      ${marks}
+      ${arrow}
+      <circle cx="${px}" cy="${py}" r="4" fill="#ffbf74" stroke="#05060a" stroke-width="1.5"/>
+      <text x="${px}" y="${py-9}" text-anchor="middle" fill="#ffbf74" font-size="8.5" font-family="monospace">${isRet?'着陆点':'PAD'}</text>
+      <g transform="translate(${W-24},20)">
+        <path d="M0 8 L0 -4 M0 -4 L-4 2 M0 -4 L4 2" stroke="rgba(238,242,255,.6)" stroke-width="1.2" fill="none"/>
+        <text x="0" y="19" text-anchor="middle" fill="#59627c" font-size="8" font-family="monospace">N</text>
+      </g>
+      <text x="9" y="${H-8}" fill="#59627c" font-size="8" font-family="monospace">${isRet?'着陆限制区':'危险区'} ${polys.length} 区 / ${nv} 顶点</text>
+    </svg>`;
+  }
+
+  function obsSection(m){
+    if(m.kind === 'return') return '';
+    const map = obsMap(m);
+    if(!map) return '';
+    return `<div class="notamrow">
+      <div class="notam-map"><div class="obs-map" id="obs-map">${map.svg}</div></div>
+      <div class="notam-body">
+        <div class="viz-h"><span class="zh">地面可观测范围 · 火箭云</span><span class="en">TWILIGHT VISIBILITY</span></div>
+        <div class="kv"><span>羽流高度</span><div>100 km（主发光层）</div></div>
+        <div class="kv"><span>判据</span><div>观测者太阳高度 ≤ -4°；羽流受光按发射场上空太阳高度计算；有效观测仰角 ≥ 6°（约 ${map.horizon} km 内）</div></div>
+        <div class="obs-scale"><span>弱</span><i></i><span>强</span></div>
+        <div class="kv"><span>覆盖</span><div>${map.cells ? map.cells + ' 个网格单元' : '当前时刻发射场附近不满足'}</div></div>
+        <p class="caveat">颜色由紫到绿表示可观测性由弱到强，综合天空暗度与距离；未考虑云量、地形遮挡与实际羽流亮度。</p>
+      </div>
+    </div>`;
+  }
+
+  function utcDate(s){
+    if(!s) return null;
+    const t = String(s).trim().replace(' ','T');
+    return new Date(/Z$|[+-]\d\d:\d\d$/.test(t) ? t : t + ':00Z');
+  }
+
+  function solarElevationJS(date, lat, lon){
+    const rad = Math.PI/180;
+    const jd = date.getTime()/86400000 + 2440587.5;
+    const t = (jd - 2451545.0)/36525.0;
+    const l0 = (280.46646 + t*(36000.76983 + 0.0003032*t)) % 360;
+    const M = 357.52911 + t*(35999.05029 - 0.0001537*t);
+    const e = 0.016708634 - t*(0.000042037 + 0.0000001267*t);
+    const mr = M*rad;
+    const C = Math.sin(mr)*(1.914602 - t*(0.004817 + 0.000014*t))
+      + Math.sin(2*mr)*(0.019993 - 0.000101*t)
+      + Math.sin(3*mr)*0.000289;
+    const trueLong = l0 + C;
+    const omega = 125.04 - 1934.136*t;
+    const appLong = trueLong - 0.00569 - 0.00478*Math.sin(omega*rad);
+    const eps0 = 23 + (26 + (21.448 - t*(46.815 + t*(0.00059 - t*0.001813)))/60)/60;
+    const eps = eps0 + 0.00256*Math.cos(omega*rad);
+    const decl = Math.asin(Math.sin(eps*rad)*Math.sin(appLong*rad));
+    const y = Math.pow(Math.tan(eps*rad/2), 2);
+    const l0r = l0*rad;
+    const eq = (y*Math.sin(2*l0r) - 2*e*Math.sin(mr)
+      + 4*e*y*Math.sin(mr)*Math.cos(2*l0r)
+      - 0.5*y*y*Math.sin(4*l0r) - 1.25*e*e*Math.sin(2*mr)) * 180/Math.PI * 4;
+    const minutes = date.getUTCHours()*60 + date.getUTCMinutes() + date.getUTCSeconds()/60;
+    const tst = ((minutes + eq + 4*lon) % 1440 + 1440) % 1440;
+    const ha = tst/4 - 180;
+    const cosz = Math.sin(lat*rad)*Math.sin(decl)
+      + Math.cos(lat*rad)*Math.cos(decl)*Math.cos(ha*rad);
+    return 90 - Math.acos(Math.max(-1, Math.min(1, cosz)))/rad;
+  }
+
+  function gcKm(a, b, c, d){
+    const R=6371, p1=a*Math.PI/180, p2=c*Math.PI/180;
+    const dp=p2-p1, dl=(d-b)*Math.PI/180;
+    const h=Math.sin(dp/2)**2 + Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;
+    return R*2*Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+
+  function chaikin(pts, iter){
+    let p = pts;
+    for(let k=0;k<iter;k++){
+      const out = [];
+      for(let i=0;i<p.length;i++){
+        const a=p[i], b=p[(i+1)%p.length];
+        out.push([a[0]*0.75+b[0]*0.25, a[1]*0.75+b[1]*0.25]);
+        out.push([a[0]*0.25+b[0]*0.75, a[1]*0.25+b[1]*0.75]);
+      }
+      p = out;
+    }
+    return p;
+  }
+
+  function contourLoops(vals, nx, ny, latMin, lonMin, step){
+    const segs = [];
+    const interp = (p1,p2,v1,v2)=>{
+      const t = v1/(v1-v2);
+      return [p1[0]+(p2[0]-p1[0])*t, p1[1]+(p2[1]-p1[1])*t];
+    };
+    for(let i=0;i<nx-1;i++){
+      for(let j=0;j<ny-1;j++){
+        const la=latMin+i*step, lo=lonMin+j*step;
+        const p00=[la,lo], p10=[la,lo+step], p11=[la+step,lo+step], p01=[la+step,lo];
+        const v00=vals[i*ny+j], v10=vals[i*ny+j+1];
+        const v11=vals[(i+1)*ny+j+1], v01=vals[(i+1)*ny+j];
+        const e=[];
+        if((v00>0)!==(v10>0)) e.push(interp(p00,p10,v00,v10));
+        if((v10>0)!==(v11>0)) e.push(interp(p10,p11,v10,v11));
+        if((v11>0)!==(v01>0)) e.push(interp(p11,p01,v11,v01));
+        if((v01>0)!==(v00>0)) e.push(interp(p01,p00,v01,v00));
+        if(e.length===2) segs.push(e);
+        else if(e.length===4){
+          const c=(v00+v10+v11+v01)/4;
+          if(c>0) segs.push([e[0],e[1]],[e[2],e[3]]);
+          else segs.push([e[1],e[2]],[e[3],e[0]]);
+        }
+      }
+    }
+    const key = p => p[0].toFixed(7)+','+p[1].toFixed(7);
+    const adj = new Map();
+    segs.forEach((s,idx)=>{
+      [key(s[0]),key(s[1])].forEach(function(k){
+        if(!adj.has(k)) adj.set(k,[]);
+        adj.get(k).push(idx);
+      });
+    });
+    const used = new Array(segs.length).fill(false);
+    const loops = [];
+    for(let i=0;i<segs.length;i++){
+      if(used[i]) continue;
+      used[i]=true;
+      const s=segs[i], startKey=key(s[0]);
+      let cur=s[1], closed=false;
+      const loop=[s[0],s[1]];
+      for(let guard=0;guard<20000;guard++){
+        if(key(cur)===startKey){ closed=true; break; }
+        const cand=(adj.get(key(cur))||[]).find(idx=>!used[idx]);
+        if(cand===undefined) break;
+        used[cand]=true;
+        const t=segs[cand];
+        cur=key(t[0])===key(cur)?t[1]:t[0];
+        loop.push(cur);
+      }
+      if(closed && loop.length>6){
+        if(key(loop[0])===key(loop[loop.length-1])) loop.pop();
+        loops.push(loop);
+      }
+    }
+    return loops;
+  }
+
+  function polyArea(pts){
+    let a=0;
+    for(let i=0;i<pts.length;i++){
+      const p=pts[i], q=pts[(i+1)%pts.length];
+      a += p[0]*q[1] - q[0]*p[1];
+    }
+    return Math.abs(a/2);
+  }
+
+  function obsMap(m){
+    const d = utcDate(m.utc);
+    if(!d || m.lat===undefined || m.lon===undefined) return null;
+    const padLat = Number(m.lat), padLon = Number(m.lon);
+    if(!isFinite(padLat) || !isFinite(padLon)) return null;
+    const R=6371, alt=100;
+    const horizon = R*Math.acos(R/(R+alt));
+    const maxDist = Math.min(horizon, alt/Math.tan(6*Math.PI/180));
+    const hPad = solarElevationJS(d, padLat, padLon);
+    const shadowPad = hPad >= 0 ? 0 : R*(1/Math.cos(hPad*Math.PI/180)-1);
+    const step=0.3, latSpan=12, lonSpan=18/Math.max(0.3, Math.cos(padLat*Math.PI/180));
+    const latMin=padLat-latSpan, lonMin=padLon-lonSpan;
+    const nx=Math.floor(2*latSpan/step)+1;
+    const ny=Math.floor(2*lonSpan/step)+1;
+    const vals=new Float32Array(nx*ny);
+    const scores=new Float32Array(nx*ny);
+    let cells=0;
+    for(let i=0;i<nx;i++){
+      const la=latMin+i*step;
+      for(let j=0;j<ny;j++){
+        const lo=lonMin+j*step;
+        const hObs=solarElevationJS(d, la, lo);
+        const dist=gcKm(padLat,padLon,la,lo);
+        const margin=Math.min(-4-hObs, (alt-shadowPad)/10, (maxDist-dist)/100);
+        vals[i*ny+j]=margin;
+        if(margin>0){
+          cells++;
+          const dark=Math.max(0, Math.min(1, (-4-hObs)/8));
+          const prox=Math.max(0, Math.min(1, 1-dist/maxDist));
+          const illum=Math.max(0, Math.min(1, (100-shadowPad)/100));
+          scores[i*ny+j]=0.5*dark + 0.4*prox + 0.1*illum;
+        }else{
+          scores[i*ny+j]=-1;
+        }
+      }
+    }
+    function contourPolys(v){
+      return contourLoops(v,nx,ny,latMin,lonMin,step)
+        .filter(function(p){ return polyArea(p) > step*step*1.2; })
+        .map(function(p){
+          return chaikin(p,3).map(function(q){ return [+q[0].toFixed(5), +q[1].toFixed(5)]; });
+        });
+    }
+    const polys=contourPolys(vals);
+    const RW=420, RH=280;
+    const cv=document.createElement('canvas');
+    cv.width=RW; cv.height=RH;
+    const ctx=cv.getContext('2d');
+    const img=ctx.createImageData(RW,RH);
+    const stops=[[0,[111,91,214]],[0.32,[168,111,201]],[0.5,[226,154,99]],
+                 [0.68,[255,191,116]],[0.84,[169,227,162]],[1,[232,255,216]]];
+    function palette(v){
+      v=Math.max(0,Math.min(1,v));
+      for(let i=1;i<stops.length;i++){
+        if(v<=stops[i][0]){
+          const a=stops[i-1], b=stops[i];
+          const t=(v-a[0])/Math.max(1e-6,b[0]-a[0]);
+          return [a[1][0]+(b[1][0]-a[1][0])*t,
+                  a[1][1]+(b[1][1]-a[1][1])*t,
+                  a[1][2]+(b[1][2]-a[1][2])*t];
+        }
+      }
+      return stops[stops.length-1][1];
+    }
+    function sampleAt(arr, fi, fj){
+      const i0=Math.max(0,Math.min(nx-1,Math.floor(fi))), j0=Math.max(0,Math.min(ny-1,Math.floor(fj)));
+      const i1=Math.min(nx-1,i0+1), j1=Math.min(ny-1,j0+1);
+      const ti=fi-i0, tj=fj-j0;
+      const a=arr[i0*ny+j0]*(1-ti)*(1-tj) + arr[i1*ny+j0]*ti*(1-tj)
+            + arr[i0*ny+j1]*(1-ti)*tj + arr[i1*ny+j1]*ti*tj;
+      return a;
+    }
+    for(let py=0;py<RH;py++){
+      const fi=(1-py/(RH-1))*(nx-1);
+      for(let px=0;px<RW;px++){
+        const fj=(px/(RW-1))*(ny-1);
+        const m=sampleAt(vals,fi,fj);
+        const alpha=Math.max(0,Math.min(1,m*1.6))*0.6;
+        const idx=(py*RW+px)*4;
+        if(alpha<=0.002){ img.data[idx+3]=0; continue; }
+        const rgb=palette(sampleAt(scores,fi,fj));
+        img.data[idx]=rgb[0]; img.data[idx+1]=rgb[1]; img.data[idx+2]=rgb[2];
+        img.data[idx+3]=Math.round(alpha*255);
+      }
+    }
+    ctx.putImageData(img,0,0);
+    const raster=cv.toDataURL('image/png');
+    let minLa=padLat-6, maxLa=padLat+6, minLo=padLon-8, maxLo=padLon+8;
+    polys.forEach(function(p){
+      p.forEach(function(q){
+        minLa=Math.min(minLa,q[0]); maxLa=Math.max(maxLa,q[0]);
+        minLo=Math.min(minLo,q[1]); maxLo=Math.max(maxLo,q[1]);
+      });
+    });
+    const pa=(maxLa-minLa)*0.12, po=(maxLo-minLo)*0.12;
+    minLa-=pa; maxLa+=pa; minLo-=po; maxLo+=po;
+    const W=300, H=184, pad=16;
+    const k=Math.cos(padLat*Math.PI/180);
+    const sx=(maxLo-minLo)*k, sy=(maxLa-minLa);
+    const s=Math.min((W-pad*2)/Math.max(sx,1e-6), (H-pad*2)/Math.max(sy,1e-6));
+    const ox=(W-sx*s)/2, oy=(H-sy*s)/2;
+    const X=lo=>ox+(lo-minLo)*k*s, Y=la=>oy+(maxLa-la)*s;
+    const pathOf=function(ps){
+      return ps.map(function(p){
+        return 'M'+p.map(function(q){ return X(q[1]).toFixed(1)+' '+Y(q[0]).toFixed(1); }).join('L')+'Z';
+      }).join(' ');
+    };
+    const path=pathOf(polys);
+    const imgX=X(lonMin), imgY=Y(latMin+2*latSpan);
+    const imgW=(2*lonSpan)*k*s, imgH=(2*latSpan)*s;
+    const px=X(padLon), py=Y(padLat);
+    const gx=[0,1,2,3,4].map(i=>`<line x1="${ox+i*(W-pad*2)/4}" y1="${pad}" x2="${ox+i*(W-pad*2)/4}" y2="${H-pad}" stroke="rgba(150,165,200,.07)"/>`).join('');
+    const gy=[0,1,2,3].map(i=>`<line x1="${pad}" y1="${pad+i*(H-pad*2)/3}" x2="${W-pad}" y2="${pad+i*(H-pad*2)/3}" stroke="rgba(150,165,200,.07)"/>`).join('');
+    const msg=cells?'':`<text x="${W/2}" y="${H/2+18}" text-anchor="middle" fill="#59627c" font-size="9" font-family="monospace">该时刻无满足条件的区域</text>`;
+    const svg=`<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto">
+      <rect x="0" y="0" width="${W}" height="${H}" fill="rgba(8,12,22,.5)" stroke="rgba(150,165,200,.14)"/>
+      ${gx}${gy}
+      <image href="${raster}" x="${imgX.toFixed(1)}" y="${imgY.toFixed(1)}" width="${imgW.toFixed(1)}" height="${imgH.toFixed(1)}" preserveAspectRatio="none"/>
+      <path d="${path}" fill="none" stroke="rgba(255,191,116,.8)" stroke-width="1"/>
+      <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="#ffbf74" stroke="#05060a" stroke-width="1.5"/>
+      <text x="${px.toFixed(1)}" y="${(py-8).toFixed(1)}" text-anchor="middle" fill="#ffbf74" font-size="8.5" font-family="monospace">发射场</text>
+      ${msg}
+      <g transform="translate(${W-24},20)">
+        <path d="M0 8 L0 -4 M0 -4 L-4 2 M0 -4 L4 2" stroke="rgba(238,242,255,.6)" stroke-width="1.2" fill="none"/>
+        <text x="0" y="19" text-anchor="middle" fill="#59627c" font-size="8" font-family="monospace">N</text>
+      </g>
+      <text x="9" y="${H-8}" fill="#59627c" font-size="8" font-family="monospace">100 km 羽流可见区 · ${cells} 格</text>
+    </svg>`;
+    return {svg:svg, cells:cells, polys:polys, raster:raster, padLat:padLat, padLon:padLon,
+            gridBounds:[[latMin,lonMin],[latMin+2*latSpan,lonMin+2*lonSpan]],
+            bounds:[[minLa,minLo],[maxLa,maxLo]], horizon:Math.round(maxDist)};
+  }
+
+  let __obsMap = null;
+  let __obsSeq = 0;
+  function initObsMap(m){
+    if(__obsMap){ try{ __obsMap.remove(); }catch(e){} __obsMap = null; }
+    const host = document.getElementById('obs-map');
+    if(!host || !window.L || m.kind === 'return') return;
+    const data = obsMap(m);
+    if(!data) return;
+    host.innerHTML = '';
+    let __obsTileErr = 0;
+    const map = L.map(host, {zoomControl:false, attributionControl:true, scrollWheelZoom:false})
+      .setView([data.padLat, data.padLon], 4);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      attribution:'Tiles © Esri, Maxar, Earthstar Geographics', maxZoom:19
+    }).on('tileerror', function(){
+      if(++__obsTileErr >= 6){
+        try{ map.remove(); }catch(e){}
+        host.innerHTML = data.svg;
+        __obsMap = null;
+      }
+    }).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom:19, opacity:0.8
+    }).addTo(map);
+    L.imageOverlay(data.raster, data.gridBounds, {opacity:0.95, interactive:false}).addTo(map);
+    data.polys.forEach(function(poly){
+      L.polygon(poly, {
+        fill:false, color:'#ffbf74', weight:1, opacity:0.8,
+        interactive:false, smoothFactor:0.4
+      }).addTo(map);
+    });
+    L.circleMarker([data.padLat, data.padLon], {
+      radius:5, color:'#05060a', weight:1.5, fillColor:'#ffbf74', fillOpacity:1
+    }).addTo(map).bindTooltip('发射场', {direction:'top', offset:[0,-6]});
+    if(data.polys.length){
+      map.fitBounds(data.bounds, {padding:[16,16]});
+    }else{
+      const tip=document.createElement('div');
+      tip.className='obs-none';
+      tip.textContent='该时刻无满足条件的可见区';
+      host.appendChild(tip);
+    }
+    setTimeout(function(){ map.invalidateSize(); }, 60);
+    __obsMap = map;
+  }
+
+  let __notamMap = null;
+  function initNotamMap(m){
+    if(__notamMap){ try{ __notamMap.remove(); }catch(e){} __notamMap = null; }
+    const host = document.getElementById('notam-map-host');
+    if(!host || !window.L) return;
+    const d = m.dir || {};
+    const polys = (d.polygons || []).filter(p=>p && p.length>=3);
+    if(!polys.length) return;
+    const svg = notamMap(m);
+    host.innerHTML = '';
+    let tileErr = 0;
+    const map = L.map(host, {zoomControl:false, attributionControl:true, scrollWheelZoom:false})
+      .setView([m.lat, m.lon], 5);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      attribution:'Tiles © Esri, Maxar, Earthstar Geographics', maxZoom:19
+    }).on('tileerror', function(){
+      if(++tileErr >= 6){
+        try{ map.remove(); }catch(e){}
+        host.innerHTML = svg;
+        __notamMap = null;
+      }
+    }).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom:19, opacity:0.85
+    }).addTo(map);
+    polys.forEach(function(poly, i){
+      L.polygon(poly, {
+        color:'#61f2d6', weight:1.2, opacity:0.85,
+        fillColor:'#61f2d6', fillOpacity:0.12, interactive:false, smoothFactor:0.4
+      }).addTo(map);
+      const cla = poly.reduce((a,q)=>a+q[0],0)/poly.length;
+      const clo = poly.reduce((a,q)=>a+q[1],0)/poly.length;
+      L.marker([cla, clo], {interactive:false, icon:L.divIcon({
+        className:'notam-num', html:String(i+1), iconSize:[14,14], iconAnchor:[7,7]
+      })}).addTo(map);
+    });
+    if(d.bearing !== undefined && d.bearing !== null){
+      const br = d.bearing*Math.PI/180, dist = Math.min(d.max_km||300, 600), R = 6371;
+      const la1 = m.lat*Math.PI/180, lo1 = m.lon*Math.PI/180, ad = dist/R;
+      const la2 = Math.asin(Math.sin(la1)*Math.cos(ad) + Math.cos(la1)*Math.sin(ad)*Math.cos(br));
+      const lo2 = lo1 + Math.atan2(Math.sin(br)*Math.sin(ad)*Math.cos(la1), Math.cos(ad)-Math.sin(la1)*Math.sin(la2));
+      L.polyline([[m.lat,m.lon], [la2*180/Math.PI, ((lo2*180/Math.PI+540)%360)-180]], {
+        color:'#ffbf74', weight:1.4, dashArray:'4 5', interactive:false
+      }).addTo(map);
+    }
+    L.circleMarker([m.lat, m.lon], {
+      radius:5, color:'#05060a', weight:1.5, fillColor:'#ffbf74', fillOpacity:1
+    }).addTo(map).bindTooltip(m.kind==='return'?'着陆点':'发射场', {direction:'top', offset:[0,-6]});
+    const pts = polys.reduce((a,p)=>a.concat(p), []).concat([[m.lat, m.lon]]);
+    map.fitBounds(L.latLngBounds(pts), {padding:[18,18], maxZoom:9});
+    setTimeout(function(){ map.invalidateSize(); }, 60);
+    __notamMap = map;
+  }
+
+  function reentrySection(m){
+    const r = m.reentry;
+    if(!r) return '';
+    const cell = (k,v,u)=>`<div><div class="t">${k}</div><div class="v">${v||'—'}</div><div class="u">${u||''}</div></div>`;
+    return `<div class="reentryblock">
+      <div class="viz-h"><span class="zh">再入过程 · 模型时间线</span><span class="en">SHENZHOU REENTRY</span></div>
+      <div class="reentrygrid">
+        ${cell('离轨点火', r.burn&&r.burn.local, r.burn&&('UTC '+r.burn.utc))}
+        ${cell('再入界面 100 km', r.entry&&r.entry.local, r.entry&&('UTC '+r.entry.utc))}
+        ${cell('等离子体 / 黑障', r.plasma&&r.plasma.local, r.plasma&&('UTC '+r.plasma.utc))}
+        ${cell('模型预测着陆', r.touchdown&&r.touchdown.local, r.touchdown&&('UTC '+r.touchdown.utc))}
+      </div>
+      ${r.synthetic?'<p class="caveat" style="margin-top:8px">该任务无现成再入模型，以下时间线按标准剖面推算，仅作示意。</p>':''}
+      ${m.tle?'<p class="caveat" style="margin-top:8px">在轨段：CelesTrak 公开 TLE · '+m.tle.name+'（NORAD '+m.tle.norad+'，历元 '+m.tle.epoch+'）</p>':''}
+      <a class="reentry-link" href="${r.url}${r.key?'?id='+encodeURIComponent(r.key):''}" target="_blank" rel="noopener">打开 Cesium 三维再入页 ↗</a>
+    </div>`;
+  }
+
+  // ---------------- 详情 ----------------
+  function renderDetail(m){
+    const t = missionTitle(m);
+    const lv = LV[m.level] || LV['不满足'];
+    const isRet = m.kind === 'return';
+    const has = m.h0 !== '' && m.h0 !== null && m.h0 !== undefined;
+    const note = (m.reason||'').includes('窗口内') || (m.level==='时间未定' && m.twilight && m.twilight.length);
+    const tw = (m.twilight||[]).map(([a,b])=>`${a}–${b}`).join('  /  ') || '当日无';
+    const el = document.getElementById('detail');
+    el.innerHTML = `
+      <div class="detail-head">
+        <div class="dh-left">
+          <span class="level-tag" style="color:${lv.color};border-color:${lv.color}55;background:${lv.color}12">
+            <i class="dot ${lv.cls}"></i>${m.level}
+          </span>
+          <h2 class="dh-title">${esc(t.name || m.mission)}</h2>
+          <div class="dh-meta">
+            <b>${esc(t.rocket || '—')}</b> · ${esc(m.siteZh || m.site)}
+            ${has?` · 太阳高度角 <b>${m.h0}°</b>${Number(m.shadow)>0?` · 地影顶 <b>${Math.round(Number(m.shadow))} km</b>`:' · 太阳未落'}`:''}
+            <span class="dh-orig">${esc(t.nameRaw||'')}</span>
+          </div>
+        </div>
+        <div class="dh-right">
+          <div class="dh-time">${m.time || '待定'}<small>${m.date}${m.tzAbbr?' '+m.tzAbbr:''}${m.tzOffset?'（'+m.tzOffset+'）':''}${m.time?'':' · 仅日期'}</small></div>
+          <div class="tagrow">
+            <span class="tag">${m.source}</span>
+            ${m.past?'<span class="tag">历史</span>':''}
+            <span class="tag">${esc(m.statusZh || m.status || '—')}</span>
+            ${m.utc?`<span class="tag">UTC ${m.utc}</span>`:''}
+          </div>
+        </div>
+      </div>
+      <div class="vizgrid">
+        <div class="viz">
+          <div class="viz-h"><span class="zh">当日太阳高度角</span><span class="en">SOLAR ELEVATION</span></div>
+          ${sunChart(m)}
+        </div>
+      </div>
+      ${isRet?reentrySection(m):''}
+      ${(!isRet && m.cloud)?cloudSection(m):''}
+      ${(!isRet && m.launchUrl)?`<div class="reentryblock">
+        <div class="viz-h"><span class="zh">发射轨迹 · 三维模拟</span><span class="en">CESIUM ASCENT</span></div>
+        <p class="caveat" style="margin-top:8px">按发射场、NOTAM 射向与标准上升剖面生成，仅作观测参考。</p>
+        <a class="reentry-link" href="${m.launchUrl}" target="_blank" rel="noopener">打开 Cesium 三维发射轨迹页 ↗</a>
+      </div>`:''}
+      ${notamSection(m)}
+      ${obsSection(m)}
+      <div class="reasonrow">
+        <div>
+          <div class="reason"><span class="lead">${isRet?'说明':'判定'}</span>${esc(m.reason)}</div>
+          ${note?`<div class="note">该日典型火箭云窗口（当地）：${tw}${m.time?'':'；实际发射时刻未公布'}</div>`:''}
+        </div>
+        ${isRet?'':`<div class="altchips">
+          ${altChip('80 km', m.sunlit80)}
+          ${altChip('100 km', m.sunlit100)}
+          ${altChip('200 km', m.sunlit200)}
+        </div>`}
+      </div>`;
+    bindHover(m);
+    if(!isRet){
+      const seq = ++__obsSeq;
+      setTimeout(function(){ if(seq === __obsSeq) initObsMap(m); }, 0);
+    }
+    setTimeout(function(){ initNotamMap(m); }, 0);
+  }
+  function altChip(label, v){
+    const cls = v==='是'?'lit':(v==='否'?'dark':'');
+    return `<div class="alt ${cls}"><div class="a">${label}</div><div class="v">${v==='是'?'受光':(v==='否'?'未受光':'—')}</div></div>`;
+  }
+
+  // 图表悬停
+  function bindHover(m){
+    const svg = document.getElementById('sunchart');
+    if(!svg) return;
+    const zone = svg.querySelector('#hoverzone');
+    const g = svg.querySelector('#hoverg');
+    const line = svg.querySelector('#hvl');
+    const dot = svg.querySelector('#hvd');
+    const txt = svg.querySelector('#hvt');
+    const pts = m.curve||[];
+    zone.addEventListener('mousemove', ev=>{
+      const r = svg.getBoundingClientRect();
+      const vbX = (ev.clientX - r.left)/r.width*760;
+      const ml=44,mr=48;
+      let t = (vbX-ml)/(760-ml-mr)*1440;
+      t = Math.max(0,Math.min(1440,t));
+      const p = pts.reduce((a,b)=>Math.abs(tmin(b[0])-t)<Math.abs(tmin(a[0])-t)?b:a, pts[0]);
+      const px = ml + tmin(p[0])/1440*(760-ml-mr);
+      const py = 18 + (90-p[1])/180*(318-18-32);
+      g.setAttribute('opacity','1');
+      line.setAttribute('x1',px); line.setAttribute('x2',px);
+      dot.setAttribute('cx',px); dot.setAttribute('cy',py);
+      txt.setAttribute('x',px); txt.setAttribute('y',Math.max(12,py-9));
+      txt.textContent = `${p[0]}  ${p[1]}°`;
+    });
+    zone.addEventListener('mouseleave', ()=> g.setAttribute('opacity','0'));
+  }
+
+  // 初始选择：优先窗口提示任务
+  function initial(){
+    const near = futureRows.find(m=>m.faa && m.faa.windows && m.faa.windows.length) ||
+                 futureRows.find(m=>(m.reason||'').includes('窗口内')) ||
+                 futureRows.find(m=>m.level==='可能') ||
+                 futureRows.find(m=>m.level==='满足') ||
+                 futureRows[0];
+    return near ? near.id : null;
+  }
+
+  updateFilters();
+  state.selected = initial();
+  renderList();
+  const sel = D.missions.find(m=>m.id===state.selected);
+  if(sel) renderDetail(sel);
+  // 让默认选中的任务在侧栏中可见
+  requestAnimationFrame(()=>{
+    const listEl = document.getElementById('list');
+    const act = listEl.querySelector('.m-item.on');
+    if(act){
+      const lr = listEl.getBoundingClientRect(), ar = act.getBoundingClientRect();
+      listEl.scrollTop += (ar.top - lr.top) - (lr.height - ar.height)/2;
+    }
+  });
+
+  // 键盘切换
+  document.addEventListener('keydown', e=>{
+    if(e.key!=='ArrowDown' && e.key!=='ArrowUp') return;
+    const arr = visibleItems();
+    if(!arr.length) return;
+    let i = arr.findIndex(m=>m.id===state.selected);
+    i = e.key==='ArrowDown' ? Math.min(arr.length-1,i+1) : Math.max(0,i-1);
+    state.selected = arr[i].id;
+    renderList(); renderDetail(arr[i]);
+    const active = document.querySelector('.m-item.on');
+    if(active) active.scrollIntoView({block:'nearest'});
+  });
+
+  // 星空
+  const cv = document.getElementById('stars'), ctx = cv.getContext('2d');
+  let stars=[], raf=null;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(){
+    cv.width = innerWidth*devicePixelRatio; cv.height = innerHeight*devicePixelRatio;
+    cv.style.width = innerWidth+'px'; cv.style.height = innerHeight+'px';
+    const n = Math.min(180, Math.floor(innerWidth*innerHeight/12000));
+    stars = Array.from({length:n},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.2+.25,a:Math.random()*.55+.15,s:Math.random()*.02+.005}));
+  }
+  function tick(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(const st of stars){
+      st.a += st.s; if(st.a>0.85||st.a<0.12) st.s*=-1;
+      ctx.beginPath(); ctx.arc(st.x,st.y,st.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(210,225,255,${st.a})`; ctx.fill();
+      st.y += (st.r*0.02)*devicePixelRatio;
+      if(st.y>cv.height) st.y=0;
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  resize(); addEventListener('resize', resize);
+  if(!reduce){ tick(); } else {
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(const st of stars){ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,Math.PI*2);ctx.fillStyle=`rgba(210,225,255,${st.a})`;ctx.fill();}
+  }
+})();
+</script>
+</body>
+</html>

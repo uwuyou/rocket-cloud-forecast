@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>发射轨迹 · Cesium</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Widgets/widgets.css">
+<style>
+  :root{
+    --bg:#05060a;--panel:rgba(10,14,24,.86);--ink:#eef2ff;--muted:#8b95ad;--dim:#59627c;
+    --line:rgba(150,165,200,.16);--cloud:#61f2d6;--sun:#ffbf74;--blue:#8fb8ff;
+    --body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --mono:"JetBrains Mono","SFMono-Regular",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);overflow:hidden;}
+  #cesium{position:fixed;inset:0;background:#02030a;}
+  .cesium-viewer-bottom{display:none!important;}
+  .panel{
+    position:fixed;z-index:5;border:1px solid var(--line);background:var(--panel);
+    backdrop-filter:blur(10px);border-radius:3px;
+  }
+  header{
+    top:0;left:0;right:0;height:58px;border:0;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:16px;padding:0 18px;background:rgba(5,7,13,.9);border-radius:0;
+  }
+  .brand{font-size:14px;letter-spacing:.04em;white-space:nowrap;}
+  .brand span{font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--dim);margin-left:10px;}
+  select{
+    background:rgba(8,12,22,.8);color:var(--ink);border:1px solid var(--line);
+    padding:6px 9px;border-radius:2px;font-family:var(--body);font-size:11.5px;max-width:260px;
+  }
+  .clock{margin-left:auto;text-align:right;font-family:var(--mono);font-size:10.5px;color:var(--muted);line-height:1.7;}
+  .clock b{color:var(--cloud);font-weight:500;font-size:13px;}
+  aside{
+    top:72px;left:14px;width:298px;bottom:76px;overflow-y:auto;padding:16px 16px 18px;
+    scrollbar-width:thin;scrollbar-color:rgba(140,160,200,.25) transparent;
+  }
+  aside::-webkit-scrollbar{width:6px;}
+  aside::-webkit-scrollbar-thumb{background:rgba(140,160,200,.22);border-radius:3px;}
+  .eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:var(--dim);margin:0 0 8px;}
+  h1{font-size:19px;margin:0 0 6px;line-height:1.35;font-weight:600;}
+  .sub{font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:14px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+  .cell{border:1px solid var(--line);padding:7px 8px;border-radius:2px;background:rgba(255,255,255,.015);}
+  .cell .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--dim);}
+  .cell .v{font-family:var(--mono);font-size:14px;margin-top:3px;color:var(--ink);}
+  .cell .v small{font-size:9px;color:var(--dim);margin-left:2px;}
+  .chase{
+    display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:2px;
+    padding:8px 10px;margin:0 0 14px;background:rgba(255,255,255,.02);cursor:help;
+  }
+  .chase[hidden]{display:none;}
+  .chase .g{
+    font-family:var(--mono);font-size:16px;line-height:1;width:31px;height:31px;flex:none;
+    display:grid;place-items:center;border:1px solid;border-radius:2px;
+  }
+  .chase .t{min-width:0;}
+  .chase .t b{display:block;font-size:11.5px;font-weight:500;color:var(--ink);}
+  .chase .t span{display:block;font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:3px;line-height:1.6;}
+  .g-S{color:#61f2d6;border-color:rgba(97,242,214,.5);background:rgba(97,242,214,.09);}
+  .g-A{color:#a9e3a2;border-color:rgba(169,227,162,.45);background:rgba(169,227,162,.08);}
+  .g-B{color:#ffbf74;border-color:rgba(255,191,116,.45);background:rgba(255,191,116,.08);}
+  .g-C{color:#b0a3e0;border-color:rgba(176,163,224,.4);background:rgba(176,163,224,.07);}
+  .g-D{color:#8b95ad;border-color:rgba(139,149,173,.4);background:rgba(139,149,173,.06);}
+  .evlist{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;}
+  .ev{
+    width:100%;text-align:left;background:none;border:0;color:var(--muted);font-family:inherit;
+    display:grid;grid-template-columns:46px 1fr;gap:8px;padding:5px 4px;font-size:11px;cursor:pointer;border-radius:2px;
+  }
+  .ev:hover{background:rgba(255,255,255,.04);color:var(--ink);}
+  .ev.on{color:var(--cloud);background:rgba(97,242,214,.06);}
+  .ev .t{font-family:var(--mono);font-size:9.5px;color:var(--dim);}
+  .note{font-size:10px;color:var(--dim);line-height:1.65;margin-top:14px;border-top:1px solid var(--line);padding-top:10px;}
+  .badge{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.08em;border:1px solid;padding:2px 5px;border-radius:2px;margin-left:6px;vertical-align:1px;}
+  .b-high{color:var(--cloud);border-color:rgba(97,242,214,.45);}
+  .b-mid{color:var(--sun);border-color:rgba(255,191,116,.4);}
+  .b-low{color:var(--muted);border-color:var(--line);}
+  .views{top:72px;right:14px;display:flex;gap:0;overflow:hidden;padding:0;}
+  .views button{
+    background:none;border:0;border-left:1px solid var(--line);color:var(--muted);
+    font-family:var(--body);font-size:11px;padding:7px 11px;cursor:pointer;
+  }
+  .views button:first-child{border-left:0;}
+  .views button:hover,.views button.on{color:var(--ink);background:rgba(97,242,214,.09);}
+  .legend{right:14px;top:112px;padding:9px 11px;font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.9;}
+  .legend i{display:inline-block;width:14px;height:2px;margin-right:6px;vertical-align:3px;}
+  .play{
+    left:326px;right:14px;bottom:14px;padding:10px 14px;display:flex;align-items:center;gap:12px;
+  }
+  .play button{
+    background:rgba(97,242,214,.1);border:1px solid rgba(97,242,214,.4);color:var(--cloud);
+    width:28px;height:28px;border-radius:2px;cursor:pointer;font-size:13px;flex:none;
+  }
+  input[type=range]{flex:1;accent-color:#61f2d6;height:3px;}
+  .tlabel{font-family:var(--mono);font-size:11px;color:var(--ink);white-space:nowrap;min-width:74px;}
+  .spd{display:flex;gap:0;flex:none;}
+  .spd button{
+    background:none;border:1px solid var(--line);color:var(--muted);font-family:var(--mono);
+    font-size:9.5px;padding:4px 6px;cursor:pointer;width:auto;height:24px;border-radius:0;margin-left:-1px;
+  }
+  .spd button.on{color:var(--cloud);border-color:rgba(97,242,214,.45);background:rgba(97,242,214,.08);}
+  #err{
+    position:fixed;inset:0;z-index:20;display:none;place-items:center;background:#05060a;
+    color:var(--sun);font-size:13px;text-align:center;padding:30px;line-height:1.8;
+  }
+  .info,.hud{display:none;}
+  @media (max-width:760px){
+    header{height:54px;padding:0 10px;gap:8px;}
+    .brand{font-size:12px;}
+    .brand span{display:none;}
+    select{max-width:148px;font-size:10px;padding:5px;}
+    .info{
+      display:inline-block;margin-left:auto;background:none;border:1px solid var(--line);
+      color:var(--muted);font-family:var(--body);font-size:10px;padding:5px 9px;border-radius:2px;
+    }
+    .clock{display:none;}
+    .hud{
+      display:flex;top:62px;left:8px;padding:5px 9px;gap:11px;align-items:baseline;
+      font-family:var(--mono);font-size:8px;color:var(--dim);letter-spacing:.08em;
+    }
+    .hud b{color:var(--ink);font-size:11.5px;font-weight:500;margin-left:2px;}
+    .hud em{font-style:normal;font-size:7.5px;color:var(--dim);margin-left:1px;}
+    aside{
+      display:none;top:62px;left:8px;right:8px;width:auto;bottom:auto;max-height:64vh;z-index:9;
+    }
+    aside.open{display:block;}
+    .views{top:100px;right:8px;}
+    .views button{padding:6px 8px;font-size:10px;}
+    .legend{display:none;}
+    .play{left:8px;right:8px;bottom:8px;padding:8px 10px;gap:8px;}
+    .tlabel{min-width:56px;font-size:10px;}
+    .spd button{padding:4px 5px;font-size:9px;}
+  }
+</style>
+</head>
+<body>
+<div id="cesium"></div>
+<div id="err"></div>
+
+<header class="panel">
+  <div class="brand" id="brand">发射轨迹<span>CESIUM · ASCENT MODEL</span></div>
+  <select id="mission-select" aria-label="选择发射任务"></select>
+  <button class="info" id="btn-info">信息</button>
+  <div class="clock" id="clock"><b>T+00:00</b><br><span id="clock-sub">—</span></div>
+</header>
+
+<aside class="panel" id="mission-panel">
+  <div class="eyebrow">MISSION</div>
+  <h1 id="m-title">—</h1>
+  <div class="sub" id="m-sub">—</div>
+  <div class="chase" id="chase" hidden></div>
+  <div class="grid2">
+    <div class="cell"><div class="k">ALT · 高度</div><div class="v" id="t-alt">0<small>km</small></div></div>
+    <div class="cell"><div class="k">VEL · 速度</div><div class="v" id="t-vel">0<small>km/s</small></div></div>
+    <div class="cell"><div class="k">MACH</div><div class="v" id="t-mach">0</div></div>
+    <div class="cell"><div class="k">G · 过载</div><div class="v" id="t-g">0<small>g</small></div></div>
+  </div>
+  <div class="eyebrow">EVENTS</div>
+  <div class="evlist" id="evlist"></div>
+  <div class="note" id="note"></div>
+</aside>
+
+<div class="panel hud">
+  <span>ALT<b id="h-alt">0</b><em>km</em></span>
+  <span>VEL<b id="h-vel">0</b><em>km/s</em></span>
+  <span>MACH<b id="h-mach">0</b></span>
+  <span>G<b id="h-g">0</b></span>
+</div>
+
+<div class="panel views">
+  <button data-view="globe">全球</button>
+  <button data-view="pad">发射场</button>
+  <button data-view="fit" class="on">全程</button>
+</div>
+<div class="panel legend">
+  <div><i style="background:#ffbf74"></i>一级飞行</div>
+  <div><i style="background:#61f2d6"></i>二级飞行</div>
+  <div><i style="background:#8fb8ff"></i>入轨滑行</div>
+  <div><i style="background:#ffbf74;height:0;border-top:1px dashed #ffbf74"></i>射向</div>
+  <div><i style="background:#ffbf74;height:8px;opacity:.25"></i>NOTAM 落区</div>
+  <div><i style="background:#8fb8ff;height:0;border-top:1px dotted #8fb8ff"></i>模拟落区</div>
+  <div><i style="background:linear-gradient(90deg,#6f5bd6,#e29a63,#ffbf74,#a9e3a2);height:8px;opacity:.9"></i>可观测范围（弱→强）</div>
+</div>
+
+<div class="panel play">
+  <button id="btn-play">❚❚</button>
+  <span class="tlabel" id="tlabel">T+00:00</span>
+  <input type="range" id="progress" min="0" max="720" step="1" value="0">
+  <div class="spd" id="spd">
+    <button data-spd="1">1×</button>
+    <button data-spd="10" class="on">10×</button>
+    <button data-spd="30">30×</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Cesium.js"></script>
+<script src="launch_data.js"></script>
+<script>
+(function(){
+  if(!window.Cesium){
+    const e=document.getElementById('err'); e.style.display='grid';
+    e.textContent='Cesium 加载失败：需要联网访问 jsDelivr。'; return;
+  }
+  const DB = window.LAUNCHES;
+  if(!DB || !DB.missions){
+    const e=document.getElementById('err'); e.style.display='grid';
+    e.textContent='未找到 launch_data.js，请先运行 python3 rocket_cloud.py --site'; return;
+  }
+  const qs = new URLSearchParams(location.search);
+  let key = qs.get('id');
+  if(!DB.missions[key]) key = (DB.order || [])[0];
+  const R = DB.missions[key];
+  if(!R){ document.getElementById('err').style.display='grid'; return; }
+
+  /* ---------- 标题与选择 ---------- */
+  const title = (R.title || '发射轨迹').replace(' · 发射轨迹', '');
+  document.title = R.title; document.getElementById('m-title').textContent = title;
+  document.getElementById('brand').innerHTML = title + '<span>CESIUM · ASCENT MODEL</span>';
+  const sel = document.getElementById('mission-select');
+  (DB.order || []).forEach(function(k){
+    const o = document.createElement('option');
+    o.value = k; o.textContent = (DB.missions[k].title || k).replace(' · 发射轨迹', '');
+    if(k === key) o.selected = true;
+    sel.appendChild(o);
+  });
+  sel.addEventListener('change', function(){ location.search = '?id=' + encodeURIComponent(sel.value); });
+  const infoBtn = document.getElementById('btn-info');
+  if(infoBtn){
+    infoBtn.addEventListener('click', function(){
+      document.getElementById('mission-panel').classList.toggle('open');
+    });
+  }
+
+  const conf = R.confidence || '';
+  const badge = conf === '高' ? 'b-high' : (conf === '中' ? 'b-mid' : 'b-low');
+  document.getElementById('m-sub').innerHTML =
+    (R.rocketZh || '') + ' · ' + (R.siteZh || '') +
+    '<br>射向 <b style="color:var(--ink)">' + R.bearing + '° ' + (R.compass || '') + '</b>' +
+    (conf ? '<span class="badge ' + badge + '">置信度' + conf + '</span>' : '') +
+    (R.historical ? '<span class="badge b-low">历史 · 射向推定</span>' : '') +
+    '<br>' + R.localFull + ' ' + (R.tz || '') + ' · ' + R.t0;
+
+  const cl = R.cloud;
+  if(cl){
+    const box = document.getElementById('chase');
+    box.hidden = false;
+    box.title = cl.summary;
+    box.innerHTML =
+      '<span class="g g-' + cl.grade + '">' + cl.grade + '</span>' +
+      '<div class="t"><b>火箭云追击 ' + cl.score + ' · ' + cl.label + '</b>' +
+      '<span>' + (cl.model || '') + ' · ' + (cl.fuel || '') + '</span></div>';
+  }
+
+  /* ---------- Cesium ---------- */
+  Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6InBjQzd5dm9CMGVHX0xEdG0iLCJqdGkiOiJhMWExZjllZi0yNzM1LTQ3ODAtYWJmMS00YzMxODZkOWJjNTUiLCJpZCI6NDg0OTM1LCJzdWIiOiJ1d3V5b3UiLCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoiZWFydGgzZCIsImlhdCI6MTc4ODk1MzIyNH0.Ibr514GpPiUQ2ldGOm1-ks7pBxqetO8FZYCUKn-_3Qk';
+  let viewer;
+  try{
+    viewer = new Cesium.Viewer('cesium', {
+      animation:false, timeline:false, baseLayerPicker:false, geocoder:false,
+      homeButton:false, sceneModePicker:false, navigationHelpButton:false,
+      fullscreenButton:false, infoBox:false, selectionIndicator:false,
+      scene3DOnly:true, shouldAnimate:false, baseLayer:false,
+      contextOptions:{webgl:{alpha:false,antialias:true}}
+    });
+  }catch(err){
+    const e=document.getElementById('err'); e.style.display='grid';
+    e.textContent='当前环境不支持 WebGL，无法渲染三维地球。'; return;
+  }
+  const scene = viewer.scene;
+  const lowPower = window.innerWidth < 760;
+  try{
+    if('resolutionScale' in viewer) viewer.resolutionScale = lowPower ? 1.25 : Math.min(2, window.devicePixelRatio || 1);
+  }catch(e){}
+  scene.globe.maximumScreenSpaceError = lowPower ? 2.2 : 1.2;
+  scene.globe.depthTestAgainstTerrain = false;
+  viewer.clock.shouldAnimate = false;
+  viewer.clock.currentTime = Cesium.JulianDate.fromDate(new Date(R.t0));
+  scene.globe.baseColor = Cesium.Color.fromCssColorString('#0a1020');
+  scene.globe.enableLighting = false;
+  scene.skyAtmosphere.show = true;
+  scene.fog.enabled = false;
+  if(scene.skyBox) scene.skyBox.show = true;
+  if(scene.sun) scene.sun.show = true;
+  Cesium.IonImageryProvider.fromAssetId(3).then(function(p){
+    const layer = viewer.imageryLayers.addImageryProvider(p);
+    layer.brightness = 0.88; layer.contrast = 1.05; layer.saturation = 0.7; layer.gamma = 1.0;
+  }).catch(function(e){ console.warn('Cesium ion imagery failed', e);
+    Cesium.IonImageryProvider.fromAssetId(2).then(function(p){
+      viewer.imageryLayers.addImageryProvider(p);
+    }).catch(function(){});
+  });
+
+  /* ---------- 轨迹 ---------- */
+  const allPts = [];
+  const tracks = R.tracks.map(function(t){
+    const pos = [];
+    for(let i=0;i<t.lat.length;i++){
+      const c = Cesium.Cartesian3.fromDegrees(t.lon[i], t.lat[i], t.alt[i]*1000);
+      pos.push(c);
+      allPts.push(c);
+    }
+    viewer.entities.add({
+      polyline:{ positions:pos, width:3.2, arcType:Cesium.ArcType.NONE,
+                 material:Cesium.Color.fromCssColorString(t.color).withAlpha(.95) }
+    });
+    return t;
+  });
+  const flat = [];
+  tracks.forEach(function(t){
+    for(let i=0;i<t.lat.length;i++){
+      flat.push({met:t.met0 + i*t.dt, lat:t.lat[i], lon:t.lon[i], alt:t.alt[i],
+                 vin:t.vin[i], mach:t.mach[i], g:t.g[i]});
+    }
+  });
+  flat.sort(function(a,b){return a.met-b.met;});
+  const maxMet = flat.length ? flat[flat.length-1].met : 720;
+  const t0 = new Date(R.t0);
+
+  function solarElevationJS(date, lat, lon){
+    const rad = Math.PI/180;
+    const start = Date.UTC(date.getUTCFullYear(), 0, 0);
+    const day = (Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) - start) / 864e5;
+    const g = 2*Math.PI/365 * (day - 1 + (date.getUTCHours() - 12) / 24);
+    const decl = 0.006918 - 0.399912*Math.cos(g) + 0.070257*Math.sin(g)
+               - 0.006758*Math.cos(2*g) + 0.000907*Math.sin(2*g)
+               - 0.002697*Math.cos(3*g) + 0.00148*Math.sin(3*g);
+    const eot = 229.18 * (0.000075 + 0.001868*Math.cos(g) - 0.032077*Math.sin(g)
+               - 0.014615*Math.cos(2*g) - 0.040849*Math.sin(2*g));
+    const tst = date.getUTCHours()*60 + date.getUTCMinutes() + date.getUTCSeconds()/60 + eot + 4*lon;
+    const ha = (tst/4 - 180) * rad;
+    const phi = lat * rad;
+    return Math.asin(Math.sin(phi)*Math.sin(decl) + Math.cos(phi)*Math.cos(decl)*Math.cos(ha)) / rad;
+  }
+
+  const STOP_PAL = [[0,[111,91,214]],[0.32,[168,111,201]],[0.5,[226,154,99]],
+                    [0.68,[255,191,116]],[0.84,[169,227,162]],[1,[232,255,216]]];
+  function palAt(v){
+    v = Math.max(0, Math.min(1, v));
+    for(let i=1;i<STOP_PAL.length;i++){
+      if(v <= STOP_PAL[i][0]){
+        const a=STOP_PAL[i-1], b=STOP_PAL[i], t=(v-a[0])/Math.max(1e-6,b[0]-a[0]);
+        return [a[1][0]+(b[1][0]-a[1][0])*t, a[1][1]+(b[1][1]-a[1][1])*t, a[1][2]+(b[1][2]-a[1][2])*t];
+      }
+    }
+    return STOP_PAL[STOP_PAL.length-1][1];
+  }
+
+  let lastVisAt = 0, lastVisMet = -999;
+  function updateVisibility(met, force){
+    if(!force && performance.now() - lastVisAt < 2000) return;
+    if(!force && Math.abs(met - lastVisMet) < 5) return;
+    lastVisAt = performance.now(); lastVisMet = met;
+    const p = nearest(met);
+    const when = new Date(t0.getTime() + met*1000);
+    const altKm = Math.max(0, p.alt);
+    const hPlume = solarElevationJS(when, p.lat, p.lon);
+    const shadow = hPlume >= 0 ? 0 : 6371 * (1/Math.cos(hPlume*Math.PI/180) - 1);
+    if(altKm < 5 || altKm <= shadow + 1){
+      clearVis();
+      return;
+    }
+    const step = 0.45, latSpan = 11, lonSpan = 19 / Math.max(0.35, Math.cos(p.lat*Math.PI/180));
+    const latMin = p.lat - latSpan, lonMin = p.lon - lonSpan;
+    const nx = Math.floor(2*latSpan/step)+1, ny = Math.floor(2*lonSpan/step)+1;
+    const vals = new Float32Array(nx*ny), scores = new Float32Array(nx*ny);
+    const maxDist = Math.min(950, 6371*Math.acos(6371/(6371+altKm)));
+    for(let i=0;i<nx;i++){
+      const la = latMin + i*step;
+      for(let j=0;j<ny;j++){
+        const lo = lonMin + j*step;
+        const hObs = solarElevationJS(when, la, lo);
+        const dx = (la-p.lat)*111, dy = (lo-p.lon)*111*Math.cos(p.lat*Math.PI/180);
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        const margin = Math.min(-4 - hObs, (maxDist - dist)/90);
+        vals[i*ny+j] = margin;
+        if(margin > 0){
+          const dark = Math.max(0, Math.min(1, (-4 - hObs)/8));
+          const prox = Math.max(0, Math.min(1, 1 - dist/maxDist));
+          const illum = Math.max(0, Math.min(1, (altKm - shadow)/Math.max(1, altKm)));
+          scores[i*ny+j] = 0.5*dark + 0.4*prox + 0.1*illum;
+        }else scores[i*ny+j] = -1;
+      }
+    }
+    clearVis();
+    const stride = 2, half = step * stride / 2;
+    for(let i=0;i<nx;i+=stride){
+      const la = latMin + i*step;
+      for(let j=0;j<ny;j+=stride){
+        if(vals[i*ny+j] <= 0.08) continue;
+        const lo = lonMin + j*step;
+        const rgb = palAt(scores[i*ny+j]);
+        const ent = viewer.entities.add({
+          rectangle: {
+            coordinates: Cesium.Rectangle.fromDegrees(lo-half, la-half, lo+half, la+half),
+            height: 15000,
+            material: Cesium.Color.fromBytes(rgb[0]|0, rgb[1]|0, rgb[2]|0, 105)
+          }
+        });
+        visEntities.push(ent);
+      }
+    }
+  }
+
+  const pad = Cesium.Cartesian3.fromDegrees(R.pad[1], R.pad[0], 0);
+  viewer.entities.add({ position:pad,
+    point:{pixelSize:9,color:Cesium.Color.fromCssColorString('#ffbf74'),outlineColor:Cesium.Color.WHITE,outlineWidth:1.5},
+    label:{text:(R.siteZh||'发射场'),font:'11px sans-serif',fillColor:Cesium.Color.WHITE,
+           style:Cesium.LabelStyle.FILL_AND_OUTLINE,outlineColor:Cesium.Color.BLACK,outlineWidth:3,
+           pixelOffset:new Cesium.Cartesian2(0,-16),horizontalOrigin:Cesium.HorizontalOrigin.CENTER}
+  });
+
+  function dest(lat,lon,bearing,km){
+    const d=km/6371, br=bearing*Math.PI/180, p1=lat*Math.PI/180, l1=lon*Math.PI/180;
+    const p2=Math.asin(Math.sin(p1)*Math.cos(d)+Math.cos(p1)*Math.sin(d)*Math.cos(br));
+    const l2=l1+Math.atan2(Math.sin(br)*Math.sin(d)*Math.cos(p1),Math.cos(d)-Math.sin(p1)*Math.sin(p2));
+    return [p2*180/Math.PI, l2*180/Math.PI];
+  }
+  const ahead = dest(R.pad[0], R.pad[1], R.bearing, 260);
+  viewer.entities.add({
+    polyline:{ positions:[pad, Cesium.Cartesian3.fromDegrees(ahead[1], ahead[0], 0)],
+               width:1.4, material:new Cesium.PolylineDashMaterialProperty({color:Cesium.Color.fromCssColorString('#ffbf74').withAlpha(.65)}) }
+  });
+
+  const evColors = {stage:'#ffbf74', fairing:'#ffbf74', seco:'#61f2d6', deploy:'#8fb8ff'};
+  R.events.forEach(function(e){
+    const p = Cesium.Cartesian3.fromDegrees(R.pad[1], R.pad[0], 0);
+    const pt = flat.reduce(function(best,q){
+      return Math.abs(q.met-e.met) < Math.abs(best.met-e.met) ? q : best;
+    }, flat[0]);
+    const pos = Cesium.Cartesian3.fromDegrees(pt.lon, pt.lat, pt.alt*1000);
+    viewer.entities.add({ position:pos,
+      point:{pixelSize:6,color:Cesium.Color.fromCssColorString(evColors[e.key]||'#8fb8ff'),
+             outlineColor:Cesium.Color.BLACK,outlineWidth:1},
+      label:{text:e.label,font:'10px sans-serif',fillColor:Cesium.Color.fromCssColorString(evColors[e.key]||'#8fb8ff'),
+             style:Cesium.LabelStyle.FILL_AND_OUTLINE,outlineColor:Cesium.Color.BLACK,outlineWidth:3,
+             pixelOffset:new Cesium.Cartesian2(9,-9),horizontalOrigin:Cesium.HorizontalOrigin.LEFT}
+    });
+  });
+
+  const craft = viewer.entities.add({ position:pad,
+    point:{pixelSize:11,color:Cesium.Color.fromCssColorString('#61f2d6'),outlineColor:Cesium.Color.WHITE,outlineWidth:2},
+    label:{text:'',font:'10px monospace',fillColor:Cesium.Color.WHITE,
+           style:Cesium.LabelStyle.FILL_AND_OUTLINE,outlineColor:Cesium.Color.BLACK,outlineWidth:3,
+           pixelOffset:new Cesium.Cartesian2(0,-18),horizontalOrigin:Cesium.HorizontalOrigin.CENTER}
+  });
+
+  /* ---------- 事件列表 ---------- */
+  const evlist = document.getElementById('evlist');
+  R.events.forEach(function(e){
+    const b = document.createElement('button');
+    b.className='ev'; b.dataset.met=e.met;
+    b.innerHTML='<span class="t">T+'+fmt(e.met)+'</span><span>'+e.label+'</span>';
+    b.addEventListener('click', function(){ setMet(e.met); });
+    evlist.appendChild(b);
+  });
+
+  const zoneColor = Cesium.Color.fromCssColorString('#ffbf74');
+  (R.zones || []).forEach(function(z){
+    if(!z.polygon || z.polygon.length < 3) return;
+    const arr = [];
+    z.polygon.forEach(function(p){ arr.push(p[1], p[0]); });
+    viewer.entities.add({
+      polygon:{ hierarchy:Cesium.Cartesian3.fromDegreesArray(arr),
+                material:zoneColor.withAlpha(0.08),
+                outline:true, outlineColor:zoneColor.withAlpha(0.75), outlineWidth:1.5,
+                height:0 }
+    });
+    viewer.entities.add({ position:Cesium.Cartesian3.fromDegrees(z.lon, z.lat, 0),
+      label:{ text:'NOTAM 落区 · '+Math.round(z.distKm)+' km', font:'9px monospace',
+              fillColor:zoneColor, style:Cesium.LabelStyle.FILL_AND_OUTLINE,
+              outlineColor:Cesium.Color.BLACK, outlineWidth:3,
+              pixelOffset:new Cesium.Cartesian2(10,10), horizontalOrigin:Cesium.HorizontalOrigin.LEFT }
+    });
+  });
+  (R.impacts || []).forEach(function(imp){
+    viewer.entities.add({ position:Cesium.Cartesian3.fromDegrees(imp.lon, imp.lat, 0),
+      point:{ pixelSize:7, color:Cesium.Color.fromCssColorString('#8fb8ff'),
+              outlineColor:Cesium.Color.WHITE, outlineWidth:1.5 },
+      label:{ text:'模拟一级落区 · '+Math.round(imp.km)+' km', font:'9px monospace',
+              fillColor:Cesium.Color.fromCssColorString('#8fb8ff'),
+              style:Cesium.LabelStyle.FILL_AND_OUTLINE, outlineColor:Cesium.Color.BLACK,
+              outlineWidth:3, pixelOffset:new Cesium.Cartesian2(10,-10),
+              horizontalOrigin:Cesium.HorizontalOrigin.LEFT }
+    });
+  });
+
+  let visEntities = [];
+  function clearVis(){
+    visEntities.forEach(function(ent){
+      if(ent && !viewer.isDestroyed()) viewer.entities.remove(ent);
+    });
+    visEntities = [];
+  }
+
+  const note = document.getElementById('note');
+  const cal = R.calibration;
+  const calName = cal ? (cal.mode === 'fairing' ? '整流罩落区' : '一级落区') : '';
+  note.textContent = '3DOF 近似弹道：按 ' + (R.rocketZh || '火箭') + ' 的公开推力/质量/比冲与飞行时序积分，' +
+    '包含大气阻力与地球曲率重力；射向与落区取自 NOTAM。目标轨道高度约 ' + R.altKm + ' km，' +
+    '关机航程约 ' + R.rangeKm + ' km。' +
+    (R.visibility && R.visibility.cells
+      ? '紫—绿渐变覆盖区随任务时间沿弹道移动，按当前羽流位置、观测者太阳高度（≤ -4°）与 950 km 有效距离实时重算。'
+      : '当前发射时刻没有满足条件的羽流可见区。') +
+    (cal ? (cal.matched ? calName + '已按 NOTAM 校准（偏差 ' + Math.round(cal.deltaKm) + ' km）。'
+                        : calName + '模拟 ' + Math.round(cal.achievedKm) + ' km，NOTAM 参考 ' + Math.round(cal.targetKm) + ' km，未强行匹配。')
+         : (R.zones && R.zones.length ? 'NOTAM 落区见图中标记，仅作参考。' : '')) +
+    '轨迹为观测示意，不代表真实飞行弹道。';
+  if(R.historical){
+    note.textContent = '历史任务没有 NOTAM 落区，射向按发射场典型方位推定，动力参数按同级火箭近似；' + note.textContent;
+  }
+
+  /* ---------- 播放 ---------- */
+  let met = 0, playing = true, speed = 10, last = performance.now();
+  const prog = document.getElementById('progress'); prog.max = Math.round(maxMet*10);
+  const tlabel = document.getElementById('tlabel');
+  const btnPlay = document.getElementById('btn-play');
+
+  function fmt(s){
+    s = Math.max(0, Math.round(s));
+    const m = Math.floor(s/60), r = s%60;
+    return (m<10?'0':'')+m+':'+(r<10?'0':'')+r;
+  }
+  function nearest(m){
+    let lo=0, hi=flat.length-1;
+    while(lo<hi){ const mid=(lo+hi)>>1; if(flat[mid].met < m) lo=mid+1; else hi=mid; }
+    return flat[Math.max(0, Math.min(flat.length-1, lo))];
+  }
+  function setMet(v){
+    met = Math.max(0, Math.min(maxMet, v));
+    const p = nearest(met);
+    craft.position.setValue(Cesium.Cartesian3.fromDegrees(p.lon, p.lat, p.alt*1000));
+    craft.label.text.setValue('T+'+fmt(met));
+    document.getElementById('t-alt').innerHTML = p.alt.toFixed(1)+'<small>km</small>';
+    document.getElementById('t-vel').innerHTML = p.vin.toFixed(2)+'<small>km/s</small>';
+    document.getElementById('t-mach').textContent = p.mach.toFixed(1);
+    document.getElementById('t-g').innerHTML = p.g.toFixed(1)+'<small>g</small>';
+    document.getElementById('h-alt').textContent = p.alt.toFixed(0);
+    document.getElementById('h-vel').textContent = p.vin.toFixed(1);
+    document.getElementById('h-mach').textContent = p.mach.toFixed(1);
+    document.getElementById('h-g').textContent = p.g.toFixed(1);
+    tlabel.textContent = 'T+'+fmt(met);
+    prog.value = Math.round(met*10);
+    const when = new Date(t0.getTime() + met*1000);
+    document.getElementById('clock').innerHTML = '<b>T+'+fmt(met)+'</b><br><span>' +
+      when.toISOString().replace('T',' ').slice(0,19) + 'Z</span>';
+    document.querySelectorAll('.ev').forEach(function(b){
+      b.classList.toggle('on', Math.abs(+b.dataset.met - met) < 8);
+    });
+    if(scene.globe.enableLighting){
+      viewer.clock.currentTime = Cesium.JulianDate.fromDate(when);
+      scene.requestRender();
+    }
+    updateVisibility(met);
+  }
+  function tick(now){
+    const dt = Math.min(0.6, (now-last)/1000); last = now;
+    if(playing){
+      met += dt*speed;
+      if(met >= maxMet){ met = maxMet; playing = false; btnPlay.textContent='▶'; }
+      setMet(met);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  btnPlay.addEventListener('click', function(){
+    if(met >= maxMet) met = 0;
+    playing = !playing; btnPlay.textContent = playing ? '❚❚' : '▶';
+    last = performance.now();
+  });
+  prog.addEventListener('input', function(){ setMet(+prog.value/10); });
+  document.getElementById('spd').addEventListener('click', function(e){
+    const b = e.target.closest('button'); if(!b) return;
+    speed = +b.dataset.spd;
+    this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); });
+  });
+
+  /* ---------- 视角 ---------- */
+  function viewGlobe(){
+    viewer.camera.flyTo({ destination:Cesium.Cartesian3.fromDegrees(R.pad[1], R.pad[0]-18, 11500000),
+      orientation:{heading:0,pitch:-Math.PI/2,roll:0}, duration:1.4 });
+  }
+  function viewPad(){
+    viewer.camera.flyTo({ destination:Cesium.Cartesian3.fromDegrees(R.pad[1], R.pad[0]-3.2, 900000),
+      orientation:{heading:0,pitch:-Math.PI/2.5,roll:0}, duration:1.4 });
+  }
+  function viewFit(){
+    if(!flat.length) return;
+    const a = flat[0], b = flat[flat.length-1];
+    const clat = (a.lat + b.lat) / 2, clon = (a.lon + b.lon) / 2;
+    const mob = window.innerWidth < 760;
+    viewer.camera.flyTo({
+      destination:Cesium.Cartesian3.fromDegrees(clon, clat,
+        mob ? Math.max(1500000, R.rangeKm*1100) : Math.max(2100000, R.rangeKm*1300)),
+      orientation:{heading:0,pitch:-Math.PI/2.2,roll:0}, duration:1.4
+    });
+  }
+  document.querySelector('.views').addEventListener('click', function(e){    const b = e.target.closest('button'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); });
+    if(b.dataset.view==='globe') viewGlobe();
+    else if(b.dataset.view==='pad') viewPad();
+    else viewFit();
+  });
+
+  // 初始
+  setMet(0);
+  setTimeout(function(){ viewFit(); }, 500);
+  requestAnimationFrame(tick);
+
+  // 地形在轨迹与相机就绪后再加载，失败也不影响 2D 地球与轨迹
+  function loadTerrain(){
+    try{
+      if(!Cesium.createWorldTerrainAsync) return;
+      Cesium.createWorldTerrainAsync({
+        requestVertexNormals: !lowPower,
+        requestWaterMask: !lowPower
+      }).then(function(tp){
+        try{ viewer.terrainProvider = tp; window.__terrainOk = true; }
+        catch(e){ console.warn('set terrain provider failed', e); }
+      }).catch(function(e){ console.warn('Cesium world terrain failed', e); });
+    }catch(e){ console.warn('terrain unavailable', e); }
+  }
+  setTimeout(loadTerrain, 1200);
+})();
+</script>
+</body>
+</html>

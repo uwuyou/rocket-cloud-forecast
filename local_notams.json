@@ -1,0 +1,16 @@
+[
+  {
+    "id": "A5283/26",
+    "fir": "ZLHW",
+    "start": "2026-10-23 10:07",
+    "end": "2026-10-23 10:28",
+    "source": "ZBBBYNYX",
+    "text": "A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY: N380200E1072900-N380800E1075600-N375700E1080000-N375100E1073300, BACK TO START. VERTICAL LIMITS: SFC-UNL.",
+    "polygon": [
+      [38.0333, 107.4833],
+      [38.1333, 107.9333],
+      [37.95, 108.0],
+      [37.85, 107.55]
+    ]
+  }
+]

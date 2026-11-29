@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.screenshots/
+.trae-html-share-packages/
+*.zip
+.DS_Store
+
+# 上游数据缓存（CI 每次 --refresh 重新拉取）
+ll2_*.json
+faa_tfr_list.json
+faa_tfr_texts.json
+notam_whisper.csv
+tle_stations.txt
+reentry_profiles.json
+reentry_sz*.json
