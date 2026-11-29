@@ -93,12 +93,9 @@
     letter-spacing:.12em;color:#cfd8ea;background:rgba(5,8,15,.72);padding:2px 5px;border-radius:2px;
   }
   .mm-craft{background:none;border:0;}
-  .mm-craft i{
-    display:block;width:0;height:0;margin:0 auto;
-    border-left:5px solid transparent;border-right:5px solid transparent;
-    border-bottom:11px solid #61f2d6;transform-origin:50% 55%;
-    filter:drop-shadow(0 0 4px rgba(97,242,214,.85));
-  }
+  .mm-craft i{display:block;width:18px;height:18px;transform-origin:50% 50%;
+    filter:drop-shadow(0 0 3px rgba(255,255,255,.75));}
+  .mm-craft svg{display:block;}
   .mm-err{display:grid;place-items:center;height:100%;color:var(--dim);font-size:10px;}
   .play{
     left:326px;right:14px;bottom:14px;padding:10px 14px;display:flex;align-items:center;gap:12px;
@@ -409,13 +406,15 @@
   const t0 = new Date(R.t0);
 
   /* ---------- 2D 位置图 ---------- */
-  let mmMap = null, mmCraft = null, mmFlown = null, mmDot = null;
+  let mmMap = null, mmCraft = null, mmFlown = null;
   try{
     if(window.L && document.getElementById('mmap')){
       mmMap = L.map('mmap', {zoomControl:false, attributionControl:false, scrollWheelZoom:true})
         .setView([R.pad[0], R.pad[1]], 4);
       L.tileLayer('https://webst0{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}',
         {subdomains:'1234', maxZoom:18}).addTo(mmMap);
+      L.tileLayer('https://webst0{s}.is.autonavi.com/appmaptile?style=8&x={x}&y={y}&z={z}',
+        {subdomains:'1234', maxZoom:18, opacity:.95}).addTo(mmMap);
       const all = [];
       R.tracks.forEach(function(t){
         const ll = [];
@@ -426,10 +425,9 @@
       L.circleMarker([R.pad[0], R.pad[1]],
         {radius:4, color:'#ffbf74', weight:1.5, fillColor:'#ffbf74', fillOpacity:1}).addTo(mmMap);
       mmFlown = L.polyline([], {color:'#61f2d6', weight:2.5, opacity:.95}).addTo(mmMap);
-      mmDot = L.circleMarker([R.pad[0], R.pad[1]],
-        {radius:5, color:'#fff', weight:1.5, fillColor:'#61f2d6', fillOpacity:1}).addTo(mmMap);
-      mmCraft = L.marker([R.pad[0], R.pad[1]], {interactive:false,
-        icon:L.divIcon({className:'mm-craft', html:'<i></i>', iconSize:[18,18], iconAnchor:[9,9]})}).addTo(mmMap);
+      mmCraft = L.marker([R.pad[0], R.pad[1]], {interactive:false, zIndexOffset:900,
+        icon:L.divIcon({className:'mm-craft', iconSize:[18,18], iconAnchor:[9,9],
+          html:'<i><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1 L15 16 L9 12 L3 16 Z" fill="#61f2d6" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/></svg></i>'})}).addTo(mmMap);
     }
   }catch(err){
     console.warn('2D minimap init failed', err);
@@ -953,7 +951,6 @@
     }
     if(mmMap && mmCraft){
       mmCraft.setLatLng([p.lat, p.lon]);
-      if(mmDot) mmDot.setLatLng([p.lat, p.lon]);
       if(mmFlown){
         const arr = [];
         for(let k=0;k<=pi;k++) arr.push([flat[k].lat, flat[k].lon]);
