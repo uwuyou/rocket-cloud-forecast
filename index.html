@@ -1238,7 +1238,7 @@
       ${(!isRet && m.launchUrl)?`<div class="reentryblock">
         <div class="viz-h"><span class="zh">发射轨迹 · 三维模拟</span><span class="en">CESIUM ASCENT</span></div>
         <p class="caveat" style="margin-top:8px">按发射场、NOTAM 射向与标准上升剖面生成，仅作观测参考。</p>
-        <a class="reentry-link" href="${m.launchUrl}" target="_blank" rel="noopener">打开 Cesium 三维发射轨迹页 ↗</a>
+        <a class="reentry-link" href="${m.launchUrl}&v=${Date.now()}" target="_blank" rel="noopener">打开 Cesium 三维发射轨迹页 ↗</a>
       </div>`:''}
       ${notamSection(m)}
       ${obsSection(m)}
