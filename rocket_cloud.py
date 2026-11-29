@@ -44,6 +44,8 @@ LL2_URL = "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=100&mode=nor
 LL2_EVENT_URL = "https://ll.thespacedevs.com/2.2.0/event/upcoming/?limit=100&mode=normal"
 LL2_PREV_URL = "https://ll.thespacedevs.com/2.2.0/launch/previous/?limit=100&mode=normal"
 LL2_EVENT_PREV_URL = "https://ll.thespacedevs.com/2.2.0/event/previous/?limit=100&mode=normal"
+# 历史返回单独回溯：LL2 每页 100 条事件约覆盖 6~8 个月，需翻页补齐往年任务
+RETURN_ARCHIVE_START = dt.date(2024, 1, 1)
 REENTRY_INDEX_URL = "https://exoplanet5.github.io/shenzhou-reentry/data/profiles.json"
 REENTRY_BASE = "https://exoplanet5.github.io/shenzhou-reentry/"
 REENTRY_SITE = "https://exoplanet5.github.io/shenzhou-reentry/"
@@ -579,6 +581,42 @@ def parse_ll2_events(data):
             "window": [], "status": "Spacecraft Landing",
         })
     return out
+
+
+def _uniq_events(events):
+    seen, out = set(), []
+    for e in events:
+        k = ((e.get("name") or "").strip().lower(), e["net"].strftime("%Y%m%d%H%M"))
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(e)
+    return out
+
+
+def fetch_prev_events(refresh=False, since=RETURN_ARCHIVE_START, max_pages=8):
+    """分页拉取历史返回/着陆事件，回溯到 since 之前，补齐往年任务。"""
+    since_txt = dt.datetime(since.year, since.month, since.day,
+                            tzinfo=dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out, offset, pages = [], 0, 0
+    while pages < max_pages:
+        path = "ll2_events_previous.json" if offset == 0 else f"ll2_events_previous_{offset}.json"
+        url = LL2_EVENT_PREV_URL + ("" if offset == 0 else f"&offset={offset}")
+        try:
+            data = http_json(url, path, refresh)
+        except Exception as e:
+            print(f"LL2 历史返回事件获取失败（offset={offset}）: {e}")
+            break
+        res = data.get("results") or []
+        out += parse_ll2_events(data)
+        pages += 1
+        dates = [e.get("date") for e in res if e.get("date")]
+        if not res or not dates or not data.get("next"):
+            break
+        if min(dates) < since_txt:
+            break
+        offset += len(res)
+    return _uniq_events(out)
 
 
 def fetch_reentry_forecasts(refresh=False):
@@ -3560,8 +3598,7 @@ def main():
         print(f"LL2 历史发射获取失败，跳过: {e}")
         prev = []
     try:
-        prev_events = parse_ll2_events(http_json(
-            LL2_EVENT_PREV_URL, "ll2_events_previous.json", args.refresh))
+        prev_events = fetch_prev_events(args.refresh)
     except Exception as e:
         print(f"LL2 历史返回事件获取失败，跳过: {e}")
         prev_events = []
@@ -3588,7 +3625,8 @@ def main():
     rows = build_rows(ll2, faa, nw, args.days)
     rows += build_event_rows(events, nw, args.days)
     rows += build_rows(prev, [], [], args.history_days, past=True)
-    rows += build_event_rows(prev_events, [], args.history_days, past=True)
+    return_days = (dt.datetime.now(dt.timezone.utc).date() - RETURN_ARCHIVE_START).days + 1
+    rows += build_event_rows(prev_events, [], max(args.history_days, return_days), past=True)
     rows.sort(key=lambda x: (x["等级"] not in ("满足", "可能"),
                              x["UTC时间"] or "9999"))
 
