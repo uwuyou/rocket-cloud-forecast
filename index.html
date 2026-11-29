@@ -407,11 +407,11 @@
   // 统计（仅未来，历史单独计数）
   const futureRows = D.missions.filter(m => !m.past);
   const total = futureRows.length;
-  const near = futureRows.filter(m => (m.reason||'').includes('窗口内') || (m.level==='时间未定' && m.twilight && m.twilight.length));
+  const near = futureRows.filter(m => (m.reason||'').includes('窗口内'));
   document.getElementById('v-total').textContent = total;
   const sy = D.summary['满足'], sm = D.summary['可能'];
   document.getElementById('v-sub').innerHTML =
-    `满足 <b style="color:var(--yes)">${sy}</b> · 可能 <b style="color:var(--maybe)">${sm}</b> · 不满足 <b>${D.summary['不满足']}</b> · 返回 <b>${D.summary['返回']||0}</b><br>` +
+    `满足 <b style="color:var(--yes)">${sy}</b> · 可能 <b style="color:var(--maybe)">${sm}</b> · 不满足 <b>${D.summary['不满足']}</b> · 待定 <b>${D.summary['时间未定']||0}</b> · 返回 <b>${D.summary['返回']||0}</b><br>` +
     `其中 <em>${near.length}</em> 次临近暮光窗口 · 另有 <b>${D.history_count||0}</b> 次历史任务`;
 
   // 过滤

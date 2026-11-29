@@ -1364,6 +1364,7 @@ ROCKET_ZH = {
 }
 
 MISSION_REPS = [
+    ("SpaceX HLS LEO Demo", "星舰 HLS 登月演示"),
     ("SatNet LEO Group TBD?", "卫星互联网低轨组网（待定）"),
     ("SatNet LEO Group", "卫星互联网低轨组网"),
     ("Unknown Payload", "未知载荷"),
@@ -2970,8 +2971,6 @@ def export_site(rows, days, path="forecast_data.js", history_days=0):
     """导出网页用数据：曲线、暮光窗口、判定信息。仅保留可判定任务与 FAA 窗口。"""
     missions = []
     for i, r in enumerate(rows):
-        if r["等级"] == "时间未定" and r.get("来源") != "FAA":
-            continue
         lat, lon, tz = r.get("_lat"), r.get("_lon"), r.get("_tz")
         local_date = r["_localdate"]
         net = r.get("_net")
