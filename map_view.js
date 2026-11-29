@@ -260,8 +260,11 @@
   const badge = $('m-badge');
   if(badge){
     if(VIEW === 'obs'){
-      badge.textContent = (m.level || '—') + ' 级' + (m.score !== undefined ? ' · ' + m.score + '/100' : '');
-      badge.className = 'badge lv-' + String(m.level || '').toLowerCase();
+      const lv = String(m.level || '—');
+      const graded = /^[A-Ea-e]$/.test(lv);
+      badge.textContent = (graded ? lv.toUpperCase() + ' 级' : lv)
+        + (m.score !== undefined ? ' · ' + m.score + '/100' : '');
+      badge.className = 'badge' + (graded ? ' lv-' + lv.toLowerCase() : '');
     }else{
       const conf = (m.dir && m.dir.confidence) || '—';
       badge.textContent = (m.direction || '—') + ' · 置信度 ' + conf;
