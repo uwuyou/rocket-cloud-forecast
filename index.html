@@ -331,7 +331,6 @@
       <span class="chip live"><i></i>数据快照</span>
       <span class="chip">FAA <b>TFR</b></span>
       <span class="chip">LL2 <b>Launch Library</b></span>
-      <span class="chip">NOTAM <b>Whisper</b></span>
       <span class="chip">更新 <b id="gen">—</b></span>
     </div>
   </header>
@@ -793,7 +792,6 @@
       <div class="notam-map"><div class="obs-map" id="obs-map">${map.svg}</div></div>
       <div class="notam-body">
         <div class="viz-h"><span class="zh">地面可观测范围 · 火箭云</span><span class="en">TWILIGHT VISIBILITY</span></div>
-        <div class="kv"><span>判据</span><div>观测者太阳高度 ≤ -4°；羽流受光按发射场上空太阳高度计算；有效观测仰角 ≥ 6°（约 ${map.horizon} km 内）</div></div>
         <div class="obs-scale"><span>弱</span><i></i><span>强</span></div>
         <div class="kv"><span>覆盖</span><div>${map.cells ? map.cells + ' 个网格单元' : '当前时刻发射场附近不满足'}</div></div>
         <p class="caveat">颜色由紫到绿表示可观测性由弱到强，综合天空暗度与距离；未考虑云量、地形遮挡与实际羽流亮度。</p>
