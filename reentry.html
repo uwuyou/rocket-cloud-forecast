@@ -587,14 +587,13 @@
     return altAzAt(eq.ra, eq.dec, lat, lon, jd).alt;
   }
   function phaseName(deg){
-    if(deg < 22.5 || deg >= 337.5) return '新月';
-    if(deg < 67.5)  return '蛾眉月';
-    if(deg < 112.5) return '上弦月';
-    if(deg < 157.5) return '盈凸月';
-    if(deg < 202.5) return '满月';
-    if(deg < 247.5) return '亏凸月';
-    if(deg < 292.5) return '下弦月';
-    return '残月';
+    const illum = (1 - Math.cos(deg * RAD)) / 2;
+    const waxing = deg < 180;
+    if(illum < 0.02) return '新月';
+    if(illum > 0.98) return '满月';
+    if(illum < 0.45) return waxing ? '蛾眉月' : '残月';
+    if(illum <= 0.55) return waxing ? '上弦月' : '下弦月';
+    return waxing ? '盈凸月' : '亏凸月';
   }
   function compass(az){
     const dirs = ['北','东北','东','东南','南','西南','西','西北'];
