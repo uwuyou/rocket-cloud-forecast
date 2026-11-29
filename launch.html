@@ -99,6 +99,11 @@
   .mm-err{display:grid;place-items:center;height:100%;color:var(--dim);font-size:10px;}
   .play{
     left:326px;right:14px;bottom:14px;padding:10px 14px;display:flex;align-items:center;gap:12px;
+    transition:left .25s ease,width .25s ease,transform .25s ease;
+  }
+  body.info-hidden .play{
+    left:50%;right:auto;transform:translateX(-50%);
+    width:min(760px, calc(100vw - 56px));
   }
   .play button{
     background:rgba(97,242,214,.1);border:1px solid rgba(97,242,214,.4);color:var(--cloud);
@@ -150,7 +155,13 @@
     position:fixed;inset:0;z-index:20;display:none;place-items:center;background:#05060a;
     color:var(--sun);font-size:13px;text-align:center;padding:30px;line-height:1.8;
   }
-  .info,.hud{display:none;}
+  .info,.legend-btn{
+    background:none;border:1px solid var(--line);color:var(--muted);
+    font-family:var(--body);font-size:10.5px;padding:5px 9px;border-radius:2px;cursor:pointer;
+  }
+  .info:hover,.legend-btn:hover{color:var(--ink);border-color:rgba(165,185,225,.32);}
+  .info.on,.legend-btn.on{color:var(--cloud);border-color:rgba(97,242,214,.45);background:rgba(97,242,214,.08);}
+  .hud{display:none;}
   @media (max-width:760px){
     header{height:54px;padding:0 10px;gap:8px;}
     .model-panel{left:8px;right:8px;width:auto;top:96px;bottom:64px;z-index:9;}
@@ -162,6 +173,7 @@
       display:inline-block;margin-left:auto;background:none;border:1px solid var(--line);
       color:var(--muted);font-family:var(--body);font-size:10px;padding:5px 9px;border-radius:2px;
     }
+    .legend-btn{display:inline-block;font-size:10px;padding:5px 9px;}
     .clock{display:none;}
     .hud{
       display:flex;top:62px;left:8px;padding:5px 9px;gap:11px;align-items:baseline;
@@ -179,6 +191,7 @@
     .minimap{right:8px;bottom:62px;width:150px;height:112px;}
     .minimap .mm-tag{font-size:7px;padding:1px 4px;left:6px;top:6px;}
     .play{left:8px;right:8px;bottom:8px;padding:8px 10px;gap:8px;}
+    body.info-hidden .play{left:8px;right:8px;transform:none;width:auto;}
     .tlabel{min-width:56px;font-size:10px;}
     .spd button{padding:4px 5px;font-size:9px;}
   }
@@ -192,6 +205,7 @@
   <div class="brand" id="brand">发射轨迹<span>CESIUM · ASCENT MODEL</span></div>
   <select id="mission-select" aria-label="选择发射任务"></select>
   <button class="info" id="btn-info">信息</button>
+  <button class="legend-btn" id="btn-legend">图例</button>
   <button class="model-btn" id="btn-model">型号</button>
   <div class="clock" id="clock"><b>T+00:00</b><br><span id="clock-sub">—</span></div>
 </header>
@@ -303,10 +317,31 @@
   });
   sel.addEventListener('change', function(){ location.search = '?id=' + encodeURIComponent(sel.value); });
   const infoBtn = document.getElementById('btn-info');
-  if(infoBtn){
-    infoBtn.addEventListener('click', function(){
-      document.getElementById('mission-panel').classList.toggle('open');
+  const missionPanel = document.getElementById('mission-panel');
+  const legendPanel = document.querySelector('.legend');
+  const legendBtn = document.getElementById('btn-legend');
+  const isShown = el => !!el && getComputedStyle(el).display !== 'none';
+
+  if(infoBtn && missionPanel){
+    const applyInfo = (shown) => {
+      missionPanel.style.display = shown ? 'block' : 'none';
+      infoBtn.classList.toggle('on', shown);
+      document.body.classList.toggle('info-hidden', !shown);
+    };
+    infoBtn.addEventListener('click', () => applyInfo(!isShown(missionPanel)));
+    applyInfo(isShown(missionPanel));
+  }
+  if(legendBtn && legendPanel){
+    const syncLegend = () => {
+      const shown = isShown(legendPanel);
+      legendPanel.style.display = shown ? '' : 'none';
+      legendBtn.classList.toggle('on', shown);
+    };
+    legendBtn.addEventListener('click', () => {
+      legendPanel.style.display = isShown(legendPanel) ? 'none' : 'block';
+      syncLegend();
     });
+    legendBtn.classList.toggle('on', isShown(legendPanel));
   }
 
   const conf = R.confidence || '';
