@@ -377,38 +377,6 @@
     <article class="panel detail fade-up d4" id="detail"></article>
   </section>
 
-  <section class="model">
-    <div class="model-head">
-      <h2>判定模型</h2>
-      <span class="en">GEOMETRIC TWILIGHT CRITERION</span>
-    </div>
-    <div class="model-body">
-      <div class="model-col">
-        <h3>地影顶高</h3>
-        <div class="formula">
-          z = R · (1 / cos h₀ − 1)
-          <small>R 为地球半径 6371 km，h₀ 为发射场太阳几何高度角（负值）。<br>羽流高度 A 高于 z 时才会被阳光照亮。</small>
-        </div>
-      </div>
-      <div class="model-col">
-        <h3>太阳高度角区间</h3>
-        <div class="bands">
-          <div class="band-row"><span>h₀ ≥ −0.83°</span><div class="band-bar"><i style="background:rgba(255,191,116,.35)"></i></div><span>白天</span></div>
-          <div class="band-row"><span>−4° &lt; h₀ &lt; −0.83°</span><div class="band-bar"><i style="background:rgba(255,196,107,.28)"></i></div><span>可能</span></div>
-          <div class="band-row"><span>−10° ≤ h₀ ≤ −4°</span><div class="band-bar"><i style="background:rgba(97,242,214,.4)"></i></div><span>满足</span></div>
-          <div class="band-row"><span>−13° &lt; h₀ &lt; −10°</span><div class="band-bar"><i style="background:rgba(169,156,224,.3)"></i></div><span>可能</span></div>
-          <div class="band-row"><span>h₀ ≤ −13°</span><div class="band-bar"><i style="background:rgba(115,129,161,.28)"></i></div><span>不满足</span></div>
-        </div>
-      </div>
-      <div class="model-col">
-        <h3>数据与限制</h3>
-        <p><b>LL2</b> 提供任务、发射场坐标与预报时刻；<b>FAA TFR</b> 文本提供经授权的发射窗口、危险区多边形与地面时间（本地时区自动换算）。</p>
-        <p>弹道方向优先取 FAA TFR 危险区质心方位；其余任务用全球 NOTAM 的残骸/危险区按时间、距离与方位匹配推断，并标注置信度。</p>
-        <p>判定为纯几何近似，未计入<b>云量、能见度、地形遮挡</b>与观测者位置。</p>
-      </div>
-    </div>
-  </section>
-
   <footer>
     <span>DATA · FAA TFR / The Space Devs Launch Library 2</span>
     <span id="foot-gen">—</span>
