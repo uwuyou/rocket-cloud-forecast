@@ -53,6 +53,10 @@
   .fb-meta{font-size:10px;line-height:1.75;color:var(--muted);}
   .fb-meta b{color:var(--ink);font-weight:500;}
   .fb-note{margin-top:6px;font-size:9px;color:var(--dim);line-height:1.6;}
+  .fb-win{display:flex;align-items:center;gap:6px;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);font-size:9.5px;color:var(--muted);}
+  .fb-win b{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--amber);font-weight:500;flex:none;}
+  .fb-win .dot{width:5px;height:5px;border-radius:50%;background:#ff7a4d;box-shadow:0 0 8px #ff7a4d;animation:fbpulse 1.8s ease-in-out infinite;flex:none;}
+  @keyframes fbpulse{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
   .moon-h{margin-top:12px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--dim);}
   .moon{display:flex;gap:11px;align-items:center;margin-top:7px;padding-top:10px;border-top:1px dashed var(--line);}
   .moon canvas{width:46px;height:46px;flex:none;border-radius:50%;box-shadow:0 0 14px rgba(220,225,240,.08);}
@@ -79,11 +83,16 @@
   .ov-btn:hover{color:var(--ink);border-color:var(--line-strong,rgba(165,185,225,.32));}
   .ov-btn.on{color:var(--ink);border-color:rgba(97,242,214,.5);background:rgba(97,242,214,.08);}
   .phase-tag{position:absolute;right:14px;top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--cyan);background:rgba(8,12,22,.78);border:1px solid var(--line);padding:5px 9px;border-radius:2px;z-index:3;}
+  .phase-tag.fb{color:#ffd2a8;border-color:rgba(255,122,77,.55);background:rgba(38,16,8,.82);box-shadow:0 0 16px rgba(255,122,77,.3);}
   .legend{position:absolute;left:14px;bottom:92px;display:flex;gap:10px;flex-wrap:wrap;background:rgba(8,12,22,.72);border:1px solid var(--line);border-radius:2px;padding:6px 9px;z-index:3;font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;color:var(--muted);}
   .legend i{display:inline-block;width:14px;height:2px;margin-right:4px;vertical-align:middle;}
   .controls{flex:none;border-top:1px solid var(--line);background:rgba(6,9,16,.86);padding:10px 16px 12px;display:grid;grid-template-columns:38px minmax(0,1fr) 96px 150px;gap:12px;align-items:center;z-index:3;}
   .play{width:34px;height:34px;border-radius:50%;border:1px solid rgba(97,242,214,.45);background:rgba(97,242,214,.1);color:var(--cyan);font-size:12px;cursor:pointer;}
   input[type=range]{width:100%;accent-color:#61f2d6;}
+  .seek-wrap{position:relative;display:flex;align-items:center;min-width:0;width:100%;}
+  .seek-wrap input{position:relative;z-index:2;width:100%;min-width:0;flex:1;background:transparent;}
+  .fb-band{position:absolute;bottom:1px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(255,177,94,.2),#ff7a4d,rgba(255,177,94,.2));box-shadow:0 0 8px rgba(255,122,77,.55);pointer-events:none;z-index:3;}
+  .fb-band em{position:absolute;right:0;bottom:calc(100% + 2px);font-style:normal;font-size:8px;letter-spacing:.06em;color:#ffb15e;white-space:nowrap;}
   select{background:#0c1014;color:var(--ink);border:1px solid var(--line);padding:6px;border-radius:2px;font-family:var(--mono);font-size:10.5px;}
   .tlabel{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:right;line-height:1.5;}
   .tlabel b{color:var(--ink);font-weight:500;}
@@ -134,6 +143,7 @@
         <div class="fb-top"><span class="fb-grade" id="fb-grade">—</span><span class="fb-score" id="fb-score">—</span></div>
         <div class="fb-bar"><i id="fb-bar"></i></div>
         <div class="fb-meta" id="fb-meta">—</div>
+        <div class="fb-win"><span class="dot"></span><b>火流星时段</b><span id="fb-window">—</span></div>
         <div class="fb-note" id="fb-note">指数综合再入动能、天空暗度与月光干扰</div>
       </div>
       <div class="moon-h">MOON · 该时段真实月相</div>
@@ -171,7 +181,7 @@
     <div class="ticks" id="ticks"></div>
     <div class="controls">
       <button class="play" id="play">❚❚</button>
-      <input type="range" id="seek" min="0" max="1" step="0.1" value="0">
+      <div class="seek-wrap"><span class="fb-band" id="fb-band"><em>火流星</em></span><input type="range" id="seek" min="0" max="1" step="0.1" value="0"></div>
       <select id="speed">
         <option value="30">30×</option>
         <option value="120" selected>120×</option>
@@ -225,6 +235,20 @@
   const t0ms = t0.getTime();
   const minMet = R.met_range[0], maxMet = R.met_range[1];
   const landing = R.landing;
+
+  // 火流星可见时段：再入界面（约 100 km）→ 黑障结束（约 40 km）
+  const fbWin = (function(){
+    let start = null, end = null;
+    (R.events || []).forEach(function(e){
+      if(e.key === 'entry_interface') start = e.met;
+      if(e.key === 'blackout_end') end = e.met;
+    });
+    if(start === null && R.plasma) start = R.plasma[0];
+    if(end === null && R.plasma) end = R.plasma[1];
+    if(start === null) start = Math.max(minMet, 0);
+    if(end === null || end <= start) end = start + 240;
+    return {start:start, end:end};
+  })();
 
   /* ---------------- 三维地球 ---------------- */
   let viewer;
@@ -296,44 +320,86 @@
     return Cesium.Cartesian3.fromDegreesArrayHeights(arr);
   }
 
+  /* 再入亮度剖面：以峰值加热为中心向两端衰减，形成颜色/亮度渐变 */
+  const peakEv = (R.events || []).filter(function(e){ return e.key === 'peak_heating'; })[0];
+  const peakMet = peakEv ? peakEv.met : (fbWin.start + fbWin.end) / 2;
+  function entryBright(met){
+    if(met <= fbWin.start || met >= fbWin.end) return 0;
+    if(met <= peakMet){
+      return Math.pow((met - fbWin.start) / Math.max(1, peakMet - fbWin.start), 0.65);
+    }
+    return Math.pow(1 - (met - peakMet) / Math.max(1, fbWin.end - peakMet), 0.85);
+  }
+  const FIRE_STOPS = [
+    [0.00, 118, 82, 72],
+    [0.16, 198, 112, 62],
+    [0.38, 255, 150, 82],
+    [0.62, 255, 196, 122],
+    [0.84, 255, 236, 190],
+    [1.00, 255, 253, 242]
+  ];
+  function fireColor(t){
+    t = Math.max(0, Math.min(1, t));
+    for(let i=1;i<FIRE_STOPS.length;i++){
+      if(t <= FIRE_STOPS[i][0]){
+        const a = FIRE_STOPS[i-1], b = FIRE_STOPS[i];
+        const k = (t - a[0]) / ((b[0] - a[0]) || 1);
+        return Cesium.Color.fromBytes(
+          Math.round(a[1] + (b[1] - a[1]) * k),
+          Math.round(a[2] + (b[2] - a[2]) * k),
+          Math.round(a[3] + (b[3] - a[3]) * k));
+      }
+    }
+    const z = FIRE_STOPS[FIRE_STOPS.length - 1];
+    return Cesium.Color.fromBytes(z[1], z[2], z[3]);
+  }
+
   R.tracks.forEach(function(tr){
     const ph = PHASES[tr.id] || {color:'#8fb8ff'};
     const col = Cesium.Color.fromCssColorString(ph.color);
-    if(tr.points.length > 1){
-      viewer.entities.add({
-        polyline:{
-          positions: flatPositions(tr.points),
-          width: tr.id === 'entry' ? 3.5 : 2.6,
-          material: new Cesium.PolylineGlowMaterialProperty({ glowPower:0.18, taperPower:1.0, color: col.withAlpha(0.95) }),
-          arcType: Cesium.ArcType.NONE
-        }
-      });
-      viewer.entities.add({
-        polyline:{
-          positions: flatPositions(tr.points, 0),
-          width: 1,
-          material: new Cesium.PolylineDashMaterialProperty({ color: col.withAlpha(0.3), dashLength: 10 }),
-          arcType: Cesium.ArcType.NONE
-        }
-      });
+    if(tr.points.length < 2) return;
+    if(tr.id === 'entry'){
+      // 再入段：峰值加热处白热，向再入界面与黑障结束两端渐暗
+      for(let i=1;i<tr.points.length;i++){
+        const a = tr.points[i-1], b = tr.points[i];
+        const t = entryBright((a[0] + b[0]) / 2);
+        const c = fireColor(t);
+        viewer.entities.add({
+          polyline:{
+            positions: flatPositions([a, b]),
+            width: 2 + 6.2 * t,
+            material: new Cesium.PolylineGlowMaterialProperty({
+              glowPower: 0.12 + 0.5 * t,
+              color: c.withAlpha(0.55 + 0.42 * t)
+            }),
+            arcType: Cesium.ArcType.NONE
+          }
+        });
+      }
+      return;
     }
+    viewer.entities.add({
+      polyline:{
+        positions: flatPositions(tr.points),
+        width: tr.id === 'orbit' ? 1.9 : 2.4,
+        material: new Cesium.PolylineGlowMaterialProperty({
+          glowPower: tr.id === 'orbit' ? 0.1 : 0.2,
+          color: col.withAlpha(tr.id === 'orbit' ? 0.5 : 0.75)
+        }),
+        arcType: Cesium.ArcType.NONE
+      }
+    });
+    viewer.entities.add({
+      polyline:{
+        positions: flatPositions(tr.points, 0),
+        width: 1,
+        material: new Cesium.PolylineDashMaterialProperty({
+          color: col.withAlpha(tr.id === 'orbit' ? 0.18 : 0.28), dashLength: 10
+        }),
+        arcType: Cesium.ArcType.NONE
+      }
+    });
   });
-
-  // 黑障段加粗高亮（宽度随火流星指数调整）
-  const entryTr = trackById.entry;
-  let plasmaGlow = null;
-  if(entryTr && R.plasma){
-    const seg = entryTr.points.filter(function(p){ return p[0] >= R.plasma[0] && p[0] <= R.plasma[1]; });
-    if(seg.length > 1){
-      plasmaGlow = viewer.entities.add({
-        polyline:{
-          positions: flatPositions(seg),
-          width: 9,
-          material: new Cesium.PolylineGlowMaterialProperty({ glowPower:0.45, color: Cesium.Color.fromCssColorString('#ff7a4d') })
-        }
-      });
-    }
-  }
 
   /* ---------------- 着陆区与 NOTAM ---------------- */
   viewer.entities.add({
@@ -518,7 +584,8 @@
 
   document.getElementById('legend').innerHTML = Object.keys(PHASES).map(function(k){
     return '<span><i style="background:' + PHASES[k].color + '"></i>' + PHASES[k].name + '</span>';
-  }).join('') + '<span><i style="background:#ff7a4d"></i>黑障</span>';
+  }).join('') + '<span><i style="background:#ff7a4d"></i>黑障</span>' +
+    '<span><i style="height:6px;border-radius:3px;background:linear-gradient(90deg,#8fb8ff,#ffd9a6,#fff3d6,#ff7a4d)"></i>火流星时段</span>';
 
   document.getElementById('gen').textContent = 'BUILD ' + new Date(R.generated_at).toLocaleString('zh-CN', { hour12:false });
 
@@ -641,13 +708,6 @@
     const score = Math.round(Math.max(5, Math.min(99,
       100 * eScore * (0.55 + 0.45 * dark) * (1 - 0.5 * moonPen))));
     const grade = fireballGrade(score);
-    if(plasmaGlow){
-      plasmaGlow.polyline.width = 6 + score * 0.1;
-      plasmaGlow.polyline.material = new Cesium.PolylineGlowMaterialProperty({
-        glowPower: 0.3 + score * 0.0028,
-        color: Cesium.Color.fromCssColorString(score >= 55 ? '#ff7a4d' : '#ffb066')
-      });
-    }
     const gEl = document.getElementById('fb-grade');
     gEl.textContent = grade.name;
     gEl.style.color = grade.color;
@@ -710,6 +770,19 @@
       ' · ' + fmtUTC(date);
   }
   evalFireball();
+
+  document.getElementById('fb-window').textContent =
+    'MET ' + fmtMMSS(fbWin.start) + '–' + fmtMMSS(fbWin.end) +
+    ' · 北京 ' + fmtLocal(new Date(t0ms + fbWin.start * 1000)).slice(6, 11) +
+    '–' + fmtLocal(new Date(t0ms + fbWin.end * 1000)).slice(6, 11);
+  (function(){
+    const band = document.getElementById('fb-band');
+    const span = maxMet - minMet;
+    band.style.left = ((fbWin.start - minMet) / span * 100) + '%';
+    band.style.width = ((fbWin.end - fbWin.start) / span * 100) + '%';
+    band.title = '火流星时段 MET ' + fmtMMSS(fbWin.start) + '–' + fmtMMSS(fbWin.end);
+  })();
+
 
 
   /* ---------------- 时间格式 ---------------- */
@@ -808,7 +881,9 @@
     R.events.forEach(function(e, i){
       if(e.met <= met){ label = e.label; activeIdx = i; }
     });
-    phaseTag.textContent = label;
+    const inFb = met >= fbWin.start && met <= fbWin.end;
+    phaseTag.textContent = (inFb ? '火流星 · ' : '') + label;
+    phaseTag.classList.toggle('fb', inFb);
     evBtns.forEach(function(b, i){ b.el.classList.toggle('on', i === activeIdx); });
   }
 
