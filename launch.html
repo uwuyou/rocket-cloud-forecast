@@ -315,6 +315,10 @@
     const e = (R.events || []).find(function(x){ return x.key === 'fairing'; });
     return e ? e.met : Infinity;
   })();
+  const SECO_MET = (function(){
+    const e = (R.events || []).find(function(x){ return x.key === 'seco'; });
+    return e ? e.met : Infinity;
+  })();
 
   /* ---------- Cesium ---------- */
   Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6InBjQzd5dm9CMGVHX0xEdG0iLCJqdGkiOiJhMWExZjllZi0yNzM1LTQ3ODAtYWJmMS00YzMxODZkOWJjNTUiLCJpZCI6NDg0OTM1LCJzdWIiOiJ1d3V5b3UiLCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoiZWFydGgzZCIsImlhdCI6MTc4ODk1MzIyNH0.Ibr514GpPiUQ2ldGOm1-ks7pBxqetO8FZYCUKn-_3Qk';
@@ -502,72 +506,88 @@
     });
   });
 
+  const velDir = Cesium.Cartesian3.clone(Cesium.Cartesian3.UNIT_Z);
   const craft = viewer.entities.add({ position:pad,
-    billboard:{ image:vehicleIcon(VEH, PAY, false, false), width:34, height:76,
-                verticalOrigin:Cesium.VerticalOrigin.BOTTOM, disableDepthTestDistance:Infinity },
+    billboard:{ image:vehicleIcon(VEH, PAY, false, false, true), width:26, height:39,
+                verticalOrigin:Cesium.VerticalOrigin.BOTTOM, disableDepthTestDistance:Infinity,
+                alignedAxis:new Cesium.CallbackProperty(function(){ return velDir; }, false) },
     label:{text:'',font:'10px monospace',fillColor:Cesium.Color.WHITE,
            style:Cesium.LabelStyle.FILL_AND_OUTLINE,outlineColor:Cesium.Color.BLACK,outlineWidth:3,
-           pixelOffset:new Cesium.Cartesian2(0,-78),horizontalOrigin:Cesium.HorizontalOrigin.CENTER}
+           pixelOffset:new Cesium.Cartesian2(0,-44),horizontalOrigin:Cesium.HorizontalOrigin.CENTER}
   });
   let iconState = 'full';
 
   /* ---------- 型号三维模型 ---------- */
-  function vehicleIcon(V, P, sep, fairOut){
-    const c = document.createElement('canvas'); c.width = 72; c.height = 160;
+  function vehicleIcon(V, P, sep, fairOut, powered){
+    const c = document.createElement('canvas'); c.width = 80; c.height = 120;
     const g = c.getContext('2d');
-    const dmax = Math.max(2, (V && V.diameter) || 3, (P && P.d) || 2);
-    const s = 28 / dmax;
-    let y = 152;
-    if(V && V.boosters && !sep){
-      const bw = Math.max(3, V.boosters.d * s * 0.7);
-      const bh = Math.max(8, V.boosters.h * s * 0.9);
-      const off = 10;
+    const stages = ((V && V.stages) || []).filter(function(st, i){ return !(i === 0 && sep); });
+    const maxD = Math.max(2, (V && V.diameter) || 3);
+    const total = stages.reduce(function(a, st){ return a + Math.max(4, st.h || 10); }, 0)
+      + ((V && V.fairing && !fairOut) ? Math.max(4, V.fairing.h || 5) : 0)
+      + (P ? Math.max(3, P.h || 4) * 0.6 : 0);
+    const s = 92 / Math.max(total, 1);
+    const y0 = 106;
+    let y = y0;
+    if(powered){
+      const grd = g.createLinearGradient(0, y0, 0, 118);
+      grd.addColorStop(0, 'rgba(255,244,196,.95)');
+      grd.addColorStop(.4, 'rgba(255,176,72,.85)');
+      grd.addColorStop(1, 'rgba(255,96,20,0)');
+      g.fillStyle = grd;
+      g.beginPath();
+      g.moveTo(34, y0);
+      g.quadraticCurveTo(40, 120, 46, y0);
+      g.closePath(); g.fill();
+    }
+    g.fillStyle = '#2b3346';
+    g.fillRect(34, y0 - 4, 12, 4);
+    if(V && V.boosters && !sep && stages[0]){
+      const bh = Math.max(6, stages[0].h * s * 0.92);
       g.fillStyle = V.boosters.color || '#eef3fb';
-      for(let i=0;i<V.boosters.count;i++){
-        const x = 36 + (i % 2 ? off : -off);
-        g.fillRect(x - bw/2, y - bh, bw, bh);
-        g.strokeStyle = 'rgba(5,8,15,.6)'; g.strokeRect(x - bw/2, y - bh, bw, bh);
+      for(let i=0;i<Math.min(2, V.boosters.count);i++){
+        const x = 40 + (i % 2 ? 13 : -13);
+        g.fillRect(x - 3, y0 - bh, 6, bh);
+        g.strokeStyle = 'rgba(5,8,15,.6)'; g.strokeRect(x - 3, y0 - bh, 6, bh);
       }
     }
-    const stages = (V && V.stages) || [];
-    stages.forEach(function(st, i){
-      if(i === 0 && sep) return;
-      const w = Math.max(4, st.d * s);
-      const h = Math.max(5, st.h * s * 0.85);
+    stages.forEach(function(st){
+      const w = Math.min(20, Math.max(6, 14 * (st.d || maxD) / maxD));
+      const h = Math.max(3, (st.h || 10) * s);
       g.fillStyle = st.color || '#dfe7f4';
-      g.fillRect(36 - w/2, y - h, w, h);
-      g.strokeStyle = 'rgba(5,8,15,.6)'; g.strokeRect(36 - w/2, y - h, w, h);
+      g.fillRect(40 - w/2, y - h, w, h);
+      g.strokeStyle = 'rgba(5,8,15,.6)'; g.strokeRect(40 - w/2, y - h, w, h);
       y -= h;
     });
     if(V && V.fairing && !fairOut){
-      const w = Math.max(5, V.fairing.d * s);
-      const h = Math.max(6, V.fairing.h * s * 0.8);
+      const w = 16;
+      const h = Math.max(6, V.fairing.h * s);
       g.fillStyle = '#f2f6fd';
       g.beginPath();
-      g.moveTo(36 - w/2, y); g.lineTo(36 + w/2, y);
-      g.lineTo(36 + w/2, y - h*0.55); g.lineTo(36, y - h);
-      g.lineTo(36 - w/2, y - h*0.55); g.closePath(); g.fill();
+      g.moveTo(40 - w/2, y); g.lineTo(40 + w/2, y);
+      g.lineTo(40 + w/2, y - h*0.55); g.lineTo(40, y - h);
+      g.lineTo(40 - w/2, y - h*0.55); g.closePath(); g.fill();
       g.strokeStyle = 'rgba(5,8,15,.55)'; g.stroke();
       y -= h;
     }
     if(P){
-      const w = Math.max(4, (P.d || 2) * s * 0.8);
-      const h = Math.max(4, (P.h || 4) * s * 0.6);
+      const w = Math.min(12, Math.max(5, 10 * (P.d || 2) / maxD));
+      const h = Math.max(3, (P.h || 4) * s * 0.7);
       g.fillStyle = '#8fb8ff';
-      g.fillRect(36 - w/2, y - h, w, h);
+      g.fillRect(40 - w/2, y - h, w, h);
       y -= h;
     }
     return c.toDataURL('image/png');
   }
 
-  let billboardCache = { full:null, sep:null, fair:null };
+  let billboardCache = {};
   function updateVehicleVisual(met){
-    const sep = met >= SEP_MET, fairOut = met >= FAIRING_MET;
-    const state = sep ? (fairOut ? 'fair' : 'sep') : 'full';
+    const sep = met >= SEP_MET, fairOut = met >= FAIRING_MET, powered = met < SECO_MET;
+    const state = (sep ? (fairOut ? 'fair' : 'sep') : 'full') + (powered ? '_p' : '');
     if(state === iconState) return;
     iconState = state;
     if(!billboardCache[state]){
-      billboardCache[state] = vehicleIcon(VEH, PAY, sep, fairOut);
+      billboardCache[state] = vehicleIcon(VEH, PAY, sep, fairOut, powered);
     }
     craft.billboard.image = billboardCache[state];
     if(window.__syncModelState) window.__syncModelState(met);
@@ -870,6 +890,14 @@
     met = Math.max(0, Math.min(maxMet, v));
     const p = nearest(met);
     craft.position.setValue(Cesium.Cartesian3.fromDegrees(p.lon, p.lat, p.alt*1000));
+    const pi = flat.indexOf(p);
+    const pa = flat[Math.max(0, pi - 1)], pb = flat[Math.min(flat.length - 1, pi + 1)];
+    if(pa && pb && pa !== pb){
+      const ca = Cesium.Cartesian3.fromDegrees(pa.lon, pa.lat, pa.alt*1000);
+      const cb = Cesium.Cartesian3.fromDegrees(pb.lon, pb.lat, pb.alt*1000);
+      const dv = Cesium.Cartesian3.subtract(cb, ca, new Cesium.Cartesian3());
+      if(Cesium.Cartesian3.magnitudeSquared(dv) > 1) Cesium.Cartesian3.normalize(dv, velDir);
+    }
     craft.label.text.setValue('T+'+fmt(met));
     updateVehicleVisual(met);
     document.getElementById('t-alt').innerHTML = p.alt.toFixed(1)+'<small>km</small>';
