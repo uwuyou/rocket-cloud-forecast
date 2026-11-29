@@ -88,6 +88,14 @@
   .verdict .sub{color:var(--muted);font-size:12.5px;line-height:1.8;}
   .verdict .sub em{color:var(--maybe);font-style:normal;}
   .verdict .rule{height:1px;background:var(--line);margin:16px 0;}
+  .next{margin-bottom:2px;}
+  .next-name{font-size:15px;line-height:1.4;color:var(--ink);margin-top:7px;}
+  .next-meta{font-size:10.5px;color:var(--dim);margin-top:4px;line-height:1.6;}
+  .next-cd{font-family:var(--mono);font-size:25px;color:var(--cloud);margin-top:8px;letter-spacing:.04em;}
+  .next-cd small{font-family:var(--mono);font-size:9px;color:var(--muted);margin-left:8px;letter-spacing:.12em;}
+  .next-links{display:flex;gap:14px;margin-top:7px;font-size:11px;}
+  .next-links a{color:var(--cloud);text-decoration:none;border-bottom:1px solid rgba(97,242,214,.28);padding-bottom:1px;}
+  .next-links a[hidden]{display:none;}
   .legend{display:flex;flex-wrap:wrap;gap:12px 18px;font-size:11.5px;color:var(--muted);}
   .legend span{display:inline-flex;align-items:center;gap:7px;}
   .dot{width:7px;height:7px;border-radius:50%;display:inline-block;}
@@ -146,6 +154,16 @@
   .m-site{font-size:10.5px;color:var(--dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .m-badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:3px 6px;border-radius:2px;border:1px solid;white-space:nowrap;}
   .m-tags{display:flex;flex-direction:column;gap:5px;align-items:flex-end;}
+  .m-rel{display:block;font-family:var(--mono);font-size:9px;color:var(--cloud);margin-top:2px;letter-spacing:.03em;}
+  .m-stat{font-family:var(--mono);font-size:9px;letter-spacing:.08em;padding:2px 5px;border-radius:2px;border:1px solid;white-space:nowrap;}
+  .m-stat.go{color:#7ef0c8;border-color:rgba(97,242,214,.45);background:rgba(97,242,214,.08);}
+  .m-stat.ok{color:#8fb8ff;border-color:rgba(143,184,255,.4);background:rgba(143,184,255,.06);}
+  .m-stat.tbd{color:#ffbf74;border-color:rgba(255,191,116,.4);background:rgba(255,191,116,.06);}
+  .m-stat.bad{color:#ff9b9b;border-color:rgba(255,155,155,.4);background:rgba(255,155,155,.06);}
+  .m-stat.ret{color:#c792ea;border-color:rgba(199,146,234,.4);background:rgba(199,146,234,.06);}
+  .livelinks{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px;}
+  .livelinks a{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:5px 9px;border-radius:2px;background:rgba(255,255,255,.02);}
+  .livelinks a:hover{border-color:rgba(97,242,214,.5);color:var(--cloud);}
   .m-chase{font-family:var(--mono);font-size:9px;letter-spacing:.06em;padding:2px 5px;border-radius:2px;border:1px solid;white-space:nowrap;}
   .m-chase.g-S{color:#61f2d6;border-color:rgba(97,242,214,.45);background:rgba(97,242,214,.07);}
   .m-chase.g-A{color:#a9e3a2;border-color:rgba(169,227,162,.4);background:rgba(169,227,162,.07);}
@@ -345,6 +363,17 @@
       </p>
     </div>
     <div class="verdict fade-up d2">
+      <div class="next" id="next" hidden>
+        <div class="k">下一次发射 / NEXT LAUNCH</div>
+        <div class="next-name" id="nx-name">—</div>
+        <div class="next-meta" id="nx-meta">—</div>
+        <div class="next-cd" id="nx-cd">—</div>
+        <div class="next-links">
+          <a id="nx-link" href="#list">查看预报 →</a>
+          <a id="nx-3d" href="#" target="_blank" rel="noopener" hidden>三维轨迹 ↗</a>
+        </div>
+      </div>
+      <div class="rule" id="next-rule" hidden></div>
       <div class="k">本批任务 / MISSIONS</div>
       <div class="big"><strong id="v-total">—</strong><span>次任务进入预报</span></div>
       <div class="sub" id="v-sub">—</div>
@@ -581,14 +610,16 @@
       el.className = 'm-item' + (state.selected===m.id?' on':'');
       const time = m.time || '待定';
       const [,mm,dd] = (m.date||'').split('-');
+      const st = statusKind(m);
+      const rel = relTime(m);
       el.title = `${m.localFull||m.date} ${m.tzAbbr||''} ${m.tzOffset||''}`;
       el.innerHTML = `
-        <div class="m-date"><b>${dd||'--'}.${mm||'--'}</b>${time}</div>
+        <div class="m-date"><b>${dd||'--'}.${mm||'--'}</b>${time}${rel?`<span class="m-rel">${rel}</span>`:''}</div>
         <div>
           <div class="m-name">${esc(t.name||t.rocket||m.mission)}</div>
           <div class="m-site">${esc(m.siteZh||shortSite(m.site))}</div>
         </div>
-        <span class="m-tags"><span class="m-badge ${LV[m.level].badge}">${m.level}</span>${
+        <span class="m-tags"><span class="m-stat ${st[1]}">${st[0]}</span><span class="m-badge ${LV[m.level].badge}">${m.level}</span>${
           (!m.past && m.cloud) ? `<span class="m-chase g-${m.cloud.grade}" title="火箭云追击指数">云 ${m.cloud.grade}</span>` : ''
         }</span>`;
       el.onclick = ()=>{ state.selected = m.id; renderList(); renderDetail(m); scrollDetail(); };
@@ -1200,6 +1231,7 @@
     const t = missionTitle(m);
     const lv = LV[m.level] || LV['不满足'];
     const isRet = m.kind === 'return';
+    const lives = liveLinks(m);
     const has = m.h0 !== '' && m.h0 !== null && m.h0 !== undefined;
     const note = (m.reason||'').includes('窗口内') || (m.level==='时间未定' && m.twilight && m.twilight.length);
     const tw = (m.twilight||[]).map(([a,b])=>`${a}–${b}`).join('  /  ') || '当日无';
@@ -1239,6 +1271,11 @@
         <div class="viz-h"><span class="zh">发射轨迹 · 三维模拟</span><span class="en">CESIUM ASCENT</span></div>
         <p class="caveat" style="margin-top:8px">按发射场、NOTAM 射向与标准上升剖面生成，仅作观测参考。</p>
         <a class="reentry-link" href="${m.launchUrl}&v=${Date.now()}" target="_blank" rel="noopener">打开 Cesium 三维发射轨迹页 ↗</a>
+      </div>`:''}
+      ${lives.length?`<div class="reentryblock">
+        <div class="viz-h"><span class="zh">直播与回放</span><span class="en">LIVE / WEBCAST</span></div>
+        <div class="livelinks">${lives.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div>
+        <p class="caveat" style="margin-top:8px">链接指向机构官方频道，临近发射时才会有直播画面；任务未定时可能暂无直播。</p>
       </div>`:''}
       ${notamSection(m)}
       ${obsSection(m)}
@@ -1303,11 +1340,96 @@
     return near ? near.id : null;
   }
 
+  // ---------------- 下一次发射 / 相对时间 / 状态 ----------------
+  const pad2 = n => String(n).padStart(2,'0');
+  const parseU = s => {
+    if(!s) return NaN;
+    const [d,t] = String(s).split(' ');
+    const [Y,M,D2] = d.split('-').map(Number);
+    const [h,mi] = (t||'00:00').split(':').map(Number);
+    return Date.UTC(Y, M-1, D2, h, mi);
+  };
+  const bjTime = ms => {
+    const d = new Date(ms + 8*3600e3);
+    return `${pad2(d.getUTCMonth()+1)}-${pad2(d.getUTCDate())} ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())} 北京时间`;
+  };
+  const nextMission = (()=>{
+    const now = Date.now();
+    return (D.missions||[])
+      .filter(m => !m.past && m.utc && m.kind !== 'return' && parseU(m.utc) > now - 30*60000)
+      .sort((a,b)=> parseU(a.utc) - parseU(b.utc))[0] || null;
+  })();
+  function relTime(m){
+    if(!m.utc) return '';
+    const dt = parseU(m.utc) - Date.now();
+    const mins = Math.abs(dt)/60000;
+    const txt = mins < 60 ? `${Math.round(mins)}分钟` : mins < 1440 ? `${Math.floor(mins/60)}小时` : `${Math.floor(mins/1440)}天`;
+    return dt >= 0 ? `T-${txt}` : `已过${txt}`;
+  }
+  function statusKind(m){
+    const s = String(m.status||'').toLowerCase();
+    if(m.kind === 'return') return ['返回','ret'];
+    if(s.includes('success')) return ['成功','ok'];
+    if(s.includes('failure')) return ['失败','bad'];
+    if(s === 'go') return ['GO','go'];
+    if(s.includes('in flight')) return ['飞行','go'];
+    if(s.includes('landing')) return ['返回','ret'];
+    return ['待定','tbd'];
+  }
+  function liveLinks(m){
+    const s = `${m.rocket||''} ${m.mission||''} ${m.site||''}`.toLowerCase();
+    const zh = `${m.rocketZh||''} ${m.siteZh||''}`;
+    const out = [];
+    if(/falcon|starship|dragon/.test(s)) out.push(['SpaceX 官方','https://www.spacex.com/launches/']);
+    if(/electron|neutron/.test(s)) out.push(['Rocket Lab','https://www.youtube.com/@RocketLabUSA']);
+    if(/atlas|vulcan|delta iv/.test(s)) out.push(['ULA','https://www.ulalaunch.com/']);
+    if(/ariane|vega/.test(s)) out.push(['ESA Web TV','https://www.esa.int/ESA_Multimedia/ESA_Web_TV']);
+    if(/nasa|artemis|crew-\d|iss/.test(s)) out.push(['NASA+','https://www.nasa.gov/live/']);
+    if(/长征|快舟|朱雀|谷神星|力箭|捷龙|引力|神舟|天舟|嫦娥|酒泉|西昌|太原|文昌|海阳/.test(s + zh)){
+      out.push(['中文直播聚合','https://launch.spacedaily.com.cn/live']);
+    }
+    return out;
+  }
+  function renderNext(){
+    const card = document.getElementById('next');
+    if(!card) return;
+    if(!nextMission){ card.hidden = true; return; }
+    card.hidden = false;
+    const rule = document.getElementById('next-rule');
+    if(rule) rule.hidden = false;
+    const m = nextMission, t = missionTitle(m);
+    document.getElementById('nx-name').textContent = t.name || t.rocket || m.mission || '—';
+    document.getElementById('nx-meta').textContent =
+      [t.rocket, m.siteZh || shortSite(m.site), bjTime(parseU(m.utc))].filter(Boolean).join(' · ');
+    document.getElementById('nx-link').onclick = e => {
+      e.preventDefault();
+      state.scope = 'future'; state.filter = '全部';
+      [...scopesEl.children].forEach(x=>x.classList.toggle('on', x.dataset.scope==='future'));
+      updateFilters();
+      state.selected = m.id;
+      renderList(); renderDetail(m);
+      document.getElementById('list').scrollTop = 0;
+      scrollDetail();
+    };
+    const b = document.getElementById('nx-3d');
+    if(m.launchUrl){ b.hidden = false; b.href = m.launchUrl + '&v=' + Date.now(); }
+    else b.hidden = true;
+  }
+  function tickNext(){
+    const el = document.getElementById('nx-cd');
+    if(!el || !nextMission) return;
+    const dt = parseU(nextMission.utc) - Date.now();
+    if(dt <= 0){ el.innerHTML = '窗口内<small>等待发射</small>'; return; }
+    const s = Math.floor(dt/1000), d = Math.floor(s/86400);
+    el.innerHTML = 'T-' + (d?d+'d ':'') + pad2(Math.floor(s%86400/3600)) + ':' + pad2(Math.floor(s%3600/60)) + ':' + pad2(s%60) + '<small>距发射</small>';
+  }
+
   updateFilters();
   state.selected = initial();
   renderList();
   const sel = D.missions.find(m=>m.id===state.selected);
   if(sel) renderDetail(sel);
+  renderNext(); tickNext(); setInterval(tickNext, 1000);
   // 让默认选中的任务在侧栏中可见
   requestAnimationFrame(()=>{
     const listEl = document.getElementById('list');
