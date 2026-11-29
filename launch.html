@@ -534,11 +534,10 @@
       if(i === 0 && sep) return;
       const w = Math.max(4, st.d * s);
       const h = Math.max(5, st.h * s * 0.85);
-      const yy = sep ? y + (stages[0] ? stages[0].h * s * 0.85 : 0) : y;
       g.fillStyle = st.color || '#dfe7f4';
-      g.fillRect(36 - w/2, yy - h, w, h);
-      g.strokeStyle = 'rgba(5,8,15,.6)'; g.strokeRect(36 - w/2, yy - h, w, h);
-      y = yy - h;
+      g.fillRect(36 - w/2, y - h, w, h);
+      g.strokeStyle = 'rgba(5,8,15,.6)'; g.strokeRect(36 - w/2, y - h, w, h);
+      y -= h;
     });
     if(V && V.fairing && !fairOut){
       const w = Math.max(5, V.fairing.d * s);
@@ -611,6 +610,7 @@
     const host = document.getElementById('mp-canvas');
     if(M || !window.THREE || !VEH){
       if(!VEH) host.innerHTML = '<div style="padding:20px;color:var(--dim);font-size:11px">暂无可用的型号三维数据</div>';
+      else if(!window.THREE) host.innerHTML = '<div style="padding:20px;color:var(--dim);font-size:11px">三维引擎未加载，请刷新或检查网络</div>';
       return;
     }
     const V = VEH, P = PAY;
