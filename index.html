@@ -213,6 +213,11 @@
     background:linear-gradient(90deg,#6f5bd6,#a86fc9,#e29a63,#ffbf74,#a9e3a2,#e8ffd8);}
   .obs-map .leaflet-control-attribution{background:rgba(5,8,15,.72);color:#68718c;font-size:8px;}
   .obs-map .leaflet-control-attribution a{color:#8a94ad;}
+  .obs-map .leaflet-control-layers{background:rgba(5,8,15,.86);color:#cfd6e6;border:1px solid var(--line);
+    border-radius:2px;box-shadow:none;font:10px/1.6 var(--body);padding:5px 8px;}
+  .obs-map .leaflet-control-layers-base label{margin:2px 0;cursor:pointer;}
+  .obs-map .leaflet-control-layers-separator{border-top-color:var(--line);}
+  .obs-map .leaflet-control-layers-toggle{background-color:rgba(5,8,15,.86);border:1px solid var(--line);border-radius:2px;}
   .notam-num{background:transparent!important;border:0!important;color:#61f2d6;font-family:var(--mono);
     font-size:8.5px;line-height:14px;text-align:center;text-shadow:0 0 3px #05060a,0 0 3px #05060a;}
   .kv{display:flex;gap:12px;font-size:12px;color:var(--muted);line-height:1.65;}
@@ -398,14 +403,14 @@
       <div class="model-col">
         <h3>数据与限制</h3>
         <p><b>LL2</b> 提供任务、发射场坐标与预报时刻；<b>FAA TFR</b> 文本提供经授权的发射窗口、危险区多边形与地面时间（本地时区自动换算）。</p>
-        <p>弹道方向优先取 FAA TFR 危险区质心方位；其余任务用 <b>notam-whisper</b> 全球 NOTAM 的残骸/危险区按时间、距离与方位匹配推断，并标注置信度。</p>
+        <p>弹道方向优先取 FAA TFR 危险区质心方位；其余任务用全球 NOTAM 的残骸/危险区按时间、距离与方位匹配推断，并标注置信度。</p>
         <p>判定为纯几何近似，未计入<b>云量、能见度、地形遮挡</b>与观测者位置。</p>
       </div>
     </div>
   </section>
 
   <footer>
-    <span>DATA · FAA TFR / The Space Devs Launch Library 2 / notam-whisper</span>
+    <span>DATA · FAA TFR / The Space Devs Launch Library 2</span>
     <span id="foot-gen">—</span>
   </footer>
 </div>
@@ -719,7 +724,7 @@
       return `<div class="notamrow">
         <div class="notam-map" style="display:flex;align-items:center;justify-content:center;min-height:92px;color:var(--dim);font-size:10px;font-family:var(--mono);letter-spacing:.14em">NO NOTAM DATA</div>
         <div class="notam-body">
-          <div class="viz-h"><span class="zh">NOTAM · ${isRet?'着陆区':'弹道方向'}</span><span class="en">NOTAM-WHISPER</span></div>
+          <div class="viz-h"><span class="zh">NOTAM · ${isRet?'着陆区':'弹道方向'}</span><span class="en">NOTAM</span></div>
           <div class="caveat">${m.past?'历史任务：当时的临时限制区 NOTAM 已过期，未保留可回溯的危险区数据。':(isRet?'未匹配到着陆点附近的临时限制区 NOTAM。':'未匹配到可用于推断弹道方向的 NOTAM（发射场所在区域尚未发布或数据未覆盖）。')}</div>
         </div>
       </div>`;
@@ -741,7 +746,7 @@
         ? 'FAA TFR 仅定义危险区范围，未直接公布射向；方向按危险区质心方位近似，仅供观测参考。'
         : (src === 'LOCAL NOTAM'
           ? '本地补充的 NOTAM 危险区；方向按危险区质心方位近似，仅供观测参考。'
-          : '方向由 notam-whisper 全球 NOTAM 危险区匹配推断：高=时间与方位一致的残骸区链，中=单区且窗口贴近 T-0，低=长期/区域危险区。'));
+          : '方向由全球 NOTAM 危险区匹配推断：高=时间与方位一致的残骸区链，中=单区且窗口贴近 T-0，低=长期/区域危险区。'));
     const dirRow = isRet
       ? `<div class="kv"><span>着陆区</span><div><b>${esc(m.direction||'—')}</b> <span class="m-badge ${confCls}" style="margin-left:6px">置信度 ${conf}</span></div></div>`
       : `<div class="kv"><span>弹道方向</span><div><b>${esc(m.direction||'—')}</b> <span class="m-badge ${confCls}" style="margin-left:6px">置信度 ${conf}</span></div></div>`;
@@ -820,7 +825,6 @@
       <div class="notam-map"><div class="obs-map" id="obs-map">${map.svg}</div></div>
       <div class="notam-body">
         <div class="viz-h"><span class="zh">地面可观测范围 · 火箭云</span><span class="en">TWILIGHT VISIBILITY</span></div>
-        <div class="kv"><span>羽流高度</span><div>100 km（主发光层）</div></div>
         <div class="kv"><span>判据</span><div>观测者太阳高度 ≤ -4°；羽流受光按发射场上空太阳高度计算；有效观测仰角 ≥ 6°（约 ${map.horizon} km 内）</div></div>
         <div class="obs-scale"><span>弱</span><i></i><span>强</span></div>
         <div class="kv"><span>覆盖</span><div>${map.cells ? map.cells + ' 个网格单元' : '当前时刻发射场附近不满足'}</div></div>
@@ -1086,6 +1090,52 @@
             bounds:[[minLa,minLo],[maxLa,maxLo]], horizon:Math.round(maxDist)};
   }
 
+  const BASEMAPS = {
+    '高德影像': {
+      url:'https://webst0{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}',
+      opts:{subdomains:'1234', maxZoom:18, attribution:'© 高德地图'}
+    },
+    '高德路网': {
+      url:'https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}',
+      opts:{subdomains:'1234', maxZoom:18, attribution:'© 高德地图'}
+    },
+    '腾讯路网': {
+      url:'https://rt{s}.map.gtimg.com/tile?z={z}&x={x}&y={-y}&type=vector&styleid=3',
+      opts:{subdomains:'0123', maxZoom:18, attribution:'© 腾讯地图'}
+    }
+  };
+  let __baseName = '高德影像';
+  try{ __baseName = localStorage.getItem('rc_basemap') || __baseName; }catch(e){}
+  const __baseMaps = {};
+
+  function setupBase(map, key){
+    const layers = {};
+    Object.keys(BASEMAPS).forEach(function(n){
+      layers[n] = L.tileLayer(BASEMAPS[n].url, BASEMAPS[n].opts);
+    });
+    L.control.layers(layers, null, {position:'topright'}).addTo(map);
+    const active = layers[__baseName] || layers['高德影像'];
+    active.addTo(map);
+    __baseMaps[key] = {map:map, layers:layers, active:active};
+    map.on('baselayerchange', function(e){
+      __baseName = e.name;
+      try{ localStorage.setItem('rc_basemap', e.name); }catch(err){}
+      if(__baseMaps[key]) __baseMaps[key].active = e.layer;
+      Object.keys(__baseMaps).forEach(function(k){
+        if(k === key) return;
+        const rec = __baseMaps[k];
+        if(!rec || rec.active === rec.layers[e.name]) return;
+        try{
+          const box = rec.map.getContainer();
+          if(!box || !box.isConnected) return;
+          rec.map.removeLayer(rec.active);
+          rec.active = rec.layers[e.name];
+          rec.active.addTo(rec.map);
+        }catch(err){}
+      });
+    });
+  }
+
   let __obsMap = null;
   let __obsSeq = 0;
   function initObsMap(m){
@@ -1095,21 +1145,9 @@
     const data = obsMap(m);
     if(!data) return;
     host.innerHTML = '';
-    let __obsTileErr = 0;
     const map = L.map(host, {zoomControl:false, attributionControl:true, scrollWheelZoom:false})
       .setView([data.padLat, data.padLon], 4);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      attribution:'Tiles © Esri, Maxar, Earthstar Geographics', maxZoom:19
-    }).on('tileerror', function(){
-      if(++__obsTileErr >= 6){
-        try{ map.remove(); }catch(e){}
-        host.innerHTML = data.svg;
-        __obsMap = null;
-      }
-    }).addTo(map);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom:19, opacity:0.8
-    }).addTo(map);
+    setupBase(map, 'obs');
     L.imageOverlay(data.raster, data.gridBounds, {opacity:0.95, interactive:false}).addTo(map);
     data.polys.forEach(function(poly){
       L.polygon(poly, {
@@ -1140,23 +1178,10 @@
     const d = m.dir || {};
     const polys = (d.polygons || []).filter(p=>p && p.length>=3);
     if(!polys.length) return;
-    const svg = notamMap(m);
     host.innerHTML = '';
-    let tileErr = 0;
     const map = L.map(host, {zoomControl:false, attributionControl:true, scrollWheelZoom:false})
       .setView([m.lat, m.lon], 5);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      attribution:'Tiles © Esri, Maxar, Earthstar Geographics', maxZoom:19
-    }).on('tileerror', function(){
-      if(++tileErr >= 6){
-        try{ map.remove(); }catch(e){}
-        host.innerHTML = svg;
-        __notamMap = null;
-      }
-    }).addTo(map);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom:19, opacity:0.85
-    }).addTo(map);
+    setupBase(map, 'notam');
     polys.forEach(function(poly, i){
       L.polygon(poly, {
         color:'#61f2d6', weight:1.2, opacity:0.85,

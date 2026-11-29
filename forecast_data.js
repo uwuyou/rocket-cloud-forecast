@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-11-29T10:48:44Z",
+ "generated_at": "2026-11-29T11:00:48Z",
  "days": 30,
  "history_days": 240,
  "history_count": 102,
@@ -26860,7 +26860,7 @@ window.FORECAST = {
    "sunlit100": "否",
    "sunlit200": "否",
    "reason": "夜间（h0 -19.0°），地影顶 368 km，80~100 km 羽流不受光",
-   "direction": "东南（约 155°，NOTAM-Whisper）",
+   "direction": "东南（约 155°，GLOBAL NOTAM）",
    "date": "2026-11-29",
    "time": "18:26",
    "curve": [
@@ -27073,7 +27073,7 @@ window.FORECAST = {
    ],
    "faa": null,
    "dir": {
-    "source": "NOTAM-Whisper",
+    "source": "GLOBAL NOTAM",
     "bearing": 155.2,
     "compass": "东南",
     "span": [
@@ -27395,7 +27395,7 @@ window.FORECAST = {
    ],
    "faa": null,
    "dir": {
-    "source": "NOTAM-Whisper",
+    "source": "GLOBAL NOTAM",
     "landing": true,
     "bearing": null,
     "compass": null,
@@ -27503,7 +27503,7 @@ window.FORECAST = {
    "sunlit100": "是",
    "sunlit200": "是",
    "reason": "太阳未落或刚到地平线（h0 33.1°），地面受光",
-   "direction": "南（约 195°，NOTAM-Whisper）",
+   "direction": "南（约 195°，GLOBAL NOTAM）",
    "date": "2026-12-01",
    "time": "09:45",
    "curve": [
@@ -27716,7 +27716,7 @@ window.FORECAST = {
    ],
    "faa": null,
    "dir": {
-    "source": "NOTAM-Whisper",
+    "source": "GLOBAL NOTAM",
     "bearing": 195.1,
     "compass": "南",
     "span": [
@@ -27851,7 +27851,7 @@ window.FORECAST = {
    "sunlit100": "是",
    "sunlit200": "是",
    "reason": "太阳未落或刚到地平线（h0 32.6°），地面受光",
-   "direction": "东南（约 155°，NOTAM-Whisper）",
+   "direction": "东南（约 155°，GLOBAL NOTAM）",
    "date": "2026-12-02",
    "time": "12:30",
    "curve": [
@@ -28064,7 +28064,7 @@ window.FORECAST = {
    ],
    "faa": null,
    "dir": {
-    "source": "NOTAM-Whisper",
+    "source": "GLOBAL NOTAM",
     "bearing": 155.2,
     "compass": "东南",
     "span": [
@@ -28173,7 +28173,7 @@ window.FORECAST = {
    "sunlit100": "否",
    "sunlit200": "否",
    "reason": "夜间（h0 -22.8°），地影顶 542 km，80~100 km 羽流不受光",
-   "direction": "东（约 98°，NOTAM-Whisper）",
+   "direction": "东（约 98°，GLOBAL NOTAM）",
    "date": "2026-12-02",
    "time": "19:55",
    "curve": [
@@ -28386,7 +28386,7 @@ window.FORECAST = {
    ],
    "faa": null,
    "dir": {
-    "source": "NOTAM-Whisper",
+    "source": "GLOBAL NOTAM",
     "bearing": 98.0,
     "compass": "东",
     "span": [
@@ -28719,7 +28719,7 @@ window.FORECAST = {
    "sunlit100": "是",
    "sunlit200": "是",
    "reason": "太阳未落或刚到地平线（h0 33.7°），地面受光；窗口内 12-10 10:00Z（当地 18:00）可达「可能」（h0=-1.2°）",
-   "direction": "东南（约 141°，NOTAM-Whisper）",
+   "direction": "东南（约 141°，GLOBAL NOTAM）",
    "date": "2026-12-10",
    "time": "15:00",
    "curve": [
@@ -28932,7 +28932,7 @@ window.FORECAST = {
    ],
    "faa": null,
    "dir": {
-    "source": "NOTAM-Whisper",
+    "source": "GLOBAL NOTAM",
     "bearing": 141.3,
     "compass": "东南",
     "span": [

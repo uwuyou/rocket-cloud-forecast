@@ -4,6 +4,8 @@ on:
   schedule:
     # 每 6 小时刷新一次（UTC 00/06/12/18）
     - cron: '0 */6 * * *'
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

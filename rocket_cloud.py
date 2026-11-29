@@ -2410,7 +2410,7 @@ def _strict_direction(L, nw_rows):
             ("多区走廊" if multi else "单危险区"))
     ids = list(dict.fromkeys(t["id"] for t in uniq))
     return {
-        "source": "NOTAM-Whisper",
+        "source": "GLOBAL NOTAM",
         "bearing": round(bearing, 1),
         "compass": compass8(bearing),
         "span": stats["span"] if stats else [round(bearing, 1), round(bearing, 1)],
@@ -2477,7 +2477,7 @@ def _generalized_direction(L, nw_rows):
         polygons.extend(_row_rings(c["n"]) or
                         [[[c["n"]["lat"], c["n"]["lon"]]]])
     return {
-        "source": "NOTAM-Whisper",
+        "source": "GLOBAL NOTAM",
         "bearing": round(mean_b, 1),
         "compass": compass8(mean_b),
         "span": [round(bmin, 1), round(bmax, 1)],
@@ -2783,7 +2783,7 @@ def match_landing_notam(pt, t0, nw_rows):
     n = best["n"]
     conf = "高" if (best["covers"] and best["d"] <= 60) else ("中" if best["covers"] else "低")
     return {
-        "source": "NOTAM-Whisper", "landing": True,
+        "source": "GLOBAL NOTAM", "landing": True,
         "bearing": None, "compass": None, "span": None,
         "max_km": round(best["d"], 1), "confidence": conf,
         "notams": [n["id"]], "polygons": _row_rings(n)[:3],
