@@ -808,6 +808,452 @@ GENERIC_SPECS = {
 }
 
 
+# ---------------------------------------------------------------- 真实型号库
+# 公开资料整理（高度/直径/质量/运力/发动机/推进剂为近似值，用于展示与三维建模）
+VEHICLES = {
+    "falcon9": {
+        "name": "Falcon 9 Block 5", "zh": "猎鹰9号 Block 5", "country": "美国",
+        "height": 70.0, "diameter": 3.7, "mass": 549, "leo": 22.8, "gto": 8.3,
+        "reuse": "一级回收复用", "note": "9 台梅林 1D，煤油/液氧",
+        "stages": [
+            {"name": "一级", "h": 41.0, "d": 3.7, "prop": "煤油/液氧", "engine": "9 × 梅林 1D",
+             "thrust": 7607, "burn": 162, "color": "#e8eef8"},
+            {"name": "二级", "h": 12.6, "d": 3.7, "prop": "煤油/液氧", "engine": "1 × 梅林 1D 真空",
+             "thrust": 981, "burn": 397, "color": "#c6d2e6"},
+        ],
+        "boosters": None, "fairing": {"h": 13.1, "d": 5.2},
+    },
+    "falconheavy": {
+        "name": "Falcon Heavy", "zh": "猎鹰重型", "country": "美国",
+        "height": 70.0, "diameter": 3.7, "mass": 1420, "leo": 63.8, "gto": 26.7,
+        "reuse": "两侧助推器回收", "note": "3 枚猎鹰一级并联",
+        "stages": [
+            {"name": "芯级", "h": 41.0, "d": 3.7, "prop": "煤油/液氧", "engine": "9 × 梅林 1D",
+             "thrust": 7607, "burn": 162, "color": "#e8eef8"},
+            {"name": "二级", "h": 12.6, "d": 3.7, "prop": "煤油/液氧", "engine": "1 × 梅林 1D 真空",
+             "thrust": 981, "burn": 397, "color": "#c6d2e6"},
+        ],
+        "boosters": {"count": 2, "h": 41.0, "d": 3.7, "color": "#f0f4fb"},
+        "fairing": {"h": 13.1, "d": 5.2},
+    },
+    "starship": {
+        "name": "Starship", "zh": "星舰", "country": "美国",
+        "height": 121.0, "diameter": 9.0, "mass": 5000, "leo": 100, "gto": 0,
+        "reuse": "完全可复用", "note": "超重助推 + 星舰飞船，甲烷/液氧",
+        "stages": [
+            {"name": "超重助推", "h": 71.0, "d": 9.0, "prop": "甲烷/液氧", "engine": "33 × 猛禽",
+             "thrust": 74500, "burn": 162, "color": "#c9d2de"},
+            {"name": "星舰飞船", "h": 50.0, "d": 9.0, "prop": "甲烷/液氧", "engine": "6 × 猛禽",
+             "thrust": 12000, "burn": 350, "color": "#e6ecf6"},
+        ],
+        "boosters": None, "fairing": None,
+    },
+    "electron": {
+        "name": "Electron", "zh": "电子号", "country": "新西兰/美国",
+        "height": 18.0, "diameter": 1.2, "mass": 13, "leo": 0.3, "gto": 0,
+        "reuse": "一级海上回收试验", "note": "卢瑟福发动机，煤油/液氧",
+        "stages": [
+            {"name": "一级", "h": 12.1, "d": 1.2, "prop": "煤油/液氧", "engine": "9 × 卢瑟福",
+             "thrust": 224, "burn": 154, "color": "#e8eef8"},
+            {"name": "二级", "h": 2.4, "d": 1.2, "prop": "煤油/液氧", "engine": "1 × 卢瑟福真空",
+             "thrust": 25, "burn": 343, "color": "#c6d2e6"},
+        ],
+        "boosters": None, "fairing": {"h": 2.5, "d": 1.2},
+    },
+    "cz2": {
+        "name": "Long March 2C/2D", "zh": "长征二号丙/丁", "country": "中国",
+        "height": 42.0, "diameter": 3.35, "mass": 233, "leo": 3.85, "gto": 1.5,
+        "reuse": "一次性", "note": "四助推 + 两级，四氧化二氮/偏二甲肼",
+        "stages": [
+            {"name": "一级", "h": 25.7, "d": 3.35, "prop": "四氧化二氮/偏二甲肼", "engine": "4 × YF-21C",
+             "thrust": 2960, "burn": 166, "color": "#dfe7f4"},
+            {"name": "二级", "h": 10.5, "d": 3.35, "prop": "四氧化二氮/偏二甲肼", "engine": "1 × YF-24C",
+             "thrust": 742, "burn": 300, "color": "#c2cee2"},
+        ],
+        "boosters": {"count": 4, "h": 15.0, "d": 2.25, "color": "#eef3fb"},
+        "fairing": {"h": 9.0, "d": 3.35},
+    },
+    "cz4": {
+        "name": "Long March 4B", "zh": "长征四号乙", "country": "中国",
+        "height": 45.8, "diameter": 3.35, "mass": 249, "leo": 4.2, "gto": 2.8,
+        "reuse": "一次性", "note": "四助推 + 两级，常温推进剂",
+        "stages": [
+            {"name": "一级", "h": 27.0, "d": 3.35, "prop": "四氧化二氮/偏二甲肼", "engine": "4 × YF-21C",
+             "thrust": 2960, "burn": 170, "color": "#dfe7f4"},
+            {"name": "二级", "h": 12.0, "d": 3.35, "prop": "四氧化二氮/偏二甲肼", "engine": "1 × YF-24C",
+             "thrust": 742, "burn": 320, "color": "#c2cee2"},
+        ],
+        "boosters": {"count": 4, "h": 16.0, "d": 2.25, "color": "#eef3fb"},
+        "fairing": {"h": 10.0, "d": 3.35},
+    },
+    "cz5": {
+        "name": "Long March 5", "zh": "长征五号", "country": "中国",
+        "height": 57.0, "diameter": 5.0, "mass": 869, "leo": 25, "gto": 14,
+        "reuse": "一次性", "note": "氢氧芯级 + 煤油助推",
+        "stages": [
+            {"name": "芯一级", "h": 31.0, "d": 5.0, "prop": "液氢/液氧", "engine": "2 × YF-77",
+             "thrust": 1020, "burn": 510, "color": "#e8eef8"},
+            {"name": "芯二级", "h": 12.0, "d": 5.0, "prop": "液氢/液氧", "engine": "2 × YF-75D",
+             "thrust": 176, "burn": 700, "color": "#c6d2e6"},
+        ],
+        "boosters": {"count": 4, "h": 27.6, "d": 3.35, "color": "#dfe7f4"},
+        "fairing": {"h": 12.3, "d": 5.2},
+    },
+    "cz7a": {
+        "name": "Long March 7A", "zh": "长征七号甲", "country": "中国",
+        "height": 60.7, "diameter": 3.35, "mass": 573, "leo": 5.5, "gto": 7.0,
+        "reuse": "一次性", "note": "煤油芯级 + 氢氧上面级",
+        "stages": [
+            {"name": "芯一级", "h": 27.0, "d": 3.35, "prop": "煤油/液氧", "engine": "2 × YF-100",
+             "thrust": 2400, "burn": 170, "color": "#dfe7f4"},
+            {"name": "芯二级", "h": 15.0, "d": 3.35, "prop": "液氢/液氧", "engine": "2 × YF-75",
+             "thrust": 176, "burn": 400, "color": "#c6d2e6"},
+        ],
+        "boosters": {"count": 4, "h": 15.0, "d": 2.25, "color": "#eef3fb"},
+        "fairing": {"h": 12.0, "d": 4.2},
+    },
+    "cz6a": {
+        "name": "Long March 6A", "zh": "长征六号甲", "country": "中国",
+        "height": 50.0, "diameter": 3.35, "mass": 530, "leo": 6.0, "gto": 0,
+        "reuse": "一次性", "note": "煤油芯级 + 固体助推",
+        "stages": [
+            {"name": "芯一级", "h": 27.0, "d": 3.35, "prop": "煤油/液氧", "engine": "2 × YF-100",
+             "thrust": 2400, "burn": 170, "color": "#dfe7f4"},
+            {"name": "芯二级", "h": 12.0, "d": 3.35, "prop": "煤油/液氧", "engine": "1 × YF-115",
+             "thrust": 180, "burn": 400, "color": "#c6d2e6"},
+        ],
+        "boosters": {"count": 4, "h": 15.0, "d": 2.25, "color": "#eef3fb"},
+        "fairing": {"h": 8.0, "d": 3.35},
+    },
+    "cz6c": {
+        "name": "Long March 6C", "zh": "长征六号丙", "country": "中国",
+        "height": 43.0, "diameter": 3.35, "mass": 215, "leo": 2.4, "gto": 0,
+        "reuse": "一次性", "note": "两级煤油/液氧，无助推",
+        "stages": [
+            {"name": "一级", "h": 25.0, "d": 3.35, "prop": "煤油/液氧", "engine": "2 × YF-100",
+             "thrust": 2400, "burn": 170, "color": "#dfe7f4"},
+            {"name": "二级", "h": 10.0, "d": 3.35, "prop": "煤油/液氧", "engine": "1 × YF-115",
+             "thrust": 180, "burn": 400, "color": "#c6d2e6"},
+        ],
+        "boosters": None, "fairing": {"h": 8.0, "d": 3.35},
+    },
+    "cz8": {
+        "name": "Long March 8A", "zh": "长征八号甲", "country": "中国",
+        "height": 50.3, "diameter": 3.35, "mass": 371, "leo": 7.0, "gto": 0,
+        "reuse": "一次性", "note": "煤油芯级 + 氢氧末级",
+        "stages": [
+            {"name": "芯一级", "h": 26.0, "d": 3.35, "prop": "煤油/液氧", "engine": "2 × YF-100",
+             "thrust": 2400, "burn": 170, "color": "#dfe7f4"},
+            {"name": "芯二级", "h": 12.0, "d": 3.35, "prop": "液氢/液氧", "engine": "2 × YF-75H",
+             "thrust": 200, "burn": 500, "color": "#c6d2e6"},
+        ],
+        "boosters": {"count": 2, "h": 15.0, "d": 2.25, "color": "#eef3fb"},
+        "fairing": {"h": 10.0, "d": 4.2},
+    },
+    "cz12": {
+        "name": "Long March 12", "zh": "长征十二号", "country": "中国",
+        "height": 62.0, "diameter": 3.8, "mass": 430, "leo": 10.0, "gto": 0,
+        "reuse": "一次性", "note": "单芯级煤油/液氧，无助推",
+        "stages": [
+            {"name": "一级", "h": 30.0, "d": 3.8, "prop": "煤油/液氧", "engine": "4 × YF-100K",
+             "thrust": 4800, "burn": 170, "color": "#dfe7f4"},
+            {"name": "二级", "h": 12.0, "d": 3.8, "prop": "煤油/液氧", "engine": "2 × YF-115",
+             "thrust": 360, "burn": 420, "color": "#c6d2e6"},
+        ],
+        "boosters": None, "fairing": {"h": 12.0, "d": 4.2},
+    },
+    "ariane6": {
+        "name": "Ariane 62/64", "zh": "阿丽亚娜 6", "country": "欧洲",
+        "height": 63.0, "diameter": 5.4, "mass": 540, "leo": 21.6, "gto": 11.5,
+        "reuse": "一次性", "note": "氢氧芯级 + 固体助推",
+        "stages": [
+            {"name": "芯一级", "h": 30.0, "d": 5.4, "prop": "液氢/液氧", "engine": "1 × 火神 2.1",
+             "thrust": 1350, "burn": 540, "color": "#e8eef8"},
+            {"name": "上面级", "h": 12.0, "d": 5.4, "prop": "液氢/液氧", "engine": "1 × 芬奇",
+             "thrust": 180, "burn": 700, "color": "#c6d2e6"},
+        ],
+        "boosters": {"count": 2, "h": 13.5, "d": 3.0, "color": "#dfe7f4"},
+        "fairing": {"h": 14.0, "d": 5.4},
+    },
+    "h3": {
+        "name": "H3", "zh": "H3", "country": "日本",
+        "height": 57.0, "diameter": 5.2, "mass": 422, "leo": 6.5, "gto": 4.0,
+        "reuse": "一次性", "note": "氢氧芯级 + 固体助推",
+        "stages": [
+            {"name": "芯一级", "h": 27.0, "d": 5.2, "prop": "液氢/液氧", "engine": "2 × LE-9",
+             "thrust": 2940, "burn": 310, "color": "#e8eef8"},
+            {"name": "芯二级", "h": 11.0, "d": 5.2, "prop": "液氢/液氧", "engine": "1 × LE-5B-3",
+             "thrust": 137, "burn": 530, "color": "#c6d2e6"},
+        ],
+        "boosters": {"count": 2, "h": 14.0, "d": 2.5, "color": "#dfe7f4"},
+        "fairing": {"h": 12.0, "d": 5.2},
+    },
+    "soyuz": {
+        "name": "Soyuz 2.1b", "zh": "联盟号 2.1b", "country": "俄罗斯",
+        "height": 46.3, "diameter": 2.95, "mass": 313, "leo": 8.2, "gto": 2.4,
+        "reuse": "一次性", "note": "四助推 + 两级，煤油/液氧",
+        "stages": [
+            {"name": "芯级", "h": 27.1, "d": 2.95, "prop": "煤油/液氧", "engine": "1 × RD-108A",
+             "thrust": 792, "burn": 286, "color": "#dfe7f4"},
+            {"name": "三级", "h": 6.7, "d": 2.66, "prop": "煤油/液氧", "engine": "1 × RD-0124",
+             "thrust": 294, "burn": 300, "color": "#c6d2e6"},
+        ],
+        "boosters": {"count": 4, "h": 19.6, "d": 2.68, "color": "#eef3fb"},
+        "fairing": {"h": 7.7, "d": 2.95},
+    },
+    "vega": {
+        "name": "Vega-C", "zh": "织女星-C", "country": "欧洲",
+        "height": 34.8, "diameter": 3.0, "mass": 137, "leo": 2.3, "gto": 0,
+        "reuse": "一次性", "note": "固体三级 + 液体上面级",
+        "stages": [
+            {"name": "一级", "h": 20.0, "d": 3.0, "prop": "固体", "engine": "P120C",
+             "thrust": 4500, "burn": 135, "color": "#dfe7f4"},
+            {"name": "上面级", "h": 8.0, "d": 2.0, "prop": "固体 + 肼类", "engine": "Zefiro-9 / AVUM+",
+             "thrust": 300, "burn": 300, "color": "#c6d2e6"},
+        ],
+        "boosters": None, "fairing": {"h": 8.0, "d": 3.0},
+    },
+    "gslv2": {
+        "name": "GSLV Mk II", "zh": "GSLV Mk. II", "country": "印度",
+        "height": 49.0, "diameter": 2.8, "mass": 414, "leo": 5.0, "gto": 2.5,
+        "reuse": "一次性", "note": "固体助推 + 液体芯级 + 氢氧上面级",
+        "stages": [
+            {"name": "芯一级", "h": 28.0, "d": 2.8, "prop": "四氧化二氮/偏二甲肼", "engine": "1 × Vikas",
+             "thrust": 800, "burn": 160, "color": "#dfe7f4"},
+            {"name": "上面级", "h": 10.0, "d": 2.8, "prop": "液氢/液氧", "engine": "1 × CE-7.5",
+             "thrust": 73, "burn": 500, "color": "#c6d2e6"},
+        ],
+        "boosters": {"count": 4, "h": 12.0, "d": 2.1, "color": "#eef3fb"},
+        "fairing": {"h": 8.0, "d": 2.8},
+    },
+    "zhuque2": {
+        "name": "Zhuque-2E", "zh": "朱雀二号改进型", "country": "中国",
+        "height": 47.5, "diameter": 3.35, "mass": 219, "leo": 6.0, "gto": 0,
+        "reuse": "一次性", "note": "甲烷/液氧两级",
+        "stages": [
+            {"name": "一级", "h": 28.0, "d": 3.35, "prop": "甲烷/液氧", "engine": "4 × 天鹊 TQ-12",
+             "thrust": 2680, "burn": 180, "color": "#dfe7f4"},
+            {"name": "二级", "h": 12.0, "d": 3.35, "prop": "甲烷/液氧", "engine": "1 × 天鹊 TQ-15A",
+             "thrust": 800, "burn": 300, "color": "#c6d2e6"},
+        ],
+        "boosters": None, "fairing": {"h": 8.0, "d": 3.35},
+    },
+    "zhuque3": {
+        "name": "Zhuque-3", "zh": "朱雀三号", "country": "中国",
+        "height": 66.0, "diameter": 4.5, "mass": 660, "leo": 21.3, "gto": 0,
+        "reuse": "一级回收复用", "note": "不锈钢箭体，甲烷/液氧",
+        "stages": [
+            {"name": "一级", "h": 40.0, "d": 4.5, "prop": "甲烷/液氧", "engine": "9 × 天鹊 TQ-12A",
+             "thrust": 7200, "burn": 170, "color": "#cfd8e6"},
+            {"name": "二级", "h": 15.0, "d": 4.5, "prop": "甲烷/液氧", "engine": "1 × 天鹊 TQ-15A",
+             "thrust": 800, "burn": 350, "color": "#c6d2e6"},
+        ],
+        "boosters": None, "fairing": {"h": 12.0, "d": 4.5},
+    },
+    "ceres1": {
+        "name": "Ceres-1", "zh": "谷神星一号", "country": "中国",
+        "height": 19.5, "diameter": 1.4, "mass": 33, "leo": 0.4, "gto": 0,
+        "reuse": "一次性", "note": "四级固体运载",
+        "stages": [
+            {"name": "一级", "h": 12.0, "d": 1.4, "prop": "固体", "engine": "固体一级",
+             "thrust": 600, "burn": 70, "color": "#dfe7f4"},
+            {"name": "上面级", "h": 4.0, "d": 1.4, "prop": "固体", "engine": "固体上面级",
+             "thrust": 100, "burn": 120, "color": "#c6d2e6"},
+        ],
+        "boosters": None, "fairing": {"h": 3.0, "d": 1.4},
+    },
+    "kz11": {
+        "name": "Kuaizhou 11", "zh": "快舟十一号", "country": "中国",
+        "height": 25.0, "diameter": 2.2, "mass": 78, "leo": 1.5, "gto": 0,
+        "reuse": "一次性", "note": "固体运载，快速响应",
+        "stages": [
+            {"name": "一级", "h": 15.0, "d": 2.2, "prop": "固体", "engine": "固体一级",
+             "thrust": 1800, "burn": 80, "color": "#dfe7f4"},
+            {"name": "上面级", "h": 6.0, "d": 2.2, "prop": "固体", "engine": "固体上面级",
+             "thrust": 300, "burn": 120, "color": "#c6d2e6"},
+        ],
+        "boosters": None, "fairing": {"h": 4.0, "d": 2.2},
+    },
+    "lijian1": {
+        "name": "Lijian-1", "zh": "力箭一号", "country": "中国",
+        "height": 30.0, "diameter": 2.65, "mass": 135, "leo": 1.5, "gto": 0,
+        "reuse": "一次性", "note": "四级固体运载",
+        "stages": [
+            {"name": "一级", "h": 18.0, "d": 2.65, "prop": "固体", "engine": "固体一级",
+             "thrust": 2000, "burn": 80, "color": "#dfe7f4"},
+            {"name": "上面级", "h": 8.0, "d": 2.0, "prop": "固体", "engine": "固体上面级",
+             "thrust": 250, "burn": 150, "color": "#c6d2e6"},
+        ],
+        "boosters": None, "fairing": {"h": 5.0, "d": 2.65},
+    },
+    "sd3": {
+        "name": "Smart Dragon 3", "zh": "捷龙三号", "country": "中国",
+        "height": 31.0, "diameter": 2.64, "mass": 140, "leo": 1.5, "gto": 0,
+        "reuse": "一次性", "note": "固体运载，海上发射",
+        "stages": [
+            {"name": "一级", "h": 19.0, "d": 2.64, "prop": "固体", "engine": "固体一级",
+             "thrust": 2000, "burn": 80, "color": "#dfe7f4"},
+            {"name": "上面级", "h": 8.0, "d": 2.0, "prop": "固体", "engine": "固体上面级",
+             "thrust": 260, "burn": 150, "color": "#c6d2e6"},
+        ],
+        "boosters": None, "fairing": {"h": 5.0, "d": 2.64},
+    },
+    "vulcan": {
+        "name": "Vulcan VC6L", "zh": "火神 VC6L", "country": "美国",
+        "height": 61.6, "diameter": 5.4, "mass": 546, "leo": 27.2, "gto": 0,
+        "reuse": "一次性（发动机可回收）", "note": "甲烷/液氧芯级 + 固体助推",
+        "stages": [
+            {"name": "芯一级", "h": 33.0, "d": 5.4, "prop": "甲烷/液氧", "engine": "2 × BE-4",
+             "thrust": 4800, "burn": 300, "color": "#dfe7f4"},
+            {"name": "半人马五", "h": 12.0, "d": 5.4, "prop": "液氢/液氧", "engine": "2 × RL10C",
+             "thrust": 220, "burn": 600, "color": "#c6d2e6"},
+        ],
+        "boosters": {"count": 6, "h": 13.0, "d": 1.6, "color": "#eef3fb"},
+        "fairing": {"h": 16.0, "d": 5.4},
+    },
+    "nuri": {
+        "name": "Nuri (KSLV-2)", "zh": "世界号", "country": "韩国",
+        "height": 47.2, "diameter": 3.5, "mass": 200, "leo": 1.5, "gto": 0,
+        "reuse": "一次性", "note": "三级煤油/液氧",
+        "stages": [
+            {"name": "一级", "h": 25.0, "d": 3.5, "prop": "煤油/液氧", "engine": "4 × KRE-075",
+             "thrust": 2600, "burn": 127, "color": "#dfe7f4"},
+            {"name": "上面级", "h": 10.0, "d": 2.6, "prop": "煤油/液氧", "engine": "1 × KRE-007",
+             "thrust": 70, "burn": 500, "color": "#c6d2e6"},
+        ],
+        "boosters": None, "fairing": {"h": 8.0, "d": 3.5},
+    },
+    "gravity1": {
+        "name": "Gravity-1", "zh": "引力一号", "country": "中国",
+        "height": 30.0, "diameter": 4.2, "mass": 405, "leo": 6.5, "gto": 0,
+        "reuse": "一次性", "note": "捆绑式固体运载",
+        "stages": [
+            {"name": "芯级", "h": 20.0, "d": 3.8, "prop": "固体", "engine": "芯级固体",
+             "thrust": 2600, "burn": 120, "color": "#dfe7f4"},
+            {"name": "上面级", "h": 8.0, "d": 2.6, "prop": "固体", "engine": "固体上面级",
+             "thrust": 300, "burn": 150, "color": "#c6d2e6"},
+        ],
+        "boosters": {"count": 4, "h": 20.0, "d": 2.2, "color": "#eef3fb"},
+        "fairing": {"h": 5.0, "d": 4.2},
+    },
+    "small": {
+        "name": "Small launcher", "zh": "小型运载（近似）", "country": "—",
+        "height": 26.0, "diameter": 1.8, "mass": 60, "leo": 0.5, "gto": 0,
+        "reuse": "一次性", "note": "按同级小型运载近似建模",
+        "stages": [
+            {"name": "一级", "h": 16.0, "d": 1.8, "prop": "固体/煤油", "engine": "一级",
+             "thrust": 800, "burn": 90, "color": "#dfe7f4"},
+            {"name": "上面级", "h": 5.0, "d": 1.5, "prop": "固体", "engine": "上面级",
+             "thrust": 120, "burn": 120, "color": "#c6d2e6"},
+        ],
+        "boosters": None, "fairing": {"h": 4.0, "d": 1.8},
+    },
+    "medium": {
+        "name": "Medium launcher", "zh": "中型运载（近似）", "country": "—",
+        "height": 50.0, "diameter": 3.35, "mass": 350, "leo": 8.0, "gto": 3.0,
+        "reuse": "一次性", "note": "按同级中型运载近似建模",
+        "stages": [
+            {"name": "一级", "h": 28.0, "d": 3.35, "prop": "煤油/液氧", "engine": "一级",
+             "thrust": 2400, "burn": 170, "color": "#dfe7f4"},
+            {"name": "二级", "h": 12.0, "d": 3.35, "prop": "煤油/液氧", "engine": "二级",
+             "thrust": 300, "burn": 400, "color": "#c6d2e6"},
+        ],
+        "boosters": {"count": 2, "h": 14.0, "d": 2.25, "color": "#eef3fb"},
+        "fairing": {"h": 9.0, "d": 3.35},
+    },
+    "heavy": {
+        "name": "Heavy launcher", "zh": "重型运载（近似）", "country": "—",
+        "height": 60.0, "diameter": 5.0, "mass": 800, "leo": 20.0, "gto": 10.0,
+        "reuse": "一次性", "note": "按同级重型运载近似建模",
+        "stages": [
+            {"name": "芯一级", "h": 32.0, "d": 5.0, "prop": "液氢/液氧", "engine": "芯级",
+             "thrust": 3000, "burn": 400, "color": "#dfe7f4"},
+            {"name": "上面级", "h": 12.0, "d": 5.0, "prop": "液氢/液氧", "engine": "上面级",
+             "thrust": 300, "burn": 600, "color": "#c6d2e6"},
+        ],
+        "boosters": {"count": 4, "h": 20.0, "d": 2.8, "color": "#eef3fb"},
+        "fairing": {"h": 12.0, "d": 5.0},
+    },
+}
+
+VEHICLE_ALIASES = [
+    ("starship", "starship"), ("星舰", "starship"),
+    ("falcon heavy", "falconheavy"), ("重型猎鹰", "falconheavy"),
+    ("falcon 9", "falcon9"), ("猎鹰9", "falcon9"),
+    ("electron", "electron"), ("电子号", "electron"),
+    ("long march 5", "cz5"), ("长征五号", "cz5"),
+    ("long march 6a", "cz6a"), ("长征六号甲", "cz6a"),
+    ("long march 6c", "cz6c"), ("长征六号丙", "cz6c"),
+    ("long march 7a", "cz7a"), ("长征七号甲", "cz7a"),
+    ("long march 8", "cz8"), ("长征八号", "cz8"),
+    ("long march 12", "cz12"), ("长征十二号", "cz12"),
+    ("long march 4", "cz4"), ("长征四号", "cz4"),
+    ("long march 2", "cz2"), ("长征二号", "cz2"),
+    ("ariane", "ariane6"), ("阿丽亚娜", "ariane6"),
+    ("h3", "h3"),
+    ("soyuz", "soyuz"), ("联盟号", "soyuz"),
+    ("vega", "vega"), ("织女星", "vega"),
+    ("gslv", "gslv2"),
+    ("zhuque-3", "zhuque3"), ("朱雀三号", "zhuque3"),
+    ("zhuque", "zhuque2"), ("朱雀二号", "zhuque2"),
+    ("ceres", "ceres1"), ("谷神星", "ceres1"),
+    ("kuaizhou 11", "kz11"), ("快舟十一", "kz11"),
+    ("lijian", "lijian1"), ("力箭", "lijian1"),
+    ("smart dragon", "sd3"), ("捷龙", "sd3"),
+    ("vulcan", "vulcan"),
+    ("nuri", "nuri"), ("kslv", "nuri"),
+    ("gravity", "gravity1"),
+]
+
+PAYLOADS = {
+    "dragon": {"zh": "龙飞船 2", "h": 8.1, "d": 3.7, "mass": 12, "shape": "capsule",
+               "note": "可载人/货运，加压舱 + 服务舱"},
+    "cygnus": {"zh": "天鹅座货运飞船", "h": 6.4, "d": 3.07, "mass": 7.5, "shape": "cylinder",
+               "note": "国际空间站货运飞船"},
+    "shenzhou": {"zh": "神舟飞船", "h": 9.0, "d": 2.8, "mass": 8, "shape": "capsule",
+                 "note": "返回舱 + 轨道舱 + 推进舱"},
+    "soyuz": {"zh": "联盟号 / 进步号", "h": 7.5, "d": 2.7, "mass": 7, "shape": "capsule",
+              "note": "载人/货运飞船"},
+    "starliner": {"zh": "星际客机", "h": 5.0, "d": 4.6, "mass": 13, "shape": "capsule",
+                  "note": "波音 CST-100 载人飞船"},
+    "starship": {"zh": "星舰飞船", "h": 50.0, "d": 9.0, "mass": 120, "shape": "cylinder",
+                 "note": "可复用超大载荷飞船"},
+    "sat": {"zh": "卫星载荷", "h": 4.0, "d": 2.5, "mass": 3, "shape": "box",
+            "note": "按整流罩内卫星近似建模"},
+}
+
+
+def vehicle_key_for(name):
+    n = (name or "").lower()
+    for key, vid in VEHICLE_ALIASES:
+        if key in n:
+            return vid
+    if any(k in n for k in ("electron", "电子号", "spectrum", "光谱", "kairos",
+                            "zephyr", "astra", "sr75", "ceres", "谷神星")):
+        return "small"
+    if any(k in n for k in ("heavy", "重型", "starship", "星舰", "ariane 6", "阿丽亚娜",
+                            "vulcan", "atlas", "长征五号")):
+        return "heavy"
+    return "medium"
+
+
+def payload_key_for(name):
+    n = (name or "").lower()
+    if "starship" in n or "星舰" in n:
+        return "starship"
+    if "dragon" in n or "龙飞船" in n:
+        return "dragon"
+    if "cygnus" in n or "天鹅座" in n:
+        return "cygnus"
+    if "shenzhou" in n or "神舟" in n:
+        return "shenzhou"
+    if "starliner" in n or "星际客机" in n:
+        return "starliner"
+    if "soyuz" in n or "联盟号" in n or "progress" in n or "进步" in n:
+        return "soyuz"
+    return "sat"
+
+
 def _spec_for(name):
     for key, spec in ROCKET_SPECS.items():
         if key.lower() in (name or "").lower():
@@ -1172,6 +1618,8 @@ def simulate_launch(row):
         "visibility": observation_region(net, pad_lat, pad_lon),
         "calibration": calibration,
         "cloud": rocket_cloud_profile(row.get("火箭") or ""),
+        "vehicle": vehicle_key_for(row.get("火箭") or ""),
+        "payload": payload_key_for(row.get("任务") or ""),
         "model": {
             "engine": "3DOF + 大气阻力 + 曲率重力",
             "stageCount": len(spec["stages"]),
@@ -2951,14 +3399,23 @@ def export_reentry_page(items, path="reentry_data.js"):
 def export_launch_page(items, path="launch_data.js"):
     """导出站内发射轨迹数据。"""
     missions, order = {}, []
+    vehicles, payloads = {}, {}
     for sim in items:
         missions[sim["key"]] = sim
         order.append(sim["key"])
+        vk = sim.get("vehicle")
+        if vk and vk not in vehicles:
+            vehicles[vk] = VEHICLES.get(vk)
+        pk = sim.get("payload")
+        if pk and pk not in payloads:
+            payloads[pk] = PAYLOADS.get(pk)
     order.sort(key=lambda k: missions[k].get("t0") or "")
     out = {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "order": order,
         "missions": missions,
+        "vehicles": vehicles,
+        "payloads": payloads,
     }
     with open(path, "w", encoding="utf-8") as f:
         f.write("window.LAUNCHES = ")
@@ -3002,6 +3459,8 @@ def export_site(rows, days, path="forecast_data.js", history_days=0):
             "rocket": r["火箭"],
             "rocketZh": r.get("火箭中文", zh_rocket(r["火箭"])),
             "cloud": rocket_cloud_profile(r["火箭"]),
+            "vehicle": vehicle_key_for(r["火箭"]),
+            "payload": payload_key_for(r.get("任务") or ""),
             "site": r["发射场"],
             "siteZh": r.get("发射场中文", zh_site(r["发射场"])),
             "status": r["状态"],
@@ -3049,6 +3508,11 @@ def export_site(rows, days, path="forecast_data.js", history_days=0):
     missions.sort(key=lambda x: (x.get("localFull") == "", x.get("localFull") or x["date"]))
     levels = ["满足", "可能", "不满足", "时间未定", "返回"]
     future = [m for m in missions if not m.get("past")]
+    used_vehicles = {}
+    for m in missions:
+        vk = m.get("vehicle")
+        if vk and vk not in used_vehicles:
+            used_vehicles[vk] = VEHICLES.get(vk)
     payload = {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "days": days,
@@ -3056,6 +3520,7 @@ def export_site(rows, days, path="forecast_data.js", history_days=0):
         "history_count": len(missions) - len(future),
         "summary": {lv: sum(m["level"] == lv for m in future) for lv in levels},
         "missions": missions,
+        "vehicles": used_vehicles,
     }
     with open(path, "w", encoding="utf-8") as f:
         f.write("window.FORECAST = ")

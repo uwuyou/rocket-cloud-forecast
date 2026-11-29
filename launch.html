@@ -100,6 +100,40 @@
     font-size:9.5px;padding:4px 6px;cursor:pointer;width:auto;height:24px;border-radius:0;margin-left:-1px;
   }
   .spd button.on{color:var(--cloud);border-color:rgba(97,242,214,.45);background:rgba(97,242,214,.08);}
+  .model-btn{
+    background:none;border:1px solid rgba(97,242,214,.35);color:var(--cloud);
+    font-family:var(--body);font-size:10.5px;padding:5px 9px;border-radius:2px;cursor:pointer;
+  }
+  .model-btn.on{background:rgba(97,242,214,.12);}
+  .model-panel{
+    top:112px;right:14px;bottom:76px;width:344px;padding:14px 16px;overflow-y:auto;
+    display:none;z-index:8;scrollbar-width:thin;
+  }
+  .model-panel.open{display:block;}
+  .mp-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;}
+  .mp-head b{font-size:14px;font-weight:600;}
+  .mp-head span{font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:.1em;}
+  .mp-close{background:none;border:0;color:var(--dim);font-size:16px;cursor:pointer;padding:0 2px;}
+  #mp-canvas{height:230px;border:1px solid var(--line);background:
+    radial-gradient(circle at 50% 20%,rgba(97,242,214,.10),rgba(5,8,15,.9) 70%);cursor:grab;}
+  #mp-canvas:active{cursor:grabbing;}
+  #mp-canvas canvas{display:block;width:100%;height:100%;}
+  .mp-specs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0;}
+  .mp-specs div{border:1px solid var(--line);padding:5px 7px;border-radius:2px;}
+  .mp-specs i{display:block;font-style:normal;font-family:var(--mono);font-size:8px;color:var(--dim);letter-spacing:.1em;}
+  .mp-specs b{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--ink);}
+  .mp-chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px;}
+  .mp-chips button{
+    background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--muted);
+    font-size:9.5px;padding:4px 7px;border-radius:2px;cursor:pointer;
+  }
+  .mp-chips button.on{border-color:rgba(97,242,214,.5);color:var(--cloud);background:rgba(97,242,214,.08);}
+  .mp-chips button.dropped{opacity:.38;text-decoration:line-through;}
+  .mp-detail{border-top:1px solid var(--line);padding-top:8px;font-size:10.5px;color:var(--muted);line-height:1.8;}
+  .mp-detail b{color:var(--ink);font-weight:500;}
+  .mp-payload{border:1px solid var(--line);border-left:2px solid var(--blue);
+    padding:7px 9px;margin-top:9px;font-size:10.5px;color:var(--muted);line-height:1.7;}
+  .mp-hint{margin-top:8px;font-family:var(--mono);font-size:8.5px;color:var(--dim);letter-spacing:.06em;}
   #err{
     position:fixed;inset:0;z-index:20;display:none;place-items:center;background:#05060a;
     color:var(--sun);font-size:13px;text-align:center;padding:30px;line-height:1.8;
@@ -107,6 +141,8 @@
   .info,.hud{display:none;}
   @media (max-width:760px){
     header{height:54px;padding:0 10px;gap:8px;}
+    .model-panel{left:8px;right:8px;width:auto;top:96px;bottom:64px;z-index:9;}
+    #mp-canvas{height:200px;}
     .brand{font-size:12px;}
     .brand span{display:none;}
     select{max-width:148px;font-size:10px;padding:5px;}
@@ -142,6 +178,7 @@
   <div class="brand" id="brand">发射轨迹<span>CESIUM · ASCENT MODEL</span></div>
   <select id="mission-select" aria-label="选择发射任务"></select>
   <button class="info" id="btn-info">信息</button>
+  <button class="model-btn" id="btn-model">型号</button>
   <div class="clock" id="clock"><b>T+00:00</b><br><span id="clock-sub">—</span></div>
 </header>
 
@@ -159,6 +196,19 @@
   <div class="eyebrow">EVENTS</div>
   <div class="evlist" id="evlist"></div>
   <div class="note" id="note"></div>
+</aside>
+
+<aside class="panel model-panel" id="model-panel">
+  <div class="mp-head">
+    <b id="mp-name">—</b>
+    <button class="mp-close" id="mp-close" aria-label="关闭">×</button>
+  </div>
+  <div id="mp-canvas"></div>
+  <div class="mp-specs" id="mp-specs"></div>
+  <div class="mp-chips" id="mp-chips"></div>
+  <div class="mp-detail" id="mp-detail"></div>
+  <div class="mp-payload" id="mp-payload"></div>
+  <div class="mp-hint">拖动旋转 · 滚轮缩放 · 点击箭体查看子级 · 随 T+ 自动分离</div>
 </aside>
 
 <div class="panel hud">
@@ -195,6 +245,8 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Cesium.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="launch_data.js"></script>
 <script>
 (function(){
@@ -251,6 +303,18 @@
       '<div class="t"><b>火箭云追击 ' + cl.score + ' · ' + cl.label + '</b>' +
       '<span>' + (cl.model || '') + ' · ' + (cl.fuel || '') + '</span></div>';
   }
+
+  /* ---------- 型号数据 ---------- */
+  const VEH = (DB.vehicles || {})[R.vehicle] || null;
+  const PAY = (DB.payloads || {})[R.payload] || null;
+  const SEP_MET = (function(){
+    const e = (R.events || []).find(function(x){ return x.key === 'stage1_sep'; });
+    return e ? e.met : Infinity;
+  })();
+  const FAIRING_MET = (function(){
+    const e = (R.events || []).find(function(x){ return x.key === 'fairing'; });
+    return e ? e.met : Infinity;
+  })();
 
   /* ---------- Cesium ---------- */
   Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6InBjQzd5dm9CMGVHX0xEdG0iLCJqdGkiOiJhMWExZjllZi0yNzM1LTQ3ODAtYWJmMS00YzMxODZkOWJjNTUiLCJpZCI6NDg0OTM1LCJzdWIiOiJ1d3V5b3UiLCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoiZWFydGgzZCIsImlhdCI6MTc4ODk1MzIyNH0.Ibr514GpPiUQ2ldGOm1-ks7pBxqetO8FZYCUKn-_3Qk';
@@ -439,11 +503,287 @@
   });
 
   const craft = viewer.entities.add({ position:pad,
-    point:{pixelSize:11,color:Cesium.Color.fromCssColorString('#61f2d6'),outlineColor:Cesium.Color.WHITE,outlineWidth:2},
+    billboard:{ image:vehicleIcon(VEH, PAY, false, false), width:34, height:76,
+                verticalOrigin:Cesium.VerticalOrigin.BOTTOM, disableDepthTestDistance:Infinity },
     label:{text:'',font:'10px monospace',fillColor:Cesium.Color.WHITE,
            style:Cesium.LabelStyle.FILL_AND_OUTLINE,outlineColor:Cesium.Color.BLACK,outlineWidth:3,
-           pixelOffset:new Cesium.Cartesian2(0,-18),horizontalOrigin:Cesium.HorizontalOrigin.CENTER}
+           pixelOffset:new Cesium.Cartesian2(0,-78),horizontalOrigin:Cesium.HorizontalOrigin.CENTER}
   });
+  let iconState = 'full';
+
+  /* ---------- 型号三维模型 ---------- */
+  function vehicleIcon(V, P, sep, fairOut){
+    const c = document.createElement('canvas'); c.width = 72; c.height = 160;
+    const g = c.getContext('2d');
+    const dmax = Math.max(2, (V && V.diameter) || 3, (P && P.d) || 2);
+    const s = 28 / dmax;
+    let y = 152;
+    if(V && V.boosters && !sep){
+      const bw = Math.max(3, V.boosters.d * s * 0.7);
+      const bh = Math.max(8, V.boosters.h * s * 0.9);
+      const off = 10;
+      g.fillStyle = V.boosters.color || '#eef3fb';
+      for(let i=0;i<V.boosters.count;i++){
+        const x = 36 + (i % 2 ? off : -off);
+        g.fillRect(x - bw/2, y - bh, bw, bh);
+        g.strokeStyle = 'rgba(5,8,15,.6)'; g.strokeRect(x - bw/2, y - bh, bw, bh);
+      }
+    }
+    const stages = (V && V.stages) || [];
+    stages.forEach(function(st, i){
+      if(i === 0 && sep) return;
+      const w = Math.max(4, st.d * s);
+      const h = Math.max(5, st.h * s * 0.85);
+      const yy = sep ? y + (stages[0] ? stages[0].h * s * 0.85 : 0) : y;
+      g.fillStyle = st.color || '#dfe7f4';
+      g.fillRect(36 - w/2, yy - h, w, h);
+      g.strokeStyle = 'rgba(5,8,15,.6)'; g.strokeRect(36 - w/2, yy - h, w, h);
+      y = yy - h;
+    });
+    if(V && V.fairing && !fairOut){
+      const w = Math.max(5, V.fairing.d * s);
+      const h = Math.max(6, V.fairing.h * s * 0.8);
+      g.fillStyle = '#f2f6fd';
+      g.beginPath();
+      g.moveTo(36 - w/2, y); g.lineTo(36 + w/2, y);
+      g.lineTo(36 + w/2, y - h*0.55); g.lineTo(36, y - h);
+      g.lineTo(36 - w/2, y - h*0.55); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(5,8,15,.55)'; g.stroke();
+      y -= h;
+    }
+    if(P){
+      const w = Math.max(4, (P.d || 2) * s * 0.8);
+      const h = Math.max(4, (P.h || 4) * s * 0.6);
+      g.fillStyle = '#8fb8ff';
+      g.fillRect(36 - w/2, y - h, w, h);
+      y -= h;
+    }
+    return c.toDataURL('image/png');
+  }
+
+  let billboardCache = { full:null, sep:null, fair:null };
+  function updateVehicleVisual(met){
+    const sep = met >= SEP_MET, fairOut = met >= FAIRING_MET;
+    const state = sep ? (fairOut ? 'fair' : 'sep') : 'full';
+    if(state === iconState) return;
+    iconState = state;
+    if(!billboardCache[state]){
+      billboardCache[state] = vehicleIcon(VEH, PAY, sep, fairOut);
+    }
+    craft.billboard.image = billboardCache[state];
+    if(window.__syncModelState) window.__syncModelState(met);
+  }
+
+  const modelPanel = document.getElementById('model-panel');
+  const btnModel = document.getElementById('btn-model');
+  let M = null;
+
+  function mpSelect(kind, index){
+    if(!M) return;
+    M.group.traverse(function(o){
+      if(o.isMesh && o.material && o.material.emissive) o.material.emissive.setHex(0x000000);
+    });
+    let target = null;
+    if(kind === 'stage') target = M.parts.stages[index];
+    else if(kind === 'fairing') target = M.parts.fairing[0];
+    else if(kind === 'payload') target = M.parts.payload;
+    if(target && target.material && target.material.emissive) target.material.emissive.setHex(0x14584f);
+    document.querySelectorAll('#mp-chips button').forEach(function(b){
+      b.classList.toggle('on', b.dataset.kind === kind && +b.dataset.index === (index || 0));
+    });
+    let html = '';
+    if(kind === 'stage' && VEH.stages[index]){
+      const st = VEH.stages[index];
+      html = '<b>' + st.name + '</b> · ' + st.prop +
+        '<br>发动机 ' + st.engine + ' · 推力 ' + st.thrust + ' kN' +
+        '<br>燃烧 ' + st.burn + ' s · 长度 ' + st.h + ' m · 直径 ' + st.d + ' m';
+    } else if(kind === 'fairing' && VEH.fairing){
+      html = '<b>整流罩</b> · 直径 ' + VEH.fairing.d + ' m · 长度 ' + VEH.fairing.h +
+        ' m<br>大气层内保护载荷，通常在 100 km 以上抛离';
+    } else if(kind === 'payload' && PAY){
+      html = '<b>' + PAY.zh + '</b> · 高 ' + PAY.h + ' m · 直径 ' + PAY.d +
+        ' m · 质量约 ' + PAY.mass + ' t<br>' + (PAY.note || '');
+    }
+    document.getElementById('mp-detail').innerHTML = html || '选择子级查看参数';
+  }
+
+  function buildModel(){
+    const host = document.getElementById('mp-canvas');
+    if(M || !window.THREE || !VEH){
+      if(!VEH) host.innerHTML = '<div style="padding:20px;color:var(--dim);font-size:11px">暂无可用的型号三维数据</div>';
+      return;
+    }
+    const V = VEH, P = PAY;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38, host.clientWidth / Math.max(1, host.clientHeight), 0.1, 200);
+    camera.position.set(0, 1.5, 24);
+    const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.setSize(host.clientWidth, host.clientHeight);
+    host.appendChild(renderer.domElement);
+    scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x111827, 1.0));
+    const dl = new THREE.DirectionalLight(0xffffff, 0.95); dl.position.set(6, 12, 9); scene.add(dl);
+
+    const group = new THREE.Group(); scene.add(group);
+    const parts = {stages:[], boosters:[], fairing:[], payload:null};
+    const H = 10, scale = H / (V.height || 50);
+    let y = -H / 2;
+    const mkMat = function(c){ return new THREE.MeshStandardMaterial({
+      color:new THREE.Color(c || '#dfe7f4'), metalness:0.35, roughness:0.5 }); };
+    const addCyl = function(r, h, color, meta){
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 28), mkMat(color));
+      m.position.y = y + h / 2; m.userData = meta || {}; group.add(m); return m;
+    };
+    (V.stages || []).forEach(function(st, i){
+      const r = ((st.d || V.diameter) / 2) * scale;
+      const h = Math.max(0.4, (st.h || V.height * 0.4) * scale);
+      parts.stages.push(addCyl(r, h, st.color, {kind:'stage', index:i}));
+      y += h;
+    });
+    if(V.fairing){
+      const r = (V.fairing.d / 2) * scale;
+      const fh = Math.max(0.8, V.fairing.h * scale);
+      const bodyH = fh * 0.6;
+      parts.fairing.push(addCyl(r, bodyH, '#f2f6fd', {kind:'fairing'}));
+      y += bodyH;
+      const nose = new THREE.Mesh(new THREE.ConeGeometry(r, fh - bodyH, 28, 1, true), mkMat('#f2f6fd'));
+      nose.position.y = y + (fh - bodyH) / 2;
+      nose.userData = {kind:'fairing'};
+      group.add(nose); parts.fairing.push(nose);
+      y += fh - bodyH;
+    }
+    if(P){
+      const pr = Math.min((P.d || 2.5) / 2, (V.diameter || 3) / 2) * scale * 0.82;
+      const ph = Math.max(0.5, (P.h || 4) * scale);
+      let mesh;
+      if(P.shape === 'capsule'){
+        mesh = new THREE.Mesh(new THREE.CylinderGeometry(pr * 0.72, pr, ph, 24), mkMat('#8fb8ff'));
+      } else if(P.shape === 'box'){
+        mesh = new THREE.Mesh(new THREE.BoxGeometry(pr * 1.5, ph, pr * 1.5), mkMat('#8fb8ff'));
+      } else {
+        mesh = new THREE.Mesh(new THREE.CylinderGeometry(pr, pr, ph, 24), mkMat('#8fb8ff'));
+      }
+      mesh.position.y = y + ph / 2; mesh.userData = {kind:'payload'};
+      group.add(mesh); parts.payload = mesh; y += ph;
+    }
+    if(V.boosters && V.boosters.count){
+      const b = V.boosters;
+      const br = (b.d / 2) * scale;
+      const bh = Math.max(0.5, b.h * scale);
+      const off = ((V.diameter / 2) + (b.d / 2)) * scale;
+      for(let i=0;i<b.count;i++){
+        const a = (i / b.count) * Math.PI * 2 + Math.PI / 6;
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(br, br, bh, 20), mkMat(b.color));
+        m.position.set(Math.cos(a) * off, -H / 2 + bh / 2, Math.sin(a) * off);
+        m.userData = {kind:'booster'};
+        group.add(m); parts.boosters.push(m);
+      }
+    }
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 0, 0);
+    controls.enableDamping = true; controls.dampingFactor = 0.08;
+    controls.enablePan = false; controls.minDistance = 11; controls.maxDistance = 42;
+
+    const ray = new THREE.Raycaster();
+    let down = null;
+    renderer.domElement.addEventListener('pointerdown', function(e){ down = [e.clientX, e.clientY]; });
+    renderer.domElement.addEventListener('pointerup', function(e){
+      if(!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+      down = null;
+      const box = renderer.domElement.getBoundingClientRect();
+      const ndc = new THREE.Vector2(((e.clientX - box.left) / box.width) * 2 - 1,
+                                    -((e.clientY - box.top) / box.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      const hits = ray.intersectObjects(group.children, false);
+      for(let i=0;i<hits.length;i++){
+        const d = hits[i].object.userData || {};
+        if(d.kind){ mpSelect(d.kind, d.index || 0); break; }
+      }
+    });
+    (function loop(){
+      if(!modelPanel.classList.contains('open')){ requestAnimationFrame(loop); return; }
+      controls.update();
+      renderer.render(scene, camera);
+      requestAnimationFrame(loop);
+    })();
+    window.addEventListener('resize', function(){
+      if(!host.clientWidth) return;
+      camera.aspect = host.clientWidth / Math.max(1, host.clientHeight);
+      camera.updateProjectionMatrix();
+      renderer.setSize(host.clientWidth, host.clientHeight);
+    });
+    M = {scene:scene, camera:camera, renderer:renderer, controls:controls, group:group, parts:parts};
+  }
+
+  function fillModelPanel(){
+    if(!VEH){
+      document.getElementById('mp-name').textContent = R.rocketZh || '未知型号';
+      document.getElementById('mp-specs').innerHTML = '';
+      document.getElementById('mp-chips').innerHTML = '';
+      document.getElementById('mp-detail').textContent = '该型号暂无公开参数，轨迹按同级运载近似。';
+      document.getElementById('mp-payload').hidden = true;
+      return;
+    }
+    document.getElementById('mp-name').innerHTML = VEH.zh + ' <span>' + VEH.name + '</span>';
+    const cells = [
+      ['高度', VEH.height + ' m'], ['直径', VEH.diameter + ' m'],
+      ['起飞质量', VEH.mass + ' t'], ['LEO 运力', VEH.leo + ' t'],
+      ['GTO 运力', (VEH.gto || '—') + (VEH.gto ? ' t' : '')], ['复用', VEH.reuse || '—'],
+    ];
+    document.getElementById('mp-specs').innerHTML = cells.map(function(c){
+      return '<div><i>' + c[0] + '</i><b>' + c[1] + '</b></div>';
+    }).join('');
+    const chips = VEH.stages.map(function(st, i){
+      return '<button data-kind="stage" data-index="' + i + '">' + st.name + '</button>';
+    });
+    if(VEH.fairing) chips.push('<button data-kind="fairing" data-index="0">整流罩</button>');
+    if(PAY) chips.push('<button data-kind="payload" data-index="0">' + PAY.zh + '</button>');
+    const chipsBox = document.getElementById('mp-chips');
+    chipsBox.innerHTML = chips.join('');
+    chipsBox.querySelectorAll('button').forEach(function(b){
+      b.onclick = function(){ mpSelect(b.dataset.kind, +b.dataset.index); };
+    });
+    document.getElementById('mp-detail').innerHTML = '<b>国家/地区</b> ' + (VEH.country || '—') +
+      '<br><b>推进</b> ' + (VEH.note || '—');
+    const pay = document.getElementById('mp-payload');
+    if(PAY){
+      pay.hidden = false;
+      pay.innerHTML = '<b style="color:var(--blue)">载荷 · ' + PAY.zh + '</b><br>' +
+        '高 ' + PAY.h + ' m · 直径 ' + PAY.d + ' m · 约 ' + PAY.mass + ' t<br>' + (PAY.note || '');
+    } else {
+      pay.hidden = true;
+    }
+  }
+
+  function syncModelState(met){
+    if(!M) return;
+    const sep = met >= SEP_MET, fairOut = met >= FAIRING_MET;
+    if(M.parts.stages[0]) M.parts.stages[0].visible = !sep;
+    M.parts.boosters.forEach(function(b){ b.visible = !sep; });
+    M.parts.fairing.forEach(function(f){ f.visible = !fairOut; });
+    document.querySelectorAll('#mp-chips button').forEach(function(b){
+      const k = b.dataset.kind, idx = +b.dataset.index;
+      const dropped = (k === 'stage' && idx === 0 && sep) || (k === 'fairing' && fairOut);
+      b.classList.toggle('dropped', dropped);
+    });
+  }
+  window.__syncModelState = syncModelState;
+
+  btnModel.addEventListener('click', function(){
+    modelPanel.classList.toggle('open');
+    btnModel.classList.toggle('on', modelPanel.classList.contains('open'));
+    if(modelPanel.classList.contains('open')){
+      fillModelPanel();
+      buildModel();
+      syncModelState(met);
+      mpSelect('stage', 0);
+    }
+  });
+  document.getElementById('mp-close').addEventListener('click', function(){
+    modelPanel.classList.remove('open');
+    btnModel.classList.remove('on');
+  });
+
 
   /* ---------- 事件列表 ---------- */
   const evlist = document.getElementById('evlist');
@@ -531,6 +871,7 @@
     const p = nearest(met);
     craft.position.setValue(Cesium.Cartesian3.fromDegrees(p.lon, p.lat, p.alt*1000));
     craft.label.text.setValue('T+'+fmt(met));
+    updateVehicleVisual(met);
     document.getElementById('t-alt').innerHTML = p.alt.toFixed(1)+'<small>km</small>';
     document.getElementById('t-vel').innerHTML = p.vin.toFixed(2)+'<small>km/s</small>';
     document.getElementById('t-mach').textContent = p.mach.toFixed(1);

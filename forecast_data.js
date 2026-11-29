@@ -1,572 +1,18 @@
 window.FORECAST = {
- "generated_at": "2026-11-29T11:23:25Z",
+ "generated_at": "2026-11-29T11:36:03Z",
  "days": 365,
  "history_days": 240,
- "history_count": 102,
+ "history_count": 100,
  "summary": {
   "满足": 0,
   "可能": 0,
   "不满足": 10,
   "时间未定": 89,
-  "返回": 3
+  "返回": 0
  },
  "missions": [
   {
    "id": 14,
-   "kind": "return",
-   "past": true,
-   "level": "返回",
-   "source": "LL2 事件（历史）",
-   "mission": "Shenzhou 22 Landing",
-   "missionZh": "神舟二十二号返回",
-   "rocket": "神舟载人飞船",
-   "rocketZh": "神舟载人飞船",
-   "cloud": {
-    "model": "长征二号F",
-    "fuel": "一级 偏二甲肼/四氧化二氮 · 末级 偏二甲肼/四氧化二氮 · 偏二甲肼/四氧化二氮助推",
-    "first": "偏二甲肼/四氧化二氮",
-    "upper": "偏二甲肼/四氧化二氮",
-    "booster": "偏二甲肼/四氧化二氮",
-    "score": 72,
-    "grade": "B",
-    "label": "一般",
-    "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
-    "estimated": false
-   },
-   "site": "Near Jiuquan Satellite Launch Center, China",
-   "siteZh": "东风着陆场（酒泉附近）",
-   "status": "Spacecraft Landing",
-   "statusZh": "返回着陆",
-   "utc": "2026-05-29 12:00",
-   "local": "2026-05-29 20:00",
-   "tzAbbr": "北京时间",
-   "tzOffset": "UTC+08:00",
-   "h0": 6.5,
-   "shadow": "",
-   "sunlit80": "是",
-   "sunlit100": "是",
-   "sunlit200": "是",
-   "reason": "返回/着陆任务，不适用火箭云羽流判据；返回时刻当地太阳高度角 6.5°（天空较亮），仅作天空明暗参考",
-   "direction": "无 NOTAM 数据",
-   "date": "2026-05-29",
-   "time": "20:00",
-   "curve": [
-    [
-     "00:00",
-     -24.68
-    ],
-    [
-     "00:30",
-     -26.23
-    ],
-    [
-     "01:00",
-     -27.04
-    ],
-    [
-     "01:30",
-     -27.08
-    ],
-    [
-     "02:00",
-     -26.36
-    ],
-    [
-     "02:30",
-     -24.9
-    ],
-    [
-     "03:00",
-     -22.75
-    ],
-    [
-     "03:30",
-     -19.98
-    ],
-    [
-     "04:00",
-     -16.66
-    ],
-    [
-     "04:30",
-     -12.86
-    ],
-    [
-     "05:00",
-     -8.65
-    ],
-    [
-     "05:30",
-     -4.11
-    ],
-    [
-     "06:00",
-     0.72
-    ],
-    [
-     "06:30",
-     5.77
-    ],
-    [
-     "07:00",
-     11.02
-    ],
-    [
-     "07:30",
-     16.41
-    ],
-    [
-     "08:00",
-     21.91
-    ],
-    [
-     "08:30",
-     27.5
-    ],
-    [
-     "09:00",
-     33.12
-    ],
-    [
-     "09:30",
-     38.75
-    ],
-    [
-     "10:00",
-     44.34
-    ],
-    [
-     "10:30",
-     49.83
-    ],
-    [
-     "11:00",
-     55.13
-    ],
-    [
-     "11:30",
-     60.09
-    ],
-    [
-     "12:00",
-     64.49
-    ],
-    [
-     "12:30",
-     67.96
-    ],
-    [
-     "13:00",
-     70.0
-    ],
-    [
-     "13:30",
-     70.13
-    ],
-    [
-     "14:00",
-     68.34
-    ],
-    [
-     "14:30",
-     65.03
-    ],
-    [
-     "15:00",
-     60.73
-    ],
-    [
-     "15:30",
-     55.83
-    ],
-    [
-     "16:00",
-     50.57
-    ],
-    [
-     "16:30",
-     45.11
-    ],
-    [
-     "17:00",
-     39.53
-    ],
-    [
-     "17:30",
-     33.91
-    ],
-    [
-     "18:00",
-     28.28
-    ],
-    [
-     "18:30",
-     22.69
-    ],
-    [
-     "19:00",
-     17.18
-    ],
-    [
-     "19:30",
-     11.78
-    ],
-    [
-     "20:00",
-     6.52
-    ],
-    [
-     "20:30",
-     1.44
-    ],
-    [
-     "21:00",
-     -3.41
-    ],
-    [
-     "21:30",
-     -7.99
-    ],
-    [
-     "22:00",
-     -12.23
-    ],
-    [
-     "22:30",
-     -16.08
-    ],
-    [
-     "23:00",
-     -19.46
-    ],
-    [
-     "23:30",
-     -22.3
-    ],
-    [
-     "00:00",
-     -24.52
-    ]
-   ],
-   "twilight": [
-    [
-     "04:51",
-     "05:30"
-    ],
-    [
-     "21:04",
-     "21:43"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": {
-    "url": "reentry.html",
-    "burn": {
-     "local": "05-29 19:11",
-     "utc": "11:11:12Z"
-    },
-    "entry": {
-     "local": "05-29 19:39",
-     "utc": "11:39:42Z"
-    },
-    "touchdown": {
-     "local": "05-29 20:00",
-     "utc": "12:00:00Z"
-    },
-    "plasma": {
-     "local": "19:40–19:45",
-     "utc": "11:40–11:45Z"
-    },
-    "site": "东风着陆场（酒泉附近）",
-    "synthetic": true,
-    "key": "202605291200"
-   },
-   "launchUrl": null,
-   "tle": null,
-   "localFull": "2026-05-29 20:00",
-   "lat": 41.3,
-   "lon": 100.1
-  },
-  {
-   "id": 15,
-   "kind": "return",
-   "past": true,
-   "level": "返回",
-   "source": "LL2 事件（历史）",
-   "mission": "Soyuz MS-28 Landing",
-   "missionZh": "联盟号 MS-28 返回着陆",
-   "rocket": "载人飞船",
-   "rocketZh": "载人飞船",
-   "cloud": {
-    "model": "载人飞船（推定）",
-    "fuel": "一级 偏二甲肼/四氧化二氮 · 末级 偏二甲肼/四氧化二氮 · 偏二甲肼/四氧化二氮助推",
-    "first": "偏二甲肼/四氧化二氮",
-    "upper": "偏二甲肼/四氧化二氮",
-    "booster": "偏二甲肼/四氧化二氮",
-    "score": 72,
-    "grade": "B",
-    "label": "一般",
-    "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；按载人任务常用肼类推进估算",
-    "estimated": false
-   },
-   "site": "Dzhezkazgan, Kazakhstan",
-   "siteZh": "杰兹卡兹甘着陆区（哈萨克斯坦）",
-   "status": "Spacecraft Landing",
-   "statusZh": "返回着陆",
-   "utc": "2026-07-26 10:26",
-   "local": "2026-07-26 15:26",
-   "tzAbbr": "",
-   "tzOffset": "UTC+05:00",
-   "h0": 45.4,
-   "shadow": "",
-   "sunlit80": "是",
-   "sunlit100": "是",
-   "sunlit200": "是",
-   "reason": "返回/着陆任务，不适用火箭云羽流判据；返回时刻当地太阳高度角 45.4°（天空较亮），仅作天空明暗参考",
-   "direction": "无 NOTAM 数据",
-   "date": "2026-07-26",
-   "time": "15:26",
-   "curve": [
-    [
-     "00:00",
-     -22.23
-    ],
-    [
-     "00:30",
-     -22.69
-    ],
-    [
-     "01:00",
-     -22.48
-    ],
-    [
-     "01:30",
-     -21.61
-    ],
-    [
-     "02:00",
-     -20.1
-    ],
-    [
-     "02:30",
-     -17.99
-    ],
-    [
-     "03:00",
-     -15.34
-    ],
-    [
-     "03:30",
-     -12.21
-    ],
-    [
-     "04:00",
-     -8.66
-    ],
-    [
-     "04:30",
-     -4.75
-    ],
-    [
-     "05:00",
-     -0.54
-    ],
-    [
-     "05:30",
-     3.91
-    ],
-    [
-     "06:00",
-     8.57
-    ],
-    [
-     "06:30",
-     13.39
-    ],
-    [
-     "07:00",
-     18.32
-    ],
-    [
-     "07:30",
-     23.32
-    ],
-    [
-     "08:00",
-     28.36
-    ],
-    [
-     "08:30",
-     33.37
-    ],
-    [
-     "09:00",
-     38.32
-    ],
-    [
-     "09:30",
-     43.13
-    ],
-    [
-     "10:00",
-     47.71
-    ],
-    [
-     "10:30",
-     51.94
-    ],
-    [
-     "11:00",
-     55.67
-    ],
-    [
-     "11:30",
-     58.68
-    ],
-    [
-     "12:00",
-     60.73
-    ],
-    [
-     "12:30",
-     61.6
-    ],
-    [
-     "13:00",
-     61.19
-    ],
-    [
-     "13:30",
-     59.53
-    ],
-    [
-     "14:00",
-     56.84
-    ],
-    [
-     "14:30",
-     53.34
-    ],
-    [
-     "15:00",
-     49.27
-    ],
-    [
-     "15:30",
-     44.79
-    ],
-    [
-     "16:00",
-     40.05
-    ],
-    [
-     "16:30",
-     35.14
-    ],
-    [
-     "17:00",
-     30.14
-    ],
-    [
-     "17:30",
-     25.1
-    ],
-    [
-     "18:00",
-     20.07
-    ],
-    [
-     "18:30",
-     15.1
-    ],
-    [
-     "19:00",
-     10.23
-    ],
-    [
-     "19:30",
-     5.5
-    ],
-    [
-     "20:00",
-     0.95
-    ],
-    [
-     "20:30",
-     -3.36
-    ],
-    [
-     "21:00",
-     -7.4
-    ],
-    [
-     "21:30",
-     -11.1
-    ],
-    [
-     "22:00",
-     -14.4
-    ],
-    [
-     "22:30",
-     -17.25
-    ],
-    [
-     "23:00",
-     -19.58
-    ],
-    [
-     "23:30",
-     -21.33
-    ],
-    [
-     "00:00",
-     -22.45
-    ]
-   ],
-   "twilight": [
-    [
-     "03:50",
-     "04:35"
-    ],
-    [
-     "20:35",
-     "21:20"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": {
-    "url": "reentry.html",
-    "burn": {
-     "local": "07-26 14:37",
-     "utc": "09:37:12Z"
-    },
-    "entry": {
-     "local": "07-26 15:05",
-     "utc": "10:05:42Z"
-    },
-    "touchdown": {
-     "local": "07-26 15:26",
-     "utc": "10:26:00Z"
-    },
-    "plasma": {
-     "local": "15:06–15:11",
-     "utc": "10:06–10:11Z"
-    },
-    "site": "杰兹卡兹甘着陆区（哈萨克斯坦）",
-    "synthetic": true,
-    "key": "202607261026"
-   },
-   "launchUrl": null,
-   "tle": null,
-   "localFull": "2026-07-26 15:26",
-   "lat": 47.78,
-   "lon": 67.77
-  },
-  {
-   "id": 16,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -587,6 +33,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "Success",
@@ -843,6 +291,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -1078,7 +528,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 18,
+   "id": 16,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -1099,6 +549,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -1334,7 +786,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 17,
+   "id": 15,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -1355,6 +807,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油芯级与助推，尾迹橙亮",
     "estimated": false
    },
+   "vehicle": "cz8",
+   "payload": "sat",
    "site": "Wenchang Space Launch Site, People's Republic of China",
    "siteZh": "文昌航天发射场（中国·海南）",
    "status": "Success",
@@ -1590,7 +1044,7 @@ window.FORECAST = {
    "lon": 110.930753
   },
   {
-   "id": 20,
+   "id": 18,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -1611,6 +1065,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "Success",
@@ -1846,7 +1302,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 19,
+   "id": 17,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -1867,6 +1323,8 @@ window.FORECAST = {
     "summary": "含铝固体羽流亮白、颗粒多，持续时间短、扩散较差；固体火箭，亮白尾迹但持续短",
     "estimated": false
    },
+   "vehicle": "sd3",
+   "payload": "dragon",
    "site": "Haiyang Oriental Spaceport",
    "siteZh": "海阳东方航天港（中国·山东）",
    "status": "Success",
@@ -2102,7 +1560,7 @@ window.FORECAST = {
    "lon": 121.198361
   },
   {
-   "id": 21,
+   "id": 19,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -2123,6 +1581,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "Success",
@@ -2358,7 +1818,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 22,
+   "id": 20,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -2379,6 +1839,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -2635,6 +2097,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；煤油芯级 + 氢氧末级，典型大面积暮光云配置",
     "estimated": false
    },
+   "vehicle": "cz7a",
+   "payload": "sat",
    "site": "Wenchang Space Launch Site, People's Republic of China",
    "siteZh": "文昌航天发射场（中国·海南）",
    "status": "Failure",
@@ -2870,7 +2334,7 @@ window.FORECAST = {
    "lon": 110.955356
   },
   {
-   "id": 23,
+   "id": 21,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -2891,6 +2355,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；氢氧芯级/末级 + 固体助推，暮光云显著",
     "estimated": false
    },
+   "vehicle": "h3",
+   "payload": "sat",
    "site": "Tanegashima Space Center, Japan",
    "siteZh": "种子岛宇宙中心（日本）",
    "status": "Success",
@@ -3126,7 +2592,7 @@ window.FORECAST = {
    "lon": 130.97564
   },
   {
-   "id": 24,
+   "id": 22,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -3147,6 +2613,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "Success",
@@ -3382,7 +2850,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 25,
+   "id": 23,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -3403,6 +2871,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -3638,7 +3108,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 27,
+   "id": 25,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -3659,6 +3129,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -3894,7 +3366,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 26,
+   "id": 24,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -3915,6 +3387,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "Success",
@@ -4150,7 +3624,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 28,
+   "id": 26,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -4171,6 +3645,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；大直径煤油火箭，羽流粗壮",
     "estimated": false
    },
+   "vehicle": "cz12",
+   "payload": "sat",
    "site": "Wenchang Space Launch Site, People's Republic of China",
    "siteZh": "文昌航天发射场（中国·海南）",
    "status": "Success",
@@ -4406,7 +3882,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 29,
+   "id": 27,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -4427,6 +3903,8 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
     "estimated": false
    },
+   "vehicle": "cz2",
+   "payload": "sat",
    "site": "Taiyuan Satellite Launch Center, People's Republic of China",
    "siteZh": "太原卫星发射中心（中国·山西）",
    "status": "Success",
@@ -4662,7 +4140,7 @@ window.FORECAST = {
    "lon": 111.589567
   },
   {
-   "id": 31,
+   "id": 29,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -4683,6 +4161,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -4918,7 +4398,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 30,
+   "id": 28,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -4939,6 +4419,8 @@ window.FORECAST = {
     "summary": "甲烷燃烧干净、羽流偏蓝偏淡，需要更暗的天空才明显；甲烷两级，羽流偏淡蓝",
     "estimated": false
    },
+   "vehicle": "zhuque3",
+   "payload": "sat",
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "siteZh": "酒泉卫星发射中心（中国·甘肃）",
    "status": "Success",
@@ -5174,7 +4656,7 @@ window.FORECAST = {
    "lon": 100.25129
   },
   {
-   "id": 32,
+   "id": 30,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -5195,6 +4677,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "Success",
@@ -5430,7 +4914,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 33,
+   "id": 31,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -5451,6 +4935,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "Success",
@@ -5686,7 +5172,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 34,
+   "id": 32,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -5707,6 +5193,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -5942,7 +5430,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 35,
+   "id": 33,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -5963,6 +5451,8 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；弗雷加特末级为肼类，亮度中等",
     "estimated": false
    },
+   "vehicle": "soyuz",
+   "payload": "soyuz",
    "site": "Plesetsk Cosmodrome, Russian Federation",
    "siteZh": "Plesetsk Cosmodrome, Russian Federation",
    "status": "Success",
@@ -6198,7 +5688,7 @@ window.FORECAST = {
    "lon": 40.45
   },
   {
-   "id": 37,
+   "id": 35,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -6219,6 +5709,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "Success",
@@ -6454,7 +5946,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 36,
+   "id": 34,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -6475,6 +5967,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；两级煤油，尾迹橙亮",
     "estimated": false
    },
+   "vehicle": "cz6c",
+   "payload": "sat",
    "site": "Taiyuan Satellite Launch Center, People's Republic of China",
    "siteZh": "太原卫星发射中心（中国·山西）",
    "status": "Success",
@@ -6710,7 +6204,7 @@ window.FORECAST = {
    "lon": 111.5802
   },
   {
-   "id": 38,
+   "id": 36,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -6731,6 +6225,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -6966,7 +6462,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 39,
+   "id": 37,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -6987,6 +6483,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；氢氧芯级/末级 + 固体助推，暮光云显著",
     "estimated": false
    },
+   "vehicle": "ariane6",
+   "payload": "sat",
    "site": "Guiana Space Centre, French Guiana",
    "siteZh": "库鲁航天中心（法属圭亚那）",
    "status": "Success",
@@ -7222,7 +6720,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 40,
+   "id": 38,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -7243,6 +6741,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；三芯并联，羽流量大",
     "estimated": false
    },
+   "vehicle": "falconheavy",
+   "payload": "sat",
    "site": "Kennedy Space Center, FL, USA",
    "siteZh": "肯尼迪航天中心（美国·佛罗里达）",
    "status": "Success",
@@ -7478,7 +6978,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 41,
+   "id": 39,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -7499,6 +6999,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，中型规模",
     "estimated": false
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "siteZh": "酒泉卫星发射中心（中国·甘肃）",
    "status": "Success",
@@ -7734,7 +7236,7 @@ window.FORECAST = {
    "lon": 100.107214
   },
   {
-   "id": 42,
+   "id": 40,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -7755,6 +7257,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -7990,7 +7494,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 43,
+   "id": 41,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -8011,6 +7515,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "Success",
@@ -8246,7 +7752,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 44,
+   "id": 42,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -8267,6 +7773,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；氢氧低温上面级是成云来源",
     "estimated": false
    },
+   "vehicle": "gslv2",
+   "payload": "sat",
    "site": "Satish Dhawan Space Centre, India",
    "siteZh": "萨蒂什·达万航天中心（印度）",
    "status": "Success",
@@ -8523,6 +8031,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "small",
+   "payload": "sat",
    "site": "Andøya Spaceport",
    "siteZh": "安岛航天港（挪威）",
    "status": "Success",
@@ -8758,7 +8268,7 @@ window.FORECAST = {
    "lon": 15.5895
   },
   {
-   "id": 45,
+   "id": 43,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -8779,6 +8289,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -9014,7 +8526,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 47,
+   "id": 45,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -9035,6 +8547,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -9270,7 +8784,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 46,
+   "id": 44,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -9291,6 +8805,8 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
     "estimated": false
    },
+   "vehicle": "cz4",
+   "payload": "sat",
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "siteZh": "酒泉卫星发射中心（中国·甘肃）",
    "status": "Success",
@@ -9526,7 +9042,7 @@ window.FORECAST = {
    "lon": 100.298059
   },
   {
-   "id": 48,
+   "id": 46,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -9547,6 +9063,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "Success",
@@ -9782,7 +9300,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 49,
+   "id": 47,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -9803,6 +9321,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "Success",
@@ -10038,7 +9558,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 50,
+   "id": 48,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -10059,6 +9579,8 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；固体为主，羽流亮白但扩散一般",
     "estimated": false
    },
+   "vehicle": "vega",
+   "payload": "sat",
    "site": "Guiana Space Centre, French Guiana",
    "siteZh": "库鲁航天中心（法属圭亚那）",
    "status": "Success",
@@ -10294,7 +9816,7 @@ window.FORECAST = {
    "lon": -52.775
   },
   {
-   "id": 51,
+   "id": 49,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -10315,6 +9837,8 @@ window.FORECAST = {
     "summary": "甲烷燃烧干净、羽流偏蓝偏淡，需要更暗的天空才明显；甲烷两级，羽流偏淡蓝",
     "estimated": false
    },
+   "vehicle": "zhuque2",
+   "payload": "sat",
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "siteZh": "酒泉卫星发射中心（中国·甘肃）",
    "status": "Success",
@@ -10550,7 +10074,7 @@ window.FORECAST = {
    "lon": 100.245488
   },
   {
-   "id": 52,
+   "id": 50,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -10571,6 +10095,8 @@ window.FORECAST = {
     "summary": "含铝固体羽流亮白、颗粒多，持续时间短、扩散较差；固体火箭，亮白尾迹但持续短",
     "estimated": false
    },
+   "vehicle": "gravity1",
+   "payload": "sat",
    "site": "Haiyang Oriental Spaceport",
    "siteZh": "海阳东方航天港（中国·山东）",
    "status": "Success",
@@ -10806,7 +10332,7 @@ window.FORECAST = {
    "lon": 123.7
   },
   {
-   "id": 55,
+   "id": 53,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -10827,6 +10353,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -11062,7 +10590,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 53,
+   "id": 51,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -11083,6 +10611,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油芯级与助推，尾迹橙亮",
     "estimated": false
    },
+   "vehicle": "soyuz",
+   "payload": "soyuz",
    "site": "Baikonur Cosmodrome, Republic of Kazakhstan",
    "siteZh": "Baikonur Cosmodrome, Republic of Kazakhstan",
    "status": "Success",
@@ -11318,7 +10848,7 @@ window.FORECAST = {
    "lon": 63.564003
   },
   {
-   "id": 54,
+   "id": 52,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -11339,6 +10869,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；大直径煤油火箭，羽流粗壮",
     "estimated": false
    },
+   "vehicle": "cz12",
+   "payload": "sat",
    "site": "Wenchang Space Launch Site, People's Republic of China",
    "siteZh": "文昌航天发射场（中国·海南）",
    "status": "Success",
@@ -11574,7 +11106,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 56,
+   "id": 54,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -11595,6 +11127,8 @@ window.FORECAST = {
     "summary": "含铝固体羽流亮白、颗粒多，持续时间短、扩散较差；固体火箭，亮白尾迹但持续短",
     "estimated": false
    },
+   "vehicle": "kz11",
+   "payload": "sat",
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "siteZh": "酒泉卫星发射中心（中国·甘肃）",
    "status": "Success",
@@ -11851,6 +11385,8 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；弗雷加特末级为肼类，亮度中等",
     "estimated": false
    },
+   "vehicle": "soyuz",
+   "payload": "soyuz",
    "site": "Plesetsk Cosmodrome, Russian Federation",
    "siteZh": "Plesetsk Cosmodrome, Russian Federation",
    "status": "Success",
@@ -12086,7 +11622,7 @@ window.FORECAST = {
    "lon": 40.45
   },
   {
-   "id": 57,
+   "id": 55,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -12107,6 +11643,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "Success",
@@ -12342,7 +11880,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 58,
+   "id": 56,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -12363,6 +11901,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -12619,6 +12159,8 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
     "estimated": false
    },
+   "vehicle": "cz2",
+   "payload": "sat",
    "site": "Taiyuan Satellite Launch Center, People's Republic of China",
    "siteZh": "太原卫星发射中心（中国·山西）",
    "status": "Success",
@@ -12854,7 +12396,7 @@ window.FORECAST = {
    "lon": 111.589567
   },
   {
-   "id": 59,
+   "id": 57,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -12875,6 +12417,8 @@ window.FORECAST = {
     "summary": "含铝固体羽流亮白、颗粒多，持续时间短、扩散较差；固体火箭，亮白尾迹但持续短",
     "estimated": false
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "siteZh": "酒泉卫星发射中心（中国·甘肃）",
    "status": "Success",
@@ -13110,7 +12654,7 @@ window.FORECAST = {
    "lon": 100.22514
   },
   {
-   "id": 60,
+   "id": 58,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -13131,6 +12675,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油芯级与助推，尾迹橙亮",
     "estimated": false
    },
+   "vehicle": "cz8",
+   "payload": "sat",
    "site": "Wenchang Space Launch Site, People's Republic of China",
    "siteZh": "文昌航天发射场（中国·海南）",
    "status": "Success",
@@ -13366,7 +12912,7 @@ window.FORECAST = {
    "lon": 110.930753
   },
   {
-   "id": 61,
+   "id": 59,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -13387,6 +12933,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油芯级 + 固体助推，起飞段尾迹明亮",
     "estimated": false
    },
+   "vehicle": "cz6a",
+   "payload": "sat",
    "site": "Taiyuan Satellite Launch Center, People's Republic of China",
    "siteZh": "太原卫星发射中心（中国·山西）",
    "status": "Success",
@@ -13622,7 +13170,7 @@ window.FORECAST = {
    "lon": 111.5802
   },
   {
-   "id": 63,
+   "id": 61,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -13643,6 +13191,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -13878,7 +13428,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 62,
+   "id": 60,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -13899,6 +13449,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "Success",
@@ -14134,7 +13686,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 64,
+   "id": 62,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -14155,6 +13707,8 @@ window.FORECAST = {
     "summary": "甲烷燃烧干净、羽流偏蓝偏淡，需要更暗的天空才明显；甲烷全流量发动机，羽流巨大但颜色偏蓝",
     "estimated": false
    },
+   "vehicle": "starship",
+   "payload": "starship",
    "site": "SpaceX Starbase, TX, USA",
    "siteZh": "SpaceX Starbase, TX, USA",
    "status": "Success",
@@ -14390,7 +13944,7 @@ window.FORECAST = {
    "lon": -97.15799
   },
   {
-   "id": 65,
+   "id": 63,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -14411,6 +13965,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "Success",
@@ -14646,7 +14202,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 66,
+   "id": 64,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -14667,6 +14223,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -14902,7 +14460,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 67,
+   "id": 65,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -14923,6 +14481,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；三芯并联，羽流量大",
     "estimated": false
    },
+   "vehicle": "falconheavy",
+   "payload": "sat",
    "site": "Kennedy Space Center, FL, USA",
    "siteZh": "肯尼迪航天中心（美国·佛罗里达）",
    "status": "Success",
@@ -15158,7 +14718,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 68,
+   "id": 66,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -15179,6 +14739,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；三级煤油，尾迹橙亮",
     "estimated": false
    },
+   "vehicle": "nuri",
+   "payload": "sat",
    "site": "Naro Space Center, South Korea",
    "siteZh": "Naro Space Center, South Korea",
    "status": "Success",
@@ -15414,7 +14976,7 @@ window.FORECAST = {
    "lon": 127.535069
   },
   {
-   "id": 70,
+   "id": 68,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -15435,6 +14997,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -15670,7 +15234,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 69,
+   "id": 67,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -15691,6 +15255,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；大直径煤油火箭，羽流粗壮",
     "estimated": false
    },
+   "vehicle": "cz12",
+   "payload": "sat",
    "site": "Wenchang Space Launch Site, People's Republic of China",
    "siteZh": "文昌航天发射场（中国·海南）",
    "status": "Success",
@@ -15926,7 +15492,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 71,
+   "id": 69,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -15947,6 +15513,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -16203,6 +15771,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "dragon",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "Success",
@@ -16459,6 +16029,8 @@ window.FORECAST = {
     "summary": "甲烷燃烧干净、羽流偏蓝偏淡，需要更暗的天空才明显；甲烷两级，羽流偏淡蓝",
     "estimated": false
    },
+   "vehicle": "zhuque2",
+   "payload": "sat",
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "siteZh": "酒泉卫星发射中心（中国·甘肃）",
    "status": "Success",
@@ -16694,7 +16266,7 @@ window.FORECAST = {
    "lon": 100.245488
   },
   {
-   "id": 72,
+   "id": 70,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -16715,6 +16287,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -16950,7 +16524,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 73,
+   "id": 71,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -16971,6 +16545,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；氢氧芯级/末级 + 固体助推，暮光云显著",
     "estimated": false
    },
+   "vehicle": "h3",
+   "payload": "sat",
    "site": "Tanegashima Space Center, Japan",
    "siteZh": "种子岛宇宙中心（日本）",
    "status": "Success",
@@ -17227,6 +16803,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "Success",
@@ -17462,7 +17040,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 74,
+   "id": 72,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -17483,6 +17061,8 @@ window.FORECAST = {
     "summary": "含铝固体羽流亮白、颗粒多，持续时间短、扩散较差；固体火箭，亮白尾迹但持续短",
     "estimated": false
    },
+   "vehicle": "ceres1",
+   "payload": "sat",
    "site": "Haiyang Oriental Spaceport",
    "siteZh": "海阳东方航天港（中国·山东）",
    "status": "Success",
@@ -17718,7 +17298,7 @@ window.FORECAST = {
    "lon": 119.598667
   },
   {
-   "id": 76,
+   "id": 74,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -17739,6 +17319,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -17995,6 +17577,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油芯级 + 固体助推，起飞段尾迹明亮",
     "estimated": false
    },
+   "vehicle": "cz6a",
+   "payload": "sat",
    "site": "Taiyuan Satellite Launch Center, People's Republic of China",
    "siteZh": "太原卫星发射中心（中国·山西）",
    "status": "Success",
@@ -18290,6 +17874,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "Success",
@@ -18525,7 +18111,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 75,
+   "id": 73,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -18546,6 +18132,8 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
     "estimated": false
    },
+   "vehicle": "cz4",
+   "payload": "sat",
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "siteZh": "酒泉卫星发射中心（中国·甘肃）",
    "status": "Success",
@@ -18781,7 +18369,7 @@ window.FORECAST = {
    "lon": 100.298059
   },
   {
-   "id": 77,
+   "id": 75,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -18802,6 +18390,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油芯级与助推，尾迹橙亮",
     "estimated": false
    },
+   "vehicle": "cz8",
+   "payload": "sat",
    "site": "Wenchang Space Launch Site, People's Republic of China",
    "siteZh": "文昌航天发射场（中国·海南）",
    "status": "Success",
@@ -19037,7 +18627,7 @@ window.FORECAST = {
    "lon": 110.930753
   },
   {
-   "id": 78,
+   "id": 76,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -19058,6 +18648,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -19293,7 +18885,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 80,
+   "id": 78,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -19314,6 +18906,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -19549,7 +19143,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 79,
+   "id": 77,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -19570,6 +19164,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；氢氧低温上面级是成云来源",
     "estimated": false
    },
+   "vehicle": "gslv2",
+   "payload": "sat",
    "site": "Satish Dhawan Space Centre, India",
    "siteZh": "萨蒂什·达万航天中心（印度）",
    "status": "Success",
@@ -19826,6 +19422,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "Success",
@@ -20061,7 +19659,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 81,
+   "id": 79,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -20082,6 +19680,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，尾迹橙亮",
     "estimated": false
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "siteZh": "酒泉卫星发射中心（中国·甘肃）",
    "status": "Success",
@@ -20317,7 +19917,7 @@ window.FORECAST = {
    "lon": 100.21939
   },
   {
-   "id": 82,
+   "id": 80,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -20338,6 +19938,8 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
     "estimated": false
    },
+   "vehicle": "cz2",
+   "payload": "sat",
    "site": "Xichang Satellite Launch Center, People's Republic of China",
    "siteZh": "Xichang Satellite Launch Center, People's Republic of China",
    "status": "Success",
@@ -20573,7 +20175,7 @@ window.FORECAST = {
    "lon": 102.029008
   },
   {
-   "id": 83,
+   "id": 81,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -20594,6 +20196,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -20850,6 +20454,8 @@ window.FORECAST = {
     "summary": "含铝固体羽流亮白、颗粒多，持续时间短、扩散较差；固体火箭，亮白尾迹但持续短",
     "estimated": false
    },
+   "vehicle": "ceres1",
+   "payload": "sat",
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "siteZh": "酒泉卫星发射中心（中国·甘肃）",
    "status": "Success",
@@ -21106,6 +20712,8 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；弗雷加特末级为肼类，亮度中等",
     "estimated": false
    },
+   "vehicle": "soyuz",
+   "payload": "soyuz",
    "site": "Plesetsk Cosmodrome, Russian Federation",
    "siteZh": "Plesetsk Cosmodrome, Russian Federation",
    "status": "Success",
@@ -21341,7 +20949,7 @@ window.FORECAST = {
    "lon": 40.45
   },
   {
-   "id": 84,
+   "id": 82,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -21362,6 +20970,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；大直径煤油火箭，羽流粗壮",
     "estimated": false
    },
+   "vehicle": "cz12",
+   "payload": "sat",
    "site": "Wenchang Space Launch Site, People's Republic of China",
    "siteZh": "文昌航天发射场（中国·海南）",
    "status": "Success",
@@ -21597,7 +21207,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 85,
+   "id": 83,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -21618,6 +21228,8 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
     "estimated": false
    },
+   "vehicle": "cz2",
+   "payload": "sat",
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "siteZh": "酒泉卫星发射中心（中国·甘肃）",
    "status": "Success",
@@ -21853,7 +21465,7 @@ window.FORECAST = {
    "lon": 100.298059
   },
   {
-   "id": 86,
+   "id": 84,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -21874,6 +21486,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -22109,7 +21723,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 87,
+   "id": 85,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -22130,6 +21744,8 @@ window.FORECAST = {
     "summary": "甲烷燃烧干净、羽流偏蓝偏淡，需要更暗的天空才明显；甲烷全流量发动机，羽流巨大但颜色偏蓝",
     "estimated": false
    },
+   "vehicle": "starship",
+   "payload": "starship",
    "site": "SpaceX Starbase, TX, USA",
    "siteZh": "SpaceX Starbase, TX, USA",
    "status": "Success",
@@ -22365,7 +21981,7 @@ window.FORECAST = {
    "lon": -97.15799
   },
   {
-   "id": 88,
+   "id": 86,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -22386,6 +22002,8 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；弗雷加特末级为肼类，亮度中等",
     "estimated": false
    },
+   "vehicle": "soyuz",
+   "payload": "soyuz",
    "site": "Vostochny Cosmodrome, Siberia, Russian Federation",
    "siteZh": "Vostochny Cosmodrome, Siberia, Russian Federation",
    "status": "Success",
@@ -22621,7 +22239,7 @@ window.FORECAST = {
    "lon": 128.333932
   },
   {
-   "id": 89,
+   "id": 87,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -22642,6 +22260,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "Success",
@@ -22877,7 +22497,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 90,
+   "id": 88,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -22898,6 +22518,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；甲烷芯级 + 氢氧半人马上面级，易成云",
     "estimated": false
    },
+   "vehicle": "vulcan",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "Failure",
@@ -23154,6 +22776,8 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
     "estimated": false
    },
+   "vehicle": "cz2",
+   "payload": "sat",
    "site": "Taiyuan Satellite Launch Center, People's Republic of China",
    "siteZh": "太原卫星发射中心（中国·山西）",
    "status": "Success",
@@ -23389,7 +23013,7 @@ window.FORECAST = {
    "lon": 111.589567
   },
   {
-   "id": 91,
+   "id": 89,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -23410,6 +23034,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油芯级与助推，尾迹橙亮",
     "estimated": false
    },
+   "vehicle": "cz8",
+   "payload": "sat",
    "site": "Wenchang Space Launch Site, People's Republic of China",
    "siteZh": "文昌航天发射场（中国·海南）",
    "status": "Success",
@@ -23645,7 +23271,7 @@ window.FORECAST = {
    "lon": 110.930753
   },
   {
-   "id": 92,
+   "id": 90,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -23666,6 +23292,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -23901,7 +23529,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 93,
+   "id": 91,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -23922,6 +23550,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -24157,7 +23787,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 96,
+   "id": 94,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -24178,6 +23808,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Success",
@@ -24413,7 +24045,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 95,
+   "id": 93,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -24434,6 +24066,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；氢氧芯级/末级 + 固体助推，暮光云显著",
     "estimated": false
    },
+   "vehicle": "ariane6",
+   "payload": "sat",
    "site": "Guiana Space Centre, French Guiana",
    "siteZh": "库鲁航天中心（法属圭亚那）",
    "status": "Success",
@@ -24669,7 +24303,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 94,
+   "id": 92,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -24690,6 +24324,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油芯级与助推，尾迹橙亮",
     "estimated": false
    },
+   "vehicle": "soyuz",
+   "payload": "soyuz",
    "site": "Baikonur Cosmodrome, Republic of Kazakhstan",
    "siteZh": "Baikonur Cosmodrome, Republic of Kazakhstan",
    "status": "Success",
@@ -24925,7 +24561,7 @@ window.FORECAST = {
    "lon": 63.564003
   },
   {
-   "id": 97,
+   "id": 95,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -24946,6 +24582,8 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
     "estimated": false
    },
+   "vehicle": "cz2",
+   "payload": "shenzhou",
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "siteZh": "酒泉卫星发射中心（中国·甘肃）",
    "status": "Success",
@@ -25181,7 +24819,7 @@ window.FORECAST = {
    "lon": 100.290944
   },
   {
-   "id": 98,
+   "id": 96,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -25202,6 +24840,8 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
     "estimated": false
    },
+   "vehicle": "cz2",
+   "payload": "sat",
    "site": "Xichang Satellite Launch Center, People's Republic of China",
    "siteZh": "Xichang Satellite Launch Center, People's Republic of China",
    "status": "Success",
@@ -25437,7 +25077,7 @@ window.FORECAST = {
    "lon": 102.029008
   },
   {
-   "id": 99,
+   "id": 97,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -25458,6 +25098,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "Success",
@@ -25693,7 +25335,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 100,
+   "id": 98,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -25714,6 +25356,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油芯级 + 固体助推，起飞段尾迹明亮",
     "estimated": false
    },
+   "vehicle": "cz6a",
+   "payload": "sat",
    "site": "Taiyuan Satellite Launch Center, People's Republic of China",
    "siteZh": "太原卫星发射中心（中国·山西）",
    "status": "Success",
@@ -25949,7 +25593,7 @@ window.FORECAST = {
    "lon": 111.5802
   },
   {
-   "id": 102,
+   "id": 100,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -25970,6 +25614,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "cygnus",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "Go",
@@ -26569,7 +26215,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 101,
+   "id": 99,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -26590,6 +26236,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；两级煤油，尾迹橙亮",
     "estimated": false
    },
+   "vehicle": "cz6c",
+   "payload": "sat",
    "site": "Taiyuan Satellite Launch Center, People's Republic of China",
    "siteZh": "太原卫星发射中心（中国·山西）",
    "status": "Success",
@@ -26825,7 +26473,7 @@ window.FORECAST = {
    "lon": 111.57956
   },
   {
-   "id": 104,
+   "id": 101,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -26846,6 +26494,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Go",
@@ -27147,328 +26797,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 103,
-   "kind": "return",
-   "past": false,
-   "level": "返回",
-   "source": "LL2 事件",
-   "mission": "Shenzhou 23 Landing",
-   "missionZh": "神舟二十三号返回",
-   "rocket": "神舟载人飞船",
-   "rocketZh": "神舟载人飞船",
-   "cloud": {
-    "model": "长征二号F",
-    "fuel": "一级 偏二甲肼/四氧化二氮 · 末级 偏二甲肼/四氧化二氮 · 偏二甲肼/四氧化二氮助推",
-    "first": "偏二甲肼/四氧化二氮",
-    "upper": "偏二甲肼/四氧化二氮",
-    "booster": "偏二甲肼/四氧化二氮",
-    "score": 72,
-    "grade": "B",
-    "label": "一般",
-    "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
-    "estimated": false
-   },
-   "site": "Near Jiuquan Satellite Launch Center, China",
-   "siteZh": "东风着陆场（酒泉附近）",
-   "status": "Spacecraft Landing",
-   "statusZh": "返回着陆",
-   "utc": "2026-11-29 21:16",
-   "local": "2026-11-30 05:16",
-   "tzAbbr": "北京时间",
-   "tzOffset": "UTC+08:00",
-   "h0": -34.3,
-   "shadow": 1343.0,
-   "sunlit80": "否",
-   "sunlit100": "否",
-   "sunlit200": "否",
-   "reason": "返回/着陆任务，不适用火箭云羽流判据；返回时刻当地太阳高度角 -34.3°（夜间），仅作天空明暗参考",
-   "direction": "着陆区（无射向）",
-   "date": "2026-11-30",
-   "time": "05:16",
-   "curve": [
-    [
-     "00:00",
-     -65.65
-    ],
-    [
-     "00:30",
-     -68.57
-    ],
-    [
-     "01:00",
-     -69.87
-    ],
-    [
-     "01:30",
-     -69.25
-    ],
-    [
-     "02:00",
-     -66.85
-    ],
-    [
-     "02:30",
-     -63.17
-    ],
-    [
-     "03:00",
-     -58.66
-    ],
-    [
-     "03:30",
-     -53.65
-    ],
-    [
-     "04:00",
-     -48.35
-    ],
-    [
-     "04:30",
-     -42.87
-    ],
-    [
-     "05:00",
-     -37.3
-    ],
-    [
-     "05:30",
-     -31.7
-    ],
-    [
-     "06:00",
-     -26.12
-    ],
-    [
-     "06:30",
-     -20.59
-    ],
-    [
-     "07:00",
-     -15.14
-    ],
-    [
-     "07:30",
-     -9.81
-    ],
-    [
-     "08:00",
-     -4.64
-    ],
-    [
-     "08:30",
-     0.33
-    ],
-    [
-     "09:00",
-     5.05
-    ],
-    [
-     "09:30",
-     9.48
-    ],
-    [
-     "10:00",
-     13.56
-    ],
-    [
-     "10:30",
-     17.21
-    ],
-    [
-     "11:00",
-     20.37
-    ],
-    [
-     "11:30",
-     22.96
-    ],
-    [
-     "12:00",
-     24.92
-    ],
-    [
-     "12:30",
-     26.18
-    ],
-    [
-     "13:00",
-     26.69
-    ],
-    [
-     "13:30",
-     26.45
-    ],
-    [
-     "14:00",
-     25.46
-    ],
-    [
-     "14:30",
-     23.74
-    ],
-    [
-     "15:00",
-     21.37
-    ],
-    [
-     "15:30",
-     18.41
-    ],
-    [
-     "16:00",
-     14.92
-    ],
-    [
-     "16:30",
-     10.99
-    ],
-    [
-     "17:00",
-     6.68
-    ],
-    [
-     "17:30",
-     2.06
-    ],
-    [
-     "18:00",
-     -2.83
-    ],
-    [
-     "18:30",
-     -7.93
-    ],
-    [
-     "19:00",
-     -13.21
-    ],
-    [
-     "19:30",
-     -18.62
-    ],
-    [
-     "20:00",
-     -24.13
-    ],
-    [
-     "20:30",
-     -29.7
-    ],
-    [
-     "21:00",
-     -35.3
-    ],
-    [
-     "21:30",
-     -40.89
-    ],
-    [
-     "22:00",
-     -46.41
-    ],
-    [
-     "22:30",
-     -51.8
-    ],
-    [
-     "23:00",
-     -56.95
-    ],
-    [
-     "23:30",
-     -61.69
-    ],
-    [
-     "00:00",
-     -65.74
-    ]
-   ],
-   "twilight": [
-    [
-     "07:29",
-     "08:03"
-    ],
-    [
-     "18:07",
-     "18:41"
-    ]
-   ],
-   "faa": null,
-   "dir": {
-    "source": "GLOBAL NOTAM",
-    "landing": true,
-    "bearing": null,
-    "compass": null,
-    "span": null,
-    "max_km": 51.1,
-    "confidence": "高",
-    "notams": [
-     "A6096/26"
-    ],
-    "polygons": [
-     [
-      [
-       41.353056,
-       99.663056
-      ],
-      [
-       41.843889,
-       99.663056
-      ],
-      [
-       41.833056,
-       101.5
-      ],
-      [
-       40.666944,
-       101.5
-      ],
-      [
-       40.666944,
-       100.406111
-      ],
-      [
-       41.0,
-       100.406111
-      ]
-     ]
-    ],
-    "note": "A6096/26（返回着陆限制区，非射向）"
-   },
-   "reentry": {
-    "url": "reentry.html",
-    "burn": {
-     "local": "11-30 04:32",
-     "utc": "20:32:07Z"
-    },
-    "entry": {
-     "local": "11-30 04:59",
-     "utc": "20:59:16Z"
-    },
-    "touchdown": {
-     "local": "11-30 05:20",
-     "utc": "21:20:54Z"
-    },
-    "plasma": {
-     "local": "05:00–05:05",
-     "utc": "21:00–21:05Z"
-    },
-    "site": "Dongfeng landing site",
-    "synthetic": false,
-    "key": "202611292116"
-   },
-   "launchUrl": null,
-   "tle": {
-    "name": "SHENZHOU-23 (SZ-23)",
-    "norad": "69180",
-    "epoch": "2026-11-28T15:30Z"
-   },
-   "localFull": "2026-11-30 05:16",
-   "lat": 41.65361,
-   "lon": 100.75361
-  },
-  {
-   "id": 105,
+   "id": 102,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -27489,6 +26818,8 @@ window.FORECAST = {
     "summary": "含铝固体羽流亮白、颗粒多，持续时间短、扩散较差；固体火箭，亮白尾迹但持续短",
     "estimated": false
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Haiyang Oriental Spaceport",
    "siteZh": "海阳东方航天港（中国·山东）",
    "status": "Go",
@@ -27816,7 +27147,7 @@ window.FORECAST = {
    "lon": 112.683333
   },
   {
-   "id": 107,
+   "id": 104,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -27837,6 +27168,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "TBC",
@@ -28138,7 +27471,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 106,
+   "id": 103,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -28159,6 +27492,8 @@ window.FORECAST = {
     "summary": "含铝固体羽流亮白、颗粒多，持续时间短、扩散较差；固体火箭，亮白尾迹但持续短",
     "estimated": false
    },
+   "vehicle": "kz11",
+   "payload": "sat",
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "siteZh": "酒泉卫星发射中心（中国·甘肃）",
    "status": "Go",
@@ -28428,7 +27763,7 @@ window.FORECAST = {
    "lon": 100.343333
   },
   {
-   "id": 108,
+   "id": 105,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -28449,6 +27784,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "Go",
@@ -28684,7 +28021,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 109,
+   "id": 106,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -28705,6 +28042,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；大直径煤油火箭，羽流粗壮",
     "estimated": false
    },
+   "vehicle": "cz12",
+   "payload": "sat",
    "site": "Wenchang Space Launch Site, People's Republic of China",
    "siteZh": "文昌航天发射场（中国·海南）",
    "status": "TBC",
@@ -28974,7 +28313,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 110,
+   "id": 107,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -28995,6 +28334,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；氢氧芯级/末级 + 固体助推，暮光云显著",
     "estimated": false
    },
+   "vehicle": "ariane6",
+   "payload": "sat",
    "site": "Guiana Space Centre, French Guiana",
    "siteZh": "库鲁航天中心（法属圭亚那）",
    "status": "Go",
@@ -29230,7 +28571,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 111,
+   "id": 108,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -29251,6 +28592,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；氢氧芯级/末级 + 固体助推，暮光云显著",
     "estimated": false
    },
+   "vehicle": "h3",
+   "payload": "sat",
    "site": "Tanegashima Space Center, Japan",
    "siteZh": "种子岛宇宙中心（日本）",
    "status": "Go",
@@ -29486,7 +28829,7 @@ window.FORECAST = {
    "lon": 130.97564
   },
   {
-   "id": 112,
+   "id": 109,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -29507,6 +28850,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Spaceport Kii, Japan",
    "siteZh": "纪伊航天港（日本）",
    "status": "Go",
@@ -29742,7 +29087,7 @@ window.FORECAST = {
    "lon": 135.889502
   },
   {
-   "id": 113,
+   "id": 110,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -29763,6 +29108,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -29998,7 +29345,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 114,
+   "id": 111,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -30019,6 +29366,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -30254,7 +29603,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 115,
+   "id": 112,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -30275,6 +29624,782 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
+   "site": "Vandenberg SFB, CA, USA",
+   "siteZh": "范登堡太空军基地（美国·加州）",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "2026-12（仅月份）",
+   "tzAbbr": "PST",
+   "tzOffset": "UTC-08:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "date": "2026-12-30",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -78.48
+    ],
+    [
+     "00:30",
+     -77.28
+    ],
+    [
+     "01:00",
+     -73.38
+    ],
+    [
+     "01:30",
+     -68.19
+    ],
+    [
+     "02:00",
+     -62.45
+    ],
+    [
+     "02:30",
+     -56.45
+    ],
+    [
+     "03:00",
+     -50.33
+    ],
+    [
+     "03:30",
+     -44.17
+    ],
+    [
+     "04:00",
+     -38.0
+    ],
+    [
+     "04:30",
+     -31.87
+    ],
+    [
+     "05:00",
+     -25.78
+    ],
+    [
+     "05:30",
+     -19.78
+    ],
+    [
+     "06:00",
+     -13.87
+    ],
+    [
+     "06:30",
+     -8.1
+    ],
+    [
+     "07:00",
+     -2.49
+    ],
+    [
+     "07:30",
+     2.92
+    ],
+    [
+     "08:00",
+     8.08
+    ],
+    [
+     "08:30",
+     12.95
+    ],
+    [
+     "09:00",
+     17.45
+    ],
+    [
+     "09:30",
+     21.52
+    ],
+    [
+     "10:00",
+     25.06
+    ],
+    [
+     "10:30",
+     27.99
+    ],
+    [
+     "11:00",
+     30.21
+    ],
+    [
+     "11:30",
+     31.65
+    ],
+    [
+     "12:00",
+     32.23
+    ],
+    [
+     "12:30",
+     31.94
+    ],
+    [
+     "13:00",
+     30.8
+    ],
+    [
+     "13:30",
+     28.84
+    ],
+    [
+     "14:00",
+     26.14
+    ],
+    [
+     "14:30",
+     22.8
+    ],
+    [
+     "15:00",
+     18.9
+    ],
+    [
+     "15:30",
+     14.54
+    ],
+    [
+     "16:00",
+     9.79
+    ],
+    [
+     "16:30",
+     4.72
+    ],
+    [
+     "17:00",
+     -0.61
+    ],
+    [
+     "17:30",
+     -6.15
+    ],
+    [
+     "18:00",
+     -11.87
+    ],
+    [
+     "18:30",
+     -17.74
+    ],
+    [
+     "19:00",
+     -23.71
+    ],
+    [
+     "19:30",
+     -29.77
+    ],
+    [
+     "20:00",
+     -35.89
+    ],
+    [
+     "20:30",
+     -42.05
+    ],
+    [
+     "21:00",
+     -48.21
+    ],
+    [
+     "21:30",
+     -54.35
+    ],
+    [
+     "22:00",
+     -60.4
+    ],
+    [
+     "22:30",
+     -66.24
+    ],
+    [
+     "23:00",
+     -71.67
+    ],
+    [
+     "23:30",
+     -76.12
+    ],
+    [
+     "00:00",
+     -78.4
+    ]
+   ],
+   "twilight": [
+    [
+     "06:21",
+     "06:51"
+    ],
+    [
+     "17:19",
+     "17:50"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612310000",
+   "tle": null,
+   "localFull": "",
+   "lat": 34.632,
+   "lon": -120.611
+  },
+  {
+   "id": 113,
+   "kind": "launch",
+   "past": false,
+   "level": "时间未定",
+   "source": "LL2",
+   "mission": "Falcon 9 Block 5 | OneWeb 21",
+   "missionZh": "一网星座 21",
+   "rocket": "Falcon 9 Block 5",
+   "rocketZh": "猎鹰9号 Block 5",
+   "cloud": {
+    "model": "猎鹰9号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 86,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
+    "estimated": false
+   },
+   "vehicle": "falcon9",
+   "payload": "sat",
+   "site": "Vandenberg SFB, CA, USA",
+   "siteZh": "范登堡太空军基地（美国·加州）",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "2026-12（仅月份）",
+   "tzAbbr": "PST",
+   "tzOffset": "UTC-08:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "date": "2026-12-30",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -78.48
+    ],
+    [
+     "00:30",
+     -77.28
+    ],
+    [
+     "01:00",
+     -73.38
+    ],
+    [
+     "01:30",
+     -68.19
+    ],
+    [
+     "02:00",
+     -62.45
+    ],
+    [
+     "02:30",
+     -56.45
+    ],
+    [
+     "03:00",
+     -50.33
+    ],
+    [
+     "03:30",
+     -44.17
+    ],
+    [
+     "04:00",
+     -38.0
+    ],
+    [
+     "04:30",
+     -31.87
+    ],
+    [
+     "05:00",
+     -25.78
+    ],
+    [
+     "05:30",
+     -19.78
+    ],
+    [
+     "06:00",
+     -13.87
+    ],
+    [
+     "06:30",
+     -8.1
+    ],
+    [
+     "07:00",
+     -2.49
+    ],
+    [
+     "07:30",
+     2.92
+    ],
+    [
+     "08:00",
+     8.08
+    ],
+    [
+     "08:30",
+     12.95
+    ],
+    [
+     "09:00",
+     17.45
+    ],
+    [
+     "09:30",
+     21.52
+    ],
+    [
+     "10:00",
+     25.06
+    ],
+    [
+     "10:30",
+     27.99
+    ],
+    [
+     "11:00",
+     30.21
+    ],
+    [
+     "11:30",
+     31.65
+    ],
+    [
+     "12:00",
+     32.23
+    ],
+    [
+     "12:30",
+     31.94
+    ],
+    [
+     "13:00",
+     30.8
+    ],
+    [
+     "13:30",
+     28.84
+    ],
+    [
+     "14:00",
+     26.14
+    ],
+    [
+     "14:30",
+     22.8
+    ],
+    [
+     "15:00",
+     18.9
+    ],
+    [
+     "15:30",
+     14.54
+    ],
+    [
+     "16:00",
+     9.79
+    ],
+    [
+     "16:30",
+     4.72
+    ],
+    [
+     "17:00",
+     -0.61
+    ],
+    [
+     "17:30",
+     -6.15
+    ],
+    [
+     "18:00",
+     -11.87
+    ],
+    [
+     "18:30",
+     -17.74
+    ],
+    [
+     "19:00",
+     -23.71
+    ],
+    [
+     "19:30",
+     -29.77
+    ],
+    [
+     "20:00",
+     -35.89
+    ],
+    [
+     "20:30",
+     -42.05
+    ],
+    [
+     "21:00",
+     -48.21
+    ],
+    [
+     "21:30",
+     -54.35
+    ],
+    [
+     "22:00",
+     -60.4
+    ],
+    [
+     "22:30",
+     -66.24
+    ],
+    [
+     "23:00",
+     -71.67
+    ],
+    [
+     "23:30",
+     -76.12
+    ],
+    [
+     "00:00",
+     -78.4
+    ]
+   ],
+   "twilight": [
+    [
+     "06:21",
+     "06:51"
+    ],
+    [
+     "17:19",
+     "17:50"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612310000",
+   "tle": null,
+   "localFull": "",
+   "lat": 34.632,
+   "lon": -120.611
+  },
+  {
+   "id": 114,
+   "kind": "launch",
+   "past": false,
+   "level": "时间未定",
+   "source": "LL2",
+   "mission": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer D",
+   "missionZh": "太空发展局 Tranche 2 传输层 D",
+   "rocket": "Falcon 9 Block 5",
+   "rocketZh": "猎鹰9号 Block 5",
+   "cloud": {
+    "model": "猎鹰9号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 86,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
+    "estimated": false
+   },
+   "vehicle": "falcon9",
+   "payload": "sat",
+   "site": "Cape Canaveral SFS, FL, USA",
+   "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "2026-12（仅月份）",
+   "tzAbbr": "EST",
+   "tzOffset": "UTC-05:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "date": "2026-12-30",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -82.36
+    ],
+    [
+     "00:30",
+     -84.56
+    ],
+    [
+     "01:00",
+     -80.42
+    ],
+    [
+     "01:30",
+     -74.35
+    ],
+    [
+     "02:00",
+     -67.91
+    ],
+    [
+     "02:30",
+     -61.35
+    ],
+    [
+     "03:00",
+     -54.76
+    ],
+    [
+     "03:30",
+     -48.18
+    ],
+    [
+     "04:00",
+     -41.61
+    ],
+    [
+     "04:30",
+     -35.09
+    ],
+    [
+     "05:00",
+     -28.62
+    ],
+    [
+     "05:30",
+     -22.21
+    ],
+    [
+     "06:00",
+     -15.9
+    ],
+    [
+     "06:30",
+     -9.69
+    ],
+    [
+     "07:00",
+     -3.61
+    ],
+    [
+     "07:30",
+     2.3
+    ],
+    [
+     "08:00",
+     8.02
+    ],
+    [
+     "08:30",
+     13.49
+    ],
+    [
+     "09:00",
+     18.65
+    ],
+    [
+     "09:30",
+     23.43
+    ],
+    [
+     "10:00",
+     27.74
+    ],
+    [
+     "10:30",
+     31.47
+    ],
+    [
+     "11:00",
+     34.52
+    ],
+    [
+     "11:30",
+     36.75
+    ],
+    [
+     "12:00",
+     38.07
+    ],
+    [
+     "12:30",
+     38.4
+    ],
+    [
+     "13:00",
+     37.72
+    ],
+    [
+     "13:30",
+     36.07
+    ],
+    [
+     "14:00",
+     33.54
+    ],
+    [
+     "14:30",
+     30.24
+    ],
+    [
+     "15:00",
+     26.29
+    ],
+    [
+     "15:30",
+     21.8
+    ],
+    [
+     "16:00",
+     16.88
+    ],
+    [
+     "16:30",
+     11.61
+    ],
+    [
+     "17:00",
+     6.05
+    ],
+    [
+     "17:30",
+     0.26
+    ],
+    [
+     "18:00",
+     -5.72
+    ],
+    [
+     "18:30",
+     -11.84
+    ],
+    [
+     "19:00",
+     -18.09
+    ],
+    [
+     "19:30",
+     -24.44
+    ],
+    [
+     "20:00",
+     -30.87
+    ],
+    [
+     "20:30",
+     -37.36
+    ],
+    [
+     "21:00",
+     -43.9
+    ],
+    [
+     "21:30",
+     -50.48
+    ],
+    [
+     "22:00",
+     -57.07
+    ],
+    [
+     "22:30",
+     -63.65
+    ],
+    [
+     "23:00",
+     -70.18
+    ],
+    [
+     "23:30",
+     -76.53
+    ],
+    [
+     "00:00",
+     -82.24
+    ]
+   ],
+   "twilight": [
+    [
+     "06:29",
+     "06:58"
+    ],
+    [
+     "17:52",
+     "18:21"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612310000",
+   "tle": null,
+   "localFull": "",
+   "lat": 28.458,
+   "lon": -80.528
+  },
+  {
+   "id": 115,
+   "kind": "launch",
+   "past": false,
+   "level": "时间未定",
+   "source": "LL2",
+   "mission": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer E",
+   "missionZh": "SDA Tranche 2 Transport Layer E",
+   "rocket": "Falcon 9 Block 5",
+   "rocketZh": "猎鹰9号 Block 5",
+   "cloud": {
+    "model": "猎鹰9号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 86,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
+    "estimated": false
+   },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "TBD",
@@ -30515,8 +30640,8 @@ window.FORECAST = {
    "past": false,
    "level": "时间未定",
    "source": "LL2",
-   "mission": "Falcon 9 Block 5 | OneWeb 21",
-   "missionZh": "一网星座 21",
+   "mission": "Falcon 9 Block 5 | Starlink Group 15-21",
+   "missionZh": "星链 Group 15-21",
    "rocket": "Falcon 9 Block 5",
    "rocketZh": "猎鹰9号 Block 5",
    "cloud": {
@@ -30531,6 +30656,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "TBD",
@@ -30771,774 +30898,6 @@ window.FORECAST = {
    "past": false,
    "level": "时间未定",
    "source": "LL2",
-   "mission": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer D",
-   "missionZh": "太空发展局 Tranche 2 传输层 D",
-   "rocket": "Falcon 9 Block 5",
-   "rocketZh": "猎鹰9号 Block 5",
-   "cloud": {
-    "model": "猎鹰9号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 86,
-    "grade": "A",
-    "label": "较佳",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
-    "estimated": false
-   },
-   "site": "Cape Canaveral SFS, FL, USA",
-   "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
-   "status": "TBD",
-   "statusZh": "待定",
-   "utc": "",
-   "local": "2026-12（仅月份）",
-   "tzAbbr": "EST",
-   "tzOffset": "UTC-05:00",
-   "h0": "",
-   "shadow": "",
-   "sunlit80": "",
-   "sunlit100": "",
-   "sunlit200": "",
-   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
-   "direction": "无 NOTAM 数据",
-   "date": "2026-12-30",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -82.36
-    ],
-    [
-     "00:30",
-     -84.56
-    ],
-    [
-     "01:00",
-     -80.42
-    ],
-    [
-     "01:30",
-     -74.35
-    ],
-    [
-     "02:00",
-     -67.91
-    ],
-    [
-     "02:30",
-     -61.35
-    ],
-    [
-     "03:00",
-     -54.76
-    ],
-    [
-     "03:30",
-     -48.18
-    ],
-    [
-     "04:00",
-     -41.61
-    ],
-    [
-     "04:30",
-     -35.09
-    ],
-    [
-     "05:00",
-     -28.62
-    ],
-    [
-     "05:30",
-     -22.21
-    ],
-    [
-     "06:00",
-     -15.9
-    ],
-    [
-     "06:30",
-     -9.69
-    ],
-    [
-     "07:00",
-     -3.61
-    ],
-    [
-     "07:30",
-     2.3
-    ],
-    [
-     "08:00",
-     8.02
-    ],
-    [
-     "08:30",
-     13.49
-    ],
-    [
-     "09:00",
-     18.65
-    ],
-    [
-     "09:30",
-     23.43
-    ],
-    [
-     "10:00",
-     27.74
-    ],
-    [
-     "10:30",
-     31.47
-    ],
-    [
-     "11:00",
-     34.52
-    ],
-    [
-     "11:30",
-     36.75
-    ],
-    [
-     "12:00",
-     38.07
-    ],
-    [
-     "12:30",
-     38.4
-    ],
-    [
-     "13:00",
-     37.72
-    ],
-    [
-     "13:30",
-     36.07
-    ],
-    [
-     "14:00",
-     33.54
-    ],
-    [
-     "14:30",
-     30.24
-    ],
-    [
-     "15:00",
-     26.29
-    ],
-    [
-     "15:30",
-     21.8
-    ],
-    [
-     "16:00",
-     16.88
-    ],
-    [
-     "16:30",
-     11.61
-    ],
-    [
-     "17:00",
-     6.05
-    ],
-    [
-     "17:30",
-     0.26
-    ],
-    [
-     "18:00",
-     -5.72
-    ],
-    [
-     "18:30",
-     -11.84
-    ],
-    [
-     "19:00",
-     -18.09
-    ],
-    [
-     "19:30",
-     -24.44
-    ],
-    [
-     "20:00",
-     -30.87
-    ],
-    [
-     "20:30",
-     -37.36
-    ],
-    [
-     "21:00",
-     -43.9
-    ],
-    [
-     "21:30",
-     -50.48
-    ],
-    [
-     "22:00",
-     -57.07
-    ],
-    [
-     "22:30",
-     -63.65
-    ],
-    [
-     "23:00",
-     -70.18
-    ],
-    [
-     "23:30",
-     -76.53
-    ],
-    [
-     "00:00",
-     -82.24
-    ]
-   ],
-   "twilight": [
-    [
-     "06:29",
-     "06:58"
-    ],
-    [
-     "17:52",
-     "18:21"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612310000",
-   "tle": null,
-   "localFull": "",
-   "lat": 28.458,
-   "lon": -80.528
-  },
-  {
-   "id": 118,
-   "kind": "launch",
-   "past": false,
-   "level": "时间未定",
-   "source": "LL2",
-   "mission": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer E",
-   "missionZh": "SDA Tranche 2 Transport Layer E",
-   "rocket": "Falcon 9 Block 5",
-   "rocketZh": "猎鹰9号 Block 5",
-   "cloud": {
-    "model": "猎鹰9号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 86,
-    "grade": "A",
-    "label": "较佳",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
-    "estimated": false
-   },
-   "site": "Vandenberg SFB, CA, USA",
-   "siteZh": "范登堡太空军基地（美国·加州）",
-   "status": "TBD",
-   "statusZh": "待定",
-   "utc": "",
-   "local": "2026-12（仅月份）",
-   "tzAbbr": "PST",
-   "tzOffset": "UTC-08:00",
-   "h0": "",
-   "shadow": "",
-   "sunlit80": "",
-   "sunlit100": "",
-   "sunlit200": "",
-   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
-   "direction": "无 NOTAM 数据",
-   "date": "2026-12-30",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -78.48
-    ],
-    [
-     "00:30",
-     -77.28
-    ],
-    [
-     "01:00",
-     -73.38
-    ],
-    [
-     "01:30",
-     -68.19
-    ],
-    [
-     "02:00",
-     -62.45
-    ],
-    [
-     "02:30",
-     -56.45
-    ],
-    [
-     "03:00",
-     -50.33
-    ],
-    [
-     "03:30",
-     -44.17
-    ],
-    [
-     "04:00",
-     -38.0
-    ],
-    [
-     "04:30",
-     -31.87
-    ],
-    [
-     "05:00",
-     -25.78
-    ],
-    [
-     "05:30",
-     -19.78
-    ],
-    [
-     "06:00",
-     -13.87
-    ],
-    [
-     "06:30",
-     -8.1
-    ],
-    [
-     "07:00",
-     -2.49
-    ],
-    [
-     "07:30",
-     2.92
-    ],
-    [
-     "08:00",
-     8.08
-    ],
-    [
-     "08:30",
-     12.95
-    ],
-    [
-     "09:00",
-     17.45
-    ],
-    [
-     "09:30",
-     21.52
-    ],
-    [
-     "10:00",
-     25.06
-    ],
-    [
-     "10:30",
-     27.99
-    ],
-    [
-     "11:00",
-     30.21
-    ],
-    [
-     "11:30",
-     31.65
-    ],
-    [
-     "12:00",
-     32.23
-    ],
-    [
-     "12:30",
-     31.94
-    ],
-    [
-     "13:00",
-     30.8
-    ],
-    [
-     "13:30",
-     28.84
-    ],
-    [
-     "14:00",
-     26.14
-    ],
-    [
-     "14:30",
-     22.8
-    ],
-    [
-     "15:00",
-     18.9
-    ],
-    [
-     "15:30",
-     14.54
-    ],
-    [
-     "16:00",
-     9.79
-    ],
-    [
-     "16:30",
-     4.72
-    ],
-    [
-     "17:00",
-     -0.61
-    ],
-    [
-     "17:30",
-     -6.15
-    ],
-    [
-     "18:00",
-     -11.87
-    ],
-    [
-     "18:30",
-     -17.74
-    ],
-    [
-     "19:00",
-     -23.71
-    ],
-    [
-     "19:30",
-     -29.77
-    ],
-    [
-     "20:00",
-     -35.89
-    ],
-    [
-     "20:30",
-     -42.05
-    ],
-    [
-     "21:00",
-     -48.21
-    ],
-    [
-     "21:30",
-     -54.35
-    ],
-    [
-     "22:00",
-     -60.4
-    ],
-    [
-     "22:30",
-     -66.24
-    ],
-    [
-     "23:00",
-     -71.67
-    ],
-    [
-     "23:30",
-     -76.12
-    ],
-    [
-     "00:00",
-     -78.4
-    ]
-   ],
-   "twilight": [
-    [
-     "06:21",
-     "06:51"
-    ],
-    [
-     "17:19",
-     "17:50"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612310000",
-   "tle": null,
-   "localFull": "",
-   "lat": 34.632,
-   "lon": -120.611
-  },
-  {
-   "id": 119,
-   "kind": "launch",
-   "past": false,
-   "level": "时间未定",
-   "source": "LL2",
-   "mission": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "missionZh": "星链 Group 15-21",
-   "rocket": "Falcon 9 Block 5",
-   "rocketZh": "猎鹰9号 Block 5",
-   "cloud": {
-    "model": "猎鹰9号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 86,
-    "grade": "A",
-    "label": "较佳",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
-    "estimated": false
-   },
-   "site": "Vandenberg SFB, CA, USA",
-   "siteZh": "范登堡太空军基地（美国·加州）",
-   "status": "TBD",
-   "statusZh": "待定",
-   "utc": "",
-   "local": "2026-12（仅月份）",
-   "tzAbbr": "PST",
-   "tzOffset": "UTC-08:00",
-   "h0": "",
-   "shadow": "",
-   "sunlit80": "",
-   "sunlit100": "",
-   "sunlit200": "",
-   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
-   "direction": "无 NOTAM 数据",
-   "date": "2026-12-30",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -78.48
-    ],
-    [
-     "00:30",
-     -77.28
-    ],
-    [
-     "01:00",
-     -73.38
-    ],
-    [
-     "01:30",
-     -68.19
-    ],
-    [
-     "02:00",
-     -62.45
-    ],
-    [
-     "02:30",
-     -56.45
-    ],
-    [
-     "03:00",
-     -50.33
-    ],
-    [
-     "03:30",
-     -44.17
-    ],
-    [
-     "04:00",
-     -38.0
-    ],
-    [
-     "04:30",
-     -31.87
-    ],
-    [
-     "05:00",
-     -25.78
-    ],
-    [
-     "05:30",
-     -19.78
-    ],
-    [
-     "06:00",
-     -13.87
-    ],
-    [
-     "06:30",
-     -8.1
-    ],
-    [
-     "07:00",
-     -2.49
-    ],
-    [
-     "07:30",
-     2.92
-    ],
-    [
-     "08:00",
-     8.08
-    ],
-    [
-     "08:30",
-     12.95
-    ],
-    [
-     "09:00",
-     17.45
-    ],
-    [
-     "09:30",
-     21.52
-    ],
-    [
-     "10:00",
-     25.06
-    ],
-    [
-     "10:30",
-     27.99
-    ],
-    [
-     "11:00",
-     30.21
-    ],
-    [
-     "11:30",
-     31.65
-    ],
-    [
-     "12:00",
-     32.23
-    ],
-    [
-     "12:30",
-     31.94
-    ],
-    [
-     "13:00",
-     30.8
-    ],
-    [
-     "13:30",
-     28.84
-    ],
-    [
-     "14:00",
-     26.14
-    ],
-    [
-     "14:30",
-     22.8
-    ],
-    [
-     "15:00",
-     18.9
-    ],
-    [
-     "15:30",
-     14.54
-    ],
-    [
-     "16:00",
-     9.79
-    ],
-    [
-     "16:30",
-     4.72
-    ],
-    [
-     "17:00",
-     -0.61
-    ],
-    [
-     "17:30",
-     -6.15
-    ],
-    [
-     "18:00",
-     -11.87
-    ],
-    [
-     "18:30",
-     -17.74
-    ],
-    [
-     "19:00",
-     -23.71
-    ],
-    [
-     "19:30",
-     -29.77
-    ],
-    [
-     "20:00",
-     -35.89
-    ],
-    [
-     "20:30",
-     -42.05
-    ],
-    [
-     "21:00",
-     -48.21
-    ],
-    [
-     "21:30",
-     -54.35
-    ],
-    [
-     "22:00",
-     -60.4
-    ],
-    [
-     "22:30",
-     -66.24
-    ],
-    [
-     "23:00",
-     -71.67
-    ],
-    [
-     "23:30",
-     -76.12
-    ],
-    [
-     "00:00",
-     -78.4
-    ]
-   ],
-   "twilight": [
-    [
-     "06:21",
-     "06:51"
-    ],
-    [
-     "17:19",
-     "17:50"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612310000",
-   "tle": null,
-   "localFull": "",
-   "lat": 34.632,
-   "lon": -120.611
-  },
-  {
-   "id": 120,
-   "kind": "launch",
-   "past": false,
-   "level": "时间未定",
-   "source": "LL2",
    "mission": "Vega-C | IRIDE 1",
    "missionZh": "IRIDE 1",
    "rocket": "Vega-C",
@@ -31555,6 +30914,8 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；固体为主，羽流亮白但扩散一般",
     "estimated": false
    },
+   "vehicle": "vega",
+   "payload": "sat",
    "site": "Guiana Space Centre, French Guiana",
    "siteZh": "库鲁航天中心（法属圭亚那）",
    "status": "TBD",
@@ -31790,7 +31151,7 @@ window.FORECAST = {
    "lon": -52.775
   },
   {
-   "id": 123,
+   "id": 120,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -31811,6 +31172,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -32046,7 +31409,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 124,
+   "id": 121,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -32067,6 +31430,782 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
+   "site": "Vandenberg SFB, CA, USA",
+   "siteZh": "范登堡太空军基地（美国·加州）",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "时间未定",
+   "tzAbbr": "PST",
+   "tzOffset": "UTC-08:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "date": "2026-12-30",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -78.48
+    ],
+    [
+     "00:30",
+     -77.28
+    ],
+    [
+     "01:00",
+     -73.38
+    ],
+    [
+     "01:30",
+     -68.19
+    ],
+    [
+     "02:00",
+     -62.45
+    ],
+    [
+     "02:30",
+     -56.45
+    ],
+    [
+     "03:00",
+     -50.33
+    ],
+    [
+     "03:30",
+     -44.17
+    ],
+    [
+     "04:00",
+     -38.0
+    ],
+    [
+     "04:30",
+     -31.87
+    ],
+    [
+     "05:00",
+     -25.78
+    ],
+    [
+     "05:30",
+     -19.78
+    ],
+    [
+     "06:00",
+     -13.87
+    ],
+    [
+     "06:30",
+     -8.1
+    ],
+    [
+     "07:00",
+     -2.49
+    ],
+    [
+     "07:30",
+     2.92
+    ],
+    [
+     "08:00",
+     8.08
+    ],
+    [
+     "08:30",
+     12.95
+    ],
+    [
+     "09:00",
+     17.45
+    ],
+    [
+     "09:30",
+     21.52
+    ],
+    [
+     "10:00",
+     25.06
+    ],
+    [
+     "10:30",
+     27.99
+    ],
+    [
+     "11:00",
+     30.21
+    ],
+    [
+     "11:30",
+     31.65
+    ],
+    [
+     "12:00",
+     32.23
+    ],
+    [
+     "12:30",
+     31.94
+    ],
+    [
+     "13:00",
+     30.8
+    ],
+    [
+     "13:30",
+     28.84
+    ],
+    [
+     "14:00",
+     26.14
+    ],
+    [
+     "14:30",
+     22.8
+    ],
+    [
+     "15:00",
+     18.9
+    ],
+    [
+     "15:30",
+     14.54
+    ],
+    [
+     "16:00",
+     9.79
+    ],
+    [
+     "16:30",
+     4.72
+    ],
+    [
+     "17:00",
+     -0.61
+    ],
+    [
+     "17:30",
+     -6.15
+    ],
+    [
+     "18:00",
+     -11.87
+    ],
+    [
+     "18:30",
+     -17.74
+    ],
+    [
+     "19:00",
+     -23.71
+    ],
+    [
+     "19:30",
+     -29.77
+    ],
+    [
+     "20:00",
+     -35.89
+    ],
+    [
+     "20:30",
+     -42.05
+    ],
+    [
+     "21:00",
+     -48.21
+    ],
+    [
+     "21:30",
+     -54.35
+    ],
+    [
+     "22:00",
+     -60.4
+    ],
+    [
+     "22:30",
+     -66.24
+    ],
+    [
+     "23:00",
+     -71.67
+    ],
+    [
+     "23:30",
+     -76.12
+    ],
+    [
+     "00:00",
+     -78.4
+    ]
+   ],
+   "twilight": [
+    [
+     "06:21",
+     "06:51"
+    ],
+    [
+     "17:19",
+     "17:50"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612310000",
+   "tle": null,
+   "localFull": "",
+   "lat": 34.632,
+   "lon": -120.611
+  },
+  {
+   "id": 122,
+   "kind": "launch",
+   "past": false,
+   "level": "时间未定",
+   "source": "LL2",
+   "mission": "Falcon 9 Block 5 | SDA Tranche 1 Tracking Layer C",
+   "missionZh": "SDA Tranche 1 Tracking Layer C",
+   "rocket": "Falcon 9 Block 5",
+   "rocketZh": "猎鹰9号 Block 5",
+   "cloud": {
+    "model": "猎鹰9号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 86,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
+    "estimated": false
+   },
+   "vehicle": "falcon9",
+   "payload": "sat",
+   "site": "Vandenberg SFB, CA, USA",
+   "siteZh": "范登堡太空军基地（美国·加州）",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "时间未定",
+   "tzAbbr": "PST",
+   "tzOffset": "UTC-08:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "date": "2026-12-30",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -78.48
+    ],
+    [
+     "00:30",
+     -77.28
+    ],
+    [
+     "01:00",
+     -73.38
+    ],
+    [
+     "01:30",
+     -68.19
+    ],
+    [
+     "02:00",
+     -62.45
+    ],
+    [
+     "02:30",
+     -56.45
+    ],
+    [
+     "03:00",
+     -50.33
+    ],
+    [
+     "03:30",
+     -44.17
+    ],
+    [
+     "04:00",
+     -38.0
+    ],
+    [
+     "04:30",
+     -31.87
+    ],
+    [
+     "05:00",
+     -25.78
+    ],
+    [
+     "05:30",
+     -19.78
+    ],
+    [
+     "06:00",
+     -13.87
+    ],
+    [
+     "06:30",
+     -8.1
+    ],
+    [
+     "07:00",
+     -2.49
+    ],
+    [
+     "07:30",
+     2.92
+    ],
+    [
+     "08:00",
+     8.08
+    ],
+    [
+     "08:30",
+     12.95
+    ],
+    [
+     "09:00",
+     17.45
+    ],
+    [
+     "09:30",
+     21.52
+    ],
+    [
+     "10:00",
+     25.06
+    ],
+    [
+     "10:30",
+     27.99
+    ],
+    [
+     "11:00",
+     30.21
+    ],
+    [
+     "11:30",
+     31.65
+    ],
+    [
+     "12:00",
+     32.23
+    ],
+    [
+     "12:30",
+     31.94
+    ],
+    [
+     "13:00",
+     30.8
+    ],
+    [
+     "13:30",
+     28.84
+    ],
+    [
+     "14:00",
+     26.14
+    ],
+    [
+     "14:30",
+     22.8
+    ],
+    [
+     "15:00",
+     18.9
+    ],
+    [
+     "15:30",
+     14.54
+    ],
+    [
+     "16:00",
+     9.79
+    ],
+    [
+     "16:30",
+     4.72
+    ],
+    [
+     "17:00",
+     -0.61
+    ],
+    [
+     "17:30",
+     -6.15
+    ],
+    [
+     "18:00",
+     -11.87
+    ],
+    [
+     "18:30",
+     -17.74
+    ],
+    [
+     "19:00",
+     -23.71
+    ],
+    [
+     "19:30",
+     -29.77
+    ],
+    [
+     "20:00",
+     -35.89
+    ],
+    [
+     "20:30",
+     -42.05
+    ],
+    [
+     "21:00",
+     -48.21
+    ],
+    [
+     "21:30",
+     -54.35
+    ],
+    [
+     "22:00",
+     -60.4
+    ],
+    [
+     "22:30",
+     -66.24
+    ],
+    [
+     "23:00",
+     -71.67
+    ],
+    [
+     "23:30",
+     -76.12
+    ],
+    [
+     "00:00",
+     -78.4
+    ]
+   ],
+   "twilight": [
+    [
+     "06:21",
+     "06:51"
+    ],
+    [
+     "17:19",
+     "17:50"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612310000",
+   "tle": null,
+   "localFull": "",
+   "lat": 34.632,
+   "lon": -120.611
+  },
+  {
+   "id": 123,
+   "kind": "launch",
+   "past": false,
+   "level": "时间未定",
+   "source": "LL2",
+   "mission": "Falcon 9 Block 5 | SDA Tranche 1 Tracking Layer D",
+   "missionZh": "SDA Tranche 1 Tracking Layer D",
+   "rocket": "Falcon 9 Block 5",
+   "rocketZh": "猎鹰9号 Block 5",
+   "cloud": {
+    "model": "猎鹰9号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 86,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
+    "estimated": false
+   },
+   "vehicle": "falcon9",
+   "payload": "sat",
+   "site": "Vandenberg SFB, CA, USA",
+   "siteZh": "范登堡太空军基地（美国·加州）",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "时间未定",
+   "tzAbbr": "PST",
+   "tzOffset": "UTC-08:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "date": "2026-12-30",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -78.48
+    ],
+    [
+     "00:30",
+     -77.28
+    ],
+    [
+     "01:00",
+     -73.38
+    ],
+    [
+     "01:30",
+     -68.19
+    ],
+    [
+     "02:00",
+     -62.45
+    ],
+    [
+     "02:30",
+     -56.45
+    ],
+    [
+     "03:00",
+     -50.33
+    ],
+    [
+     "03:30",
+     -44.17
+    ],
+    [
+     "04:00",
+     -38.0
+    ],
+    [
+     "04:30",
+     -31.87
+    ],
+    [
+     "05:00",
+     -25.78
+    ],
+    [
+     "05:30",
+     -19.78
+    ],
+    [
+     "06:00",
+     -13.87
+    ],
+    [
+     "06:30",
+     -8.1
+    ],
+    [
+     "07:00",
+     -2.49
+    ],
+    [
+     "07:30",
+     2.92
+    ],
+    [
+     "08:00",
+     8.08
+    ],
+    [
+     "08:30",
+     12.95
+    ],
+    [
+     "09:00",
+     17.45
+    ],
+    [
+     "09:30",
+     21.52
+    ],
+    [
+     "10:00",
+     25.06
+    ],
+    [
+     "10:30",
+     27.99
+    ],
+    [
+     "11:00",
+     30.21
+    ],
+    [
+     "11:30",
+     31.65
+    ],
+    [
+     "12:00",
+     32.23
+    ],
+    [
+     "12:30",
+     31.94
+    ],
+    [
+     "13:00",
+     30.8
+    ],
+    [
+     "13:30",
+     28.84
+    ],
+    [
+     "14:00",
+     26.14
+    ],
+    [
+     "14:30",
+     22.8
+    ],
+    [
+     "15:00",
+     18.9
+    ],
+    [
+     "15:30",
+     14.54
+    ],
+    [
+     "16:00",
+     9.79
+    ],
+    [
+     "16:30",
+     4.72
+    ],
+    [
+     "17:00",
+     -0.61
+    ],
+    [
+     "17:30",
+     -6.15
+    ],
+    [
+     "18:00",
+     -11.87
+    ],
+    [
+     "18:30",
+     -17.74
+    ],
+    [
+     "19:00",
+     -23.71
+    ],
+    [
+     "19:30",
+     -29.77
+    ],
+    [
+     "20:00",
+     -35.89
+    ],
+    [
+     "20:30",
+     -42.05
+    ],
+    [
+     "21:00",
+     -48.21
+    ],
+    [
+     "21:30",
+     -54.35
+    ],
+    [
+     "22:00",
+     -60.4
+    ],
+    [
+     "22:30",
+     -66.24
+    ],
+    [
+     "23:00",
+     -71.67
+    ],
+    [
+     "23:30",
+     -76.12
+    ],
+    [
+     "00:00",
+     -78.4
+    ]
+   ],
+   "twilight": [
+    [
+     "06:21",
+     "06:51"
+    ],
+    [
+     "17:19",
+     "17:50"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612310000",
+   "tle": null,
+   "localFull": "",
+   "lat": 34.632,
+   "lon": -120.611
+  },
+  {
+   "id": 124,
+   "kind": "launch",
+   "past": false,
+   "level": "时间未定",
+   "source": "LL2",
+   "mission": "Falcon 9 Block 5 | SDA Tranche 1 Transport Layer D",
+   "missionZh": "SDA Tranche 1 Transport Layer D",
+   "rocket": "Falcon 9 Block 5",
+   "rocketZh": "猎鹰9号 Block 5",
+   "cloud": {
+    "model": "猎鹰9号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 86,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
+    "estimated": false
+   },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "TBD",
@@ -32307,774 +32446,6 @@ window.FORECAST = {
    "past": false,
    "level": "时间未定",
    "source": "LL2",
-   "mission": "Falcon 9 Block 5 | SDA Tranche 1 Tracking Layer C",
-   "missionZh": "SDA Tranche 1 Tracking Layer C",
-   "rocket": "Falcon 9 Block 5",
-   "rocketZh": "猎鹰9号 Block 5",
-   "cloud": {
-    "model": "猎鹰9号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 86,
-    "grade": "A",
-    "label": "较佳",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
-    "estimated": false
-   },
-   "site": "Vandenberg SFB, CA, USA",
-   "siteZh": "范登堡太空军基地（美国·加州）",
-   "status": "TBD",
-   "statusZh": "待定",
-   "utc": "",
-   "local": "时间未定",
-   "tzAbbr": "PST",
-   "tzOffset": "UTC-08:00",
-   "h0": "",
-   "shadow": "",
-   "sunlit80": "",
-   "sunlit100": "",
-   "sunlit200": "",
-   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
-   "direction": "无 NOTAM 数据",
-   "date": "2026-12-30",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -78.48
-    ],
-    [
-     "00:30",
-     -77.28
-    ],
-    [
-     "01:00",
-     -73.38
-    ],
-    [
-     "01:30",
-     -68.19
-    ],
-    [
-     "02:00",
-     -62.45
-    ],
-    [
-     "02:30",
-     -56.45
-    ],
-    [
-     "03:00",
-     -50.33
-    ],
-    [
-     "03:30",
-     -44.17
-    ],
-    [
-     "04:00",
-     -38.0
-    ],
-    [
-     "04:30",
-     -31.87
-    ],
-    [
-     "05:00",
-     -25.78
-    ],
-    [
-     "05:30",
-     -19.78
-    ],
-    [
-     "06:00",
-     -13.87
-    ],
-    [
-     "06:30",
-     -8.1
-    ],
-    [
-     "07:00",
-     -2.49
-    ],
-    [
-     "07:30",
-     2.92
-    ],
-    [
-     "08:00",
-     8.08
-    ],
-    [
-     "08:30",
-     12.95
-    ],
-    [
-     "09:00",
-     17.45
-    ],
-    [
-     "09:30",
-     21.52
-    ],
-    [
-     "10:00",
-     25.06
-    ],
-    [
-     "10:30",
-     27.99
-    ],
-    [
-     "11:00",
-     30.21
-    ],
-    [
-     "11:30",
-     31.65
-    ],
-    [
-     "12:00",
-     32.23
-    ],
-    [
-     "12:30",
-     31.94
-    ],
-    [
-     "13:00",
-     30.8
-    ],
-    [
-     "13:30",
-     28.84
-    ],
-    [
-     "14:00",
-     26.14
-    ],
-    [
-     "14:30",
-     22.8
-    ],
-    [
-     "15:00",
-     18.9
-    ],
-    [
-     "15:30",
-     14.54
-    ],
-    [
-     "16:00",
-     9.79
-    ],
-    [
-     "16:30",
-     4.72
-    ],
-    [
-     "17:00",
-     -0.61
-    ],
-    [
-     "17:30",
-     -6.15
-    ],
-    [
-     "18:00",
-     -11.87
-    ],
-    [
-     "18:30",
-     -17.74
-    ],
-    [
-     "19:00",
-     -23.71
-    ],
-    [
-     "19:30",
-     -29.77
-    ],
-    [
-     "20:00",
-     -35.89
-    ],
-    [
-     "20:30",
-     -42.05
-    ],
-    [
-     "21:00",
-     -48.21
-    ],
-    [
-     "21:30",
-     -54.35
-    ],
-    [
-     "22:00",
-     -60.4
-    ],
-    [
-     "22:30",
-     -66.24
-    ],
-    [
-     "23:00",
-     -71.67
-    ],
-    [
-     "23:30",
-     -76.12
-    ],
-    [
-     "00:00",
-     -78.4
-    ]
-   ],
-   "twilight": [
-    [
-     "06:21",
-     "06:51"
-    ],
-    [
-     "17:19",
-     "17:50"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612310000",
-   "tle": null,
-   "localFull": "",
-   "lat": 34.632,
-   "lon": -120.611
-  },
-  {
-   "id": 126,
-   "kind": "launch",
-   "past": false,
-   "level": "时间未定",
-   "source": "LL2",
-   "mission": "Falcon 9 Block 5 | SDA Tranche 1 Tracking Layer D",
-   "missionZh": "SDA Tranche 1 Tracking Layer D",
-   "rocket": "Falcon 9 Block 5",
-   "rocketZh": "猎鹰9号 Block 5",
-   "cloud": {
-    "model": "猎鹰9号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 86,
-    "grade": "A",
-    "label": "较佳",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
-    "estimated": false
-   },
-   "site": "Vandenberg SFB, CA, USA",
-   "siteZh": "范登堡太空军基地（美国·加州）",
-   "status": "TBD",
-   "statusZh": "待定",
-   "utc": "",
-   "local": "时间未定",
-   "tzAbbr": "PST",
-   "tzOffset": "UTC-08:00",
-   "h0": "",
-   "shadow": "",
-   "sunlit80": "",
-   "sunlit100": "",
-   "sunlit200": "",
-   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
-   "direction": "无 NOTAM 数据",
-   "date": "2026-12-30",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -78.48
-    ],
-    [
-     "00:30",
-     -77.28
-    ],
-    [
-     "01:00",
-     -73.38
-    ],
-    [
-     "01:30",
-     -68.19
-    ],
-    [
-     "02:00",
-     -62.45
-    ],
-    [
-     "02:30",
-     -56.45
-    ],
-    [
-     "03:00",
-     -50.33
-    ],
-    [
-     "03:30",
-     -44.17
-    ],
-    [
-     "04:00",
-     -38.0
-    ],
-    [
-     "04:30",
-     -31.87
-    ],
-    [
-     "05:00",
-     -25.78
-    ],
-    [
-     "05:30",
-     -19.78
-    ],
-    [
-     "06:00",
-     -13.87
-    ],
-    [
-     "06:30",
-     -8.1
-    ],
-    [
-     "07:00",
-     -2.49
-    ],
-    [
-     "07:30",
-     2.92
-    ],
-    [
-     "08:00",
-     8.08
-    ],
-    [
-     "08:30",
-     12.95
-    ],
-    [
-     "09:00",
-     17.45
-    ],
-    [
-     "09:30",
-     21.52
-    ],
-    [
-     "10:00",
-     25.06
-    ],
-    [
-     "10:30",
-     27.99
-    ],
-    [
-     "11:00",
-     30.21
-    ],
-    [
-     "11:30",
-     31.65
-    ],
-    [
-     "12:00",
-     32.23
-    ],
-    [
-     "12:30",
-     31.94
-    ],
-    [
-     "13:00",
-     30.8
-    ],
-    [
-     "13:30",
-     28.84
-    ],
-    [
-     "14:00",
-     26.14
-    ],
-    [
-     "14:30",
-     22.8
-    ],
-    [
-     "15:00",
-     18.9
-    ],
-    [
-     "15:30",
-     14.54
-    ],
-    [
-     "16:00",
-     9.79
-    ],
-    [
-     "16:30",
-     4.72
-    ],
-    [
-     "17:00",
-     -0.61
-    ],
-    [
-     "17:30",
-     -6.15
-    ],
-    [
-     "18:00",
-     -11.87
-    ],
-    [
-     "18:30",
-     -17.74
-    ],
-    [
-     "19:00",
-     -23.71
-    ],
-    [
-     "19:30",
-     -29.77
-    ],
-    [
-     "20:00",
-     -35.89
-    ],
-    [
-     "20:30",
-     -42.05
-    ],
-    [
-     "21:00",
-     -48.21
-    ],
-    [
-     "21:30",
-     -54.35
-    ],
-    [
-     "22:00",
-     -60.4
-    ],
-    [
-     "22:30",
-     -66.24
-    ],
-    [
-     "23:00",
-     -71.67
-    ],
-    [
-     "23:30",
-     -76.12
-    ],
-    [
-     "00:00",
-     -78.4
-    ]
-   ],
-   "twilight": [
-    [
-     "06:21",
-     "06:51"
-    ],
-    [
-     "17:19",
-     "17:50"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612310000",
-   "tle": null,
-   "localFull": "",
-   "lat": 34.632,
-   "lon": -120.611
-  },
-  {
-   "id": 127,
-   "kind": "launch",
-   "past": false,
-   "level": "时间未定",
-   "source": "LL2",
-   "mission": "Falcon 9 Block 5 | SDA Tranche 1 Transport Layer D",
-   "missionZh": "SDA Tranche 1 Transport Layer D",
-   "rocket": "Falcon 9 Block 5",
-   "rocketZh": "猎鹰9号 Block 5",
-   "cloud": {
-    "model": "猎鹰9号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 86,
-    "grade": "A",
-    "label": "较佳",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
-    "estimated": false
-   },
-   "site": "Vandenberg SFB, CA, USA",
-   "siteZh": "范登堡太空军基地（美国·加州）",
-   "status": "TBD",
-   "statusZh": "待定",
-   "utc": "",
-   "local": "时间未定",
-   "tzAbbr": "PST",
-   "tzOffset": "UTC-08:00",
-   "h0": "",
-   "shadow": "",
-   "sunlit80": "",
-   "sunlit100": "",
-   "sunlit200": "",
-   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
-   "direction": "无 NOTAM 数据",
-   "date": "2026-12-30",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -78.48
-    ],
-    [
-     "00:30",
-     -77.28
-    ],
-    [
-     "01:00",
-     -73.38
-    ],
-    [
-     "01:30",
-     -68.19
-    ],
-    [
-     "02:00",
-     -62.45
-    ],
-    [
-     "02:30",
-     -56.45
-    ],
-    [
-     "03:00",
-     -50.33
-    ],
-    [
-     "03:30",
-     -44.17
-    ],
-    [
-     "04:00",
-     -38.0
-    ],
-    [
-     "04:30",
-     -31.87
-    ],
-    [
-     "05:00",
-     -25.78
-    ],
-    [
-     "05:30",
-     -19.78
-    ],
-    [
-     "06:00",
-     -13.87
-    ],
-    [
-     "06:30",
-     -8.1
-    ],
-    [
-     "07:00",
-     -2.49
-    ],
-    [
-     "07:30",
-     2.92
-    ],
-    [
-     "08:00",
-     8.08
-    ],
-    [
-     "08:30",
-     12.95
-    ],
-    [
-     "09:00",
-     17.45
-    ],
-    [
-     "09:30",
-     21.52
-    ],
-    [
-     "10:00",
-     25.06
-    ],
-    [
-     "10:30",
-     27.99
-    ],
-    [
-     "11:00",
-     30.21
-    ],
-    [
-     "11:30",
-     31.65
-    ],
-    [
-     "12:00",
-     32.23
-    ],
-    [
-     "12:30",
-     31.94
-    ],
-    [
-     "13:00",
-     30.8
-    ],
-    [
-     "13:30",
-     28.84
-    ],
-    [
-     "14:00",
-     26.14
-    ],
-    [
-     "14:30",
-     22.8
-    ],
-    [
-     "15:00",
-     18.9
-    ],
-    [
-     "15:30",
-     14.54
-    ],
-    [
-     "16:00",
-     9.79
-    ],
-    [
-     "16:30",
-     4.72
-    ],
-    [
-     "17:00",
-     -0.61
-    ],
-    [
-     "17:30",
-     -6.15
-    ],
-    [
-     "18:00",
-     -11.87
-    ],
-    [
-     "18:30",
-     -17.74
-    ],
-    [
-     "19:00",
-     -23.71
-    ],
-    [
-     "19:30",
-     -29.77
-    ],
-    [
-     "20:00",
-     -35.89
-    ],
-    [
-     "20:30",
-     -42.05
-    ],
-    [
-     "21:00",
-     -48.21
-    ],
-    [
-     "21:30",
-     -54.35
-    ],
-    [
-     "22:00",
-     -60.4
-    ],
-    [
-     "22:30",
-     -66.24
-    ],
-    [
-     "23:00",
-     -71.67
-    ],
-    [
-     "23:30",
-     -76.12
-    ],
-    [
-     "00:00",
-     -78.4
-    ]
-   ],
-   "twilight": [
-    [
-     "06:21",
-     "06:51"
-    ],
-    [
-     "17:19",
-     "17:50"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612310000",
-   "tle": null,
-   "localFull": "",
-   "lat": 34.632,
-   "lon": -120.611
-  },
-  {
-   "id": 128,
-   "kind": "launch",
-   "past": false,
-   "level": "时间未定",
-   "source": "LL2",
    "mission": "Falcon 9 Block 5 | SDA Tranche 1 Transport Layer F",
    "missionZh": "SDA Tranche 1 Transport Layer F",
    "rocket": "Falcon 9 Block 5",
@@ -33091,6 +32462,782 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
+   "site": "Vandenberg SFB, CA, USA",
+   "siteZh": "范登堡太空军基地（美国·加州）",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "时间未定",
+   "tzAbbr": "PST",
+   "tzOffset": "UTC-08:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "date": "2026-12-30",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -78.48
+    ],
+    [
+     "00:30",
+     -77.28
+    ],
+    [
+     "01:00",
+     -73.38
+    ],
+    [
+     "01:30",
+     -68.19
+    ],
+    [
+     "02:00",
+     -62.45
+    ],
+    [
+     "02:30",
+     -56.45
+    ],
+    [
+     "03:00",
+     -50.33
+    ],
+    [
+     "03:30",
+     -44.17
+    ],
+    [
+     "04:00",
+     -38.0
+    ],
+    [
+     "04:30",
+     -31.87
+    ],
+    [
+     "05:00",
+     -25.78
+    ],
+    [
+     "05:30",
+     -19.78
+    ],
+    [
+     "06:00",
+     -13.87
+    ],
+    [
+     "06:30",
+     -8.1
+    ],
+    [
+     "07:00",
+     -2.49
+    ],
+    [
+     "07:30",
+     2.92
+    ],
+    [
+     "08:00",
+     8.08
+    ],
+    [
+     "08:30",
+     12.95
+    ],
+    [
+     "09:00",
+     17.45
+    ],
+    [
+     "09:30",
+     21.52
+    ],
+    [
+     "10:00",
+     25.06
+    ],
+    [
+     "10:30",
+     27.99
+    ],
+    [
+     "11:00",
+     30.21
+    ],
+    [
+     "11:30",
+     31.65
+    ],
+    [
+     "12:00",
+     32.23
+    ],
+    [
+     "12:30",
+     31.94
+    ],
+    [
+     "13:00",
+     30.8
+    ],
+    [
+     "13:30",
+     28.84
+    ],
+    [
+     "14:00",
+     26.14
+    ],
+    [
+     "14:30",
+     22.8
+    ],
+    [
+     "15:00",
+     18.9
+    ],
+    [
+     "15:30",
+     14.54
+    ],
+    [
+     "16:00",
+     9.79
+    ],
+    [
+     "16:30",
+     4.72
+    ],
+    [
+     "17:00",
+     -0.61
+    ],
+    [
+     "17:30",
+     -6.15
+    ],
+    [
+     "18:00",
+     -11.87
+    ],
+    [
+     "18:30",
+     -17.74
+    ],
+    [
+     "19:00",
+     -23.71
+    ],
+    [
+     "19:30",
+     -29.77
+    ],
+    [
+     "20:00",
+     -35.89
+    ],
+    [
+     "20:30",
+     -42.05
+    ],
+    [
+     "21:00",
+     -48.21
+    ],
+    [
+     "21:30",
+     -54.35
+    ],
+    [
+     "22:00",
+     -60.4
+    ],
+    [
+     "22:30",
+     -66.24
+    ],
+    [
+     "23:00",
+     -71.67
+    ],
+    [
+     "23:30",
+     -76.12
+    ],
+    [
+     "00:00",
+     -78.4
+    ]
+   ],
+   "twilight": [
+    [
+     "06:21",
+     "06:51"
+    ],
+    [
+     "17:19",
+     "17:50"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612310000",
+   "tle": null,
+   "localFull": "",
+   "lat": 34.632,
+   "lon": -120.611
+  },
+  {
+   "id": 132,
+   "kind": "launch",
+   "past": false,
+   "level": "时间未定",
+   "source": "LL2",
+   "mission": "Falcon 9 Block 5 | SDA Tranche 2 Tracking Layer A",
+   "missionZh": "SDA Tranche 2 Tracking Layer A",
+   "rocket": "Falcon 9 Block 5",
+   "rocketZh": "猎鹰9号 Block 5",
+   "cloud": {
+    "model": "猎鹰9号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 86,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
+    "estimated": false
+   },
+   "vehicle": "falcon9",
+   "payload": "sat",
+   "site": "Cape Canaveral SFS, FL, USA",
+   "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "时间未定",
+   "tzAbbr": "EST",
+   "tzOffset": "UTC-05:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "date": "2026-12-30",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -82.36
+    ],
+    [
+     "00:30",
+     -84.56
+    ],
+    [
+     "01:00",
+     -80.42
+    ],
+    [
+     "01:30",
+     -74.35
+    ],
+    [
+     "02:00",
+     -67.91
+    ],
+    [
+     "02:30",
+     -61.35
+    ],
+    [
+     "03:00",
+     -54.76
+    ],
+    [
+     "03:30",
+     -48.18
+    ],
+    [
+     "04:00",
+     -41.61
+    ],
+    [
+     "04:30",
+     -35.09
+    ],
+    [
+     "05:00",
+     -28.62
+    ],
+    [
+     "05:30",
+     -22.21
+    ],
+    [
+     "06:00",
+     -15.9
+    ],
+    [
+     "06:30",
+     -9.69
+    ],
+    [
+     "07:00",
+     -3.61
+    ],
+    [
+     "07:30",
+     2.3
+    ],
+    [
+     "08:00",
+     8.02
+    ],
+    [
+     "08:30",
+     13.49
+    ],
+    [
+     "09:00",
+     18.65
+    ],
+    [
+     "09:30",
+     23.43
+    ],
+    [
+     "10:00",
+     27.74
+    ],
+    [
+     "10:30",
+     31.47
+    ],
+    [
+     "11:00",
+     34.52
+    ],
+    [
+     "11:30",
+     36.75
+    ],
+    [
+     "12:00",
+     38.07
+    ],
+    [
+     "12:30",
+     38.4
+    ],
+    [
+     "13:00",
+     37.72
+    ],
+    [
+     "13:30",
+     36.07
+    ],
+    [
+     "14:00",
+     33.54
+    ],
+    [
+     "14:30",
+     30.24
+    ],
+    [
+     "15:00",
+     26.29
+    ],
+    [
+     "15:30",
+     21.8
+    ],
+    [
+     "16:00",
+     16.88
+    ],
+    [
+     "16:30",
+     11.61
+    ],
+    [
+     "17:00",
+     6.05
+    ],
+    [
+     "17:30",
+     0.26
+    ],
+    [
+     "18:00",
+     -5.72
+    ],
+    [
+     "18:30",
+     -11.84
+    ],
+    [
+     "19:00",
+     -18.09
+    ],
+    [
+     "19:30",
+     -24.44
+    ],
+    [
+     "20:00",
+     -30.87
+    ],
+    [
+     "20:30",
+     -37.36
+    ],
+    [
+     "21:00",
+     -43.9
+    ],
+    [
+     "21:30",
+     -50.48
+    ],
+    [
+     "22:00",
+     -57.07
+    ],
+    [
+     "22:30",
+     -63.65
+    ],
+    [
+     "23:00",
+     -70.18
+    ],
+    [
+     "23:30",
+     -76.53
+    ],
+    [
+     "00:00",
+     -82.24
+    ]
+   ],
+   "twilight": [
+    [
+     "06:29",
+     "06:58"
+    ],
+    [
+     "17:52",
+     "18:21"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612310000",
+   "tle": null,
+   "localFull": "",
+   "lat": 28.458,
+   "lon": -80.528
+  },
+  {
+   "id": 133,
+   "kind": "launch",
+   "past": false,
+   "level": "时间未定",
+   "source": "LL2",
+   "mission": "Falcon 9 Block 5 | SDA Tranche 2 Tracking Layer B",
+   "missionZh": "SDA Tranche 2 Tracking Layer B",
+   "rocket": "Falcon 9 Block 5",
+   "rocketZh": "猎鹰9号 Block 5",
+   "cloud": {
+    "model": "猎鹰9号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 86,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
+    "estimated": false
+   },
+   "vehicle": "falcon9",
+   "payload": "sat",
+   "site": "Cape Canaveral SFS, FL, USA",
+   "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "时间未定",
+   "tzAbbr": "EST",
+   "tzOffset": "UTC-05:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "date": "2026-12-30",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -82.36
+    ],
+    [
+     "00:30",
+     -84.56
+    ],
+    [
+     "01:00",
+     -80.42
+    ],
+    [
+     "01:30",
+     -74.35
+    ],
+    [
+     "02:00",
+     -67.91
+    ],
+    [
+     "02:30",
+     -61.35
+    ],
+    [
+     "03:00",
+     -54.76
+    ],
+    [
+     "03:30",
+     -48.18
+    ],
+    [
+     "04:00",
+     -41.61
+    ],
+    [
+     "04:30",
+     -35.09
+    ],
+    [
+     "05:00",
+     -28.62
+    ],
+    [
+     "05:30",
+     -22.21
+    ],
+    [
+     "06:00",
+     -15.9
+    ],
+    [
+     "06:30",
+     -9.69
+    ],
+    [
+     "07:00",
+     -3.61
+    ],
+    [
+     "07:30",
+     2.3
+    ],
+    [
+     "08:00",
+     8.02
+    ],
+    [
+     "08:30",
+     13.49
+    ],
+    [
+     "09:00",
+     18.65
+    ],
+    [
+     "09:30",
+     23.43
+    ],
+    [
+     "10:00",
+     27.74
+    ],
+    [
+     "10:30",
+     31.47
+    ],
+    [
+     "11:00",
+     34.52
+    ],
+    [
+     "11:30",
+     36.75
+    ],
+    [
+     "12:00",
+     38.07
+    ],
+    [
+     "12:30",
+     38.4
+    ],
+    [
+     "13:00",
+     37.72
+    ],
+    [
+     "13:30",
+     36.07
+    ],
+    [
+     "14:00",
+     33.54
+    ],
+    [
+     "14:30",
+     30.24
+    ],
+    [
+     "15:00",
+     26.29
+    ],
+    [
+     "15:30",
+     21.8
+    ],
+    [
+     "16:00",
+     16.88
+    ],
+    [
+     "16:30",
+     11.61
+    ],
+    [
+     "17:00",
+     6.05
+    ],
+    [
+     "17:30",
+     0.26
+    ],
+    [
+     "18:00",
+     -5.72
+    ],
+    [
+     "18:30",
+     -11.84
+    ],
+    [
+     "19:00",
+     -18.09
+    ],
+    [
+     "19:30",
+     -24.44
+    ],
+    [
+     "20:00",
+     -30.87
+    ],
+    [
+     "20:30",
+     -37.36
+    ],
+    [
+     "21:00",
+     -43.9
+    ],
+    [
+     "21:30",
+     -50.48
+    ],
+    [
+     "22:00",
+     -57.07
+    ],
+    [
+     "22:30",
+     -63.65
+    ],
+    [
+     "23:00",
+     -70.18
+    ],
+    [
+     "23:30",
+     -76.53
+    ],
+    [
+     "00:00",
+     -82.24
+    ]
+   ],
+   "twilight": [
+    [
+     "06:29",
+     "06:58"
+    ],
+    [
+     "17:52",
+     "18:21"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612310000",
+   "tle": null,
+   "localFull": "",
+   "lat": 28.458,
+   "lon": -80.528
+  },
+  {
+   "id": 134,
+   "kind": "launch",
+   "past": false,
+   "level": "时间未定",
+   "source": "LL2",
+   "mission": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer A",
+   "missionZh": "SDA Tranche 2 Transport Layer A",
+   "rocket": "Falcon 9 Block 5",
+   "rocketZh": "猎鹰9号 Block 5",
+   "cloud": {
+    "model": "猎鹰9号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 86,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
+    "estimated": false
+   },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "TBD",
@@ -33331,8 +33478,8 @@ window.FORECAST = {
    "past": false,
    "level": "时间未定",
    "source": "LL2",
-   "mission": "Falcon 9 Block 5 | SDA Tranche 2 Tracking Layer A",
-   "missionZh": "SDA Tranche 2 Tracking Layer A",
+   "mission": "Falcon 9 Block 5 | USSF-31",
+   "missionZh": "USSF-31",
    "rocket": "Falcon 9 Block 5",
    "rocketZh": "猎鹰9号 Block 5",
    "cloud": {
@@ -33347,6 +33494,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -33587,8 +33736,8 @@ window.FORECAST = {
    "past": false,
    "level": "时间未定",
    "source": "LL2",
-   "mission": "Falcon 9 Block 5 | SDA Tranche 2 Tracking Layer B",
-   "missionZh": "SDA Tranche 2 Tracking Layer B",
+   "mission": "Falcon 9 Block 5 | VICTUS SURGO",
+   "missionZh": "VICTUS SURGO",
    "rocket": "Falcon 9 Block 5",
    "rocketZh": "猎鹰9号 Block 5",
    "cloud": {
@@ -33603,6 +33752,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -33843,774 +33994,6 @@ window.FORECAST = {
    "past": false,
    "level": "时间未定",
    "source": "LL2",
-   "mission": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer A",
-   "missionZh": "SDA Tranche 2 Transport Layer A",
-   "rocket": "Falcon 9 Block 5",
-   "rocketZh": "猎鹰9号 Block 5",
-   "cloud": {
-    "model": "猎鹰9号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 86,
-    "grade": "A",
-    "label": "较佳",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
-    "estimated": false
-   },
-   "site": "Vandenberg SFB, CA, USA",
-   "siteZh": "范登堡太空军基地（美国·加州）",
-   "status": "TBD",
-   "statusZh": "待定",
-   "utc": "",
-   "local": "时间未定",
-   "tzAbbr": "PST",
-   "tzOffset": "UTC-08:00",
-   "h0": "",
-   "shadow": "",
-   "sunlit80": "",
-   "sunlit100": "",
-   "sunlit200": "",
-   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
-   "direction": "无 NOTAM 数据",
-   "date": "2026-12-30",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -78.48
-    ],
-    [
-     "00:30",
-     -77.28
-    ],
-    [
-     "01:00",
-     -73.38
-    ],
-    [
-     "01:30",
-     -68.19
-    ],
-    [
-     "02:00",
-     -62.45
-    ],
-    [
-     "02:30",
-     -56.45
-    ],
-    [
-     "03:00",
-     -50.33
-    ],
-    [
-     "03:30",
-     -44.17
-    ],
-    [
-     "04:00",
-     -38.0
-    ],
-    [
-     "04:30",
-     -31.87
-    ],
-    [
-     "05:00",
-     -25.78
-    ],
-    [
-     "05:30",
-     -19.78
-    ],
-    [
-     "06:00",
-     -13.87
-    ],
-    [
-     "06:30",
-     -8.1
-    ],
-    [
-     "07:00",
-     -2.49
-    ],
-    [
-     "07:30",
-     2.92
-    ],
-    [
-     "08:00",
-     8.08
-    ],
-    [
-     "08:30",
-     12.95
-    ],
-    [
-     "09:00",
-     17.45
-    ],
-    [
-     "09:30",
-     21.52
-    ],
-    [
-     "10:00",
-     25.06
-    ],
-    [
-     "10:30",
-     27.99
-    ],
-    [
-     "11:00",
-     30.21
-    ],
-    [
-     "11:30",
-     31.65
-    ],
-    [
-     "12:00",
-     32.23
-    ],
-    [
-     "12:30",
-     31.94
-    ],
-    [
-     "13:00",
-     30.8
-    ],
-    [
-     "13:30",
-     28.84
-    ],
-    [
-     "14:00",
-     26.14
-    ],
-    [
-     "14:30",
-     22.8
-    ],
-    [
-     "15:00",
-     18.9
-    ],
-    [
-     "15:30",
-     14.54
-    ],
-    [
-     "16:00",
-     9.79
-    ],
-    [
-     "16:30",
-     4.72
-    ],
-    [
-     "17:00",
-     -0.61
-    ],
-    [
-     "17:30",
-     -6.15
-    ],
-    [
-     "18:00",
-     -11.87
-    ],
-    [
-     "18:30",
-     -17.74
-    ],
-    [
-     "19:00",
-     -23.71
-    ],
-    [
-     "19:30",
-     -29.77
-    ],
-    [
-     "20:00",
-     -35.89
-    ],
-    [
-     "20:30",
-     -42.05
-    ],
-    [
-     "21:00",
-     -48.21
-    ],
-    [
-     "21:30",
-     -54.35
-    ],
-    [
-     "22:00",
-     -60.4
-    ],
-    [
-     "22:30",
-     -66.24
-    ],
-    [
-     "23:00",
-     -71.67
-    ],
-    [
-     "23:30",
-     -76.12
-    ],
-    [
-     "00:00",
-     -78.4
-    ]
-   ],
-   "twilight": [
-    [
-     "06:21",
-     "06:51"
-    ],
-    [
-     "17:19",
-     "17:50"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612310000",
-   "tle": null,
-   "localFull": "",
-   "lat": 34.632,
-   "lon": -120.611
-  },
-  {
-   "id": 138,
-   "kind": "launch",
-   "past": false,
-   "level": "时间未定",
-   "source": "LL2",
-   "mission": "Falcon 9 Block 5 | USSF-31",
-   "missionZh": "USSF-31",
-   "rocket": "Falcon 9 Block 5",
-   "rocketZh": "猎鹰9号 Block 5",
-   "cloud": {
-    "model": "猎鹰9号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 86,
-    "grade": "A",
-    "label": "较佳",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
-    "estimated": false
-   },
-   "site": "Cape Canaveral SFS, FL, USA",
-   "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
-   "status": "TBD",
-   "statusZh": "待定",
-   "utc": "",
-   "local": "时间未定",
-   "tzAbbr": "EST",
-   "tzOffset": "UTC-05:00",
-   "h0": "",
-   "shadow": "",
-   "sunlit80": "",
-   "sunlit100": "",
-   "sunlit200": "",
-   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
-   "direction": "无 NOTAM 数据",
-   "date": "2026-12-30",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -82.36
-    ],
-    [
-     "00:30",
-     -84.56
-    ],
-    [
-     "01:00",
-     -80.42
-    ],
-    [
-     "01:30",
-     -74.35
-    ],
-    [
-     "02:00",
-     -67.91
-    ],
-    [
-     "02:30",
-     -61.35
-    ],
-    [
-     "03:00",
-     -54.76
-    ],
-    [
-     "03:30",
-     -48.18
-    ],
-    [
-     "04:00",
-     -41.61
-    ],
-    [
-     "04:30",
-     -35.09
-    ],
-    [
-     "05:00",
-     -28.62
-    ],
-    [
-     "05:30",
-     -22.21
-    ],
-    [
-     "06:00",
-     -15.9
-    ],
-    [
-     "06:30",
-     -9.69
-    ],
-    [
-     "07:00",
-     -3.61
-    ],
-    [
-     "07:30",
-     2.3
-    ],
-    [
-     "08:00",
-     8.02
-    ],
-    [
-     "08:30",
-     13.49
-    ],
-    [
-     "09:00",
-     18.65
-    ],
-    [
-     "09:30",
-     23.43
-    ],
-    [
-     "10:00",
-     27.74
-    ],
-    [
-     "10:30",
-     31.47
-    ],
-    [
-     "11:00",
-     34.52
-    ],
-    [
-     "11:30",
-     36.75
-    ],
-    [
-     "12:00",
-     38.07
-    ],
-    [
-     "12:30",
-     38.4
-    ],
-    [
-     "13:00",
-     37.72
-    ],
-    [
-     "13:30",
-     36.07
-    ],
-    [
-     "14:00",
-     33.54
-    ],
-    [
-     "14:30",
-     30.24
-    ],
-    [
-     "15:00",
-     26.29
-    ],
-    [
-     "15:30",
-     21.8
-    ],
-    [
-     "16:00",
-     16.88
-    ],
-    [
-     "16:30",
-     11.61
-    ],
-    [
-     "17:00",
-     6.05
-    ],
-    [
-     "17:30",
-     0.26
-    ],
-    [
-     "18:00",
-     -5.72
-    ],
-    [
-     "18:30",
-     -11.84
-    ],
-    [
-     "19:00",
-     -18.09
-    ],
-    [
-     "19:30",
-     -24.44
-    ],
-    [
-     "20:00",
-     -30.87
-    ],
-    [
-     "20:30",
-     -37.36
-    ],
-    [
-     "21:00",
-     -43.9
-    ],
-    [
-     "21:30",
-     -50.48
-    ],
-    [
-     "22:00",
-     -57.07
-    ],
-    [
-     "22:30",
-     -63.65
-    ],
-    [
-     "23:00",
-     -70.18
-    ],
-    [
-     "23:30",
-     -76.53
-    ],
-    [
-     "00:00",
-     -82.24
-    ]
-   ],
-   "twilight": [
-    [
-     "06:29",
-     "06:58"
-    ],
-    [
-     "17:52",
-     "18:21"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612310000",
-   "tle": null,
-   "localFull": "",
-   "lat": 28.458,
-   "lon": -80.528
-  },
-  {
-   "id": 139,
-   "kind": "launch",
-   "past": false,
-   "level": "时间未定",
-   "source": "LL2",
-   "mission": "Falcon 9 Block 5 | VICTUS SURGO",
-   "missionZh": "VICTUS SURGO",
-   "rocket": "Falcon 9 Block 5",
-   "rocketZh": "猎鹰9号 Block 5",
-   "cloud": {
-    "model": "猎鹰9号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 86,
-    "grade": "A",
-    "label": "较佳",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
-    "estimated": false
-   },
-   "site": "Cape Canaveral SFS, FL, USA",
-   "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
-   "status": "TBD",
-   "statusZh": "待定",
-   "utc": "",
-   "local": "时间未定",
-   "tzAbbr": "EST",
-   "tzOffset": "UTC-05:00",
-   "h0": "",
-   "shadow": "",
-   "sunlit80": "",
-   "sunlit100": "",
-   "sunlit200": "",
-   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
-   "direction": "无 NOTAM 数据",
-   "date": "2026-12-30",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -82.36
-    ],
-    [
-     "00:30",
-     -84.56
-    ],
-    [
-     "01:00",
-     -80.42
-    ],
-    [
-     "01:30",
-     -74.35
-    ],
-    [
-     "02:00",
-     -67.91
-    ],
-    [
-     "02:30",
-     -61.35
-    ],
-    [
-     "03:00",
-     -54.76
-    ],
-    [
-     "03:30",
-     -48.18
-    ],
-    [
-     "04:00",
-     -41.61
-    ],
-    [
-     "04:30",
-     -35.09
-    ],
-    [
-     "05:00",
-     -28.62
-    ],
-    [
-     "05:30",
-     -22.21
-    ],
-    [
-     "06:00",
-     -15.9
-    ],
-    [
-     "06:30",
-     -9.69
-    ],
-    [
-     "07:00",
-     -3.61
-    ],
-    [
-     "07:30",
-     2.3
-    ],
-    [
-     "08:00",
-     8.02
-    ],
-    [
-     "08:30",
-     13.49
-    ],
-    [
-     "09:00",
-     18.65
-    ],
-    [
-     "09:30",
-     23.43
-    ],
-    [
-     "10:00",
-     27.74
-    ],
-    [
-     "10:30",
-     31.47
-    ],
-    [
-     "11:00",
-     34.52
-    ],
-    [
-     "11:30",
-     36.75
-    ],
-    [
-     "12:00",
-     38.07
-    ],
-    [
-     "12:30",
-     38.4
-    ],
-    [
-     "13:00",
-     37.72
-    ],
-    [
-     "13:30",
-     36.07
-    ],
-    [
-     "14:00",
-     33.54
-    ],
-    [
-     "14:30",
-     30.24
-    ],
-    [
-     "15:00",
-     26.29
-    ],
-    [
-     "15:30",
-     21.8
-    ],
-    [
-     "16:00",
-     16.88
-    ],
-    [
-     "16:30",
-     11.61
-    ],
-    [
-     "17:00",
-     6.05
-    ],
-    [
-     "17:30",
-     0.26
-    ],
-    [
-     "18:00",
-     -5.72
-    ],
-    [
-     "18:30",
-     -11.84
-    ],
-    [
-     "19:00",
-     -18.09
-    ],
-    [
-     "19:30",
-     -24.44
-    ],
-    [
-     "20:00",
-     -30.87
-    ],
-    [
-     "20:30",
-     -37.36
-    ],
-    [
-     "21:00",
-     -43.9
-    ],
-    [
-     "21:30",
-     -50.48
-    ],
-    [
-     "22:00",
-     -57.07
-    ],
-    [
-     "22:30",
-     -63.65
-    ],
-    [
-     "23:00",
-     -70.18
-    ],
-    [
-     "23:30",
-     -76.53
-    ],
-    [
-     "00:00",
-     -82.24
-    ]
-   ],
-   "twilight": [
-    [
-     "06:29",
-     "06:58"
-    ],
-    [
-     "17:52",
-     "18:21"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612310000",
-   "tle": null,
-   "localFull": "",
-   "lat": 28.458,
-   "lon": -80.528
-  },
-  {
-   "id": 140,
-   "kind": "launch",
-   "past": false,
-   "level": "时间未定",
-   "source": "LL2",
    "mission": "Falcon Heavy | USSF-75",
    "missionZh": "USSF-75",
    "rocket": "Falcon Heavy",
@@ -34627,6 +34010,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；三芯并联，羽流量大",
     "estimated": false
    },
+   "vehicle": "falconheavy",
+   "payload": "sat",
    "site": "Kennedy Space Center, FL, USA",
    "siteZh": "肯尼迪航天中心（美国·佛罗里达）",
    "status": "TBD",
@@ -34862,7 +34247,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 142,
+   "id": 139,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -34883,6 +34268,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Wallops Flight Facility, Virginia, USA",
    "siteZh": "沃洛普斯飞行设施（美国·弗吉尼亚）",
    "status": "TBD",
@@ -35118,7 +34505,7 @@ window.FORECAST = {
    "lon": -75.488235
   },
   {
-   "id": 143,
+   "id": 140,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -35139,6 +34526,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Wallops Flight Facility, Virginia, USA",
    "siteZh": "沃洛普斯飞行设施（美国·弗吉尼亚）",
    "status": "TBD",
@@ -35374,7 +34763,7 @@ window.FORECAST = {
    "lon": -75.488235
   },
   {
-   "id": 144,
+   "id": 141,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -35395,6 +34784,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Wallops Flight Facility, Virginia, USA",
    "siteZh": "沃洛普斯飞行设施（美国·弗吉尼亚）",
    "status": "TBD",
@@ -35630,561 +35021,7 @@ window.FORECAST = {
    "lon": -75.488235
   },
   {
-   "id": 202,
-   "kind": "return",
-   "past": false,
-   "level": "返回",
-   "source": "LL2 事件",
-   "mission": "Boeing Starliner-1 Landing",
-   "missionZh": "Boeing 星际客机 Starliner-1 返回着陆",
-   "rocket": "载人飞船",
-   "rocketZh": "载人飞船",
-   "cloud": {
-    "model": "载人飞船（推定）",
-    "fuel": "一级 偏二甲肼/四氧化二氮 · 末级 偏二甲肼/四氧化二氮 · 偏二甲肼/四氧化二氮助推",
-    "first": "偏二甲肼/四氧化二氮",
-    "upper": "偏二甲肼/四氧化二氮",
-    "booster": "偏二甲肼/四氧化二氮",
-    "score": 72,
-    "grade": "B",
-    "label": "一般",
-    "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；按载人任务常用肼类推进估算",
-    "estimated": false
-   },
-   "site": "White Sands Missile Range",
-   "siteZh": "白沙导弹靶场（美国·新墨西哥）",
-   "status": "Spacecraft Landing",
-   "statusZh": "返回着陆",
-   "utc": "",
-   "local": "时间未定",
-   "tzAbbr": "MST",
-   "tzOffset": "UTC-07:00",
-   "h0": 0.9,
-   "shadow": "",
-   "sunlit80": "是",
-   "sunlit100": "是",
-   "sunlit200": "是",
-   "reason": "返回/着陆任务，不适用火箭云羽流判据；返回时刻当地太阳高度角 0.9°（天空较亮），仅作天空明暗参考",
-   "direction": "无 NOTAM 数据",
-   "date": "2026-12-30",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -80.51
-    ],
-    [
-     "00:30",
-     -79.43
-    ],
-    [
-     "01:00",
-     -75.14
-    ],
-    [
-     "01:30",
-     -69.58
-    ],
-    [
-     "02:00",
-     -63.56
-    ],
-    [
-     "02:30",
-     -57.34
-    ],
-    [
-     "03:00",
-     -51.04
-    ],
-    [
-     "03:30",
-     -44.72
-    ],
-    [
-     "04:00",
-     -38.41
-    ],
-    [
-     "04:30",
-     -32.13
-    ],
-    [
-     "05:00",
-     -25.91
-    ],
-    [
-     "05:30",
-     -19.77
-    ],
-    [
-     "06:00",
-     -13.73
-    ],
-    [
-     "06:30",
-     -7.81
-    ],
-    [
-     "07:00",
-     -2.05
-    ],
-    [
-     "07:30",
-     3.51
-    ],
-    [
-     "08:00",
-     8.84
-    ],
-    [
-     "08:30",
-     13.88
-    ],
-    [
-     "09:00",
-     18.56
-    ],
-    [
-     "09:30",
-     22.82
-    ],
-    [
-     "10:00",
-     26.55
-    ],
-    [
-     "10:30",
-     29.67
-    ],
-    [
-     "11:00",
-     32.06
-    ],
-    [
-     "11:30",
-     33.64
-    ],
-    [
-     "12:00",
-     34.34
-    ],
-    [
-     "12:30",
-     34.12
-    ],
-    [
-     "13:00",
-     33.0
-    ],
-    [
-     "13:30",
-     31.02
-    ],
-    [
-     "14:00",
-     28.27
-    ],
-    [
-     "14:30",
-     24.85
-    ],
-    [
-     "15:00",
-     20.86
-    ],
-    [
-     "15:30",
-     16.39
-    ],
-    [
-     "16:00",
-     11.53
-    ],
-    [
-     "16:30",
-     6.35
-    ],
-    [
-     "17:00",
-     0.9
-    ],
-    [
-     "17:30",
-     -4.76
-    ],
-    [
-     "18:00",
-     -10.6
-    ],
-    [
-     "18:30",
-     -16.58
-    ],
-    [
-     "19:00",
-     -22.67
-    ],
-    [
-     "19:30",
-     -28.85
-    ],
-    [
-     "20:00",
-     -35.1
-    ],
-    [
-     "20:30",
-     -41.4
-    ],
-    [
-     "21:00",
-     -47.72
-    ],
-    [
-     "21:30",
-     -54.03
-    ],
-    [
-     "22:00",
-     -60.3
-    ],
-    [
-     "22:30",
-     -66.44
-    ],
-    [
-     "23:00",
-     -72.29
-    ],
-    [
-     "23:30",
-     -77.39
-    ],
-    [
-     "00:00",
-     -80.42
-    ]
-   ],
-   "twilight": [
-    [
-     "06:19",
-     "06:49"
-    ],
-    [
-     "17:27",
-     "17:56"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": {
-    "url": "reentry.html",
-    "burn": {
-     "local": "12-30 16:11",
-     "utc": "23:11:12Z"
-    },
-    "entry": {
-     "local": "12-30 16:39",
-     "utc": "23:39:42Z"
-    },
-    "touchdown": {
-     "local": "12-30 17:00",
-     "utc": "00:00:00Z"
-    },
-    "plasma": {
-     "local": "16:40–16:45",
-     "utc": "23:40–23:45Z"
-    },
-    "site": "白沙导弹靶场（美国·新墨西哥）",
-    "synthetic": true,
-    "key": "202612310000"
-   },
-   "launchUrl": null,
-   "tle": null,
-   "localFull": "",
-   "lat": 32.5,
-   "lon": -106.3
-  },
-  {
-   "id": 203,
-   "kind": "return",
-   "past": false,
-   "level": "返回",
-   "source": "LL2 事件",
-   "mission": "SNC-1 Dream Chaser Landing",
-   "missionZh": "SNC-1 追梦者飞船返回着陆",
-   "rocket": "载人飞船",
-   "rocketZh": "载人飞船",
-   "cloud": {
-    "model": "载人飞船（推定）",
-    "fuel": "一级 偏二甲肼/四氧化二氮 · 末级 偏二甲肼/四氧化二氮 · 偏二甲肼/四氧化二氮助推",
-    "first": "偏二甲肼/四氧化二氮",
-    "upper": "偏二甲肼/四氧化二氮",
-    "booster": "偏二甲肼/四氧化二氮",
-    "score": 72,
-    "grade": "B",
-    "label": "一般",
-    "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；按载人任务常用肼类推进估算",
-    "estimated": false
-   },
-   "site": "Kennedy Space Center, FL, USA",
-   "siteZh": "肯尼迪航天中心（美国·佛罗里达）",
-   "status": "Spacecraft Landing",
-   "statusZh": "返回着陆",
-   "utc": "",
-   "local": "时间未定",
-   "tzAbbr": "EST",
-   "tzOffset": "UTC-05:00",
-   "h0": -43.8,
-   "shadow": 2456.0,
-   "sunlit80": "否",
-   "sunlit100": "否",
-   "sunlit200": "否",
-   "reason": "返回/着陆任务，不适用火箭云羽流判据；返回时刻当地太阳高度角 -43.8°（夜间），仅作天空明暗参考",
-   "direction": "无 NOTAM 数据",
-   "date": "2026-12-30",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -82.24
-    ],
-    [
-     "00:30",
-     -84.53
-    ],
-    [
-     "01:00",
-     -80.48
-    ],
-    [
-     "01:30",
-     -74.44
-    ],
-    [
-     "02:00",
-     -68.0
-    ],
-    [
-     "02:30",
-     -61.45
-    ],
-    [
-     "03:00",
-     -54.87
-    ],
-    [
-     "03:30",
-     -48.29
-    ],
-    [
-     "04:00",
-     -41.73
-    ],
-    [
-     "04:30",
-     -35.2
-    ],
-    [
-     "05:00",
-     -28.73
-    ],
-    [
-     "05:30",
-     -22.33
-    ],
-    [
-     "06:00",
-     -16.02
-    ],
-    [
-     "06:30",
-     -9.81
-    ],
-    [
-     "07:00",
-     -3.73
-    ],
-    [
-     "07:30",
-     2.18
-    ],
-    [
-     "08:00",
-     7.89
-    ],
-    [
-     "08:30",
-     13.36
-    ],
-    [
-     "09:00",
-     18.52
-    ],
-    [
-     "09:30",
-     23.31
-    ],
-    [
-     "10:00",
-     27.62
-    ],
-    [
-     "10:30",
-     31.37
-    ],
-    [
-     "11:00",
-     34.42
-    ],
-    [
-     "11:30",
-     36.66
-    ],
-    [
-     "12:00",
-     37.99
-    ],
-    [
-     "12:30",
-     38.34
-    ],
-    [
-     "13:00",
-     37.68
-    ],
-    [
-     "13:30",
-     36.05
-    ],
-    [
-     "14:00",
-     33.53
-    ],
-    [
-     "14:30",
-     30.25
-    ],
-    [
-     "15:00",
-     26.31
-    ],
-    [
-     "15:30",
-     21.84
-    ],
-    [
-     "16:00",
-     16.93
-    ],
-    [
-     "16:30",
-     11.66
-    ],
-    [
-     "17:00",
-     6.11
-    ],
-    [
-     "17:30",
-     0.33
-    ],
-    [
-     "18:00",
-     -5.64
-    ],
-    [
-     "18:30",
-     -11.76
-    ],
-    [
-     "19:00",
-     -18.01
-    ],
-    [
-     "19:30",
-     -24.35
-    ],
-    [
-     "20:00",
-     -30.78
-    ],
-    [
-     "20:30",
-     -37.27
-    ],
-    [
-     "21:00",
-     -43.8
-    ],
-    [
-     "21:30",
-     -50.37
-    ],
-    [
-     "22:00",
-     -56.96
-    ],
-    [
-     "22:30",
-     -63.54
-    ],
-    [
-     "23:00",
-     -70.06
-    ],
-    [
-     "23:30",
-     -76.41
-    ],
-    [
-     "00:00",
-     -82.12
-    ]
-   ],
-   "twilight": [
-    [
-     "06:30",
-     "06:58"
-    ],
-    [
-     "17:52",
-     "18:21"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": {
-    "url": "reentry.html",
-    "burn": {
-     "local": "12-30 20:11",
-     "utc": "01:11:12Z"
-    },
-    "entry": {
-     "local": "12-30 20:39",
-     "utc": "01:39:42Z"
-    },
-    "touchdown": {
-     "local": "12-30 21:00",
-     "utc": "02:00:00Z"
-    },
-    "plasma": {
-     "local": "20:40–20:45",
-     "utc": "01:40–01:45Z"
-    },
-    "site": "肯尼迪航天中心（美国·佛罗里达）",
-    "synthetic": true,
-    "key": "202612310200"
-   },
-   "launchUrl": null,
-   "tle": null,
-   "localFull": "",
-   "lat": 28.52,
-   "lon": -80.65
-  },
-  {
-   "id": 121,
+   "id": 118,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -36205,6 +35042,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "TBD",
@@ -36440,7 +35279,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 122,
+   "id": 119,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -36461,6 +35300,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "TBD",
@@ -36696,7 +35537,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 129,
+   "id": 126,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -36717,6 +35558,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "small",
+   "payload": "sat",
    "site": "Andøya Spaceport",
    "siteZh": "安岛航天港（挪威）",
    "status": "TBD",
@@ -36952,7 +35795,7 @@ window.FORECAST = {
    "lon": 15.5895
   },
   {
-   "id": 130,
+   "id": 127,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -36973,6 +35816,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "small",
+   "payload": "sat",
    "site": "Andøya Spaceport",
    "siteZh": "安岛航天港（挪威）",
    "status": "TBD",
@@ -37208,7 +36053,7 @@ window.FORECAST = {
    "lon": 15.5895
   },
   {
-   "id": 131,
+   "id": 128,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -37229,6 +36074,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "small",
+   "payload": "sat",
    "site": "Andøya Spaceport",
    "siteZh": "安岛航天港（挪威）",
    "status": "TBD",
@@ -37464,7 +36311,7 @@ window.FORECAST = {
    "lon": 15.5895
   },
   {
-   "id": 132,
+   "id": 129,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -37485,6 +36332,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Esrange Space Center",
    "siteZh": "埃斯兰奇航天中心（瑞典）",
    "status": "TBD",
@@ -37720,7 +36569,7 @@ window.FORECAST = {
    "lon": 21.165001
   },
   {
-   "id": 133,
+   "id": 130,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -37741,6 +36590,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "TBD",
@@ -37976,7 +36827,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 134,
+   "id": 131,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -37997,6 +36848,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "TBD",
@@ -38232,7 +37085,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 141,
+   "id": 138,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -38253,6 +37106,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，尾迹橙亮",
     "estimated": false
    },
+   "vehicle": "gravity1",
+   "payload": "sat",
    "site": "Haiyang Oriental Spaceport",
    "siteZh": "海阳东方航天港（中国·山东）",
    "status": "TBD",
@@ -38488,7 +37343,7 @@ window.FORECAST = {
    "lon": 121.235103
   },
   {
-   "id": 145,
+   "id": 142,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -38509,6 +37364,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Wenchang Space Launch Site, People's Republic of China",
    "siteZh": "文昌航天发射场（中国·海南）",
    "status": "TBD",
@@ -38744,7 +37601,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 146,
+   "id": 143,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -38765,6 +37622,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；煤油芯级配氢氧上面级，水汽羽流充足",
     "estimated": false
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Wenchang Space Launch Site, People's Republic of China",
    "siteZh": "文昌航天发射场（中国·海南）",
    "status": "TBD",
@@ -39000,7 +37859,7 @@ window.FORECAST = {
    "lon": 110.944443
   },
   {
-   "id": 147,
+   "id": 144,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -39021,6 +37880,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；大直径煤油火箭，羽流粗壮",
     "estimated": false
    },
+   "vehicle": "cz12",
+   "payload": "sat",
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "siteZh": "酒泉卫星发射中心（中国·甘肃）",
    "status": "TBD",
@@ -39256,7 +38117,7 @@ window.FORECAST = {
    "lon": 100.217289
   },
   {
-   "id": 148,
+   "id": 145,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -39277,6 +38138,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Sea Launch",
    "siteZh": "海上发射平台",
    "status": "TBD",
@@ -39512,7 +38375,7 @@ window.FORECAST = {
    "lon": 126.366667
   },
   {
-   "id": 149,
+   "id": 146,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -39533,6 +38396,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Haiyang Oriental Spaceport",
    "siteZh": "海阳东方航天港（中国·山东）",
    "status": "TBD",
@@ -39768,7 +38633,7 @@ window.FORECAST = {
    "lon": 121.188333
   },
   {
-   "id": 150,
+   "id": 147,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -39789,6 +38654,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "small",
+   "payload": "sat",
    "site": "Andøya Spaceport",
    "siteZh": "安岛航天港（挪威）",
    "status": "TBD",
@@ -40024,7 +38891,7 @@ window.FORECAST = {
    "lon": 15.5895
   },
   {
-   "id": 151,
+   "id": 148,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -40045,6 +38912,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Satish Dhawan Space Centre, India",
    "siteZh": "萨蒂什·达万航天中心（印度）",
    "status": "TBD",
@@ -40280,7 +39149,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 152,
+   "id": 149,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -40301,6 +39170,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Satish Dhawan Space Centre, India",
    "siteZh": "萨蒂什·达万航天中心（印度）",
    "status": "TBD",
@@ -40536,7 +39407,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 153,
+   "id": 150,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -40557,6 +39428,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Etlaq Spaceport",
    "siteZh": "Etlaq 航天港（阿曼）",
    "status": "TBD",
@@ -40792,7 +39665,7 @@ window.FORECAST = {
    "lon": 56.822
   },
   {
-   "id": 154,
+   "id": 151,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -40813,6 +39686,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；三芯并联，羽流量大",
     "estimated": false
    },
+   "vehicle": "falconheavy",
+   "payload": "sat",
    "site": "Kennedy Space Center, FL, USA",
    "siteZh": "肯尼迪航天中心（美国·佛罗里达）",
    "status": "TBD",
@@ -41048,7 +39923,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 155,
+   "id": 152,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -41069,6 +39944,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；氢氧半人马上面级是主要成云来源",
     "estimated": false
    },
+   "vehicle": "heavy",
+   "payload": "starliner",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -41304,7 +40181,7 @@ window.FORECAST = {
    "lon": -80.58303644
   },
   {
-   "id": 156,
+   "id": 153,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -41325,6 +40202,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "TBD",
@@ -41560,7 +40439,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 157,
+   "id": 154,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -41581,6 +40460,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -41816,7 +40697,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 158,
+   "id": 155,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -41837,6 +40718,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -42072,7 +40955,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 159,
+   "id": 156,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -42093,6 +40976,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "TBD",
@@ -42328,7 +41213,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 160,
+   "id": 157,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -42349,6 +41234,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；甲烷一级 + 氢氧二级，水汽羽流明显",
     "estimated": false
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -42584,7 +41471,7 @@ window.FORECAST = {
    "lon": -80.542194
   },
   {
-   "id": 161,
+   "id": 158,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -42605,6 +41492,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "small",
+   "payload": "sat",
    "site": "Wallops Flight Facility, Virginia, USA",
    "siteZh": "沃洛普斯飞行设施（美国·弗吉尼亚）",
    "status": "TBD",
@@ -42840,7 +41729,7 @@ window.FORECAST = {
    "lon": -75.4594162
   },
   {
-   "id": 162,
+   "id": 159,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -42861,6 +41750,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "TBD",
@@ -43096,7 +41987,7 @@ window.FORECAST = {
    "lon": -120.6224
   },
   {
-   "id": 163,
+   "id": 160,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -43117,6 +42008,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；氢氧芯级/末级 + 固体助推，暮光云显著",
     "estimated": false
    },
+   "vehicle": "ariane6",
+   "payload": "sat",
    "site": "Guiana Space Centre, French Guiana",
    "siteZh": "库鲁航天中心（法属圭亚那）",
    "status": "TBD",
@@ -43352,7 +42245,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 164,
+   "id": 161,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -43373,6 +42266,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "TBD",
@@ -43608,7 +42503,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 165,
+   "id": 162,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -43629,6 +42524,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -43864,7 +42761,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 166,
+   "id": 163,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -43885,6 +42782,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "TBD",
@@ -44120,7 +43019,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 167,
+   "id": 164,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -44141,6 +43040,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；氢氧芯级/末级 + 固体助推，暮光云显著",
     "estimated": false
    },
+   "vehicle": "ariane6",
+   "payload": "sat",
    "site": "Guiana Space Centre, French Guiana",
    "siteZh": "库鲁航天中心（法属圭亚那）",
    "status": "TBD",
@@ -44376,7 +43277,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 168,
+   "id": 165,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -44397,6 +43298,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -44632,7 +43535,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 169,
+   "id": 166,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -44653,6 +43556,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "TBD",
@@ -44888,7 +43793,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 171,
+   "id": 168,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -44909,6 +43814,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；氢氧芯级/末级 + 固体助推，暮光云显著",
     "estimated": false
    },
+   "vehicle": "ariane6",
+   "payload": "sat",
    "site": "Guiana Space Centre, French Guiana",
    "siteZh": "库鲁航天中心（法属圭亚那）",
    "status": "TBD",
@@ -45144,7 +44051,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 174,
+   "id": 171,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -45165,6 +44072,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -45400,7 +44309,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 175,
+   "id": 172,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -45421,6 +44330,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -45656,7 +44567,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 176,
+   "id": 173,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -45677,6 +44588,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -45912,7 +44825,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 177,
+   "id": 174,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -45933,6 +44846,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "TBD",
@@ -46168,7 +45083,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 179,
+   "id": 176,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -46189,6 +45104,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；甲烷一级 + 氢氧二级，水汽羽流明显",
     "estimated": false
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -46424,7 +45341,7 @@ window.FORECAST = {
    "lon": -80.542194
   },
   {
-   "id": 180,
+   "id": 177,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -46445,6 +45362,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -46680,7 +45599,7 @@ window.FORECAST = {
    "lon": -80.54687
   },
   {
-   "id": 170,
+   "id": 167,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -46701,6 +45620,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油芯级与助推，尾迹橙亮",
     "estimated": false
    },
+   "vehicle": "soyuz",
+   "payload": "soyuz",
    "site": "Baikonur Cosmodrome, Republic of Kazakhstan",
    "siteZh": "Baikonur Cosmodrome, Republic of Kazakhstan",
    "status": "TBD",
@@ -46936,7 +45857,7 @@ window.FORECAST = {
    "lon": 63.564003
   },
   {
-   "id": 172,
+   "id": 169,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -46957,6 +45878,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "TBD",
@@ -47192,7 +46115,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 173,
+   "id": 170,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -47213,6 +46136,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Bowen Orbital Spaceport",
    "siteZh": "鲍文轨道航天港（澳大利亚）",
    "status": "TBD",
@@ -47448,7 +46373,7 @@ window.FORECAST = {
    "lon": 148.1129553
   },
   {
-   "id": 178,
+   "id": 175,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -47469,6 +46394,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；氢氧低温上面级是成云来源",
     "estimated": false
    },
+   "vehicle": "gslv2",
+   "payload": "sat",
    "site": "Satish Dhawan Space Centre, India",
    "siteZh": "萨蒂什·达万航天中心（印度）",
    "status": "TBD",
@@ -47704,7 +46631,7 @@ window.FORECAST = {
    "lon": 80.2304
   },
   {
-   "id": 181,
+   "id": 178,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -47725,6 +46652,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Satish Dhawan Space Centre, India",
    "siteZh": "萨蒂什·达万航天中心（印度）",
    "status": "TBD",
@@ -47960,7 +46889,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 182,
+   "id": 179,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -47981,6 +46910,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Satish Dhawan Space Centre, India",
    "siteZh": "萨蒂什·达万航天中心（印度）",
    "status": "TBD",
@@ -48216,7 +47147,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 183,
+   "id": 180,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -48237,6 +47168,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -48472,7 +47405,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 184,
+   "id": 181,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -48493,6 +47426,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -48728,7 +47663,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 185,
+   "id": 182,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -48749,6 +47684,8 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；固体为主，羽流亮白但扩散一般",
     "estimated": false
    },
+   "vehicle": "vega",
+   "payload": "sat",
    "site": "Guiana Space Centre, French Guiana",
    "siteZh": "库鲁航天中心（法属圭亚那）",
    "status": "TBD",
@@ -48984,7 +47921,7 @@ window.FORECAST = {
    "lon": -52.775
   },
   {
-   "id": 186,
+   "id": 183,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -49005,6 +47942,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -49240,7 +48179,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 189,
+   "id": 186,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -49261,6 +48200,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -49496,7 +48437,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 190,
+   "id": 187,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -49517,6 +48458,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -49752,7 +48695,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 191,
+   "id": 188,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -49773,6 +48716,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "TBD",
@@ -50008,7 +48953,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 192,
+   "id": 189,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -50029,6 +48974,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；甲烷一级 + 氢氧二级，水汽羽流明显",
     "estimated": false
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -50264,7 +49211,7 @@ window.FORECAST = {
    "lon": -80.542194
   },
   {
-   "id": 193,
+   "id": 190,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -50285,6 +49232,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Kennedy Space Center, FL, USA",
    "siteZh": "肯尼迪航天中心（美国·佛罗里达）",
    "status": "TBD",
@@ -50520,7 +49469,7 @@ window.FORECAST = {
    "lon": -80.62101503
   },
   {
-   "id": 194,
+   "id": 191,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -50541,6 +49490,8 @@ window.FORECAST = {
     "summary": "甲烷燃烧干净、羽流偏蓝偏淡，需要更暗的天空才明显；甲烷全流量发动机，羽流巨大但颜色偏蓝",
     "estimated": false
    },
+   "vehicle": "starship",
+   "payload": "starship",
    "site": "Kennedy Space Center, FL, USA",
    "siteZh": "肯尼迪航天中心（美国·佛罗里达）",
    "status": "TBD",
@@ -50776,7 +49727,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 195,
+   "id": 192,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -50797,6 +49748,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -51032,7 +49985,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 196,
+   "id": 193,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -51053,6 +50006,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -51288,7 +50243,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 197,
+   "id": 194,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -51309,6 +50264,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
     "estimated": false
    },
+   "vehicle": "falcon9",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -51544,7 +50501,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 201,
+   "id": 198,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -51565,6 +50522,8 @@ window.FORECAST = {
     "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；甲烷芯级 + 氢氧半人马上面级，易成云",
     "estimated": false
    },
+   "vehicle": "vulcan",
+   "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "TBD",
@@ -51800,7 +50759,7 @@ window.FORECAST = {
    "lon": -80.58303644
   },
   {
-   "id": 187,
+   "id": 184,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -51821,6 +50780,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "TBD",
@@ -52056,7 +51017,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 188,
+   "id": 185,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -52077,6 +51038,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "electron",
+   "payload": "sat",
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "TBD",
@@ -52312,7 +51275,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 198,
+   "id": 195,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -52333,6 +51296,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "medium",
+   "payload": "sat",
    "site": "Satish Dhawan Space Centre, India",
    "siteZh": "萨蒂什·达万航天中心（印度）",
    "status": "TBD",
@@ -52568,7 +51533,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 199,
+   "id": 196,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -52589,6 +51554,8 @@ window.FORECAST = {
     "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
+   "vehicle": "small",
+   "payload": "sat",
    "site": "Andøya Spaceport",
    "siteZh": "安岛航天港（挪威）",
    "status": "TBD",
@@ -52815,7 +51782,7 @@ window.FORECAST = {
    "lon": 15.5895
   },
   {
-   "id": 200,
+   "id": 197,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -52836,6 +51803,8 @@ window.FORECAST = {
     "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
     "estimated": true
    },
+   "vehicle": "small",
+   "payload": "sat",
    "site": "SaxaVord Spaceport",
    "siteZh": "萨克萨沃德航天港（英国）",
    "status": "TBD",
@@ -53070,5 +52039,1127 @@ window.FORECAST = {
    "lat": 60.8184,
    "lon": -0.7692
   }
- ]
+ ],
+ "vehicles": {
+  "falcon9": {
+   "name": "Falcon 9 Block 5",
+   "zh": "猎鹰9号 Block 5",
+   "country": "美国",
+   "height": 70.0,
+   "diameter": 3.7,
+   "mass": 549,
+   "leo": 22.8,
+   "gto": 8.3,
+   "reuse": "一级回收复用",
+   "note": "9 台梅林 1D，煤油/液氧",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 41.0,
+     "d": 3.7,
+     "prop": "煤油/液氧",
+     "engine": "9 × 梅林 1D",
+     "thrust": 7607,
+     "burn": 162,
+     "color": "#e8eef8"
+    },
+    {
+     "name": "二级",
+     "h": 12.6,
+     "d": 3.7,
+     "prop": "煤油/液氧",
+     "engine": "1 × 梅林 1D 真空",
+     "thrust": 981,
+     "burn": 397,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": null,
+   "fairing": {
+    "h": 13.1,
+    "d": 5.2
+   }
+  },
+  "cz8": {
+   "name": "Long March 8A",
+   "zh": "长征八号甲",
+   "country": "中国",
+   "height": 50.3,
+   "diameter": 3.35,
+   "mass": 371,
+   "leo": 7.0,
+   "gto": 0,
+   "reuse": "一次性",
+   "note": "煤油芯级 + 氢氧末级",
+   "stages": [
+    {
+     "name": "芯一级",
+     "h": 26.0,
+     "d": 3.35,
+     "prop": "煤油/液氧",
+     "engine": "2 × YF-100",
+     "thrust": 2400,
+     "burn": 170,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "芯二级",
+     "h": 12.0,
+     "d": 3.35,
+     "prop": "液氢/液氧",
+     "engine": "2 × YF-75H",
+     "thrust": 200,
+     "burn": 500,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": {
+    "count": 2,
+    "h": 15.0,
+    "d": 2.25,
+    "color": "#eef3fb"
+   },
+   "fairing": {
+    "h": 10.0,
+    "d": 4.2
+   }
+  },
+  "sd3": {
+   "name": "Smart Dragon 3",
+   "zh": "捷龙三号",
+   "country": "中国",
+   "height": 31.0,
+   "diameter": 2.64,
+   "mass": 140,
+   "leo": 1.5,
+   "gto": 0,
+   "reuse": "一次性",
+   "note": "固体运载，海上发射",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 19.0,
+     "d": 2.64,
+     "prop": "固体",
+     "engine": "固体一级",
+     "thrust": 2000,
+     "burn": 80,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "上面级",
+     "h": 8.0,
+     "d": 2.0,
+     "prop": "固体",
+     "engine": "固体上面级",
+     "thrust": 260,
+     "burn": 150,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": null,
+   "fairing": {
+    "h": 5.0,
+    "d": 2.64
+   }
+  },
+  "electron": {
+   "name": "Electron",
+   "zh": "电子号",
+   "country": "新西兰/美国",
+   "height": 18.0,
+   "diameter": 1.2,
+   "mass": 13,
+   "leo": 0.3,
+   "gto": 0,
+   "reuse": "一级海上回收试验",
+   "note": "卢瑟福发动机，煤油/液氧",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 12.1,
+     "d": 1.2,
+     "prop": "煤油/液氧",
+     "engine": "9 × 卢瑟福",
+     "thrust": 224,
+     "burn": 154,
+     "color": "#e8eef8"
+    },
+    {
+     "name": "二级",
+     "h": 2.4,
+     "d": 1.2,
+     "prop": "煤油/液氧",
+     "engine": "1 × 卢瑟福真空",
+     "thrust": 25,
+     "burn": 343,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": null,
+   "fairing": {
+    "h": 2.5,
+    "d": 1.2
+   }
+  },
+  "cz7a": {
+   "name": "Long March 7A",
+   "zh": "长征七号甲",
+   "country": "中国",
+   "height": 60.7,
+   "diameter": 3.35,
+   "mass": 573,
+   "leo": 5.5,
+   "gto": 7.0,
+   "reuse": "一次性",
+   "note": "煤油芯级 + 氢氧上面级",
+   "stages": [
+    {
+     "name": "芯一级",
+     "h": 27.0,
+     "d": 3.35,
+     "prop": "煤油/液氧",
+     "engine": "2 × YF-100",
+     "thrust": 2400,
+     "burn": 170,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "芯二级",
+     "h": 15.0,
+     "d": 3.35,
+     "prop": "液氢/液氧",
+     "engine": "2 × YF-75",
+     "thrust": 176,
+     "burn": 400,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": {
+    "count": 4,
+    "h": 15.0,
+    "d": 2.25,
+    "color": "#eef3fb"
+   },
+   "fairing": {
+    "h": 12.0,
+    "d": 4.2
+   }
+  },
+  "h3": {
+   "name": "H3",
+   "zh": "H3",
+   "country": "日本",
+   "height": 57.0,
+   "diameter": 5.2,
+   "mass": 422,
+   "leo": 6.5,
+   "gto": 4.0,
+   "reuse": "一次性",
+   "note": "氢氧芯级 + 固体助推",
+   "stages": [
+    {
+     "name": "芯一级",
+     "h": 27.0,
+     "d": 5.2,
+     "prop": "液氢/液氧",
+     "engine": "2 × LE-9",
+     "thrust": 2940,
+     "burn": 310,
+     "color": "#e8eef8"
+    },
+    {
+     "name": "芯二级",
+     "h": 11.0,
+     "d": 5.2,
+     "prop": "液氢/液氧",
+     "engine": "1 × LE-5B-3",
+     "thrust": 137,
+     "burn": 530,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": {
+    "count": 2,
+    "h": 14.0,
+    "d": 2.5,
+    "color": "#dfe7f4"
+   },
+   "fairing": {
+    "h": 12.0,
+    "d": 5.2
+   }
+  },
+  "cz12": {
+   "name": "Long March 12",
+   "zh": "长征十二号",
+   "country": "中国",
+   "height": 62.0,
+   "diameter": 3.8,
+   "mass": 430,
+   "leo": 10.0,
+   "gto": 0,
+   "reuse": "一次性",
+   "note": "单芯级煤油/液氧，无助推",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 30.0,
+     "d": 3.8,
+     "prop": "煤油/液氧",
+     "engine": "4 × YF-100K",
+     "thrust": 4800,
+     "burn": 170,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "二级",
+     "h": 12.0,
+     "d": 3.8,
+     "prop": "煤油/液氧",
+     "engine": "2 × YF-115",
+     "thrust": 360,
+     "burn": 420,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": null,
+   "fairing": {
+    "h": 12.0,
+    "d": 4.2
+   }
+  },
+  "cz2": {
+   "name": "Long March 2C/2D",
+   "zh": "长征二号丙/丁",
+   "country": "中国",
+   "height": 42.0,
+   "diameter": 3.35,
+   "mass": 233,
+   "leo": 3.85,
+   "gto": 1.5,
+   "reuse": "一次性",
+   "note": "四助推 + 两级，四氧化二氮/偏二甲肼",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 25.7,
+     "d": 3.35,
+     "prop": "四氧化二氮/偏二甲肼",
+     "engine": "4 × YF-21C",
+     "thrust": 2960,
+     "burn": 166,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "二级",
+     "h": 10.5,
+     "d": 3.35,
+     "prop": "四氧化二氮/偏二甲肼",
+     "engine": "1 × YF-24C",
+     "thrust": 742,
+     "burn": 300,
+     "color": "#c2cee2"
+    }
+   ],
+   "boosters": {
+    "count": 4,
+    "h": 15.0,
+    "d": 2.25,
+    "color": "#eef3fb"
+   },
+   "fairing": {
+    "h": 9.0,
+    "d": 3.35
+   }
+  },
+  "zhuque3": {
+   "name": "Zhuque-3",
+   "zh": "朱雀三号",
+   "country": "中国",
+   "height": 66.0,
+   "diameter": 4.5,
+   "mass": 660,
+   "leo": 21.3,
+   "gto": 0,
+   "reuse": "一级回收复用",
+   "note": "不锈钢箭体，甲烷/液氧",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 40.0,
+     "d": 4.5,
+     "prop": "甲烷/液氧",
+     "engine": "9 × 天鹊 TQ-12A",
+     "thrust": 7200,
+     "burn": 170,
+     "color": "#cfd8e6"
+    },
+    {
+     "name": "二级",
+     "h": 15.0,
+     "d": 4.5,
+     "prop": "甲烷/液氧",
+     "engine": "1 × 天鹊 TQ-15A",
+     "thrust": 800,
+     "burn": 350,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": null,
+   "fairing": {
+    "h": 12.0,
+    "d": 4.5
+   }
+  },
+  "soyuz": {
+   "name": "Soyuz 2.1b",
+   "zh": "联盟号 2.1b",
+   "country": "俄罗斯",
+   "height": 46.3,
+   "diameter": 2.95,
+   "mass": 313,
+   "leo": 8.2,
+   "gto": 2.4,
+   "reuse": "一次性",
+   "note": "四助推 + 两级，煤油/液氧",
+   "stages": [
+    {
+     "name": "芯级",
+     "h": 27.1,
+     "d": 2.95,
+     "prop": "煤油/液氧",
+     "engine": "1 × RD-108A",
+     "thrust": 792,
+     "burn": 286,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "三级",
+     "h": 6.7,
+     "d": 2.66,
+     "prop": "煤油/液氧",
+     "engine": "1 × RD-0124",
+     "thrust": 294,
+     "burn": 300,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": {
+    "count": 4,
+    "h": 19.6,
+    "d": 2.68,
+    "color": "#eef3fb"
+   },
+   "fairing": {
+    "h": 7.7,
+    "d": 2.95
+   }
+  },
+  "cz6c": {
+   "name": "Long March 6C",
+   "zh": "长征六号丙",
+   "country": "中国",
+   "height": 43.0,
+   "diameter": 3.35,
+   "mass": 215,
+   "leo": 2.4,
+   "gto": 0,
+   "reuse": "一次性",
+   "note": "两级煤油/液氧，无助推",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 25.0,
+     "d": 3.35,
+     "prop": "煤油/液氧",
+     "engine": "2 × YF-100",
+     "thrust": 2400,
+     "burn": 170,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "二级",
+     "h": 10.0,
+     "d": 3.35,
+     "prop": "煤油/液氧",
+     "engine": "1 × YF-115",
+     "thrust": 180,
+     "burn": 400,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": null,
+   "fairing": {
+    "h": 8.0,
+    "d": 3.35
+   }
+  },
+  "ariane6": {
+   "name": "Ariane 62/64",
+   "zh": "阿丽亚娜 6",
+   "country": "欧洲",
+   "height": 63.0,
+   "diameter": 5.4,
+   "mass": 540,
+   "leo": 21.6,
+   "gto": 11.5,
+   "reuse": "一次性",
+   "note": "氢氧芯级 + 固体助推",
+   "stages": [
+    {
+     "name": "芯一级",
+     "h": 30.0,
+     "d": 5.4,
+     "prop": "液氢/液氧",
+     "engine": "1 × 火神 2.1",
+     "thrust": 1350,
+     "burn": 540,
+     "color": "#e8eef8"
+    },
+    {
+     "name": "上面级",
+     "h": 12.0,
+     "d": 5.4,
+     "prop": "液氢/液氧",
+     "engine": "1 × 芬奇",
+     "thrust": 180,
+     "burn": 700,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": {
+    "count": 2,
+    "h": 13.5,
+    "d": 3.0,
+    "color": "#dfe7f4"
+   },
+   "fairing": {
+    "h": 14.0,
+    "d": 5.4
+   }
+  },
+  "falconheavy": {
+   "name": "Falcon Heavy",
+   "zh": "猎鹰重型",
+   "country": "美国",
+   "height": 70.0,
+   "diameter": 3.7,
+   "mass": 1420,
+   "leo": 63.8,
+   "gto": 26.7,
+   "reuse": "两侧助推器回收",
+   "note": "3 枚猎鹰一级并联",
+   "stages": [
+    {
+     "name": "芯级",
+     "h": 41.0,
+     "d": 3.7,
+     "prop": "煤油/液氧",
+     "engine": "9 × 梅林 1D",
+     "thrust": 7607,
+     "burn": 162,
+     "color": "#e8eef8"
+    },
+    {
+     "name": "二级",
+     "h": 12.6,
+     "d": 3.7,
+     "prop": "煤油/液氧",
+     "engine": "1 × 梅林 1D 真空",
+     "thrust": 981,
+     "burn": 397,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": {
+    "count": 2,
+    "h": 41.0,
+    "d": 3.7,
+    "color": "#f0f4fb"
+   },
+   "fairing": {
+    "h": 13.1,
+    "d": 5.2
+   }
+  },
+  "medium": {
+   "name": "Medium launcher",
+   "zh": "中型运载（近似）",
+   "country": "—",
+   "height": 50.0,
+   "diameter": 3.35,
+   "mass": 350,
+   "leo": 8.0,
+   "gto": 3.0,
+   "reuse": "一次性",
+   "note": "按同级中型运载近似建模",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 28.0,
+     "d": 3.35,
+     "prop": "煤油/液氧",
+     "engine": "一级",
+     "thrust": 2400,
+     "burn": 170,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "二级",
+     "h": 12.0,
+     "d": 3.35,
+     "prop": "煤油/液氧",
+     "engine": "二级",
+     "thrust": 300,
+     "burn": 400,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": {
+    "count": 2,
+    "h": 14.0,
+    "d": 2.25,
+    "color": "#eef3fb"
+   },
+   "fairing": {
+    "h": 9.0,
+    "d": 3.35
+   }
+  },
+  "gslv2": {
+   "name": "GSLV Mk II",
+   "zh": "GSLV Mk. II",
+   "country": "印度",
+   "height": 49.0,
+   "diameter": 2.8,
+   "mass": 414,
+   "leo": 5.0,
+   "gto": 2.5,
+   "reuse": "一次性",
+   "note": "固体助推 + 液体芯级 + 氢氧上面级",
+   "stages": [
+    {
+     "name": "芯一级",
+     "h": 28.0,
+     "d": 2.8,
+     "prop": "四氧化二氮/偏二甲肼",
+     "engine": "1 × Vikas",
+     "thrust": 800,
+     "burn": 160,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "上面级",
+     "h": 10.0,
+     "d": 2.8,
+     "prop": "液氢/液氧",
+     "engine": "1 × CE-7.5",
+     "thrust": 73,
+     "burn": 500,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": {
+    "count": 4,
+    "h": 12.0,
+    "d": 2.1,
+    "color": "#eef3fb"
+   },
+   "fairing": {
+    "h": 8.0,
+    "d": 2.8
+   }
+  },
+  "small": {
+   "name": "Small launcher",
+   "zh": "小型运载（近似）",
+   "country": "—",
+   "height": 26.0,
+   "diameter": 1.8,
+   "mass": 60,
+   "leo": 0.5,
+   "gto": 0,
+   "reuse": "一次性",
+   "note": "按同级小型运载近似建模",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 16.0,
+     "d": 1.8,
+     "prop": "固体/煤油",
+     "engine": "一级",
+     "thrust": 800,
+     "burn": 90,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "上面级",
+     "h": 5.0,
+     "d": 1.5,
+     "prop": "固体",
+     "engine": "上面级",
+     "thrust": 120,
+     "burn": 120,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": null,
+   "fairing": {
+    "h": 4.0,
+    "d": 1.8
+   }
+  },
+  "cz4": {
+   "name": "Long March 4B",
+   "zh": "长征四号乙",
+   "country": "中国",
+   "height": 45.8,
+   "diameter": 3.35,
+   "mass": 249,
+   "leo": 4.2,
+   "gto": 2.8,
+   "reuse": "一次性",
+   "note": "四助推 + 两级，常温推进剂",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 27.0,
+     "d": 3.35,
+     "prop": "四氧化二氮/偏二甲肼",
+     "engine": "4 × YF-21C",
+     "thrust": 2960,
+     "burn": 170,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "二级",
+     "h": 12.0,
+     "d": 3.35,
+     "prop": "四氧化二氮/偏二甲肼",
+     "engine": "1 × YF-24C",
+     "thrust": 742,
+     "burn": 320,
+     "color": "#c2cee2"
+    }
+   ],
+   "boosters": {
+    "count": 4,
+    "h": 16.0,
+    "d": 2.25,
+    "color": "#eef3fb"
+   },
+   "fairing": {
+    "h": 10.0,
+    "d": 3.35
+   }
+  },
+  "vega": {
+   "name": "Vega-C",
+   "zh": "织女星-C",
+   "country": "欧洲",
+   "height": 34.8,
+   "diameter": 3.0,
+   "mass": 137,
+   "leo": 2.3,
+   "gto": 0,
+   "reuse": "一次性",
+   "note": "固体三级 + 液体上面级",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 20.0,
+     "d": 3.0,
+     "prop": "固体",
+     "engine": "P120C",
+     "thrust": 4500,
+     "burn": 135,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "上面级",
+     "h": 8.0,
+     "d": 2.0,
+     "prop": "固体 + 肼类",
+     "engine": "Zefiro-9 / AVUM+",
+     "thrust": 300,
+     "burn": 300,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": null,
+   "fairing": {
+    "h": 8.0,
+    "d": 3.0
+   }
+  },
+  "zhuque2": {
+   "name": "Zhuque-2E",
+   "zh": "朱雀二号改进型",
+   "country": "中国",
+   "height": 47.5,
+   "diameter": 3.35,
+   "mass": 219,
+   "leo": 6.0,
+   "gto": 0,
+   "reuse": "一次性",
+   "note": "甲烷/液氧两级",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 28.0,
+     "d": 3.35,
+     "prop": "甲烷/液氧",
+     "engine": "4 × 天鹊 TQ-12",
+     "thrust": 2680,
+     "burn": 180,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "二级",
+     "h": 12.0,
+     "d": 3.35,
+     "prop": "甲烷/液氧",
+     "engine": "1 × 天鹊 TQ-15A",
+     "thrust": 800,
+     "burn": 300,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": null,
+   "fairing": {
+    "h": 8.0,
+    "d": 3.35
+   }
+  },
+  "gravity1": {
+   "name": "Gravity-1",
+   "zh": "引力一号",
+   "country": "中国",
+   "height": 30.0,
+   "diameter": 4.2,
+   "mass": 405,
+   "leo": 6.5,
+   "gto": 0,
+   "reuse": "一次性",
+   "note": "捆绑式固体运载",
+   "stages": [
+    {
+     "name": "芯级",
+     "h": 20.0,
+     "d": 3.8,
+     "prop": "固体",
+     "engine": "芯级固体",
+     "thrust": 2600,
+     "burn": 120,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "上面级",
+     "h": 8.0,
+     "d": 2.6,
+     "prop": "固体",
+     "engine": "固体上面级",
+     "thrust": 300,
+     "burn": 150,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": {
+    "count": 4,
+    "h": 20.0,
+    "d": 2.2,
+    "color": "#eef3fb"
+   },
+   "fairing": {
+    "h": 5.0,
+    "d": 4.2
+   }
+  },
+  "kz11": {
+   "name": "Kuaizhou 11",
+   "zh": "快舟十一号",
+   "country": "中国",
+   "height": 25.0,
+   "diameter": 2.2,
+   "mass": 78,
+   "leo": 1.5,
+   "gto": 0,
+   "reuse": "一次性",
+   "note": "固体运载，快速响应",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 15.0,
+     "d": 2.2,
+     "prop": "固体",
+     "engine": "固体一级",
+     "thrust": 1800,
+     "burn": 80,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "上面级",
+     "h": 6.0,
+     "d": 2.2,
+     "prop": "固体",
+     "engine": "固体上面级",
+     "thrust": 300,
+     "burn": 120,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": null,
+   "fairing": {
+    "h": 4.0,
+    "d": 2.2
+   }
+  },
+  "cz6a": {
+   "name": "Long March 6A",
+   "zh": "长征六号甲",
+   "country": "中国",
+   "height": 50.0,
+   "diameter": 3.35,
+   "mass": 530,
+   "leo": 6.0,
+   "gto": 0,
+   "reuse": "一次性",
+   "note": "煤油芯级 + 固体助推",
+   "stages": [
+    {
+     "name": "芯一级",
+     "h": 27.0,
+     "d": 3.35,
+     "prop": "煤油/液氧",
+     "engine": "2 × YF-100",
+     "thrust": 2400,
+     "burn": 170,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "芯二级",
+     "h": 12.0,
+     "d": 3.35,
+     "prop": "煤油/液氧",
+     "engine": "1 × YF-115",
+     "thrust": 180,
+     "burn": 400,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": {
+    "count": 4,
+    "h": 15.0,
+    "d": 2.25,
+    "color": "#eef3fb"
+   },
+   "fairing": {
+    "h": 8.0,
+    "d": 3.35
+   }
+  },
+  "starship": {
+   "name": "Starship",
+   "zh": "星舰",
+   "country": "美国",
+   "height": 121.0,
+   "diameter": 9.0,
+   "mass": 5000,
+   "leo": 100,
+   "gto": 0,
+   "reuse": "完全可复用",
+   "note": "超重助推 + 星舰飞船，甲烷/液氧",
+   "stages": [
+    {
+     "name": "超重助推",
+     "h": 71.0,
+     "d": 9.0,
+     "prop": "甲烷/液氧",
+     "engine": "33 × 猛禽",
+     "thrust": 74500,
+     "burn": 162,
+     "color": "#c9d2de"
+    },
+    {
+     "name": "星舰飞船",
+     "h": 50.0,
+     "d": 9.0,
+     "prop": "甲烷/液氧",
+     "engine": "6 × 猛禽",
+     "thrust": 12000,
+     "burn": 350,
+     "color": "#e6ecf6"
+    }
+   ],
+   "boosters": null,
+   "fairing": null
+  },
+  "nuri": {
+   "name": "Nuri (KSLV-2)",
+   "zh": "世界号",
+   "country": "韩国",
+   "height": 47.2,
+   "diameter": 3.5,
+   "mass": 200,
+   "leo": 1.5,
+   "gto": 0,
+   "reuse": "一次性",
+   "note": "三级煤油/液氧",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 25.0,
+     "d": 3.5,
+     "prop": "煤油/液氧",
+     "engine": "4 × KRE-075",
+     "thrust": 2600,
+     "burn": 127,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "上面级",
+     "h": 10.0,
+     "d": 2.6,
+     "prop": "煤油/液氧",
+     "engine": "1 × KRE-007",
+     "thrust": 70,
+     "burn": 500,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": null,
+   "fairing": {
+    "h": 8.0,
+    "d": 3.5
+   }
+  },
+  "ceres1": {
+   "name": "Ceres-1",
+   "zh": "谷神星一号",
+   "country": "中国",
+   "height": 19.5,
+   "diameter": 1.4,
+   "mass": 33,
+   "leo": 0.4,
+   "gto": 0,
+   "reuse": "一次性",
+   "note": "四级固体运载",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 12.0,
+     "d": 1.4,
+     "prop": "固体",
+     "engine": "固体一级",
+     "thrust": 600,
+     "burn": 70,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "上面级",
+     "h": 4.0,
+     "d": 1.4,
+     "prop": "固体",
+     "engine": "固体上面级",
+     "thrust": 100,
+     "burn": 120,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": null,
+   "fairing": {
+    "h": 3.0,
+    "d": 1.4
+   }
+  },
+  "vulcan": {
+   "name": "Vulcan VC6L",
+   "zh": "火神 VC6L",
+   "country": "美国",
+   "height": 61.6,
+   "diameter": 5.4,
+   "mass": 546,
+   "leo": 27.2,
+   "gto": 0,
+   "reuse": "一次性（发动机可回收）",
+   "note": "甲烷/液氧芯级 + 固体助推",
+   "stages": [
+    {
+     "name": "芯一级",
+     "h": 33.0,
+     "d": 5.4,
+     "prop": "甲烷/液氧",
+     "engine": "2 × BE-4",
+     "thrust": 4800,
+     "burn": 300,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "半人马五",
+     "h": 12.0,
+     "d": 5.4,
+     "prop": "液氢/液氧",
+     "engine": "2 × RL10C",
+     "thrust": 220,
+     "burn": 600,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": {
+    "count": 6,
+    "h": 13.0,
+    "d": 1.6,
+    "color": "#eef3fb"
+   },
+   "fairing": {
+    "h": 16.0,
+    "d": 5.4
+   }
+  },
+  "heavy": {
+   "name": "Heavy launcher",
+   "zh": "重型运载（近似）",
+   "country": "—",
+   "height": 60.0,
+   "diameter": 5.0,
+   "mass": 800,
+   "leo": 20.0,
+   "gto": 10.0,
+   "reuse": "一次性",
+   "note": "按同级重型运载近似建模",
+   "stages": [
+    {
+     "name": "芯一级",
+     "h": 32.0,
+     "d": 5.0,
+     "prop": "液氢/液氧",
+     "engine": "芯级",
+     "thrust": 3000,
+     "burn": 400,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "上面级",
+     "h": 12.0,
+     "d": 5.0,
+     "prop": "液氢/液氧",
+     "engine": "上面级",
+     "thrust": 300,
+     "burn": 600,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": {
+    "count": 4,
+    "h": 20.0,
+    "d": 2.8,
+    "color": "#eef3fb"
+   },
+   "fairing": {
+    "h": 12.0,
+    "d": 5.0
+   }
+  }
+ }
 };
