@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>发射轨迹 · Cesium</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Widgets/widgets.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{
     --bg:#05060a;--panel:rgba(10,14,24,.86);--ink:#eef2ff;--muted:#8b95ad;--dim:#59627c;
@@ -85,6 +86,19 @@
   .views button:hover,.views button.on{color:var(--ink);background:rgba(97,242,214,.09);}
   .legend{right:14px;top:112px;padding:9px 11px;font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.9;}
   .legend i{display:inline-block;width:14px;height:2px;margin-right:6px;vertical-align:3px;}
+  .minimap{right:14px;bottom:76px;width:238px;height:164px;padding:4px;z-index:6;}
+  .minimap #mmap{position:absolute;inset:4px;background:#08101c;}
+  .minimap .mm-tag{
+    position:absolute;left:8px;top:8px;z-index:400;font-family:var(--mono);font-size:8px;
+    letter-spacing:.12em;color:#cfd8ea;background:rgba(5,8,15,.72);padding:2px 5px;border-radius:2px;
+  }
+  .mm-craft{background:none;border:0;}
+  .mm-craft i{
+    display:block;width:0;height:0;margin:0 auto;
+    border-left:5px solid transparent;border-right:5px solid transparent;
+    border-bottom:11px solid #61f2d6;transform-origin:50% 55%;
+    filter:drop-shadow(0 0 4px rgba(97,242,214,.85));
+  }
   .play{
     left:326px;right:14px;bottom:14px;padding:10px 14px;display:flex;align-items:center;gap:12px;
   }
@@ -164,6 +178,8 @@
     .views{top:100px;right:8px;}
     .views button{padding:6px 8px;font-size:10px;}
     .legend{display:none;}
+    .minimap{right:8px;bottom:62px;width:150px;height:112px;}
+    .minimap .mm-tag{font-size:7px;padding:1px 4px;left:6px;top:6px;}
     .play{left:8px;right:8px;bottom:8px;padding:8px 10px;gap:8px;}
     .tlabel{min-width:56px;font-size:10px;}
     .spd button{padding:4px 5px;font-size:9px;}
@@ -233,6 +249,11 @@
   <div><i style="background:linear-gradient(90deg,#6f5bd6,#e29a63,#ffbf74,#a9e3a2);height:8px;opacity:.9"></i>可观测范围（弱→强）</div>
 </div>
 
+<div class="panel minimap" id="minimap">
+  <div id="mmap"></div>
+  <span class="mm-tag">位置 · 2D</span>
+</div>
+
 <div class="panel play">
   <button id="btn-play">❚❚</button>
   <span class="tlabel" id="tlabel">T+00:00</span>
@@ -245,6 +266,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Cesium.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="launch_data.js"></script>
@@ -384,6 +406,34 @@
   flat.sort(function(a,b){return a.met-b.met;});
   const maxMet = flat.length ? flat[flat.length-1].met : 720;
   const t0 = new Date(R.t0);
+
+  /* ---------- 2D 位置图 ---------- */
+  let mmMap = null, mmCraft = null, mmFlown = null, mmDot = null;
+  try{
+    if(window.L && document.getElementById('mmap')){
+      mmMap = L.map('mmap', {zoomControl:false, attributionControl:false, scrollWheelZoom:true})
+        .setView([R.pad.lat, R.pad.lon], 4);
+      L.tileLayer('https://webst0{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}',
+        {subdomains:'1234', maxZoom:18}).addTo(mmMap);
+      const all = [];
+      R.tracks.forEach(function(t){
+        const ll = [];
+        for(let i=0;i<t.lat.length;i++){ const q = [t.lat[i], t.lon[i]]; ll.push(q); all.push(q); }
+        L.polyline(ll, {color:t.color, weight:2, opacity:.75}).addTo(mmMap);
+      });
+      mmMap.fitBounds(all, {padding:[14,14], maxZoom:6});
+      L.circleMarker([R.pad.lat, R.pad.lon],
+        {radius:4, color:'#ffbf74', weight:1.5, fillColor:'#ffbf74', fillOpacity:1}).addTo(mmMap);
+      mmFlown = L.polyline([], {color:'#61f2d6', weight:2.5, opacity:.95}).addTo(mmMap);
+      mmDot = L.circleMarker([R.pad.lat, R.pad.lon],
+        {radius:5, color:'#fff', weight:1.5, fillColor:'#61f2d6', fillOpacity:1}).addTo(mmMap);
+      mmCraft = L.marker([R.pad.lat, R.pad.lon], {interactive:false,
+        icon:L.divIcon({className:'mm-craft', html:'<i></i>', iconSize:[18,18], iconAnchor:[9,9]})}).addTo(mmMap);
+    }
+  }catch(err){
+    const el = document.getElementById('minimap'); if(el) el.style.display = 'none';
+    mmMap = null;
+  }
 
   function solarElevationJS(date, lat, lon){
     const rad = Math.PI/180;
@@ -897,6 +947,24 @@
       const cb = Cesium.Cartesian3.fromDegrees(pb.lon, pb.lat, pb.alt*1000);
       const dv = Cesium.Cartesian3.subtract(cb, ca, new Cesium.Cartesian3());
       if(Cesium.Cartesian3.magnitudeSquared(dv) > 1) Cesium.Cartesian3.normalize(dv, velDir);
+    }
+    if(mmMap && mmCraft){
+      mmCraft.setLatLng([p.lat, p.lon]);
+      if(mmDot) mmDot.setLatLng([p.lat, p.lon]);
+      if(mmFlown){
+        const arr = [];
+        for(let k=0;k<=pi;k++) arr.push([flat[k].lat, flat[k].lon]);
+        arr.push([p.lat, p.lon]);
+        mmFlown.setLatLngs(arr);
+      }
+      const el = mmCraft.getElement();
+      if(el && pa && pb){
+        const el2 = el.querySelector('i');
+        if(el2){
+          const brg = Math.atan2((pb.lon - pa.lon) * Math.cos(p.lat * Math.PI / 180), pb.lat - pa.lat) * 180 / Math.PI;
+          el2.style.transform = 'rotate(' + brg.toFixed(1) + 'deg)';
+        }
+      }
     }
     craft.label.text.setValue('T+'+fmt(met));
     updateVehicleVisual(met);
