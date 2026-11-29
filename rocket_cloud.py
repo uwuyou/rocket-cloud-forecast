@@ -23,6 +23,7 @@
 import argparse
 import csv
 import datetime as dt
+import hashlib
 import json
 import math
 import os
@@ -1228,8 +1229,9 @@ def vehicle_key_for(name):
     for key, vid in VEHICLE_ALIASES:
         if key in n:
             return vid
-    if any(k in n for k in ("electron", "电子号", "spectrum", "光谱", "kairos",
-                            "zephyr", "astra", "sr75", "ceres", "谷神星")):
+    if any(k in n for k in ("electron", "电子号", "spectrum", "光谱", "kairos", "凯罗斯",
+                            "zephyr", "astra", "sr75", "ceres", "谷神星",
+                            "kinetica 1", "力箭一号")):
         return "small"
     if any(k in n for k in ("heavy", "重型", "starship", "星舰", "ariane 6", "阿丽亚娜",
                             "vulcan", "atlas", "长征五号")):
@@ -2077,11 +2079,20 @@ def zh_mission(name):
     return s
 
 
-def zh_site(site):
+def zh_site(site, lat=None, lon=None):
+    label = None
     for a, b in SITE_ZH:
         if a.lower() in site.lower():
-            return b
-    return site
+            label = b
+            break
+    if label is None:
+        return site
+    # 海上发射：坐标远离母港时，按实际海域标注，避免“山东”标签出现在南海点位
+    if "海阳" in label and lat is not None and lon is not None:
+        if not (35.5 <= lat <= 37.8 and 120.0 <= lon <= 122.5):
+            area = "南海" if lat < 25 else ("东海" if lat < 33 else "黄海")
+            return f"海上发射平台（{area}·海阳港出发）"
+    return label
 
 
 def zh_status(s):
@@ -3121,7 +3132,7 @@ def build_rows(ll2_rows, faa_rows, nw_rows, days, past=False):
             "火箭": r["rocket"],
             "火箭中文": zh_rocket(r["rocket"]),
             "发射场": r["site"],
-            "发射场中文": zh_site(r["site"]),
+            "发射场中文": zh_site(r["site"], r.get("lat"), r.get("lon")),
             "状态": r["status"],
             "状态中文": zh_status(r["status"]) + (" / FAA TFR" if faa else ""),
             "UTC时间": utc_txt,
@@ -3624,12 +3635,27 @@ def main():
 
     # 为有射向的发射任务生成三维上升轨迹
     launch_items = []
+    launch_seen = set()
     for r in rows:
         if r.get("_kind") == "return":
             continue
         sim = simulate_launch(r)
         if sim:
-            r["_launch_key"] = sim["key"]
+            key = sim["key"]
+            if key in launch_seen:
+                # 同一占位时刻（如月末 00:00）的任务会撞 key，追加任务指纹保证一任务一轨迹
+                tag = hashlib.sha1(
+                    f'{r.get("任务")}|{r.get("任务中文")}|{r.get("火箭")}'.encode("utf-8")
+                ).hexdigest()[:4]
+                base = f"{key}-{tag}"
+                key = base
+                n = 2
+                while key in launch_seen:
+                    key = f"{base}-{n}"
+                    n += 1
+                sim["key"] = key
+            launch_seen.add(key)
+            r["_launch_key"] = key
             launch_items.append(sim)
 
     cols = ["来源", "等级", "任务", "任务中文", "火箭", "火箭中文", "发射场", "发射场中文",
