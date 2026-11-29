@@ -367,6 +367,10 @@
   /* ---------- 型号数据 ---------- */
   const VEH = (DB.vehicles || {})[R.vehicle] || null;
   const PAY = (DB.payloads || {})[R.payload] || null;
+  // 星舰这类“飞船即上面级”的构型，载荷已包含在箭体内，避免重复叠加
+  const MERGED_PAYLOAD = !!(PAY && VEH && (VEH.stages || []).some(function(st){
+    return st.name && st.name.indexOf('星舰') >= 0;
+  }));
   const SEP_MET = (function(){
     const e = (R.events || []).find(function(x){ return x.key === 'stage1_sep'; });
     return e ? e.met : Infinity;
@@ -642,14 +646,29 @@
         g.strokeStyle = 'rgba(5,8,15,.6)'; g.strokeRect(x - 3, y0 - bh, 6, bh);
       }
     }
-    stages.forEach(function(st){
+    let firstRect = null;
+    stages.forEach(function(st, i){
       const w = Math.min(20, Math.max(6, 14 * (st.d || maxD) / maxD));
       const h = Math.max(3, (st.h || 10) * s);
+      const rx = 40 - w/2, ry = y - h;
       g.fillStyle = st.color || '#dfe7f4';
-      g.fillRect(40 - w/2, y - h, w, h);
-      g.strokeStyle = 'rgba(5,8,15,.6)'; g.strokeRect(40 - w/2, y - h, w, h);
+      g.fillRect(rx, ry, w, h);
+      g.strokeStyle = 'rgba(5,8,15,.6)'; g.strokeRect(rx, ry, w, h);
+      if(i === 0) firstRect = {x:rx, y:ry, w:w, h:h};
       y -= h;
     });
+    if(V && firstRect){
+      const bands = flagBands(V.country);
+      const bw = Math.max(4, Math.min(firstRect.w * 0.55, 9));
+      const bh = Math.max(3, bw * 0.62);
+      const bx = firstRect.x + (firstRect.w - bw) / 2;
+      const by = firstRect.y + Math.min(firstRect.h * 0.18, 6);
+      for(let i=0;i<3;i++){
+        g.fillStyle = bands[i % bands.length];
+        g.fillRect(bx, by + i * bh / 3, bw, bh / 3 + 0.4);
+      }
+      g.strokeStyle = 'rgba(5,8,15,.5)'; g.strokeRect(bx, by, bw, bh);
+    }
     if(V && V.fairing && !fairOut){
       const w = 16;
       const h = Math.max(6, V.fairing.h * s);
@@ -697,7 +716,11 @@
     if(kind === 'stage') target = M.parts.stages[index];
     else if(kind === 'fairing') target = M.parts.fairing[0];
     else if(kind === 'payload') target = M.parts.payload;
-    if(target && target.material && target.material.emissive) target.material.emissive.setHex(0x14584f);
+    if(target){
+      target.traverse(function(o){
+        if(o.isMesh && o.material && o.material.emissive) o.material.emissive.setHex(0x14584f);
+      });
+    }
     document.querySelectorAll('#mp-chips button').forEach(function(b){
       b.classList.toggle('on', b.dataset.kind === kind && +b.dataset.index === (index || 0));
     });
@@ -717,6 +740,209 @@
     document.getElementById('mp-detail').innerHTML = html || '选择子级查看参数';
   }
 
+  /* ---------- 型号涂装：国旗 / 文字 / 蒙皮细节 ---------- */
+  function flagBands(cc){
+    cc = cc || '';
+    if(cc.indexOf('新西兰') >= 0) return ['#012169','#c8102e','#012169'];
+    if(cc.indexOf('中国') >= 0)   return ['#de2910','#ffde00','#de2910'];
+    if(cc.indexOf('美国') >= 0)   return ['#b22234','#ffffff','#3c3b6e'];
+    if(cc.indexOf('日本') >= 0)   return ['#ffffff','#bc002d','#ffffff'];
+    if(cc.indexOf('俄罗斯') >= 0) return ['#ffffff','#0039a6','#d52b1e'];
+    if(cc.indexOf('欧洲') >= 0)   return ['#003399','#ffcc00','#003399'];
+    if(cc.indexOf('印度') >= 0)   return ['#ff9933','#ffffff','#138808'];
+    if(cc.indexOf('韩国') >= 0)   return ['#ffffff','#cd2e3a','#0047a0'];
+    return ['#9fb0cc','#61f2d6','#9fb0cc'];
+  }
+
+  function starPath(g, cx, cy, r, n){
+    n = n || 5;
+    g.beginPath();
+    for(let i=0;i<n*2;i++){
+      const a = -Math.PI/2 + i*Math.PI/n, rr = i % 2 ? r*0.42 : r;
+      const px = cx + Math.cos(a)*rr, py = cy + Math.sin(a)*rr;
+      if(i) g.lineTo(px, py); else g.moveTo(px, py);
+    }
+    g.closePath(); g.fill();
+  }
+
+  function unionJack(g, x, y, w, h){
+    g.fillStyle = '#012169'; g.fillRect(x, y, w, h);
+    g.strokeStyle = '#fff'; g.lineWidth = h*0.22;
+    g.beginPath(); g.moveTo(x,y); g.lineTo(x+w,y+h); g.moveTo(x+w,y); g.lineTo(x,y+h); g.stroke();
+    g.strokeStyle = '#c8102e'; g.lineWidth = h*0.10;
+    g.beginPath(); g.moveTo(x,y); g.lineTo(x+w,y+h); g.moveTo(x+w,y); g.lineTo(x,y+h); g.stroke();
+    g.strokeStyle = '#fff'; g.lineWidth = h*0.34;
+    g.beginPath(); g.moveTo(x+w/2,y); g.lineTo(x+w/2,y+h); g.moveTo(x,y+h/2); g.lineTo(x+w,y+h/2); g.stroke();
+    g.strokeStyle = '#c8102e'; g.lineWidth = h*0.20;
+    g.beginPath(); g.moveTo(x+w/2,y); g.lineTo(x+w/2,y+h); g.moveTo(x,y+h/2); g.lineTo(x+w,y+h/2); g.stroke();
+  }
+
+  function drawFlag(g, cc, x, y, w, h){
+    cc = cc || '';
+    g.save();
+    g.beginPath(); g.rect(x, y, w, h); g.clip();
+    const k = Math.min(w, h);
+    if(cc.indexOf('新西兰') >= 0){
+      g.fillStyle = '#012169'; g.fillRect(x, y, w, h);
+      unionJack(g, x, y, w*0.5, h*0.5);
+      g.fillStyle = '#c8102e';
+      [[0.72,0.24],[0.60,0.50],[0.82,0.52],[0.70,0.80]].forEach(function(p){
+        starPath(g, x + w*p[0], y + h*p[1], k*0.10);
+      });
+    } else if(cc.indexOf('中国') >= 0){
+      g.fillStyle = '#de2910'; g.fillRect(x, y, w, h);
+      g.fillStyle = '#ffde00';
+      starPath(g, x + w*0.17, y + h*0.30, k*0.22);
+      [[0.34,0.14],[0.40,0.28],[0.40,0.44],[0.34,0.57]].forEach(function(p){
+        starPath(g, x + w*p[0], y + h*p[1], k*0.08);
+      });
+    } else if(cc.indexOf('美国') >= 0){
+      g.fillStyle = '#fff'; g.fillRect(x, y, w, h);
+      g.fillStyle = '#b22234';
+      for(let i=0;i<7;i++) g.fillRect(x, y + i*2*h/13, w, h/13);
+      g.fillStyle = '#3c3b6e'; g.fillRect(x, y, w*0.42, h*7/13);
+      g.fillStyle = '#fff';
+      for(let r=0;r<4;r++) for(let c0=0;c0<5;c0++){
+        g.beginPath();
+        g.arc(x + w*0.045 + c0*w*0.077, y + h*0.06 + r*h*0.105, k*0.021, 0, 7);
+        g.fill();
+      }
+    } else if(cc.indexOf('日本') >= 0){
+      g.fillStyle = '#fff'; g.fillRect(x, y, w, h);
+      g.fillStyle = '#bc002d';
+      g.beginPath(); g.arc(x + w/2, y + h/2, k*0.30, 0, 7); g.fill();
+    } else if(cc.indexOf('俄罗斯') >= 0){
+      g.fillStyle = '#fff'; g.fillRect(x, y, w, h/3);
+      g.fillStyle = '#0039a6'; g.fillRect(x, y + h/3, w, h/3);
+      g.fillStyle = '#d52b1e'; g.fillRect(x, y + h*2/3, w, h/3);
+    } else if(cc.indexOf('欧洲') >= 0){
+      g.fillStyle = '#003399'; g.fillRect(x, y, w, h);
+      g.fillStyle = '#ffcc00';
+      for(let i=0;i<12;i++){
+        const a = -Math.PI/2 + i*Math.PI/6;
+        starPath(g, x + w/2 + Math.cos(a)*w*0.27, y + h/2 + Math.sin(a)*h*0.30, k*0.065);
+      }
+    } else if(cc.indexOf('印度') >= 0){
+      g.fillStyle = '#ff9933'; g.fillRect(x, y, w, h/3);
+      g.fillStyle = '#ffffff'; g.fillRect(x, y + h/3, w, h/3);
+      g.fillStyle = '#138808'; g.fillRect(x, y + h*2/3, w, h/3);
+      g.strokeStyle = '#000080'; g.lineWidth = Math.max(1, k*0.035);
+      g.beginPath(); g.arc(x + w/2, y + h/2, k*0.12, 0, 7); g.stroke();
+    } else if(cc.indexOf('韩国') >= 0){
+      g.fillStyle = '#fff'; g.fillRect(x, y, w, h);
+      g.fillStyle = '#cd2e3a';
+      g.beginPath(); g.arc(x + w/2, y + h/2, k*0.24, Math.PI, Math.PI*2); g.fill();
+      g.fillStyle = '#0047a0';
+      g.beginPath(); g.arc(x + w/2, y + h/2, k*0.24, 0, Math.PI); g.fill();
+      g.fillStyle = '#1a1a1a';
+      [[0.16,0.22],[0.84,0.22],[0.16,0.78],[0.84,0.78]].forEach(function(p){
+        g.fillRect(x + w*p[0] - w*0.08, y + h*p[1] - h*0.014, w*0.16, h*0.028);
+      });
+    } else {
+      g.fillStyle = '#18202f'; g.fillRect(x, y, w, h);
+      g.strokeStyle = '#61f2d6'; g.lineWidth = Math.max(1, k*0.05);
+      g.beginPath(); g.arc(x + w/2, y + h/2, k*0.22, 0, 7); g.stroke();
+      g.fillStyle = '#61f2d6';
+      g.beginPath(); g.arc(x + w/2, y + h/2, k*0.06, 0, 7); g.fill();
+    }
+    g.restore();
+    g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 1; g.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  }
+
+  function tint(hex, target, t){
+    const c1 = new THREE.Color(hex), c2 = new THREE.Color(target);
+    return '#' + c1.lerp(c2, t).getHexString();
+  }
+
+  function fitText(g, text, x, y, maxW, px, weight){
+    if(!text) return;
+    const fam = '"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif';
+    let p = Math.max(7, px);
+    g.font = (weight || '600') + ' ' + p + 'px ' + fam;
+    const w = g.measureText(text).width;
+    if(w > maxW){
+      p = Math.max(7, p * maxW / w);
+      g.font = (weight || '600') + ' ' + p + 'px ' + fam;
+    }
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(text, x, y);
+  }
+
+  function engineCount(s){
+    const m = /(\d+)\s*[×xX*]/.exec(s || '');
+    return m ? Math.max(1, Math.min(9, parseInt(m[1], 10))) : 1;
+  }
+
+  function bodyTexture(color, o){
+    o = o || {};
+    const W = 512;
+    const circ = Math.max(0.05, o.circ || 1);
+    const unitH = Math.max(0.05, o.h || 1);
+    const H = Math.max(180, Math.min(2048, Math.round(W * unitH / circ)));
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const g = cv.getContext('2d');
+    const base = color || '#e8eef8';
+
+    const grd = g.createLinearGradient(0, 0, 0, H);
+    grd.addColorStop(0, tint(base, '#ffffff', 0.12));
+    grd.addColorStop(0.55, base);
+    grd.addColorStop(1, tint(base, '#0b1526', 0.13));
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+
+    // 纵向蒙皮接缝
+    for(let i=1;i<6;i++){
+      const x = W * i / 6;
+      g.strokeStyle = 'rgba(18,28,46,.13)'; g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke();
+    }
+    // 横向环缝 + 铆钉
+    const rings = Math.max(3, Math.min(14, Math.round(unitH / circ * 5)));
+    for(let j=1;j<rings;j++){
+      const yy = H * j / rings;
+      g.strokeStyle = 'rgba(18,28,46,.16)'; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(0, yy); g.lineTo(W, yy); g.stroke();
+      g.fillStyle = 'rgba(18,28,46,.10)';
+      for(let k=0;k<24;k++){
+        g.beginPath(); g.arc(W * (k + 0.5) / 24, yy, 1.1, 0, 7); g.fill();
+      }
+    }
+    // 级间段 / 尾段
+    if(o.interstage){
+      const ih = Math.max(8, H * 0.075);
+      g.fillStyle = 'rgba(16,22,34,.93)'; g.fillRect(0, 0, W, ih);
+      g.fillStyle = 'rgba(255,255,255,.07)';
+      for(let q=0;q<32;q++) g.fillRect(W * q / 32, 0, W / 80, ih);
+    }
+    if(o.aft){
+      const ah = Math.max(6, H * 0.05);
+      g.fillStyle = 'rgba(22,29,44,.9)'; g.fillRect(0, H - ah, W, ah);
+    }
+
+    const bc = new THREE.Color(base);
+    const lum = 0.299*bc.r + 0.587*bc.g + 0.114*bc.b;
+    const ink = lum > 0.55 ? 'rgba(20,30,48,.9)' : 'rgba(232,240,255,.92)';
+    const namePx = Math.max(14, Math.min(96, H * 0.055));
+    const subPx = Math.max(9, namePx * 0.42);
+    const name = (o.label || '').toUpperCase();
+    const sub = o.sub || '';
+
+    function block(cx){
+      const flagW = Math.min(W * 0.15, namePx * 2.7);
+      const flagH = flagW * 0.62;
+      const fy = H * 0.24;
+      drawFlag(g, o.country, cx - flagW/2, fy, flagW, flagH);
+      g.fillStyle = ink;
+      fitText(g, name, cx, fy + flagH + namePx*0.85, W*0.42, namePx, '700');
+      g.fillStyle = lum > 0.55 ? 'rgba(30,42,64,.6)' : 'rgba(220,232,255,.66)';
+      fitText(g, sub, cx, fy + flagH + namePx*1.8, W*0.44, subPx, '600');
+    }
+    [0, W/2].forEach(function(cx){
+      [cx - W, cx, cx + W].forEach(block);
+    });
+
+    return cv;
+  }
+
   function buildModel(){
     const host = document.getElementById('mp-canvas');
     if(M || !window.THREE || !VEH){
@@ -731,48 +957,149 @@
     const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.setSize(host.clientWidth, host.clientHeight);
+    if(THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
     host.appendChild(renderer.domElement);
-    scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x111827, 1.0));
-    const dl = new THREE.DirectionalLight(0xffffff, 0.95); dl.position.set(6, 12, 9); scene.add(dl);
+    scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x0a1120, 0.9));
+    const dl = new THREE.DirectionalLight(0xffffff, 1.15); dl.position.set(6, 12, 9); scene.add(dl);
+    const rim = new THREE.DirectionalLight(0x61f2d6, 0.5); rim.position.set(-8, 5, -7); scene.add(rim);
+    const fill = new THREE.DirectionalLight(0x8fb8ff, 0.3); fill.position.set(-6, -7, 5); scene.add(fill);
 
     const group = new THREE.Group(); scene.add(group);
     const parts = {stages:[], boosters:[], fairing:[], payload:null};
     const H = 10, scale = H / (V.height || 50);
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
     let y = -H / 2;
-    const mkMat = function(c){ return new THREE.MeshStandardMaterial({
-      color:new THREE.Color(c || '#dfe7f4'), metalness:0.35, roughness:0.5 }); };
-    const addCyl = function(r, h, color, meta){
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 28), mkMat(color));
-      m.position.y = y + h / 2; m.userData = meta || {}; group.add(m); return m;
+    const mkMat = function(c, m, r){ return new THREE.MeshStandardMaterial({
+      color:new THREE.Color(c || '#dfe7f4'), metalness:m === undefined ? 0.34 : m,
+      roughness:r === undefined ? 0.48 : r }); };
+    const detailMat = function(c){ return new THREE.MeshStandardMaterial({
+      color:new THREE.Color(c || '#20283a'), metalness:0.7, roughness:0.42 }); };
+    const texFor = function(color, circ, hh, opt){
+      const t = new THREE.CanvasTexture(bodyTexture(color, Object.assign({circ:circ, h:hh}, opt || {})));
+      t.anisotropy = maxAniso;
+      if(THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding;
+      return t;
     };
+
     (V.stages || []).forEach(function(st, i){
       const r = ((st.d || V.diameter) / 2) * scale;
-      const h = Math.max(0.4, (st.h || V.height * 0.4) * scale);
-      parts.stages.push(addCyl(r, h, st.color, {kind:'stage', index:i}));
-      y += h;
+      const bodyH = Math.max(0.4, (st.h || V.height * 0.4) * scale);
+      const gst = new THREE.Group();
+      gst.userData = {kind:'stage', index:i};
+      gst.position.y = y;
+
+      const mat = new THREE.MeshStandardMaterial({
+        map: texFor(st.color || '#dfe7f4', 2*Math.PI*r, bodyH, {
+          label:V.name || '',
+          sub:(V.zh || '') + (st.name ? ' · ' + st.name : '') + (st.prop ? ' · ' + st.prop : ''),
+          country:V.country, interstage:i === 0, aft:i === 0
+        }),
+        metalness:0.3, roughness:0.45
+      });
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r, bodyH, 48, 1), mat);
+      body.position.y = bodyH / 2; body.userData = {kind:'stage', index:i};
+      gst.add(body);
+
+      // 电缆整流罩 / 输送管
+      if(bodyH > 1){
+        const rw = new THREE.Mesh(new THREE.BoxGeometry(r*0.09, bodyH*0.82, r*0.13),
+          detailMat(tint(st.color || '#dfe7f4', '#4a5a78', 0.3)));
+        const ang = 0.9;
+        rw.position.set(Math.cos(ang)*r*0.99, bodyH*0.5, Math.sin(ang)*r*0.99);
+        rw.rotation.y = -ang - Math.PI/2;
+        rw.userData = {kind:'stage', index:i};
+        gst.add(rw);
+      }
+
+      // 发动机喷管（一级外露）
+      if(i === 0){
+        const n = engineCount(st.engine);
+        const clusterR = r*0.62;
+        const nozR = Math.max(0.018, r*(n > 4 ? 0.16 : 0.3));
+        const nozH = nozR*1.8;
+        for(let k=0;k<n;k++){
+          let nx = 0, nz = 0;
+          if(n > 1){
+            if(n <= 4){
+              const a2 = (k/n)*Math.PI*2 + Math.PI/4;
+              nx = Math.cos(a2)*clusterR*0.55; nz = Math.sin(a2)*clusterR*0.55;
+            } else if(k > 0){
+              const a2 = ((k-1)/(n-1))*Math.PI*2;
+              nx = Math.cos(a2)*clusterR; nz = Math.sin(a2)*clusterR;
+            }
+          }
+          const nd = new THREE.Mesh(new THREE.CylinderGeometry(nozR*0.55, nozR, nozH, 16, 1, true),
+            detailMat('#2b3346'));
+          nd.position.set(nx, -nozH*0.45, nz);
+          nd.userData = {kind:'stage', index:i};
+          gst.add(nd);
+        }
+      }
+
+      // 复用构型：栅格舵 + 着陆腿
+      if(i === 0 && /回收|复用/.test(V.reuse || '')){
+        for(let k=0;k<4;k++){
+          const a2 = k*Math.PI/2 + Math.PI/4;
+          const fin = new THREE.Mesh(new THREE.BoxGeometry(r*0.09, r*0.36, r*0.48), detailMat('#232b3d'));
+          fin.position.set(Math.cos(a2)*(r + r*0.16), bodyH*0.92, Math.sin(a2)*(r + r*0.16));
+          fin.rotation.y = -a2;
+          fin.userData = {kind:'stage', index:i};
+          gst.add(fin);
+        }
+        for(let k=0;k<4;k++){
+          const a2 = k*Math.PI/2;
+          const leg = new THREE.Mesh(new THREE.BoxGeometry(r*0.09, bodyH*0.32, r*0.12), detailMat('#39445c'));
+          leg.position.set(Math.cos(a2)*r*0.99, bodyH*0.19, Math.sin(a2)*r*0.99);
+          leg.rotation.y = -a2 - Math.PI/2;
+          leg.userData = {kind:'stage', index:i};
+          gst.add(leg);
+        }
+      }
+
+      parts.stages.push(gst); group.add(gst);
+      y += bodyH;
     });
     if(V.fairing){
       const r = (V.fairing.d / 2) * scale;
       const fh = Math.max(0.8, V.fairing.h * scale);
-      const bodyH = fh * 0.6;
-      parts.fairing.push(addCyl(r, bodyH, '#f2f6fd', {kind:'fairing'}));
-      y += bodyH;
-      const nose = new THREE.Mesh(new THREE.ConeGeometry(r, fh - bodyH, 28, 1, true), mkMat('#f2f6fd'));
-      nose.position.y = y + (fh - bodyH) / 2;
-      nose.userData = {kind:'fairing'};
-      group.add(nose); parts.fairing.push(nose);
-      y += fh - bodyH;
+      const bodyH = fh * 0.62;
+      const fg = new THREE.Group(); fg.userData = {kind:'fairing'}; fg.position.y = y;
+      const matF = new THREE.MeshStandardMaterial({
+        map: texFor('#f2f6fd', 2*Math.PI*r, bodyH, {
+          label:(P && P.zh) || (V.name || ''),
+          sub:(V.zh || '') + ' · 整流罩',
+          country:V.country
+        }), metalness:0.22, roughness:0.5
+      });
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r, bodyH, 48, 1), matF);
+      body.position.y = bodyH / 2; body.userData = {kind:'fairing'};
+      fg.add(body);
+      const nose = new THREE.Mesh(new THREE.ConeGeometry(r, fh - bodyH, 48, 1), mkMat('#f2f6fd'));
+      nose.position.y = bodyH + (fh - bodyH) / 2; nose.userData = {kind:'fairing'};
+      fg.add(nose);
+      const ring = new THREE.Mesh(new THREE.CylinderGeometry(r*1.015, r*1.015, Math.max(0.03, r*0.06), 40),
+        detailMat('#3a445c'));
+      ring.position.y = bodyH; ring.userData = {kind:'fairing'};
+      fg.add(ring);
+      parts.fairing.push(fg); group.add(fg);
+      y += fh;
     }
-    if(P){
+    if(P && !MERGED_PAYLOAD){
       const pr = Math.min((P.d || 2.5) / 2, (V.diameter || 3) / 2) * scale * 0.82;
       const ph = Math.max(0.5, (P.h || 4) * scale);
       let mesh;
-      if(P.shape === 'capsule'){
-        mesh = new THREE.Mesh(new THREE.CylinderGeometry(pr * 0.72, pr, ph, 24), mkMat('#8fb8ff'));
-      } else if(P.shape === 'box'){
-        mesh = new THREE.Mesh(new THREE.BoxGeometry(pr * 1.5, ph, pr * 1.5), mkMat('#8fb8ff'));
+      if(P.shape === 'box'){
+        mesh = new THREE.Mesh(new THREE.BoxGeometry(pr * 1.5, ph, pr * 1.5), mkMat('#8fb8ff', 0.5, 0.42));
       } else {
-        mesh = new THREE.Mesh(new THREE.CylinderGeometry(pr, pr, ph, 24), mkMat('#8fb8ff'));
+        const geo = P.shape === 'capsule'
+          ? new THREE.CylinderGeometry(pr * 0.72, pr, ph, 32)
+          : new THREE.CylinderGeometry(pr, pr, ph, 32);
+        const pm = new THREE.MeshStandardMaterial({
+          map: texFor('#8fb8ff', 2*Math.PI*pr, ph, {
+            label:P.zh || '', sub:'PAYLOAD · ' + (P.mass || '') + ' t', country:''
+          }), metalness:0.35, roughness:0.42
+        });
+        mesh = new THREE.Mesh(geo, pm);
       }
       mesh.position.y = y + ph / 2; mesh.userData = {kind:'payload'};
       group.add(mesh); parts.payload = mesh; y += ph;
@@ -782,12 +1109,27 @@
       const br = (b.d / 2) * scale;
       const bh = Math.max(0.5, b.h * scale);
       const off = ((V.diameter / 2) + (b.d / 2)) * scale;
+      const noseH = Math.min(br*2.4, bh*0.2);
       for(let i=0;i<b.count;i++){
         const a = (i / b.count) * Math.PI * 2 + Math.PI / 6;
-        const m = new THREE.Mesh(new THREE.CylinderGeometry(br, br, bh, 20), mkMat(b.color));
-        m.position.set(Math.cos(a) * off, -H / 2 + bh / 2, Math.sin(a) * off);
-        m.userData = {kind:'booster'};
-        group.add(m); parts.boosters.push(m);
+        const bg = new THREE.Group(); bg.userData = {kind:'booster'};
+        bg.position.set(Math.cos(a) * off, -H / 2, Math.sin(a) * off);
+        const bm = new THREE.MeshStandardMaterial({
+          map: texFor(b.color || '#eef3fb', 2*Math.PI*br, bh - noseH, {
+            label:V.name || '', sub:(V.zh || '') + ' · 助推器', country:V.country
+          }), metalness:0.3, roughness:0.46
+        });
+        const bd = new THREE.Mesh(new THREE.CylinderGeometry(br, br, bh - noseH, 28, 1), bm);
+        bd.position.y = (bh - noseH) / 2; bd.userData = {kind:'booster'};
+        bg.add(bd);
+        const nose = new THREE.Mesh(new THREE.ConeGeometry(br, noseH, 28, 1), mkMat(b.color || '#eef3fb'));
+        nose.position.y = bh - noseH / 2; nose.userData = {kind:'booster'};
+        bg.add(nose);
+        const noz = new THREE.Mesh(new THREE.CylinderGeometry(br*0.45, br*0.6, br*0.55, 16, 1, true),
+          detailMat('#2b3346'));
+        noz.position.y = -br*0.2; noz.userData = {kind:'booster'};
+        bg.add(noz);
+        parts.boosters.push(bg); group.add(bg);
       }
     }
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -805,10 +1147,11 @@
       const ndc = new THREE.Vector2(((e.clientX - box.left) / box.width) * 2 - 1,
                                     -((e.clientY - box.top) / box.height) * 2 + 1);
       ray.setFromCamera(ndc, camera);
-      const hits = ray.intersectObjects(group.children, false);
+      const hits = ray.intersectObjects(group.children, true);
       for(let i=0;i<hits.length;i++){
-        const d = hits[i].object.userData || {};
-        if(d.kind){ mpSelect(d.kind, d.index || 0); break; }
+        let o = hits[i].object;
+        while(o && !(o.userData && o.userData.kind)) o = o.parent;
+        if(o && o.userData.kind){ mpSelect(o.userData.kind, o.userData.index || 0); break; }
       }
     });
     (function loop(){
@@ -848,7 +1191,7 @@
       return '<button data-kind="stage" data-index="' + i + '">' + st.name + '</button>';
     });
     if(VEH.fairing) chips.push('<button data-kind="fairing" data-index="0">整流罩</button>');
-    if(PAY) chips.push('<button data-kind="payload" data-index="0">' + PAY.zh + '</button>');
+    if(PAY && !MERGED_PAYLOAD) chips.push('<button data-kind="payload" data-index="0">' + PAY.zh + '</button>');
     const chipsBox = document.getElementById('mp-chips');
     chipsBox.innerHTML = chips.join('');
     chipsBox.querySelectorAll('button').forEach(function(b){
@@ -857,7 +1200,7 @@
     document.getElementById('mp-detail').innerHTML = '<b>国家/地区</b> ' + (VEH.country || '—') +
       '<br><b>推进</b> ' + (VEH.note || '—');
     const pay = document.getElementById('mp-payload');
-    if(PAY){
+    if(PAY && !MERGED_PAYLOAD){
       pay.hidden = false;
       pay.innerHTML = '<b style="color:var(--blue)">载荷 · ' + PAY.zh + '</b><br>' +
         '高 ' + PAY.h + ' m · 直径 ' + PAY.d + ' m · 约 ' + PAY.mass + ' t<br>' + (PAY.note || '');
