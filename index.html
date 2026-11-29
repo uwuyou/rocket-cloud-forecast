@@ -61,6 +61,17 @@
   .live{display:inline-flex;align-items:center;gap:6px;color:var(--cloud);}
   .live i{width:6px;height:6px;border-radius:50%;background:var(--cloud);box-shadow:0 0 8px var(--cloud);animation:pulse 2.4s infinite;}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .chip.refresh{cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--ink);}
+  .chip.refresh:hover{border-color:rgba(97,242,214,.5);color:var(--cloud);}
+  .chip.refresh:disabled{opacity:.55;cursor:default;}
+  .chip.refresh i{width:6px;height:6px;border:1px solid currentColor;border-radius:50%;display:inline-block;}
+  .chip.refresh.spin i{animation:spin .9s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);
+    background:rgba(8,12,22,.94);border:1px solid rgba(97,242,214,.35);color:var(--ink);
+    font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:8px 14px;border-radius:3px;
+    z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
 
   /* ---------- hero ---------- */
   .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:end;padding:54px 0 40px;}
@@ -346,7 +357,7 @@
       </div>
     </div>
     <div class="srcbar">
-      <span class="chip live"><i></i>数据快照</span>
+      <button class="chip refresh" id="refresh" title="拉取最新一批任务数据（云端每日 08:00 自动生成）"><i></i><span>刷新数据</span></button>
       <span class="chip">FAA <b>TFR</b></span>
       <span class="chip">LL2 <b>Launch Library</b></span>
       <span class="chip">更新 <b id="gen">—</b></span>
@@ -414,7 +425,11 @@
 <script src="forecast_data.js"></script>
 <script>
 (function(){
-  const D = window.FORECAST;
+  let D = window.FORECAST;
+  try{
+    const fresh = JSON.parse(sessionStorage.getItem('rcf_fresh') || 'null');
+    if(fresh && String(fresh.generated_at || '') > String(D.generated_at || '')) D = fresh;
+  }catch(e){}
   if(!D){ document.getElementById('detail').innerHTML = '<div style="padding:40px;color:#ffc46b">未找到 forecast_data.js，请先运行 python3 rocket_cloud.py --days 365 --site</div>'; return; }
 
   const LV = {
@@ -1430,6 +1445,49 @@
   const sel = D.missions.find(m=>m.id===state.selected);
   if(sel) renderDetail(sel);
   renderNext(); tickNext(); setInterval(tickNext, 1000);
+
+  // ---------------- 手动刷新数据 ----------------
+  function toast(msg){
+    let el = document.getElementById('toast');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'toast'; el.className = 'toast';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(el._t);
+    el._t = setTimeout(()=>el.classList.remove('on'), 2600);
+  }
+  const refreshBtn = document.getElementById('refresh');
+  if(refreshBtn){
+    refreshBtn.onclick = async () => {
+      if(refreshBtn.disabled) return;
+      const label = refreshBtn.querySelector('span');
+      refreshBtn.disabled = true;
+      refreshBtn.classList.add('spin');
+      label.textContent = '刷新中';
+      try{
+        const res = await fetch('forecast_data.js?t=' + Date.now(), {cache:'no-store'});
+        if(!res.ok) throw new Error(res.status);
+        const txt = await res.text();
+        const data = JSON.parse(txt.slice(txt.indexOf('{')).replace(/;\s*$/, ''));
+        if(String(data.generated_at || '') > String(D.generated_at || '')){
+          sessionStorage.setItem('rcf_fresh', JSON.stringify(data));
+          label.textContent = '已更新';
+          location.reload();
+          return;
+        }
+        toast('已是最新 · 数据生成于 ' + fmtGen(D.generated_at));
+      }catch(e){
+        toast('刷新失败，请检查网络后重试');
+      }finally{
+        refreshBtn.disabled = false;
+        refreshBtn.classList.remove('spin');
+        label.textContent = '刷新数据';
+      }
+    };
+  }
   // 让默认选中的任务在侧栏中可见
   requestAnimationFrame(()=>{
     const listEl = document.getElementById('list');
