@@ -467,15 +467,8 @@
   if(scene.skyBox) scene.skyBox.show = true;
   if(scene.sun) scene.sun.show = true;
 
-  // ── 晨昏线：按模拟时刻的太阳直射点绘制昼夜分界 ──
-  const termEntity = viewer.entities.add({
-    polyline: {
-      positions: [],
-      width: 1.6,
-      material: Cesium.Color.fromCssColorString('#ffd166').withAlpha(0.9),
-      clampToGround: true
-    }
-  });
+  // ── 晨昏线：按模拟时刻的太阳直射点绘制昼夜分界（跨 180° 经线拆段） ──
+  let termEntities = [];
   function terminatorDegrees(date){
     const r = Math.PI / 180;
     const y = date.getUTCFullYear();
@@ -503,7 +496,30 @@
     const ms = date.getTime();
     if(Math.abs(ms - lastTermMs) < 15000) return;
     lastTermMs = ms;
-    termEntity.polyline.positions = Cesium.Cartesian3.fromDegreesArray(terminatorDegrees(date));
+    const arr = terminatorDegrees(date);
+    const segs = [];
+    let seg = [], prev = null;
+    for(let i = 0; i < arr.length; i += 2){
+      const lon = arr[i], lat = arr[i+1];
+      if(prev !== null && Math.abs(lon - prev) > 180){
+        if(seg.length >= 4) segs.push(seg);
+        seg = [];
+      }
+      seg.push(Math.max(-179.99, Math.min(179.99, lon)), lat);
+      prev = lon;
+    }
+    if(seg.length >= 4) segs.push(seg);
+    termEntities.forEach(function(e){ viewer.entities.remove(e); });
+    termEntities = segs.map(function(s){
+      return viewer.entities.add({
+        polyline: {
+          positions: Cesium.Cartesian3.fromDegreesArray(s),
+          width: 1.6,
+          material: Cesium.Color.fromCssColorString('#ffd166').withAlpha(0.9),
+          clampToGround: true
+        }
+      });
+    });
   }
   updateTerminator(new Date(R.t0));
   Cesium.IonImageryProvider.fromAssetId(3).then(function(p){
@@ -711,20 +727,28 @@
     }
     clearVis();
     const stride = 2, half = step * stride / 2;
+    function addCell(la, w, e, rgb){
+      if(!(w < e)) return;
+      visEntities.push(viewer.entities.add({
+        rectangle: {
+          coordinates: Cesium.Rectangle.fromDegrees(w, la-half, e, la+half),
+          height: 15000,
+          material: Cesium.Color.fromBytes(rgb[0]|0, rgb[1]|0, rgb[2]|0, 105)
+        }
+      }));
+    }
     for(let i=0;i<nx;i+=stride){
       const la = latMin + i*step;
       for(let j=0;j<ny;j+=stride){
         if(vals[i*ny+j] <= 0.08) continue;
         const lo = lonMin + j*step;
         const rgb = palAt(scores[i*ny+j]);
-        const ent = viewer.entities.add({
-          rectangle: {
-            coordinates: Cesium.Rectangle.fromDegrees(lo-half, la-half, lo+half, la+half),
-            height: 15000,
-            material: Cesium.Color.fromBytes(rgb[0]|0, rgb[1]|0, rgb[2]|0, 105)
-          }
-        });
-        visEntities.push(ent);
+        // 经度归一化到 [-180,180]，跨日界线的格子拆成两块，避免 Rectangle 越界
+        const loR = ((lo + 180) % 360 + 360) % 360 - 180;
+        const w = loR - half, e = loR + half;
+        if(e > 180){ addCell(la, w, 180, rgb); addCell(la, -180, e - 360, rgb); }
+        else if(w < -180){ addCell(la, w + 360, 180, rgb); addCell(la, -180, e, rgb); }
+        else addCell(la, w, e, rgb);
       }
     }
   }

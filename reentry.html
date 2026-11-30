@@ -332,15 +332,8 @@
   viewer.scene.screenSpaceCameraController.maximumZoomDistance = 45000000;
   viewer.cesiumWidget.creditContainer.style.opacity = '0.55';
 
-  // ── 晨昏线：按模拟时刻的太阳直射点绘制昼夜分界 ──
-  const termEntity = viewer.entities.add({
-    polyline: {
-      positions: [],
-      width: 1.6,
-      material: Cesium.Color.fromCssColorString('#ffd166').withAlpha(0.9),
-      clampToGround: true
-    }
-  });
+  // ── 晨昏线：按模拟时刻的太阳直射点绘制昼夜分界（跨 180° 经线拆段） ──
+  let termEntities = [];
   function terminatorDegrees(date){
     const r = Math.PI / 180;
     const y = date.getUTCFullYear();
@@ -368,7 +361,30 @@
     const ms = date.getTime();
     if(Math.abs(ms - lastTermMs) < 15000) return;
     lastTermMs = ms;
-    termEntity.polyline.positions = Cesium.Cartesian3.fromDegreesArray(terminatorDegrees(date));
+    const arr = terminatorDegrees(date);
+    const segs = [];
+    let seg = [], prev = null;
+    for(let i = 0; i < arr.length; i += 2){
+      const lon = arr[i], lat = arr[i+1];
+      if(prev !== null && Math.abs(lon - prev) > 180){
+        if(seg.length >= 4) segs.push(seg);
+        seg = [];
+      }
+      seg.push(Math.max(-179.99, Math.min(179.99, lon)), lat);
+      prev = lon;
+    }
+    if(seg.length >= 4) segs.push(seg);
+    termEntities.forEach(function(e){ viewer.entities.remove(e); });
+    termEntities = segs.map(function(s){
+      return viewer.entities.add({
+        polyline: {
+          positions: Cesium.Cartesian3.fromDegreesArray(s),
+          width: 1.6,
+          material: Cesium.Color.fromCssColorString('#ffd166').withAlpha(0.9),
+          clampToGround: true
+        }
+      });
+    });
   }
 
   Cesium.IonImageryProvider.fromAssetId(3).then(function(p){
