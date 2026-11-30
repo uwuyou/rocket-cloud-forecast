@@ -1871,6 +1871,12 @@ def simulate_launch(row):
         "dirEstimated": not (row.get("_dir") or hist),
         "pad": [pad_lat, pad_lon],
         "image": row.get("_image") or "",
+        "level": row.get("等级") or "",
+        "sunAlt": row.get("太阳高度角"),
+        "sunlit": {"80": row.get("80km受光") or "",
+                   "100": row.get("100km受光") or "",
+                   "200": row.get("200km受光") or ""},
+        "judge": row.get("说明") or "",
         "events": events,
         "stages": stages,
         "tracks": tracks,
@@ -3734,6 +3740,14 @@ def export_sites(items, path="sites_data.js"):
             "t0": sim.get("t0") or "",
             "img": sim.get("image") or "",
             "past": bool(sim.get("historical")),
+            "level": sim.get("level") or "",
+            "h0": sim.get("sunAlt"),
+            "lit": sim.get("sunlit") or {},
+            "judge": (sim.get("judge") or "")[:90],
+            "fuel": (sim.get("cloud") or {}).get("fuel") or "",
+            "grade": (sim.get("cloud") or {}).get("grade") or "",
+            "score": (sim.get("cloud") or {}).get("score"),
+            "model": (sim.get("cloud") or {}).get("model") or "",
         })
     for s in sites.values():
         s["missions"].sort(key=lambda m: m.get("t0") or "")

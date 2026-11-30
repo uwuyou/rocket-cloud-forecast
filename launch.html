@@ -461,11 +461,51 @@
   viewer.clock.shouldAnimate = false;
   viewer.clock.currentTime = Cesium.JulianDate.fromDate(new Date(R.t0));
   scene.globe.baseColor = Cesium.Color.fromCssColorString('#0a1020');
-  scene.globe.enableLighting = false;
+  scene.globe.enableLighting = true;
   scene.skyAtmosphere.show = true;
   scene.fog.enabled = false;
   if(scene.skyBox) scene.skyBox.show = true;
   if(scene.sun) scene.sun.show = true;
+
+  // ── 晨昏线：按模拟时刻的太阳直射点绘制昼夜分界 ──
+  const termEntity = viewer.entities.add({
+    polyline: {
+      positions: [],
+      width: 1.6,
+      material: Cesium.Color.fromCssColorString('#ffd166').withAlpha(0.9),
+      clampToGround: true
+    }
+  });
+  function terminatorDegrees(date){
+    const r = Math.PI / 180;
+    const y = date.getUTCFullYear();
+    const doy = (Date.UTC(y, date.getUTCMonth(), date.getUTCDate()) - Date.UTC(y, 0, 1)) / 86400000 + 1;
+    const dec = -23.44 * Math.cos(r * (360 / 365) * (doy + 10));
+    const h = date.getUTCHours() + date.getUTCMinutes() / 60 + date.getUTCSeconds() / 3600;
+    const slon = ((180 - h * 15) + 540) % 360 - 180;
+    const la = dec * r, lo = slon * r;
+    const s = [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)];
+    let u = [-s[1], s[0], 0];
+    let len = Math.sqrt(u[0]*u[0] + u[1]*u[1] + u[2]*u[2]);
+    if(len < 1e-6){ u = [1, 0, 0]; len = 1; }
+    u = [u[0]/len, u[1]/len, u[2]/len];
+    const v = [s[1]*u[2] - s[2]*u[1], s[2]*u[0] - s[0]*u[2], s[0]*u[1] - s[1]*u[0]];
+    const arr = [];
+    for(let i = 0; i <= 360; i += 2){
+      const t = i * r, c = Math.cos(t), n = Math.sin(t);
+      const px = u[0]*c + v[0]*n, py = u[1]*c + v[1]*n, pz = u[2]*c + v[2]*n;
+      arr.push(Math.atan2(py, px) / r, Math.asin(Math.max(-1, Math.min(1, pz))) / r);
+    }
+    return arr;
+  }
+  let lastTermMs = -1e12;
+  function updateTerminator(date){
+    const ms = date.getTime();
+    if(Math.abs(ms - lastTermMs) < 15000) return;
+    lastTermMs = ms;
+    termEntity.polyline.positions = Cesium.Cartesian3.fromDegreesArray(terminatorDegrees(date));
+  }
+  updateTerminator(new Date(R.t0));
   Cesium.IonImageryProvider.fromAssetId(3).then(function(p){
     const layer = viewer.imageryLayers.addImageryProvider(p);
     layer.brightness = 0.88; layer.contrast = 1.05; layer.saturation = 0.7; layer.gamma = 1.0;
@@ -1545,6 +1585,7 @@
       viewer.clock.currentTime = Cesium.JulianDate.fromDate(when);
       scene.requestRender();
     }
+    updateTerminator(when);
     if(skyObs && performance.now() - lastSkyAt > 260){
       lastSkyAt = performance.now();
       drawSky(met);
