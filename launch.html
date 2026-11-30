@@ -401,7 +401,8 @@
     (R.rocketZh || '') + ' · ' + (R.siteZh || '') +
     '<br>射向 <b style="color:var(--ink)">' + R.bearing + '° ' + (R.compass || '') + '</b>' +
     (conf ? '<span class="badge ' + badge + '">置信度' + conf + '</span>' : '') +
-    (R.historical ? '<span class="badge b-low">历史 · 射向推定</span>' : '') +
+    (R.historical && R.dirEstimated ? '<span class="badge b-low">历史 · 射向推定</span>' : '') +
+    (R.historical && !R.dirEstimated ? '<span class="badge b-mid">历史 · NOTAM 归档</span>' : '') +
     '<br>' + R.localFull + ' ' + (R.tz || '') + ' · ' + R.t0;
 
   const cl = R.cloud;
@@ -1462,8 +1463,8 @@
                         : calName + '模拟 ' + Math.round(cal.achievedKm) + ' km，NOTAM 参考 ' + Math.round(cal.targetKm) + ' km，未强行匹配。')
          : (R.zones && R.zones.length ? 'NOTAM 落区见图中标记，仅作参考。' : '')) +
     '轨迹为观测示意，不代表真实飞行弹道。';
-  if(R.historical){
-    note.textContent = '历史任务没有 NOTAM 落区，射向按发射场典型方位推定，动力参数按同级火箭近似；' + note.textContent;
+  if(R.historical && R.dirEstimated){
+    note.textContent = '历史任务没有归档的 NOTAM 落区，射向按发射场典型方位推定，动力参数按同级火箭近似；' + note.textContent;
   }
 
   /* ---------- 播放 ---------- */

@@ -1383,10 +1383,62 @@ def _guess_dir(row):
 
 
 _HIST_TFR_CACHE = None
+_NOTAM_HIST = None
+_NOTAM_HIST_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "notam_history.json")
+
+
+def _load_notam_history():
+    """自动归档：任务在发射前匹配到的 NOTAM 射向，转为历史后继续可用。"""
+    global _NOTAM_HIST
+    if _NOTAM_HIST is None:
+        try:
+            with open(_NOTAM_HIST_PATH, encoding="utf-8") as fh:
+                _NOTAM_HIST = json.load(fh)
+        except Exception:
+            _NOTAM_HIST = {}
+        if not isinstance(_NOTAM_HIST, dict):
+            _NOTAM_HIST = {}
+    return _NOTAM_HIST
+
+
+def _remember_notam(row, direction):
+    """记录一次 NOTAM 匹配结果（按发射日期归档，同一任务只保留最新）。"""
+    hist = _load_notam_history()
+    day = row["net"].strftime("%Y-%m-%d")
+    rec = {
+        "site": row.get("site") or "",
+        "mission": row.get("name") or "",
+        "t0": row["net"].strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "bearing": round(float(direction["bearing"]), 1),
+        "compass": direction.get("compass") or _compass(float(direction["bearing"])),
+        "source": direction.get("source") or "",
+        "confidence": direction.get("confidence") or "",
+        "notams": list(direction.get("notams") or []),
+    }
+    if direction.get("max_km"):
+        rec["max_km"] = direction["max_km"]
+    polys = [p for p in (direction.get("polygons") or []) if p][:3]
+    if polys:
+        rec["polygons"] = [[[round(float(x), 4) for x in pt[:2]] for pt in p] for p in polys]
+    entries = hist.setdefault(day, [])
+    for i, e in enumerate(entries):
+        if (e.get("site"), e.get("t0")) == (rec["site"], rec["t0"]):
+            entries[i] = rec
+            break
+    else:
+        entries.append(rec)
+
+
+def save_notam_history():
+    """写出归档；排序+固定格式，内容无变化时文件保持字节一致。"""
+    hist = _load_notam_history()
+    with open(_NOTAM_HIST_PATH, "w", encoding="utf-8") as fh:
+        json.dump(hist, fh, ensure_ascii=False, indent=1, sort_keys=True)
+        fh.write("\n")
 
 
 def _historical_dir(row):
-    """读取可选的 historical_tfr.json（FAA NOTAM Search 归档导出），按日期/任务/发射场匹配。"""
+    """历史任务的射向：优先人工归档 historical_tfr.json，其次自动 NOTAM 归档。"""
     global _HIST_TFR_CACHE
     if _HIST_TFR_CACHE is None:
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "historical_tfr.json")
@@ -1395,23 +1447,60 @@ def _historical_dir(row):
                 _HIST_TFR_CACHE = json.load(fh)
         except Exception:
             _HIST_TFR_CACHE = {}
-    key = row["_net"].strftime("%Y-%m-%d")
-    entries = _HIST_TFR_CACHE.get(key) or _HIST_TFR_CACHE.get("*") or []
-    if isinstance(entries, dict):
-        entries = [entries]
-    site = str(row.get("发射场") or "") + str(row.get("发射场中文") or "")
-    mission = str(row.get("任务") or "") + str(row.get("任务中文") or "")
-    for e in entries:
-        if not isinstance(e, dict) or "bearing" not in e:
-            continue
-        if e.get("site") and e["site"].lower() not in site.lower():
-            continue
-        if e.get("mission") and e["mission"].lower() not in mission.lower():
-            continue
+    when = row.get("_net") or row.get("net")
+    site = (str(row.get("发射场") or "") + str(row.get("发射场中文") or "")
+            or str(row.get("site") or ""))
+    mission = (str(row.get("任务") or "") + str(row.get("任务中文") or "")
+               or str(row.get("mission") or "") + str(row.get("name") or ""))
+
+    def site_ok(e):
+        if not isinstance(e, dict) or "bearing" not in e or not e.get("site"):
+            return isinstance(e, dict) and "bearing" in e
+        a, b = e["site"].lower(), site.lower()
+        return a in b or b in a
+
+    def mission_ok(e):
+        if not e.get("mission"):
+            return False
+        a, b = e["mission"].lower(), mission.lower()
+        return a in b or b in a
+
+    def pack(e):
         return {"bearing": float(e["bearing"]),
                 "compass": e.get("compass") or _compass(float(e["bearing"])),
                 "confidence": e.get("confidence") or "历史 NOTAM",
-                "polygons": e.get("polygons") or []}
+                "polygons": e.get("polygons") or [],
+                "notams": e.get("notams") or [],
+                "source": e.get("source") or "NOTAM 归档",
+                "max_km": e.get("max_km")}
+
+    day = when.strftime("%Y-%m-%d") if when else ""
+    for src in (_HIST_TFR_CACHE, _load_notam_history()):
+        entries = src.get(day) or src.get("*") or []
+        if isinstance(entries, dict):
+            entries = [entries]
+        cands = [e for e in entries if site_ok(e)]
+        exact = [e for e in cands if mission_ok(e)]
+        if exact:
+            return pack(exact[0])
+        if len(cands) == 1:
+            return pack(cands[0])
+    # 发射日期发生滑移时，在 ±3 天内按发射场+任务取时间最接近的归档
+    if when:
+        best = None
+        for entries in _load_notam_history().values():
+            for e in entries:
+                if not site_ok(e) or not mission_ok(e) or not e.get("t0"):
+                    continue
+                try:
+                    t = dt.datetime.fromisoformat(e["t0"].replace("Z", "+00:00"))
+                except Exception:
+                    continue
+                d = abs((t - when).total_seconds())
+                if d <= 3 * 86400 and (best is None or d < best[0]):
+                    best = (d, e)
+        if best:
+            return pack(best[1])
     return None
 
 
@@ -3197,7 +3286,8 @@ def build_rows(ll2_rows, faa_rows, nw_rows, days, past=False):
 
         direction = None
         if past:
-            src = "LL2 历史"
+            direction = _historical_dir(r)
+            src = "LL2 历史+NOTAM 归档" if direction else "LL2 历史"
         elif faa and faa.get("stats"):
             st = faa["stats"]
             direction = {
@@ -3216,6 +3306,11 @@ def build_rows(ll2_rows, faa_rows, nw_rows, days, past=False):
         if local_dir:
             direction = local_dir
             src = ("LL2 历史+LOCAL NOTAM" if past else "LL2+LOCAL NOTAM")
+
+        # 发射前匹配到的 NOTAM 射向写入归档，任务转为历史后仍可查看
+        if (not past and direction
+                and (direction.get("source") or "") in ("GLOBAL NOTAM", "FAA TFR", "LOCAL NOTAM")):
+            _remember_notam(r, direction)
 
         if r["precision"] in PRECISE:
             utc_txt = r["net"].strftime("%Y-%m-%d %H:%M")
@@ -3719,6 +3814,8 @@ def main():
     rows += build_event_rows(prev_events, [], max(args.history_days, return_days), past=True)
     rows.sort(key=lambda x: (x["等级"] not in ("满足", "可能"),
                              x["UTC时间"] or "9999"))
+    # 归档本次匹配到的 NOTAM 射向，供后续以历史任务查看
+    save_notam_history()
 
     # 为所有返回任务准备三维再入数据：TLE 轨道 + 上游模型/合成再入段
     tles = fetch_tle(args.refresh)
