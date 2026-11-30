@@ -336,11 +336,71 @@
     header{flex-direction:column;align-items:flex-start;gap:14px;}
     .srcbar{justify-content:flex-start;}
   }
+
+  /* ── 开场：发射场照片轮播 ── */
+  #intro{position:fixed;inset:0;z-index:9999;background:#04060b;overflow:hidden;
+    opacity:1;transition:opacity .8s ease .12s}
+  #intro.leaving{opacity:0}
+  #introSlides{position:absolute;inset:0}
+  .islide{position:absolute;inset:0;background-size:cover;background-position:center;
+    opacity:0;transform:scale(1.03);transition:opacity .75s ease,transform 6.5s linear;will-change:opacity,transform}
+  .islide.on{opacity:1;transform:scale(1.13)}
+  #intro::after{content:'';position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 85% at 50% 32%,rgba(4,8,15,0) 38%,rgba(4,8,15,.5) 76%,rgba(4,8,15,.92) 100%)}
+  .intro-hud{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
+    justify-content:space-between;padding:clamp(20px,4vw,44px) clamp(18px,5vw,58px);pointer-events:none;
+    transition:opacity .5s ease}
+  #intro.leaving .intro-hud{opacity:0}
+  .ib-name{display:block;font-size:clamp(18px,3vw,26px);font-weight:800;letter-spacing:3px;color:#eef3ff;
+    text-shadow:0 2px 18px rgba(0,0,0,.6)}
+  .ib-sub{display:block;margin-top:6px;font-size:10px;letter-spacing:4px;color:rgba(97,242,214,.85)}
+  .ib-bar{margin-top:14px;height:2px;width:min(240px,52vw);background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
+  .ib-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#61f2d6,#ffd166)}
+  .intro-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+  .intro-meta{max-width:min(560px,72vw)}
+  .intro-meta .s{font-size:12px;color:#cfd9ee;letter-spacing:.5px;
+    text-shadow:0 1px 12px rgba(0,0,0,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .intro-meta .m{margin-top:5px;font-size:clamp(15px,2.4vw,22px);font-weight:700;color:#fff;line-height:1.35;
+    text-shadow:0 2px 20px rgba(0,0,0,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .intro-dots{display:flex;gap:6px}
+  .intro-dots span{width:16px;height:3px;border-radius:2px;background:rgba(255,255,255,.22);transition:background .3s,width .3s}
+  .intro-dots span.on{background:#61f2d6;width:26px}
+  .intro-skip{pointer-events:auto;background:rgba(8,14,24,.55);border:1px solid rgba(150,170,210,.28);
+    color:#cfe0ff;font-size:12px;letter-spacing:1px;padding:8px 16px;border-radius:999px;cursor:pointer;
+    backdrop-filter:blur(6px);transition:border-color .2s,color .2s,transform .2s}
+  .intro-skip:hover{border-color:rgba(97,242,214,.6);color:#61f2d6;transform:translateY(-1px)}
+  #intro.leaving #introSlides{transform:scale(1.09);filter:blur(7px);transition:transform 1.1s ease,filter 1.1s ease}
+  .wrap{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  body.intro-lock .wrap{opacity:0;transform:translateY(20px) scale(.994)}
+  @media(max-width:640px){
+    .intro-foot{align-items:center}
+    .intro-meta .m{font-size:14px}
+  }
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+  <div id="introSlides"></div>
+  <div class="intro-hud">
+    <div class="intro-brand">
+      <span class="ib-name">火箭云预报</span>
+      <span class="ib-sub">ROCKET CLOUD FORECAST</span>
+      <div class="ib-bar"><i id="introBar"></i></div>
+    </div>
+    <div class="intro-foot">
+      <div class="intro-meta">
+        <div class="s" id="introSite"></div>
+        <div class="m" id="introMission"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:18px">
+        <div class="intro-dots" id="introDots"></div>
+        <button class="intro-skip" id="introSkip">跳过 ›</button>
+      </div>
+    </div>
+  </div>
+</div>
 <canvas id="stars"></canvas>
 <div class="wrap">
 
@@ -1544,6 +1604,102 @@
     ctx.clearRect(0,0,cv.width,cv.height);
     for(const st of stars){ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,Math.PI*2);ctx.fillStyle=`rgba(210,225,255,${st.a})`;ctx.fill();}
   }
+})();
+</script>
+</body>
+<script>
+(function(){
+  'use strict';
+  const intro = document.getElementById('intro');
+  if(!intro) return;
+  const KEY = 'rcf_intro_seen';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let finished = false;
+  let dataReady = false;
+
+  function finish(){
+    if(finished) return;
+    finished = true;
+    try{ sessionStorage.setItem(KEY, '1'); }catch(e){}
+    intro.classList.add('leaving');
+    document.body.classList.remove('intro-lock');
+    setTimeout(function(){ if(intro.parentNode) intro.remove(); }, 1050);
+  }
+
+  let seen = '0';
+  try{ seen = sessionStorage.getItem(KEY) || '0'; }catch(e){}
+  if(seen === '1' || reduceMotion){ intro.remove(); return; }
+
+  document.body.classList.add('intro-lock');
+  document.getElementById('introSkip').addEventListener('click', finish);
+
+  function start(){
+    dataReady = true;
+    if(finished) return;
+    const sites = (window.SITES && window.SITES.sites) || [];
+    const pool = [], seenImg = new Set();
+    sites.forEach(function(s){
+      (s.missions || []).forEach(function(m){
+        if(!m.img || seenImg.has(m.img)) return;
+        seenImg.add(m.img);
+        pool.push({ img: m.img, site: s.name || '', zh: m.zh || '', rocket: m.rocket || '' });
+      });
+    });
+    if(!pool.length){ finish(); return; }
+    for(let i = pool.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+    }
+    const picks = pool.slice(0, 7);
+    const slidesEl = document.getElementById('introSlides');
+    const dotsEl = document.getElementById('introDots');
+    const siteEl = document.getElementById('introSite');
+    const missEl = document.getElementById('introMission');
+    const barEl = document.getElementById('introBar');
+    const slides = picks.map(function(p){
+      const d = document.createElement('div');
+      d.className = 'islide';
+      d.style.backgroundImage = 'url("' + String(p.img).replace(/"/g, '%22') + '")';
+      slidesEl.appendChild(d);
+      dotsEl.appendChild(document.createElement('span'));
+      return d;
+    });
+
+    let cur = -1;
+    const PER = 2200;
+    function show(i){
+      cur = i;
+      slides.forEach(function(el, k){
+        el.classList.toggle('on', k === i);
+        dotsEl.children[k].classList.toggle('on', k === i);
+      });
+      const p = picks[i];
+      siteEl.textContent = p.site;
+      missEl.textContent = (p.zh || '未命名任务') + (p.rocket ? ' · ' + p.rocket : '');
+      barEl.style.transition = 'none';
+      barEl.style.width = '0%';
+      void barEl.offsetWidth;
+      barEl.style.transition = 'width ' + PER + 'ms linear';
+      barEl.style.width = '100%';
+    }
+    show(0);
+    picks.forEach(function(p){ const im = new Image(); im.src = p.img; });
+    const iv = setInterval(function(){
+      if(cur + 1 >= picks.length){
+        clearInterval(iv);
+        setTimeout(finish, 450);
+        return;
+      }
+      show(cur + 1);
+    }, PER);
+  }
+
+  const s = document.createElement('script');
+  s.src = 'sites_data.js';
+  s.onload = start;
+  s.onerror = finish;
+  document.head.appendChild(s);
+  setTimeout(function(){ if(!finished && !dataReady) finish(); }, 4000);
 })();
 </script>
 </body>
