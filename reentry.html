@@ -217,7 +217,7 @@
       <button class="ov-btn" data-view="landing">落区</button>
       <button class="ov-btn on" id="btn-obs">观测范围</button>
     </div>
-    <div class="obs-hint on" id="obs-hint">点击绿色范围内任意位置，查看当地太阳/月亮/火流星位置</div>
+    <div class="obs-hint on" id="obs-hint">绿色为火流星仰角 ≥12° 的推荐观测区 · 点击查看当地星空</div>
     <div class="phase-tag" id="phase-tag">—</div>
     <div class="legend" id="legend"></div>
     <div class="ticks" id="ticks"></div>
@@ -637,7 +637,7 @@
     return '<span><i style="background:' + PHASES[k].color + '"></i>' + PHASES[k].name + '</span>';
   }).join('') + '<span><i style="background:#ff7a4d"></i>黑障</span>' +
     '<span><i style="height:6px;border-radius:3px;background:linear-gradient(90deg,#8fb8ff,#ffd9a6,#fff3d6,#ff7a4d)"></i>火流星时段</span>' +
-    '<span><i style="background:rgba(97,242,214,.45);border:1px solid rgba(97,242,214,.7)"></i>可观测范围</span>';
+    '<span><i style="background:rgba(97,242,214,.45);border:1px solid rgba(97,242,214,.7)"></i>推荐观测区</span>';
 
   document.getElementById('gen').textContent = 'BUILD ' + new Date(R.generated_at).toLocaleString('zh-CN', { hour12:false });
 
@@ -1001,7 +1001,8 @@
         const lon = w + j * STEP;
         const fb = fireballAt(lat, lon);
         const sun = sunAltAt(peakDate, lat, lon);
-        const heat = Math.min((fb.maxEl - 6) / 20, (-sun - 4) / 10);
+        // 推荐观测区：火流星仰角 ≥12°，且当地已足够暗
+        const heat = Math.min((fb.maxEl - 12) / 18, (-sun - 6) / 10);
         vals[i*ny+j] = heat > 0 ? heat : 0;
       }
     }
@@ -1189,6 +1190,7 @@
     let verdict, cls;
     if(maxEl < 0){ verdict = '火流星位于地平线下，此地点看不到'; cls = 'warn'; }
     else if(maxEl < 6){ verdict = '火流星最高仅 ' + maxEl.toFixed(0) + '°，几乎贴地，容易被遮挡'; cls = 'warn'; }
+    else if(maxEl < 12){ verdict = '火流星最高 ' + maxEl.toFixed(0) + '°，可见但高度偏低（不在推荐观测区）'; cls = 'warn'; }
     else if(sunAA.alt > -4){ verdict = '天光仍亮（太阳高度 ' + sunAA.alt.toFixed(0) + '°），肉眼难以看到'; cls = 'warn'; }
     else { verdict = '可见：火流星在 ' + compass(bestAz) + ' 方向、最高 ' + maxEl.toFixed(0) + '° 划过'; cls = 'ok'; }
     if(cls === 'ok' && moon.alt > 0 && moon.illum > 0.6) verdict += '；月光较亮，暗弱尾迹会被冲淡';
