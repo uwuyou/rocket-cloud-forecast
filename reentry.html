@@ -82,6 +82,19 @@
   .ov-btn{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);background:rgba(8,12,22,.78);border:1px solid var(--line);padding:5px 9px;border-radius:2px;cursor:pointer;}
   .ov-btn:hover{color:var(--ink);border-color:var(--line-strong,rgba(165,185,225,.32));}
   .ov-btn.on{color:var(--ink);border-color:rgba(97,242,214,.5);background:rgba(97,242,214,.08);}
+  .obs-hint{position:absolute;left:14px;top:46px;z-index:3;font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:var(--muted);background:rgba(8,12,22,.78);border:1px solid var(--line);padding:4px 8px;border-radius:2px;display:none;}
+  .obs-hint.on{display:block;}
+  .sky{position:fixed;right:16px;top:62px;width:392px;max-width:calc(100vw - 24px);background:rgba(5,9,16,.97);border:1px solid rgba(165,185,225,.26);border-radius:4px;z-index:40;display:none;box-shadow:0 22px 60px rgba(0,0,0,.65);backdrop-filter:blur(10px);}
+  .sky.open{display:block;}
+  .sky-h{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--muted);}
+  .sky-h b{margin-left:auto;color:var(--ink);font-weight:500;letter-spacing:.04em;}
+  .sky-h button{background:none;border:1px solid var(--line);color:var(--muted);width:22px;height:22px;border-radius:2px;cursor:pointer;font-size:13px;line-height:1;}
+  .sky-h button:hover{color:var(--ink);border-color:var(--line-strong);}
+  #sky-canvas{display:block;width:100%;height:auto;background:#03060b;}
+  .sky-info{padding:9px 12px 12px;font-size:10px;line-height:1.75;color:var(--muted);}
+  .sky-info b{color:var(--ink);font-weight:500;}
+  .sky-info .ok{color:var(--cyan);}
+  .sky-info .warn{color:#ff9a6b;}
   .phase-tag{position:absolute;right:14px;top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--cyan);background:rgba(8,12,22,.78);border:1px solid var(--line);padding:5px 9px;border-radius:2px;z-index:3;}
   .phase-tag.fb{color:#ffd2a8;border-color:rgba(255,122,77,.55);background:rgba(38,16,8,.82);box-shadow:0 0 16px rgba(255,122,77,.3);}
   .legend{position:absolute;left:14px;bottom:92px;display:flex;gap:10px;flex-wrap:wrap;background:rgba(8,12,22,.72);border:1px solid var(--line);border-radius:2px;padding:6px 9px;z-index:3;font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;color:var(--muted);}
@@ -117,6 +130,7 @@
     aside{grid-row:2;min-height:0;max-height:none;border-right:0;border-top:1px solid var(--line);}
     .controls{grid-template-columns:38px minmax(0,1fr) 80px;padding:8px 12px 10px;}
     .tlabel{display:none;}
+    .sky{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:72vh;overflow:auto;}
     .legend{display:none;}
     .ticks{bottom:58px;}
   }
@@ -175,7 +189,9 @@
       <button class="ov-btn" data-view="world">全球</button>
       <button class="ov-btn on" data-view="corridor">再入走廊</button>
       <button class="ov-btn" data-view="landing">落区</button>
+      <button class="ov-btn on" id="btn-obs">观测范围</button>
     </div>
+    <div class="obs-hint on" id="obs-hint">点击绿色范围内任意位置，查看当地太阳/月亮/火流星位置</div>
     <div class="phase-tag" id="phase-tag">—</div>
     <div class="legend" id="legend"></div>
     <div class="ticks" id="ticks"></div>
@@ -190,6 +206,11 @@
       <div class="tlabel"><b id="tl-utc">—</b><br><span id="tl-local">—</span></div>
     </div>
   </section>
+  <div class="sky" id="sky">
+    <div class="sky-h"><span>SKY · 当地星空</span><b id="sky-coord">—</b><button id="sky-close" title="关闭">×</button></div>
+    <canvas id="sky-canvas" width="392" height="330"></canvas>
+    <div class="sky-info" id="sky-info">—</div>
+  </div>
 </main>
 <footer>
   <span>DATA · Shenzhou Reentry model (local copy) / Cesium ion · Bing</span>
@@ -525,7 +546,10 @@
     world: Cesium.Rectangle.fromDegrees(-179, -78, 179, 78)
   };
   function setView(name, fly){
-    document.querySelectorAll('.ov-btn').forEach(function(btn){ btn.classList.toggle('on', btn.dataset.view === name); });
+    document.querySelectorAll('.ov-btn').forEach(function(btn){
+      if(!btn.dataset.view) return;
+      btn.classList.toggle('on', btn.dataset.view === name);
+    });
     if(name === 'landing'){
       const dest = Cesium.Cartesian3.fromDegrees(landing.lon, landing.lat - 0.8, 260000);
       const opt = { destination:dest, orientation:{ heading:0, pitch:-1.35, roll:0 } };
@@ -544,6 +568,7 @@
     });
   }
   document.querySelectorAll('.ov-btn').forEach(function(b){
+    if(b.id === 'btn-obs') return;
     b.addEventListener('click', function(){ setView(b.dataset.view, true); });
   });
   setView('corridor', false);
@@ -585,7 +610,8 @@
   document.getElementById('legend').innerHTML = Object.keys(PHASES).map(function(k){
     return '<span><i style="background:' + PHASES[k].color + '"></i>' + PHASES[k].name + '</span>';
   }).join('') + '<span><i style="background:#ff7a4d"></i>黑障</span>' +
-    '<span><i style="height:6px;border-radius:3px;background:linear-gradient(90deg,#8fb8ff,#ffd9a6,#fff3d6,#ff7a4d)"></i>火流星时段</span>';
+    '<span><i style="height:6px;border-radius:3px;background:linear-gradient(90deg,#8fb8ff,#ffd9a6,#fff3d6,#ff7a4d)"></i>火流星时段</span>' +
+    '<span><i style="background:rgba(97,242,214,.45);border:1px solid rgba(97,242,214,.7)"></i>可观测范围</span>';
 
   document.getElementById('gen').textContent = 'BUILD ' + new Date(R.generated_at).toLocaleString('zh-CN', { hour12:false });
 
@@ -783,7 +809,300 @@
     band.title = '火流星时段 MET ' + fmtMMSS(fbWin.start) + '–' + fmtMMSS(fbWin.end);
   })();
 
+  /* ---------------- 地面可观测范围 + 当地星空 ---------------- */
+  const R_EARTH = 6371.0;
+  function toECEF(lat, lon, altKm){
+    const la = lat * RAD, lo = lon * RAD, r = R_EARTH + Math.max(0, altKm || 0);
+    return [r * Math.cos(la) * Math.cos(lo), r * Math.cos(la) * Math.sin(lo), r * Math.sin(la)];
+  }
+  function azAltOf(lat, lon, vec){
+    const O = toECEF(lat, lon, 0);
+    const on = Math.hypot(O[0], O[1], O[2]);
+    const ux = O[0] / on, uy = O[1] / on, uz = O[2] / on;
+    const la = lat * RAD, lo = lon * RAD;
+    const ex = -Math.sin(lo), ey = Math.cos(lo);
+    const nx = -Math.sin(la) * Math.cos(lo), ny = -Math.sin(la) * Math.sin(lo), nz = Math.cos(la);
+    const dx = vec[0] - O[0], dy = vec[1] - O[1], dz = vec[2] - O[2];
+    const d = Math.hypot(dx, dy, dz);
+    const alt = Math.asin((dx * ux + dy * uy + dz * uz) / d) / RAD;
+    const az = norm360(Math.atan2(dx * ex + dy * ey, dx * nx + dy * ny + dz * nz) / RAD);
+    return {alt:alt, az:az, dist:d};
+  }
+  const FB_SAMPLES = (function(){
+    const e = R.tracks.find(function(t){ return t.id === 'entry'; });
+    if(!e) return [];
+    return e.points.filter(function(p){ return p[0] >= fbWin.start && p[0] <= fbWin.end; })
+      .map(function(p){ return {met:p[0], lat:p[1], lon:p[2], alt:p[3], vec:toECEF(p[1], p[2], p[3])}; });
+  })();
+  function fireballAt(lat, lon){
+    const O = toECEF(lat, lon, 0);
+    const on = Math.hypot(O[0], O[1], O[2]);
+    const ux = O[0] / on, uy = O[1] / on, uz = O[2] / on;
+    const la = lat * RAD, lo = lon * RAD;
+    const ex = -Math.sin(lo), ey = Math.cos(lo);
+    const nx = -Math.sin(la) * Math.cos(lo), ny = -Math.sin(la) * Math.sin(lo), nz = Math.cos(la);
+    let maxEl = -90, best = null;
+    for(let i=0;i<FB_SAMPLES.length;i++){
+      const s = FB_SAMPLES[i];
+      const dx = s.vec[0] - O[0], dy = s.vec[1] - O[1], dz = s.vec[2] - O[2];
+      const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      const el = Math.asin((dx * ux + dy * uy + dz * uz) / d) / RAD;
+      if(el > maxEl){
+        maxEl = el;
+        best = {alt:el, az:norm360(Math.atan2(dx * ex + dy * ey, dx * nx + dy * ny + dz * nz) / RAD),
+                met:s.met, dist:d};
+      }
+    }
+    return {maxEl:maxEl, best:best};
+  }
 
+  let obsLayer = null, obsBounds = null, obsOn = true;
+  function buildFootprint(){
+    if(!FB_SAMPLES.length || !window.Cesium) return;
+    let s = 90, n = -90, w = 180, e = -180;
+    FB_SAMPLES.forEach(function(p){
+      s = Math.min(s, p.lat); n = Math.max(n, p.lat);
+      w = Math.min(w, p.lon); e = Math.max(e, p.lon);
+    });
+    s = Math.max(-78, s - 9); n = Math.min(78, n + 9);
+    w -= 13; e += 13;
+    const W = 236, H = 170;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    const img = ctx.createImageData(W, H);
+    const peakDate = new Date(t0ms + peakMet * 1000);
+    for(let j=0;j<H;j++){
+      const lat = n - (j + 0.5) / H * (n - s);
+      for(let i=0;i<W;i++){
+        const lon = w + (i + 0.5) / W * (e - w);
+        const fb = fireballAt(lat, lon);
+        if(fb.maxEl < 6) continue;
+        const sun = sunAltAt(peakDate, lat, lon);
+        if(sun > -4) continue;
+        const t = clamp01((fb.maxEl - 6) / 26) * clamp01((-sun - 4) / 16);
+        const k = (j * W + i) * 4;
+        img.data[k] = 97; img.data[k + 1] = 242; img.data[k + 2] = 214;
+        img.data[k + 3] = Math.round(24 + 104 * t);
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    obsBounds = {s:s, n:n, w:w, e:e};
+    try{
+      const provider = new Cesium.SingleTileImageryProvider({
+        url: cv.toDataURL('image/png'),
+        rectangle: Cesium.Rectangle.fromDegrees(w, s, e, n)
+      });
+      obsLayer = viewer.imageryLayers.addImageryProvider(provider);
+      obsLayer.alpha = 0.95;
+      obsLayer.show = obsOn;
+    }catch(err){ obsLayer = null; }
+  }
+
+  const skyEl = document.getElementById('sky');
+  const skyCanvas = document.getElementById('sky-canvas');
+  const skyCtx = skyCanvas.getContext('2d');
+  const skyInfo = document.getElementById('sky-info');
+  const skyCoord = document.getElementById('sky-coord');
+  let skyObs = null, lastSkyMet = -1e9, skyMarker = null;
+
+  function drawMoonDisc(ctx, x, y, r, deg){
+    const S = Math.max(10, Math.ceil(r * 2) + 2);
+    const cv = document.createElement('canvas'); cv.width = cv.height = S;
+    const g = cv.getContext('2d');
+    const img = g.createImageData(S, S), d = img.data;
+    const sx = Math.sin(deg * RAD), sz = -Math.cos(deg * RAD), cx = S / 2, cy = S / 2;
+    for(let yy=0;yy<S;yy++) for(let xx=0;xx<S;xx++){
+      const nx = (xx + 0.5 - cx) / r, ny = (yy + 0.5 - cy) / r, rr = nx * nx + ny * ny;
+      if(rr > 1) continue;
+      const dot = nx * sx + Math.sqrt(1 - rr) * sz;
+      const i = (yy * S + xx) * 4;
+      if(dot <= 0){ d[i] = 16; d[i + 1] = 20; d[i + 2] = 28; d[i + 3] = 238; }
+      else {
+        const sh = 0.5 + 0.5 * dot;
+        d[i] = 238 * sh; d[i + 1] = 234 * sh; d[i + 2] = 222 * sh; d[i + 3] = 255;
+      }
+    }
+    g.putImageData(img, 0, 0);
+    ctx.drawImage(cv, x - S / 2, y - S / 2);
+  }
+
+  function drawSky(met){
+    if(!skyObs) return;
+    const lat = skyObs.lat, lon = skyObs.lon;
+    const date = new Date(t0ms + met * 1000);
+    const W = 392, H = 330, cx = 196, cy = 176, R = 146;
+    const c = skyCtx;
+    c.clearRect(0, 0, W, H);
+    const bg = c.createRadialGradient(cx, cy, 8, cx, cy, R + 40);
+    bg.addColorStop(0, '#0c1a2c'); bg.addColorStop(0.62, '#060d18'); bg.addColorStop(1, '#02040a');
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+
+    c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2);
+    c.fillStyle = 'rgba(10,23,40,.72)'; c.fill();
+    c.strokeStyle = 'rgba(120,150,190,.15)'; c.lineWidth = 1;
+    [30, 60].forEach(function(a){
+      c.beginPath(); c.arc(cx, cy, R * (90 - a) / 90, 0, Math.PI * 2); c.stroke();
+    });
+    c.strokeStyle = 'rgba(97,242,214,.45)'; c.lineWidth = 1.2;
+    c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
+    c.font = '9px ui-monospace,SFMono-Regular,monospace';
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(139,149,173,.85)';
+    [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(function(d){
+      const a = d[1] * RAD;
+      c.fillText(d[0], cx + (R + 12) * Math.sin(a), cy - (R + 12) * Math.cos(a));
+    });
+    [['30°', 30], ['60°', 60]].forEach(function(d){
+      c.fillStyle = 'rgba(120,150,190,.4)';
+      c.fillText(d[0], cx + 3, cy - R * (90 - d[1]) / 90 + 8);
+    });
+
+    function proj(alt, az){
+      const r = R * (90 - Math.max(0, alt)) / 90, a = az * RAD;
+      return [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+    }
+
+    // 火流星轨迹
+    let maxEl = -90, bestAz = 0, prev = null;
+    FB_SAMPLES.forEach(function(s){
+      const aa = azAltOf(lat, lon, s.vec);
+      if(aa.alt > maxEl){ maxEl = aa.alt; bestAz = aa.az; }
+      if(aa.alt <= 0){ prev = null; return; }
+      const t = entryBright(s.met);
+      const p = proj(aa.alt, aa.az);
+      if(prev){
+        const col = fireColor(t);
+        c.strokeStyle = 'rgba(' + Math.round(col.red * 255) + ',' + Math.round(col.green * 255) + ',' +
+          Math.round(col.blue * 255) + ',' + (0.35 + 0.6 * t).toFixed(2) + ')';
+        c.lineWidth = 1 + 5 * t;
+        c.shadowColor = '#ff9a4d'; c.shadowBlur = 3 + 10 * t;
+        c.beginPath(); c.moveTo(prev.x, prev.y); c.lineTo(p[0], p[1]); c.stroke();
+      }
+      prev = {x:p[0], y:p[1]};
+    });
+    c.shadowBlur = 0;
+
+    // 当前时刻的返回舱
+    if(met >= fbWin.start && met <= fbWin.end){
+      let near = null, nd = 1e9;
+      FB_SAMPLES.forEach(function(s){
+        const d = Math.abs(s.met - met);
+        if(d < nd){ nd = d; near = s; }
+      });
+      if(near){
+        const aa = azAltOf(lat, lon, near.vec);
+        if(aa.alt > 0){
+          const p = proj(aa.alt, aa.az);
+          c.fillStyle = '#fffdf6'; c.shadowColor = '#ffbf74'; c.shadowBlur = 14;
+          c.beginPath(); c.arc(p[0], p[1], 3.5, 0, Math.PI * 2); c.fill();
+          c.shadowBlur = 0;
+        }
+      }
+    }
+
+    // 太阳
+    const jd = toJD(date), eps = (23.439 - 0.0000004 * (jd - 2451545)) * RAD;
+    const sunEq = eclToEq(sunLonRad(jd), 0, eps);
+    const sunAA = altAzAt(sunEq.ra, sunEq.dec, lat, lon, jd);
+    c.font = '9px ui-monospace,SFMono-Regular,monospace';
+    if(sunAA.alt >= 0){
+      const p = proj(sunAA.alt, sunAA.az);
+      c.save(); c.shadowColor = '#ffd9a0'; c.shadowBlur = 22;
+      c.fillStyle = '#fff3cf';
+      c.beginPath(); c.arc(p[0], p[1], 7, 0, Math.PI * 2); c.fill(); c.restore();
+      c.fillStyle = 'rgba(255,225,170,.9)'; c.fillText('太阳', p[0], p[1] - 15);
+    } else {
+      const p = proj(0.4, sunAA.az);
+      c.strokeStyle = 'rgba(255,215,160,.35)'; c.setLineDash([2, 3]);
+      c.beginPath(); c.arc(p[0], p[1], 5, 0, Math.PI * 2); c.stroke();
+      c.setLineDash([]);
+      c.fillStyle = 'rgba(255,215,160,.5)'; c.fillText('太阳', p[0], p[1] + 13);
+    }
+
+    // 月亮
+    const moon = moonState(date, lat, lon);
+    if(moon.alt >= 0){
+      const p = proj(moon.alt, moon.az);
+      drawMoonDisc(c, p[0], p[1], 9, moon.deg);
+      c.fillStyle = 'rgba(220,228,245,.9)'; c.fillText('月亮', p[0], p[1] - 15);
+    } else {
+      const p = proj(0.4, moon.az);
+      c.strokeStyle = 'rgba(200,215,240,.3)'; c.setLineDash([2, 3]);
+      c.beginPath(); c.arc(p[0], p[1], 5, 0, Math.PI * 2); c.stroke();
+      c.setLineDash([]);
+      c.fillStyle = 'rgba(200,215,240,.45)'; c.fillText('月亮', p[0], p[1] + 13);
+    }
+
+    const dstr = Math.abs(lat).toFixed(1) + '°' + (lat >= 0 ? 'N' : 'S') + ' ' +
+                 Math.abs(lon).toFixed(1) + '°' + (lon >= 0 ? 'E' : 'W');
+    skyCoord.textContent = dstr;
+    const sunTxt = sunAA.alt >= 0
+      ? '高度 ' + sunAA.alt.toFixed(0) + '° · ' + compass(sunAA.az) + ' ' + sunAA.az.toFixed(0) + '°'
+      : '地平线下 ' + Math.abs(sunAA.alt).toFixed(0) + '°';
+    const moonTxt = (moon.alt >= 0 ? '高度 ' + moon.alt.toFixed(0) + '° · ' + compass(moon.az) : '地平线下') +
+      ' · ' + phaseName(moon.deg) + ' ' + Math.round(moon.illum * 100) + '%';
+    let verdict, cls;
+    if(maxEl < 0){ verdict = '火流星位于地平线下，此地点看不到'; cls = 'warn'; }
+    else if(maxEl < 6){ verdict = '火流星最高仅 ' + maxEl.toFixed(0) + '°，几乎贴地，容易被遮挡'; cls = 'warn'; }
+    else if(sunAA.alt > -4){ verdict = '天光仍亮（太阳高度 ' + sunAA.alt.toFixed(0) + '°），肉眼难以看到'; cls = 'warn'; }
+    else { verdict = '可见：火流星在 ' + compass(bestAz) + ' 方向、最高 ' + maxEl.toFixed(0) + '° 划过'; cls = 'ok'; }
+    if(cls === 'ok' && moon.alt > 0 && moon.illum > 0.6) verdict += '；月光较亮，暗弱尾迹会被冲淡';
+    skyInfo.innerHTML =
+      '<b>' + fmtMMSS(met) + '</b> · 观测点 ' + dstr + '<br>' +
+      '太阳：' + sunTxt + '<br>' +
+      '月亮：' + moonTxt + '<br>' +
+      '火流星：最高仰角 <b>' + (maxEl > -90 ? maxEl.toFixed(0) + '°' : '—') + '</b>' +
+      (maxEl > 0 ? ' · 方位 ' + bestAz.toFixed(0) + '°' : '') + '<br>' +
+      '<span class="' + cls + '">' + verdict + '</span>';
+  }
+
+  (function(){
+    const h = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+    h.setInputAction(function(ev){
+      const cart = viewer.camera.pickEllipsoid(ev.position, viewer.scene.globe.ellipsoid);
+      if(!cart) return;
+      const car = Cesium.Cartographic.fromCartesian(cart);
+      const lat = Cesium.Math.toDegrees(car.latitude), lon = Cesium.Math.toDegrees(car.longitude);
+      skyObs = {lat:lat, lon:lon};
+      const pos = Cesium.Cartesian3.fromDegrees(lon, lat, 0);
+      if(!skyMarker){
+        skyMarker = viewer.entities.add({
+          position: pos,
+          point:{
+            pixelSize: 7, color: Cesium.Color.fromCssColorString('#61f2d6'),
+            outlineColor: Cesium.Color.WHITE, outlineWidth: 1,
+            heightReference: Cesium.HeightReference.CLAMP_TO_GROUND
+          },
+          label:{
+            text: '观测点', font: '11px sans-serif', fillColor: Cesium.Color.WHITE,
+            showBackground: true,
+            backgroundColor: Cesium.Color.fromCssColorString('#05060a').withAlpha(0.78),
+            pixelOffset: new Cesium.Cartesian2(0, -16),
+            heightReference: Cesium.HeightReference.CLAMP_TO_GROUND
+          }
+        });
+      } else {
+        skyMarker.position = pos;
+      }
+      skyEl.classList.add('open');
+      lastSkyMet = -1e9;
+      if(state.t < fbWin.start || state.t > fbWin.end){
+        state.t = peakMet;
+        lastMoonMet = -1e9;
+      }
+      drawSky(state.t);
+    }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+  })();
+  document.getElementById('sky-close').addEventListener('click', function(){
+    skyEl.classList.remove('open');
+    skyObs = null;
+  });
+  document.getElementById('btn-obs').addEventListener('click', function(){
+    obsOn = !obsOn;
+    this.classList.toggle('on', obsOn);
+    document.getElementById('obs-hint').classList.toggle('on', obsOn);
+    if(obsLayer) obsLayer.show = obsOn;
+  });
+  buildFootprint();
 
   /* ---------------- 时间格式 ---------------- */
   function pad(n){ return String(n).padStart(2, '0'); }
@@ -868,6 +1187,10 @@
     if(Math.abs(met - lastMoonMet) >= 60){
       lastMoonMet = met;
       updateMoon(d);
+    }
+    if(skyObs && Math.abs(met - lastSkyMet) >= 20){
+      lastSkyMet = met;
+      drawSky(met);
     }
     try { seek.value = String(met); } catch(e){}
 
