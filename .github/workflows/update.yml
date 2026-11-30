@@ -2,8 +2,8 @@ name: Update forecast data and deploy Pages
 
 on:
   schedule:
-    # 每 6 小时全量刷新一次（UTC 00/06/12/18）
-    - cron: '0 */6 * * *'
+    # 每 30 分钟全量刷新（任务、NOTAM、航线数据），保证「刷新数据」能拿到新快照
+    - cron: '*/30 * * * *'
   push:
     branches: [main]
     # 半小时 NOTAM 任务提交的数据文件不触发全量刷新

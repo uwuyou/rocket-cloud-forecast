@@ -422,7 +422,7 @@
       </div>
     </div>
     <div class="srcbar">
-      <button class="chip refresh" id="refresh" title="拉取最新一批任务数据（云端每日 08:00 自动生成）"><i></i><span>刷新数据</span></button>
+      <button class="chip refresh" id="refresh" title="拉取云端最新数据（每 30 分钟自动刷新）"><i></i><span>刷新数据</span></button>
       <a class="chip" href="models.html" style="text-decoration:none;color:inherit" title="查看所有火箭的三维模型">3D 火箭模型 ↗</a>
       <a class="chip" href="sites.html" style="text-decoration:none;color:inherit" title="全球发射场与任务发射图">全球发射场 ↗</a>
       <span class="chip">FAA <b>TFR</b></span>
@@ -1527,6 +1527,12 @@
     el._t = setTimeout(()=>el.classList.remove('on'), 2600);
   }
   const refreshBtn = document.getElementById('refresh');
+  const dataHash = o => {
+    const s = JSON.stringify(o);
+    let h = 5381;
+    for(let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return h;
+  };
   if(refreshBtn){
     refreshBtn.onclick = async () => {
       if(refreshBtn.disabled) return;
@@ -1539,13 +1545,18 @@
         if(!res.ok) throw new Error(res.status);
         const txt = await res.text();
         const data = JSON.parse(txt.slice(txt.indexOf('{')).replace(/;\s*$/, ''));
-        if(String(data.generated_at || '') > String(D.generated_at || '')){
+        if(dataHash(data) !== dataHash(D)){
           sessionStorage.setItem('rcf_fresh', JSON.stringify(data));
           label.textContent = '已更新';
-          location.reload();
+          toast('已获取新数据 · 生成于 ' + fmtGen(data.generated_at) + ' CST');
+          setTimeout(() => location.reload(), 350);
           return;
         }
-        toast('已是最新 · 数据生成于 ' + fmtGen(D.generated_at));
+        const stamp = fmtGen(data.generated_at || D.generated_at);
+        const hh = new Date();
+        const next = new Date(hh.getTime() + (30 - hh.getMinutes() % 30) * 60000);
+        toast('服务器暂无更新 · 当前数据 ' + stamp + ' CST，约 ' +
+              next.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}) + ' 刷新');
       }catch(e){
         toast('刷新失败，请检查网络后重试');
       }finally{
