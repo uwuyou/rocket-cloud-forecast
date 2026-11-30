@@ -3662,6 +3662,8 @@ def main():
     args = ap.parse_args()
     if args.stamp:
         SITE_STAMP = args.stamp
+    else:
+        SITE_STAMP = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     net_refresh = args.refresh or args.notam_refresh
 
     ll2 = parse_ll2(http_json(LL2_URL, "ll2_upcoming.json", net_refresh))
