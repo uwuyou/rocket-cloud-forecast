@@ -750,6 +750,19 @@ def _destination(lat, lon, bearing, dist_km):
     return math.degrees(p2), (math.degrees(l2) + 180) % 360 - 180
 
 
+def _descent_approach_bearing(lat, incl):
+    """由轨道倾角与落点纬度推算下降段再入航迹的来向方位角。
+
+    轨道地面航迹满足 sin(航向) = cos(i) / cos(lat)；下降段航向为
+    180° - asin(...)（自西北向东南/自西向东）。返回从落点指向上游
+    （再入界面）的方位角，使再入走廊沿真实轨道方向进入。
+    """
+    c = math.cos(math.radians(incl)) / max(1e-6, math.cos(math.radians(lat)))
+    c = max(-1.0, min(1.0, c))
+    heading = 180.0 - math.degrees(math.asin(c))
+    return (heading + 180.0) % 360.0
+
+
 # 公开资料近似参数（kg / N / s），用于三维弹道模拟，不代表厂家精确数据
 ROCKET_SPECS = {
     "Falcon 9": {
@@ -1747,8 +1760,8 @@ def _ascent_geo(row, spec, k, target_alt_km, pad_lat, pad_lon, bearing):
     return pts
 
 
-def synthetic_reentry_model(row, tle_start=None):
-    """对没有现成轨迹的返回任务，按着陆点与轨道倾角生成示意性再入轨迹。
+def synthetic_reentry_model(row, incl=None):
+    """对没有现成轨迹的返回任务，按照落点与轨道倾角生成示意性再入轨迹。
     仅用于三维可视化，不用于精确落点或再入预报。"""
     name = (row.get("任务") or "").lower()
     if "shenzhou" in name or "神舟" in (row.get("任务中文") or ""):
@@ -1763,15 +1776,15 @@ def synthetic_reentry_model(row, tle_start=None):
     t0 = net - dt.timedelta(seconds=dur)
     t_start = -4200.0
 
-    # 再入界面（100 km）距落点约 1800 km，沿接近方位反推；
-    # 这样黑障/火流星段落在落点上游约 400–1600 km，而不是停在国外。
+    # 再入界面（100 km）距落点约 1800 km，沿轨道下降段方向反推：
+    # 由倾角与落点纬度决定来向，神舟返回走廊自新疆经甘肃至东风着陆场。
     entry_dist = 1800.0
-    brg = _bearing((lat0, lon0), tuple(tle_start)) if tle_start else 225.0
+    if incl is None:
+        incl = 51.6 if "联盟" in vehicle else 41.5
+    brg = _descent_approach_bearing(lat0, incl)
     ent_lat, ent_lon = _destination(lat0, lon0, brg, entry_dist)
-    if tle_start:
-        start_lat, start_lon = float(tle_start[0]), float(tle_start[1])
-    else:
-        start_lat, start_lon = _destination(ent_lat, ent_lon, brg, 6200.0)
+    # 离轨段起点：再入界面上游约 320 km（仍在新疆境内），避免整段落在境外
+    start_lat, start_lon = _destination(ent_lat, ent_lon, brg, 320.0)
 
     # 再入地面行程比例：100 km 处为 0，落点为 1；黑障结束约剩 400 km
     anchors = [(1710, 0.0), (1750, 0.10), (1830, 0.26), (1900, 0.42),
@@ -3662,12 +3675,17 @@ def main():
         if t0 is None:
             t0 = r["_net"] - dt.timedelta(seconds=2928)
         tle_start = None
+        incl = None
         if tle:
+            try:
+                incl = math.degrees(Satrec.twoline2rv(tle["line1"], tle["line2"]).inclo)
+            except Exception:
+                incl = None
             st = tle_state(tle, t0)
             if st:
                 tle_start = (st[0], st[1])
         if model is None:
-            model = synthetic_reentry_model(r, tle_start)
+            model = synthetic_reentry_model(r, incl)
         if tle and tle_start:
             orbit = tle_orbit_track(tle, t0)
             if orbit:
