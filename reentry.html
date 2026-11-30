@@ -834,6 +834,24 @@
     return e.points.filter(function(p){ return p[0] >= fbWin.start && p[0] <= fbWin.end; })
       .map(function(p){ return {met:p[0], lat:p[1], lon:p[2], alt:p[3], vec:toECEF(p[1], p[2], p[3])}; });
   })();
+  // 1 秒级插值，避免天空轨迹出现折线
+  const SKY_SAMPLES = (function(){
+    const e = R.tracks.find(function(t){ return t.id === 'entry'; });
+    if(!e) return [];
+    const out = [];
+    for(let i=1;i<e.points.length;i++){
+      const a = e.points[i - 1], b = e.points[i];
+      if(b[0] < fbWin.start || a[0] > fbWin.end) continue;
+      const n = Math.max(1, Math.ceil(b[0] - a[0]));
+      for(let k=0;k<n;k++){
+        const t = k / n, met = a[0] + (b[0] - a[0]) * t;
+        if(met < fbWin.start || met > fbWin.end) continue;
+        const lat = a[1] + (b[1] - a[1]) * t, lon = a[2] + (b[2] - a[2]) * t, alt = a[3] + (b[3] - a[3]) * t;
+        out.push({met:met, lat:lat, lon:lon, alt:alt, vec:toECEF(lat, lon, alt)});
+      }
+    }
+    return out;
+  })();
   function fireballAt(lat, lon){
     const O = toECEF(lat, lon, 0);
     const on = Math.hypot(O[0], O[1], O[2]);
@@ -856,7 +874,86 @@
     return {maxEl:maxEl, best:best};
   }
 
-  let obsLayer = null, obsBounds = null, obsOn = true;
+  function chaikin(pts, iter){
+    let p = pts;
+    for(let k=0;k<iter;k++){
+      const out = [];
+      for(let i=0;i<p.length;i++){
+        const a = p[i], b = p[(i + 1) % p.length];
+        out.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25]);
+        out.push([a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]);
+      }
+      p = out;
+    }
+    return p;
+  }
+  function contourLoops(vals, nx, ny, latMin, lonMin, step){
+    const segs = [];
+    const interp = function(p1, p2, v1, v2){
+      const t = v1 / (v1 - v2);
+      return [p1[0] + (p2[0] - p1[0]) * t, p1[1] + (p2[1] - p1[1]) * t];
+    };
+    for(let i=0;i<nx-1;i++){
+      for(let j=0;j<ny-1;j++){
+        const la = latMin + i * step, lo = lonMin + j * step;
+        const p00 = [la, lo], p10 = [la, lo + step], p11 = [la + step, lo + step], p01 = [la + step, lo];
+        const v00 = vals[i*ny+j], v10 = vals[i*ny+j+1];
+        const v11 = vals[(i+1)*ny+j+1], v01 = vals[(i+1)*ny+j];
+        const e = [];
+        if((v00 > 0) !== (v10 > 0)) e.push(interp(p00, p10, v00, v10));
+        if((v10 > 0) !== (v11 > 0)) e.push(interp(p10, p11, v10, v11));
+        if((v11 > 0) !== (v01 > 0)) e.push(interp(p11, p01, v11, v01));
+        if((v01 > 0) !== (v00 > 0)) e.push(interp(p01, p00, v01, v00));
+        if(e.length === 2) segs.push(e);
+        else if(e.length === 4){
+          const c = (v00 + v10 + v11 + v01) / 4;
+          if(c > 0) segs.push([e[0], e[1]], [e[2], e[3]]);
+          else segs.push([e[1], e[2]], [e[3], e[0]]);
+        }
+      }
+    }
+    const key = function(p){ return p[0].toFixed(7) + ',' + p[1].toFixed(7); };
+    const adj = new Map();
+    segs.forEach(function(s, idx){
+      [key(s[0]), key(s[1])].forEach(function(k){
+        if(!adj.has(k)) adj.set(k, []);
+        adj.get(k).push(idx);
+      });
+    });
+    const used = new Array(segs.length).fill(false);
+    const loops = [];
+    for(let i=0;i<segs.length;i++){
+      if(used[i]) continue;
+      used[i] = true;
+      const s = segs[i], startKey = key(s[0]);
+      let cur = s[1], closed = false;
+      const loop = [s[0], s[1]];
+      for(let guard=0;guard<20000;guard++){
+        if(key(cur) === startKey){ closed = true; break; }
+        const cand = (adj.get(key(cur)) || []).find(function(idx){ return !used[idx]; });
+        if(cand === undefined) break;
+        used[cand] = true;
+        const t = segs[cand];
+        cur = key(t[0]) === key(cur) ? t[1] : t[0];
+        loop.push(cur);
+      }
+      if(closed && loop.length > 6){
+        if(key(loop[0]) === key(loop[loop.length - 1])) loop.pop();
+        loops.push(loop);
+      }
+    }
+    return loops;
+  }
+  function polyArea(pts){
+    let a = 0;
+    for(let i=0;i<pts.length;i++){
+      const p = pts[i], q = pts[(i + 1) % pts.length];
+      a += p[0] * q[1] - q[0] * p[1];
+    }
+    return Math.abs(a / 2);
+  }
+
+  let obsEntities = [], obsOn = true;
   function buildFootprint(){
     if(!FB_SAMPLES.length || !window.Cesium) return;
     let s = 90, n = -90, w = 180, e = -180;
@@ -864,38 +961,60 @@
       s = Math.min(s, p.lat); n = Math.max(n, p.lat);
       w = Math.min(w, p.lon); e = Math.max(e, p.lon);
     });
-    s = Math.max(-78, s - 9); n = Math.min(78, n + 9);
-    w -= 13; e += 13;
-    const W = 236, H = 170;
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    const ctx = cv.getContext('2d');
-    const img = ctx.createImageData(W, H);
+    const STEP = 0.3;
+    s = Math.max(-78, Math.floor((s - 9) / STEP) * STEP);
+    n = Math.min(78, Math.ceil((n + 9) / STEP) * STEP);
+    w = Math.floor((w - 14) / STEP) * STEP;
+    e = Math.ceil((e + 14) / STEP) * STEP;
+    const nx = Math.round((n - s) / STEP) + 1, ny = Math.round((e - w) / STEP) + 1;
+    const vals = new Float32Array(nx * ny);
     const peakDate = new Date(t0ms + peakMet * 1000);
-    for(let j=0;j<H;j++){
-      const lat = n - (j + 0.5) / H * (n - s);
-      for(let i=0;i<W;i++){
-        const lon = w + (i + 0.5) / W * (e - w);
+    for(let i=0;i<nx;i++){
+      const lat = s + i * STEP;
+      for(let j=0;j<ny;j++){
+        const lon = w + j * STEP;
         const fb = fireballAt(lat, lon);
-        if(fb.maxEl < 6) continue;
         const sun = sunAltAt(peakDate, lat, lon);
-        if(sun > -4) continue;
-        const t = clamp01((fb.maxEl - 6) / 26) * clamp01((-sun - 4) / 16);
-        const k = (j * W + i) * 4;
-        img.data[k] = 97; img.data[k + 1] = 242; img.data[k + 2] = 214;
-        img.data[k + 3] = Math.round(24 + 104 * t);
+        const heat = Math.min((fb.maxEl - 6) / 20, (-sun - 4) / 10);
+        vals[i*ny+j] = heat > 0 ? heat : 0;
       }
     }
-    ctx.putImageData(img, 0, 0);
-    obsBounds = {s:s, n:n, w:w, e:e};
-    try{
-      const provider = new Cesium.SingleTileImageryProvider({
-        url: cv.toDataURL('image/png'),
-        rectangle: Cesium.Rectangle.fromDegrees(w, s, e, n)
+    const base = Cesium.Color.fromCssColorString('#61f2d6');
+    [[0.06, 0.10, 0.42], [0.45, 0.20, 0.8]].forEach(function(spec){
+      const shifted = new Float32Array(vals.length);
+      for(let k=0;k<vals.length;k++) shifted[k] = vals[k] - spec[0];
+      contourLoops(shifted, nx, ny, s, w, STEP).forEach(function(loop){
+        if(polyArea(loop) < 0.25) return;
+        const sm = chaikin(loop, 2);
+        let signed = 0;
+        for(let i=0;i<sm.length;i++){
+          const p = sm[i], q = sm[(i + 1) % sm.length];
+          signed += p[1] * q[0] - q[1] * p[0];
+        }
+        if(signed < 0) sm.reverse();
+        const flatArr = [];
+        sm.forEach(function(p){ flatArr.push(p[1], p[0]); });
+        obsEntities.push(viewer.entities.add({
+          polygon:{
+            hierarchy: Cesium.Cartesian3.fromDegreesArray(flatArr),
+            material: base.withAlpha(spec[1]),
+            classificationType: Cesium.ClassificationType.BOTH
+          },
+          show: obsOn
+        }));
+        const linePts = [];
+        sm.forEach(function(p){ linePts.push(p[1], p[0], 200); });
+        obsEntities.push(viewer.entities.add({
+          polyline:{
+            positions: Cesium.Cartesian3.fromDegreesArrayHeights(linePts),
+            width: 1.6,
+            material: base.withAlpha(spec[2]),
+            clampToGround: false
+          },
+          show: obsOn
+        }));
       });
-      obsLayer = viewer.imageryLayers.addImageryProvider(provider);
-      obsLayer.alpha = 0.95;
-      obsLayer.show = obsOn;
-    }catch(err){ obsLayer = null; }
+    });
   }
 
   const skyEl = document.getElementById('sky');
@@ -961,9 +1080,10 @@
       return [cx + r * Math.sin(a), cy - r * Math.cos(a)];
     }
 
-    // 火流星轨迹
+    // 火流星轨迹（1 秒级采样，平滑曲线）
+    c.lineJoin = 'round'; c.lineCap = 'round';
     let maxEl = -90, bestAz = 0, prev = null;
-    FB_SAMPLES.forEach(function(s){
+    SKY_SAMPLES.forEach(function(s){
       const aa = azAltOf(lat, lon, s.vec);
       if(aa.alt > maxEl){ maxEl = aa.alt; bestAz = aa.az; }
       if(aa.alt <= 0){ prev = null; return; }
@@ -984,7 +1104,7 @@
     // 当前时刻的返回舱
     if(met >= fbWin.start && met <= fbWin.end){
       let near = null, nd = 1e9;
-      FB_SAMPLES.forEach(function(s){
+      SKY_SAMPLES.forEach(function(s){
         const d = Math.abs(s.met - met);
         if(d < nd){ nd = d; near = s; }
       });
@@ -1100,7 +1220,7 @@
     obsOn = !obsOn;
     this.classList.toggle('on', obsOn);
     document.getElementById('obs-hint').classList.toggle('on', obsOn);
-    if(obsLayer) obsLayer.show = obsOn;
+    obsEntities.forEach(function(e){ e.show = obsOn; });
   });
   buildFootprint();
 

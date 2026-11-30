@@ -162,7 +162,21 @@
   .info:hover,.legend-btn:hover{color:var(--ink);border-color:rgba(165,185,225,.32);}
   .info.on,.legend-btn.on{color:var(--cloud);border-color:rgba(97,242,214,.45);background:rgba(97,242,214,.08);}
   .hud{display:none;}
+  .sky-tip{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:var(--dim);border:1px solid var(--line);padding:4px 8px;border-radius:2px;white-space:nowrap;}
+  .sky{position:fixed;right:14px;top:70px;width:392px;max-width:calc(100vw - 24px);background:rgba(5,9,16,.97);border:1px solid rgba(165,185,225,.26);border-radius:4px;z-index:40;display:none;box-shadow:0 22px 60px rgba(0,0,0,.65);backdrop-filter:blur(10px);}
+  .sky.open{display:block;}
+  .sky-h{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--muted);}
+  .sky-h b{margin-left:auto;color:var(--ink);font-weight:500;letter-spacing:.04em;}
+  .sky-h button{background:none;border:1px solid var(--line);color:var(--muted);width:22px;height:22px;border-radius:2px;cursor:pointer;font-size:13px;line-height:1;}
+  .sky-h button:hover{color:var(--ink);border-color:rgba(165,185,225,.32);}
+  #sky-canvas{display:block;width:100%;height:auto;background:#03060b;}
+  .sky-info{padding:9px 12px 12px;font-size:10px;line-height:1.75;color:var(--muted);}
+  .sky-info b{color:var(--ink);font-weight:500;}
+  .sky-info .ok{color:var(--cloud);}
+  .sky-info .warn{color:#ff9a6b;}
   @media (max-width:760px){
+    .sky-tip{display:none;}
+    .sky{left:8px;right:8px;top:auto;bottom:64px;width:auto;max-height:66vh;overflow:auto;}
     header{height:54px;padding:0 10px;gap:8px;}
     .model-panel{left:8px;right:8px;width:auto;top:96px;bottom:64px;z-index:9;}
     #mp-canvas{height:200px;}
@@ -207,6 +221,7 @@
   <button class="info" id="btn-info">信息</button>
   <button class="legend-btn" id="btn-legend">图例</button>
   <button class="model-btn" id="btn-model">型号</button>
+  <span class="sky-tip">点击地球 · 当地星空</span>
   <div class="clock" id="clock"><b>T+00:00</b><br><span id="clock-sub">—</span></div>
 </header>
 
@@ -275,6 +290,12 @@
     <button data-spd="10" class="on">10×</button>
     <button data-spd="30">30×</button>
   </div>
+</div>
+
+<div class="sky" id="sky">
+  <div class="sky-h"><span>SKY · 当地星空</span><b id="sky-coord">—</b><button id="sky-close" title="关闭">×</button></div>
+  <canvas id="sky-canvas" width="392" height="330"></canvas>
+  <div class="sky-info" id="sky-info">—</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Cesium.js"></script>
@@ -448,6 +469,78 @@
   flat.sort(function(a,b){return a.met-b.met;});
   const maxMet = flat.length ? flat[flat.length-1].met : 720;
   const t0 = new Date(R.t0);
+
+  /* ---------- 天文：太阳/月亮位置 ---------- */
+  const RAD = Math.PI / 180;
+  function clamp01(x){ return Math.max(0, Math.min(1, x)); }
+  function norm360(x){ x %= 360; return x < 0 ? x + 360 : x; }
+  function toJD(d){ return d.getTime() / 86400000 + 2440587.5; }
+  function sunLonRad(jd){
+    const n = jd - 2451545.0;
+    const L = 280.460 + 0.9856474 * n;
+    const g = (357.528 + 0.9856003 * n) * RAD;
+    return norm360(L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * RAD;
+  }
+  function moonLonLatRad(jd){
+    const n = jd - 2451545.0;
+    const Lp = 218.316 + 13.176396 * n;
+    const Mp = norm360(134.963 + 13.064993 * n) * RAD;
+    const F  = norm360(93.272 + 13.229350 * n) * RAD;
+    const Dm = norm360(297.850 + 12.190749 * n) * RAD;
+    const Ms = norm360(357.528 + 0.9856003 * n) * RAD;
+    const lon = norm360(Lp + 6.289 * Math.sin(Mp) + 1.274 * Math.sin(2 * Dm - Mp)
+      + 0.658 * Math.sin(2 * Dm) + 0.214 * Math.sin(2 * Mp)
+      - 0.186 * Math.sin(Ms) - 0.114 * Math.sin(2 * F)) * RAD;
+    const lat = (5.128 * Math.sin(F) + 0.281 * Math.sin(Mp + F)
+      - 0.278 * Math.sin(F - Mp) - 0.173 * Math.sin(F - 2 * Dm)) * RAD;
+    return {lon:lon, lat:lat};
+  }
+  function eclToEq(lon, lat, eps){
+    const ra = Math.atan2(Math.sin(lon) * Math.cos(eps) - Math.tan(lat) * Math.sin(eps),
+                          Math.cos(lon));
+    const dec = Math.asin(Math.sin(lat) * Math.cos(eps)
+                          + Math.cos(lat) * Math.sin(eps) * Math.sin(lon));
+    return {ra:norm360(ra / RAD), dec:dec / RAD};
+  }
+  function altAzAt(raDeg, decDeg, latDeg, lonDeg, jd){
+    const n = jd - 2451545.0;
+    const gmst = norm360(280.46061837 + 360.98564736629 * n);
+    const H = norm360(gmst + lonDeg - raDeg) * RAD;
+    const dec = decDeg * RAD, lat = latDeg * RAD;
+    const alt = Math.asin(Math.sin(lat) * Math.sin(dec)
+                          + Math.cos(lat) * Math.cos(dec) * Math.cos(H)) / RAD;
+    const az = norm360(Math.atan2(-Math.sin(H) * Math.cos(dec),
+      Math.sin(dec) * Math.cos(lat) - Math.cos(dec) * Math.sin(lat) * Math.cos(H)) / RAD);
+    return {alt:alt, az:az};
+  }
+  function moonState(date, lat, lon){
+    const jd = toJD(date);
+    const eps = (23.439 - 0.0000004 * (jd - 2451545.0)) * RAD;
+    const mp = moonLonLatRad(jd);
+    const eq = eclToEq(mp.lon, mp.lat, eps);
+    const aa = altAzAt(eq.ra, eq.dec, lat, lon, jd);
+    const deg = norm360((mp.lon - sunLonRad(jd)) / RAD);
+    return {deg:deg, illum:(1 - Math.cos(deg * RAD)) / 2, alt:aa.alt, az:aa.az};
+  }
+  function sunAltAt(date, lat, lon){
+    const jd = toJD(date);
+    const eps = (23.439 - 0.0000004 * (jd - 2451545.0)) * RAD;
+    const eq = eclToEq(sunLonRad(jd), 0, eps);
+    return altAzAt(eq.ra, eq.dec, lat, lon, jd).alt;
+  }
+  function phaseName(deg){
+    const illum = (1 - Math.cos(deg * RAD)) / 2;
+    const waxing = deg < 180;
+    if(illum < 0.02) return '新月';
+    if(illum > 0.98) return '满月';
+    if(illum < 0.45) return waxing ? '蛾眉月' : '残月';
+    if(illum <= 0.55) return waxing ? '上弦月' : '下弦月';
+    return waxing ? '盈凸月' : '亏凸月';
+  }
+  function compass(az){
+    const dirs = ['北','东北','东','东南','南','西南','西','西北'];
+    return dirs[Math.round(norm360(az) / 45) % 8];
+  }
 
   /* ---------- 2D 位置图 ---------- */
   let mmMap = null, mmCraft = null, mmFlown = null;
@@ -1408,8 +1501,235 @@
       viewer.clock.currentTime = Cesium.JulianDate.fromDate(when);
       scene.requestRender();
     }
+    if(skyObs && performance.now() - lastSkyAt > 260){
+      lastSkyAt = performance.now();
+      drawSky(met);
+    }
     updateVisibility(met);
   }
+  /* ---------- 点击地球：当地星空（火箭 + 日月） ---------- */
+  const R_EARTH = 6371.0;
+  function toECEF(lat, lon, altKm){
+    const la = lat * RAD, lo = lon * RAD, r = R_EARTH + Math.max(0, altKm || 0);
+    return [r * Math.cos(la) * Math.cos(lo), r * Math.cos(la) * Math.sin(lo), r * Math.sin(la)];
+  }
+  function azAltOf(lat, lon, vec){
+    const O = toECEF(lat, lon, 0);
+    const on = Math.hypot(O[0], O[1], O[2]);
+    const ux = O[0] / on, uy = O[1] / on, uz = O[2] / on;
+    const la = lat * RAD, lo = lon * RAD;
+    const ex = -Math.sin(lo), ey = Math.cos(lo);
+    const nx = -Math.sin(la) * Math.cos(lo), ny = -Math.sin(la) * Math.sin(lo), nz = Math.cos(la);
+    const dx = vec[0] - O[0], dy = vec[1] - O[1], dz = vec[2] - O[2];
+    const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    const alt = Math.asin((dx * ux + dy * uy + dz * uz) / d) / RAD;
+    const az = norm360(Math.atan2(dx * ex + dy * ey, dx * nx + dy * ny + dz * nz) / RAD);
+    return {alt:alt, az:az, dist:d};
+  }
+  function rocketColor(alt){
+    const t = clamp01(alt / 160);
+    if(t < 0.5){
+      const k = t / 0.5;
+      return [255, Math.round(170 + 60 * k), Math.round(90 + 120 * k)];
+    }
+    const k = (t - 0.5) / 0.5;
+    return [Math.round(255 - 157 * k), Math.round(230 - 8 * k), Math.round(210 + 4 * k)];
+  }
+
+  const skyEl = document.getElementById('sky');
+  const skyCanvas = document.getElementById('sky-canvas');
+  const skyCtx = skyCanvas.getContext('2d');
+  const skyInfo = document.getElementById('sky-info');
+  const skyCoord = document.getElementById('sky-coord');
+  let skyObs = null, lastSkyAt = 0, skyMarker = null;
+
+  function drawMoonDisc(ctx, x, y, r, deg){
+    const S = Math.max(10, Math.ceil(r * 2) + 2);
+    const cv = document.createElement('canvas'); cv.width = cv.height = S;
+    const g = cv.getContext('2d');
+    const img = g.createImageData(S, S), d = img.data;
+    const sx = Math.sin(deg * RAD), sz = -Math.cos(deg * RAD), cx = S / 2, cy = S / 2;
+    for(let yy=0;yy<S;yy++) for(let xx=0;xx<S;xx++){
+      const nx = (xx + 0.5 - cx) / r, ny = (yy + 0.5 - cy) / r, rr = nx * nx + ny * ny;
+      if(rr > 1) continue;
+      const dot = nx * sx + Math.sqrt(1 - rr) * sz;
+      const i = (yy * S + xx) * 4;
+      if(dot <= 0){ d[i] = 16; d[i + 1] = 20; d[i + 2] = 28; d[i + 3] = 238; }
+      else {
+        const sh = 0.5 + 0.5 * dot;
+        d[i] = 238 * sh; d[i + 1] = 234 * sh; d[i + 2] = 222 * sh; d[i + 3] = 255;
+      }
+    }
+    g.putImageData(img, 0, 0);
+    ctx.drawImage(cv, x - S / 2, y - S / 2);
+  }
+
+  function drawSky(m){
+    if(!skyObs) return;
+    const lat = skyObs.lat, lon = skyObs.lon;
+    const date = new Date(t0.getTime() + m * 1000);
+    const W = 392, H = 330, cx = 196, cy = 176, R = 146;
+    const c = skyCtx;
+    c.clearRect(0, 0, W, H);
+    const bg = c.createRadialGradient(cx, cy, 8, cx, cy, R + 40);
+    bg.addColorStop(0, '#0c1a2c'); bg.addColorStop(0.62, '#060d18'); bg.addColorStop(1, '#02040a');
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+
+    c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2);
+    c.fillStyle = 'rgba(10,23,40,.72)'; c.fill();
+    c.strokeStyle = 'rgba(120,150,190,.15)'; c.lineWidth = 1;
+    [30, 60].forEach(function(a){
+      c.beginPath(); c.arc(cx, cy, R * (90 - a) / 90, 0, Math.PI * 2); c.stroke();
+    });
+    c.strokeStyle = 'rgba(97,242,214,.45)'; c.lineWidth = 1.2;
+    c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
+    c.font = '9px ui-monospace,SFMono-Regular,monospace';
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(139,149,173,.85)';
+    [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(function(d){
+      const a = d[1] * RAD;
+      c.fillText(d[0], cx + (R + 12) * Math.sin(a), cy - (R + 12) * Math.cos(a));
+    });
+
+    function proj(alt, az){
+      const r = R * (90 - Math.max(0, alt)) / 90, a = az * RAD;
+      return [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+    }
+
+    // 火箭上升轨迹：已飞段明亮，未来段淡显
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    let maxEl = -90, bestAz = 0, prev = null;
+    for(let i=0;i<flat.length;i++){
+      const s = flat[i];
+      const aa = azAltOf(lat, lon, toECEF(s.lat, s.lon, s.alt));
+      if(aa.alt > maxEl){ maxEl = aa.alt; bestAz = aa.az; }
+      if(aa.alt <= 0){ prev = null; continue; }
+      const p = proj(aa.alt, aa.az);
+      if(prev){
+        const col = rocketColor(s.alt);
+        const flown = s.met <= m;
+        c.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (flown ? '.8' : '.22') + ')';
+        c.lineWidth = 1.2 + (flown ? 1.2 : 0) * clamp01(s.alt / 160);
+        c.shadowColor = 'rgba(255,180,110,.55)'; c.shadowBlur = flown ? 4 : 0;
+        c.beginPath(); c.moveTo(prev[0], prev[1]); c.lineTo(p[0], p[1]); c.stroke();
+      }
+      prev = p;
+    }
+    c.shadowBlur = 0;
+
+    // 当前火箭位置
+    const rp = nearest(m);
+    const raa = azAltOf(lat, lon, toECEF(rp.lat, rp.lon, rp.alt));
+    if(raa.alt > 0){
+      const p = proj(raa.alt, raa.az);
+      c.fillStyle = '#fffdf6'; c.shadowColor = '#ffbf74'; c.shadowBlur = 14;
+      c.beginPath(); c.arc(p[0], p[1], 3.6, 0, Math.PI * 2); c.fill();
+      c.shadowBlur = 0;
+      c.fillStyle = 'rgba(255,225,190,.9)'; c.fillText('火箭', p[0], p[1] - 12);
+    }
+
+    // 太阳
+    const jd = toJD(date), eps = (23.439 - 0.0000004 * (jd - 2451545)) * RAD;
+    const sunEq = eclToEq(sunLonRad(jd), 0, eps);
+    const sunAA = altAzAt(sunEq.ra, sunEq.dec, lat, lon, jd);
+    c.font = '9px ui-monospace,SFMono-Regular,monospace';
+    if(sunAA.alt >= 0){
+      const p = proj(sunAA.alt, sunAA.az);
+      c.save(); c.shadowColor = '#ffd9a0'; c.shadowBlur = 22;
+      c.fillStyle = '#fff3cf';
+      c.beginPath(); c.arc(p[0], p[1], 7, 0, Math.PI * 2); c.fill(); c.restore();
+      c.fillStyle = 'rgba(255,225,170,.9)'; c.fillText('太阳', p[0], p[1] - 15);
+    } else {
+      const p = proj(0.4, sunAA.az);
+      c.strokeStyle = 'rgba(255,215,160,.35)'; c.setLineDash([2, 3]);
+      c.beginPath(); c.arc(p[0], p[1], 5, 0, Math.PI * 2); c.stroke();
+      c.setLineDash([]);
+      c.fillStyle = 'rgba(255,215,160,.5)'; c.fillText('太阳', p[0], p[1] + 13);
+    }
+
+    // 月亮
+    const moon = moonState(date, lat, lon);
+    if(moon.alt >= 0){
+      const p = proj(moon.alt, moon.az);
+      drawMoonDisc(c, p[0], p[1], 9, moon.deg);
+      c.fillStyle = 'rgba(220,228,245,.9)'; c.fillText('月亮', p[0], p[1] - 15);
+    } else {
+      const p = proj(0.4, moon.az);
+      c.strokeStyle = 'rgba(200,215,240,.3)'; c.setLineDash([2, 3]);
+      c.beginPath(); c.arc(p[0], p[1], 5, 0, Math.PI * 2); c.stroke();
+      c.setLineDash([]);
+      c.fillStyle = 'rgba(200,215,240,.45)'; c.fillText('月亮', p[0], p[1] + 13);
+    }
+
+    const dstr = Math.abs(lat).toFixed(1) + '°' + (lat >= 0 ? 'N' : 'S') + ' ' +
+                 Math.abs(lon).toFixed(1) + '°' + (lon >= 0 ? 'E' : 'W');
+    skyCoord.textContent = dstr;
+    const sunTxt = sunAA.alt >= 0
+      ? '高度 ' + sunAA.alt.toFixed(0) + '° · ' + compass(sunAA.az) + ' ' + sunAA.az.toFixed(0) + '°'
+      : '地平线下 ' + Math.abs(sunAA.alt).toFixed(0) + '°';
+    const moonTxt = (moon.alt >= 0 ? '高度 ' + moon.alt.toFixed(0) + '° · ' + compass(moon.az) : '地平线下') +
+      ' · ' + phaseName(moon.deg) + ' ' + Math.round(moon.illum * 100) + '%';
+    const rSun = sunAltAt(date, rp.lat, rp.lon);
+    const shadow = rSun >= 0 ? 0 : 6371 * (1 / Math.cos(rSun * RAD) - 1);
+    const sunlit = rp.alt > shadow + 1;
+    let verdict, cls;
+    if(raa.alt < 0){ verdict = '火箭位于地平线下（距离或方位不合适）'; cls = 'warn'; }
+    else if(sunAA.alt > -4){ verdict = '天光仍亮，尾迹与天空对比偏弱'; cls = 'warn'; }
+    else if(sunlit && rp.alt > 10){ verdict = '可见：火箭在高空仍受阳光照射，可能出现火箭云'; cls = 'ok'; }
+    else { verdict = '火箭已进入地球阴影，尾迹不被照亮'; cls = 'warn'; }
+    if(cls === 'ok' && moon.alt > 0 && moon.illum > 0.6) verdict += '；月光较亮，尾迹会被冲淡';
+    skyInfo.innerHTML =
+      '<b>T+' + fmt(m) + '</b> · 观测点 ' + dstr + '<br>' +
+      '太阳：' + sunTxt + '<br>' +
+      '月亮：' + moonTxt + '<br>' +
+      '火箭：高度 ' + (raa.alt > 0 ? raa.alt.toFixed(0) + '°' : '地平线下') +
+      (raa.alt > 0 ? ' · 方位 ' + compass(raa.az) + ' ' + raa.az.toFixed(0) + '°' +
+        ' · 距 ' + Math.round(raa.dist) + ' km' : '') +
+      ' · ' + rp.alt.toFixed(0) + ' km<br>' +
+      '<span class="' + cls + '">' + verdict + '</span>';
+  }
+
+  function openSky(lat, lon){
+    skyObs = {lat:lat, lon:lon};
+    const pos = Cesium.Cartesian3.fromDegrees(lon, lat, 0);
+    if(!skyMarker){
+      skyMarker = viewer.entities.add({
+        position: pos,
+        point:{
+          pixelSize: 7, color: Cesium.Color.fromCssColorString('#61f2d6'),
+          outlineColor: Cesium.Color.WHITE, outlineWidth: 1,
+          heightReference: Cesium.HeightReference.CLAMP_TO_GROUND
+        },
+        label:{
+          text: '观测点', font: '11px sans-serif', fillColor: Cesium.Color.WHITE,
+          showBackground: true,
+          backgroundColor: Cesium.Color.fromCssColorString('#05060a').withAlpha(0.78),
+          pixelOffset: new Cesium.Cartesian2(0, -16),
+          heightReference: Cesium.HeightReference.CLAMP_TO_GROUND
+        }
+      });
+    } else {
+      skyMarker.position = pos;
+    }
+    skyEl.classList.add('open');
+    lastSkyAt = performance.now();
+    drawSky(met);
+  }
+
+  (function(){
+    const h = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+    h.setInputAction(function(ev){
+      const cart = viewer.camera.pickEllipsoid(ev.position, viewer.scene.globe.ellipsoid);
+      if(!cart) return;
+      const car = Cesium.Cartographic.fromCartesian(cart);
+      openSky(Cesium.Math.toDegrees(car.latitude), Cesium.Math.toDegrees(car.longitude));
+    }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+  })();
+  if(mmMap) mmMap.on('click', function(e){ openSky(e.latlng.lat, e.latlng.lng); });
+  document.getElementById('sky-close').addEventListener('click', function(){
+    skyEl.classList.remove('open');
+    skyObs = null;
+  });
+
   function tick(now){
     const dt = Math.min(0.6, (now-last)/1000); last = now;
     if(playing){
