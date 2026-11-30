@@ -699,9 +699,7 @@
     const state = (sep ? (fairOut ? 'fair' : 'sep') : 'full') + (powered ? '_p' : '');
     if(state === iconState) return;
     iconState = state;
-    if(!billboardCache[state]){
-      billboardCache[state] = vehicleIcon(VEH, PAY, sep, fairOut, powered);
-    }
+    if(!billboardCache[state]) billboardCache[state] = vehicleIcon(VEH, PAY, sep, fairOut, powered);
     craft.billboard.image = billboardCache[state];
     if(window.__syncModelState) window.__syncModelState(met);
   }
@@ -968,7 +966,7 @@
     const fill = new THREE.DirectionalLight(0x8fb8ff, 0.3); fill.position.set(-6, -7, 5); scene.add(fill);
 
     const group = new THREE.Group(); scene.add(group);
-    const parts = {stages:[], boosters:[], fairing:[], payload:null};
+    const parts = {stages:[], boosters:[], fairing:[], flames:[], payload:null};
     const H = 10, scale = H / (V.height || 50);
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
     let y = -H / 2;
@@ -1058,6 +1056,22 @@
           gst.add(leg);
         }
       }
+
+      // 发动机尾焰：随级分离/点火切换，模型时序与事件同步
+      const flameH = Math.max(0.6, bodyH * 0.55);
+      const flame = new THREE.Mesh(
+        new THREE.ConeGeometry(r * 0.78, flameH, 20, 1, true),
+        new THREE.MeshBasicMaterial({
+          color:0xffa04d, transparent:true, opacity:0.8, side:THREE.DoubleSide,
+          depthWrite:false, blending:THREE.AdditiveBlending
+        })
+      );
+      flame.position.y = -flameH / 2 - 0.02;
+      flame.rotation.x = Math.PI;
+      flame.visible = false;
+      flame.userData = {kind:'flame', index:i};
+      gst.add(flame);
+      parts.flames.push(flame);
 
       parts.stages.push(gst); group.add(gst);
       y += bodyH;
@@ -1218,6 +1232,26 @@
     if(M.parts.stages[0]) M.parts.stages[0].visible = !sep;
     M.parts.boosters.forEach(function(b){ b.visible = !sep; });
     M.parts.fairing.forEach(function(f){ f.visible = !fairOut; });
+
+    // 尾焰按“点火 → 分离/关机”切换，保证 一级分离 → 二级点火 → 抛罩 的模型顺序
+    const seps = [], igns = [];
+    (R.events || []).forEach(function(e){
+      const ms = /^stage(\d+)_sep$/.exec(e.key);
+      if(ms) seps[+ms[1]] = e.met;
+      const mi = /^stage(\d+)_ignition$/.exec(e.key);
+      if(mi) igns[+mi[1]] = e.met;
+    });
+    const stageCnt = M.parts.stages.length;
+    for(let i=0;i<stageCnt;i++){
+      const ign = i === 0 ? 0 : (igns[i + 1] !== undefined ? igns[i + 1] : SEP_MET);
+      const stop = i === stageCnt - 1 ? SECO_MET
+        : (seps[i + 1] !== undefined ? seps[i + 1] : SECO_MET);
+      const burning = met >= ign && met < stop;
+      if(M.parts.flames[i]){
+        M.parts.flames[i].visible = burning && M.parts.stages[i].visible;
+      }
+    }
+
     document.querySelectorAll('#mp-chips button').forEach(function(b){
       const k = b.dataset.kind, idx = +b.dataset.index;
       const dropped = (k === 'stage' && idx === 0 && sep) || (k === 'fairing' && fairOut);
