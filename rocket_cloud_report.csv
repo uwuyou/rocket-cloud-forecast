@@ -210,5 +210,6 @@ LL2,时间未定,PSLV-CA | ISSA-J1,ISSA-J1,PSLV-CA,PSLV-CA,"Satish Dhawan Space 
 LL2,时间未定,Spectrum | Tom & Jerry,Tom & Jerry,Spectrum,光谱号,Andøya Spaceport,安岛航天港（挪威）,TBD,待定,,时间未定,CEST UTC+02:00,,,,,,,无 NOTAM 数据,,,仅有日期/粗略时间，无法确定是否落在暮光窗口
 LL2,时间未定,SR75 | Flight 2,第二次飞行,SR75,SR75,SaxaVord Spaceport,萨克萨沃德航天港（英国）,TBD,待定,,时间未定,BST UTC+01:00,,,,,,,无 NOTAM 数据,,,仅有日期/粗略时间，无法确定是否落在暮光窗口
 LL2,时间未定,Vulcan | USSF-95,USSF-95,Vulcan,Vulcan,"Cape Canaveral SFS, FL, USA",卡纳维拉尔角太空军基地（美国·佛罗里达）,TBD,待定,,时间未定,EDT UTC-04:00,,,,,,,无 NOTAM 数据,,,仅有日期/粗略时间，无法确定是否落在暮光窗口
+LL2,时间未定,Vulcan VC4L | Dream Chaser CRS 2 Flight 1,Dream Chaser CRS 2 Flight 1,Vulcan VC4L,Vulcan VC4L,"Cape Canaveral SFS, FL, USA",卡纳维拉尔角太空军基地（美国·佛罗里达）,TBD,待定,,时间未定,EDT UTC-04:00,,,,,,,无 NOTAM 数据,,,仅有日期/粗略时间，无法确定是否落在暮光窗口
 LL2 事件,返回,Boeing Starliner-1 Landing,Boeing 星际客机 Starliner-1 返回着陆,载人飞船,载人飞船,White Sands Missile Range,白沙导弹靶场（美国·新墨西哥）,Spacecraft Landing,返回着陆,,时间未定,MST UTC-07:00,,0.9,,是,是,是,无 NOTAM 数据,,,返回/着陆任务，不适用火箭云羽流判据；返回时刻当地太阳高度角 0.9°（天空较亮），仅作天空明暗参考
 LL2 事件,返回,SNC-1 Dream Chaser Landing,SNC-1 追梦者飞船返回着陆,载人飞船,载人飞船,"Kennedy Space Center, FL, USA",肯尼迪航天中心（美国·佛罗里达）,Spacecraft Landing,返回着陆,,时间未定,EST UTC-05:00,,-43.8,2456.0,否,否,否,无 NOTAM 数据,,,返回/着陆任务，不适用火箭云羽流判据；返回时刻当地太阳高度角 -43.8°（夜间），仅作天空明暗参考
