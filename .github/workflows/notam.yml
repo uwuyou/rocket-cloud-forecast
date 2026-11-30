@@ -53,7 +53,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add forecast_data.js launch_data.js reentry_data.js notam_history.json
+          git add forecast_data.js launch_data.js reentry_data.js notam_history.json sites_data.js
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
@@ -66,8 +66,8 @@ jobs:
         if: steps.commit.outputs.changed == 'true'
         run: |
           mkdir -p _site
-          cp index.html launch.html reentry.html obs.html notam.html models.html _site/
-          cp forecast_data.js launch_data.js reentry_data.js _site/
+          cp index.html launch.html reentry.html obs.html notam.html models.html sites.html _site/
+          cp forecast_data.js launch_data.js reentry_data.js sites_data.js _site/
           cp map_view.js map_view.css _site/
 
       - uses: actions/configure-pages@v5

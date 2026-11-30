@@ -507,6 +507,7 @@ def parse_ll2(data):
             "net": net, "precision": prec,
             "window": sorted(set(window)),
             "status": (r.get("status") or {}).get("abbrev", ""),
+            "image": r.get("image") or "",
         })
     return rows
 
@@ -1869,6 +1870,7 @@ def simulate_launch(row):
         "historical": bool(row.get("_past")),
         "dirEstimated": not (row.get("_dir") or hist),
         "pad": [pad_lat, pad_lon],
+        "image": row.get("_image") or "",
         "events": events,
         "stages": stages,
         "tracks": tracks,
@@ -3436,6 +3438,7 @@ def build_rows(ll2_rows, faa_rows, nw_rows, days, past=False):
             "_past": past,
             "_faa": faa,
             "_dir": direction,
+            "_image": r.get("image") or "",
         })
 
     # 未能匹配到 LL2 任务的 FAA 窗口，仍单独列出（用 NOTAM 时刻判定）
@@ -3711,6 +3714,36 @@ def export_launch_page(items, path="launch_data.js"):
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
     print(f"已写入 {path}（{len(missions)} 个发射任务）")
+
+
+def export_sites(items, path="sites_data.js"):
+    """全球发射场 + 各任务的官方发射图，用于发射场地图页。"""
+    sites = {}
+    for sim in items:
+        pad = sim.get("pad") or []
+        if len(pad) < 2:
+            continue
+        key = f"{round(float(pad[0]), 3)}|{round(float(pad[1]), 3)}"
+        s = sites.setdefault(key, {"name": sim.get("siteZh") or "",
+                                   "lat": float(pad[0]), "lon": float(pad[1]),
+                                   "missions": []})
+        s["missions"].append({
+            "k": sim.get("key"),
+            "zh": sim.get("missionZh") or "",
+            "rocket": sim.get("rocketZh") or "",
+            "t0": sim.get("t0") or "",
+            "img": sim.get("image") or "",
+            "past": bool(sim.get("historical")),
+        })
+    for s in sites.values():
+        s["missions"].sort(key=lambda m: m.get("t0") or "")
+    out = {"generated_at": _stamp(),
+           "sites": sorted(sites.values(), key=lambda s: s["missions"][0].get("t0") or "")}
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("window.SITES = ")
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+        f.write(";\n")
+    print(f"已写入 {path}（{len(out['sites'])} 个发射场）")
 
 
 def export_site(rows, days, path="forecast_data.js", history_days=0):
@@ -3991,6 +4024,7 @@ def main():
             export_reentry_page(reentry_items, "reentry_data.js")
         if launch_items:
             export_launch_page(launch_items, "launch_data.js")
+            export_sites(launch_items, "sites_data.js")
 
     print("\n明细见 rocket_cloud_report.csv")
     hit = [r for r in rows if r["等级"] in ("满足", "可能")]
