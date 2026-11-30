@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-11-30T01:28:47Z",
+ "generated_at": "2026-11-30T02:07:25Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -29796,11 +29796,7 @@ window.FORECAST = {
     "key": "202611292116"
    },
    "launchUrl": null,
-   "tle": {
-    "name": "SHENZHOU-23 (SZ-23)",
-    "norad": "69180",
-    "epoch": "2026-11-28T15:30Z"
-   },
+   "tle": null,
    "localFull": "2026-11-30 05:16",
    "lat": 41.3,
    "lon": 100.1
