@@ -1451,7 +1451,9 @@
   const cal = R.calibration;
   const calName = cal ? (cal.mode === 'fairing' ? '整流罩落区' : '一级落区') : '';
   note.textContent = '3DOF 近似弹道：按 ' + (R.rocketZh || '火箭') + ' 的公开推力/质量/比冲与飞行时序积分，' +
-    '包含大气阻力与地球曲率重力；射向与落区取自 NOTAM。目标轨道高度约 ' + R.altKm + ' km，' +
+    '包含大气阻力与地球曲率重力；' +
+    (R.dirEstimated ? '射向按目标轨道类型（SSO/极轨/LEO/GTO）与发射场惯例推定，' : '射向与落区取自 NOTAM，') +
+    '目标轨道高度约 ' + R.altKm + ' km，' +
     '关机航程约 ' + R.rangeKm + ' km。' +
     (R.visibility && R.visibility.cells
       ? '紫—绿渐变覆盖区随任务时间沿弹道移动，按当前羽流位置、观测者太阳高度（≤ -4°）与 950 km 有效距离实时重算。'

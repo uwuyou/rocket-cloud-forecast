@@ -2,10 +2,16 @@ name: Update forecast data and deploy Pages
 
 on:
   schedule:
-    # 每 6 小时刷新一次（UTC 00/06/12/18）
+    # 每 6 小时全量刷新一次（UTC 00/06/12/18）
     - cron: '0 */6 * * *'
   push:
     branches: [main]
+    # 半小时 NOTAM 任务提交的数据文件不触发全量刷新
+    paths-ignore:
+      - 'forecast_data.js'
+      - 'launch_data.js'
+      - 'reentry_data.js'
+      - 'rocket_cloud_report.csv'
   workflow_dispatch:
 
 permissions:
@@ -26,6 +32,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Restore upstream data cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ll2_*.json
+            tle_stations.txt
+            reentry_profiles.json
+            reentry_sz*.json
+            faa_tfr_texts.json
+          key: upstream-data-${{ github.run_id }}
+          restore-keys: |
+            upstream-data-
 
       - name: Install dependencies
         run: pip install -r requirements.txt

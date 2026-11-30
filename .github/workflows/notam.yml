@@ -1,0 +1,90 @@
+name: Refresh NOTAM matches
+
+on:
+  schedule:
+    # 每 30 分钟拉取最新 NOTAM/FAA TFR，并用缓存的上游数据重新匹配发射任务
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Restore upstream data cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ll2_*.json
+            tle_stations.txt
+            reentry_profiles.json
+            reentry_sz*.json
+            faa_tfr_texts.json
+          key: upstream-data-${{ github.run_id }}
+          restore-keys: |
+            upstream-data-
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Refresh NOTAM and rematch launches
+        run: |
+          STAMP=$(sed -n 's/.*"generated_at": *"\([^"]*\)".*/\1/p' forecast_data.js | head -1)
+          python rocket_cloud.py --site --notam-refresh --days 365 --history-days 240 ${STAMP:+--stamp "$STAMP"}
+
+      - name: Commit data if changed
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add forecast_data.js launch_data.js reentry_data.js
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore: refresh notam matches [skip ci]"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Stage site
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          mkdir -p _site
+          cp index.html launch.html reentry.html obs.html notam.html _site/
+          cp forecast_data.js launch_data.js reentry_data.js _site/
+          cp map_view.js map_view.css _site/
+
+      - uses: actions/configure-pages@v5
+        if: steps.commit.outputs.changed == 'true'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.commit.outputs.changed == 'true'
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

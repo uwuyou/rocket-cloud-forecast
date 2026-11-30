@@ -57,6 +57,12 @@ UA = "rocket-cloud-checker/1.0 (research)"
 R_EARTH = 6371.0
 PRECISE = {"Second", "Minute", "Hour"}
 SCORE = {"满足": 2, "可能": 1, "不满足": 0, "时间未定": -1}
+# 仅刷新 NOTAM 时沿用上次构建时间，避免每半小时产生无意义的数据差异
+SITE_STAMP = None
+
+
+def _stamp():
+    return SITE_STAMP or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 # ---------------------------------------------------------------- 数据获取
@@ -483,12 +489,18 @@ def parse_ll2(data):
             tz = ZoneInfo(tzname)
         except Exception:
             tz, tzname = dt.timezone.utc, "UTC"
+        orbit = (r.get("mission") or {}).get("orbit") or {}
         rows.append({
             "source": "LL2",
             "name": r.get("name", ""),
             "rocket": ((r.get("rocket") or {}).get("configuration") or {}).get("full_name", ""),
             "provider": (r.get("launch_service_provider") or {}).get("name", ""),
             "mission": (r.get("mission") or {}).get("name", ""),
+            "orbit": orbit.get("abbrev") or "",
+            "orbit_name": orbit.get("name") or "",
+            "apogee": orbit.get("apogee"),
+            "perigee": orbit.get("perigee"),
+            "inclination": orbit.get("inclination"),
             "site": loc.get("name", ""),
             "country": loc.get("country_code", ""),
             "lat": lat, "lon": lon, "tz": tz, "tzname": tzname,
@@ -1325,10 +1337,26 @@ def _compass(bearing):
     return dirs[int((bearing % 360 + 22.5) // 45) % 8]
 
 
+def _polar_azimuth(lat, site):
+    """太阳同步/极轨任务的典型射向：由太阳同步倾角 97.5° 与发射场纬度推算，
+    再按各靶场惯例选择向南或向北（库鲁、安岛、埃斯兰奇向北，其余向南）。"""
+    c = math.cos(math.radians(97.5)) / max(1e-6, math.cos(math.radians(lat)))
+    a = math.degrees(math.asin(max(-1.0, min(1.0, c))))
+    north = any(k in site for k in ("Kourou", "库鲁", "Guiana", "Andøya", "Andoya",
+                                    "安岛", "Esrange", "埃斯兰奇", "Plesetsk", "普列谢茨克"))
+    return (360.0 + a) if north else (180.0 - a)
+
+
 def _guess_dir(row):
-    """历史任务没有 NOTAM，按发射场典型射向推定。"""
+    """历史任务或暂无 NOTAM 的任务：按发射场与目标轨道类型推定射向。"""
     site = str(row.get("发射场") or "") + str(row.get("发射场中文") or "")
     name = str(row.get("任务") or "") + str(row.get("任务中文") or "")
+    orbit = str(row.get("_orbit") or "").upper()
+    lat = row.get("_lat")
+    if lat is not None and (orbit in ("SSO", "PO") or "POLAR" in orbit or "SUN" in orbit):
+        b = _polar_azimuth(float(lat), site)
+        return {"bearing": round(b, 1), "compass": _compass(b),
+                "confidence": "推定", "polygons": []}
     if "范登堡" in site or "Vandenberg" in site:
         b = 190.0
     elif "卡纳维拉尔" in site or "Cape Canaveral" in site or "肯尼迪" in site or "Kennedy" in site:
@@ -1554,9 +1582,20 @@ def simulate_launch(row):
     net = row["_net"]
 
     label_all = " ".join(str(row.get(k, "")) for k in ("任务", "任务中文", "火箭", "火箭中文"))
-    if any(k in label_all for k in ("Cygnus", "Crew", "Dragon", "ISS", "天舟", "神舟", "联盟号", "Soyuz")):
+    orbit = str(row.get("_orbit") or "").upper()
+    pe, ap = row.get("_perigee"), row.get("_apogee")
+    if isinstance(pe, (int, float)) and 120 <= pe <= 800:
+        alt_km = round(pe)
+    elif isinstance(ap, (int, float)) and 120 <= ap <= 800:
+        alt_km = round(ap)
+    elif orbit in ("GTO", "DIRECT-GEO", "MEO", "LO", "L2"):
+        alt_km = 200          # 高轨任务：入轨点按近地点高度近似
+    elif orbit == "SUB":
+        alt_km = 120
+    elif any(k in label_all for k in ("Cygnus", "Crew", "Dragon", "ISS", "天舟", "神舟", "联盟号", "Soyuz")):
         alt_km = 420
-    elif any(k in label_all for k in ("Starlink", "星链", "卫星互联网", "OneWeb", "Amazon", "Leo", "Globalstar")):
+    elif (orbit in ("SSO", "PO") or "POLAR" in orbit or "SUN" in orbit
+          or any(k in label_all for k in ("Starlink", "星链", "卫星互联网", "OneWeb", "Amazon", "Leo", "Globalstar"))):
         alt_km = 550
     elif any(k in label_all for k in ("NROL", "USSF", "遥感", "高分", "实践", "气象", "Metop")):
         alt_km = 500
@@ -3216,6 +3255,10 @@ def build_rows(ll2_rows, faa_rows, nw_rows, days, past=False):
             "说明": note,
             "_localdate": r["net"].astimezone(r["tz"]).date(),
             "_site": r["site"],
+            "_orbit": r.get("orbit") or "",
+            "_apogee": r.get("apogee"),
+            "_perigee": r.get("perigee"),
+            "_inclination": r.get("inclination"),
             "_lat": r["lat"], "_lon": r["lon"], "_tz": r["tz"],
             "_precision": r["precision"],
             "_net": r["net"],
@@ -3436,7 +3479,7 @@ def export_reentry_page(items, path="reentry_data.js"):
         key = row.get("_reentry_key") or (row.get("_net").strftime("%Y%m%d%H%M")
                                           if row.get("_net") else str(len(order)))
         payload = {
-            "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "generated_at": _stamp(),
             "key": key,
             "title": ((row or {}).get("任务中文") or meta.get("vehicle") or "神舟返回") + " · 再入轨迹",
             "vehicle": meta.get("vehicle") or "",
@@ -3461,7 +3504,7 @@ def export_reentry_page(items, path="reentry_data.js"):
         order.append(key)
     order.sort(key=lambda k: missions[k].get("t0") or "", reverse=True)
     out = {
-        "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated_at": _stamp(),
         "order": order,
         "missions": missions,
     }
@@ -3487,7 +3530,7 @@ def export_launch_page(items, path="launch_data.js"):
             payloads[pk] = PAYLOADS.get(pk)
     order.sort(key=lambda k: missions[k].get("t0") or "")
     out = {
-        "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated_at": _stamp(),
         "order": order,
         "missions": missions,
         "vehicles": vehicles,
@@ -3590,7 +3633,7 @@ def export_site(rows, days, path="forecast_data.js", history_days=0):
         if vk and vk not in used_vehicles:
             used_vehicles[vk] = VEHICLES.get(vk)
     payload = {
-        "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated_at": _stamp(),
         "days": days,
         "history_days": history_days,
         "history_count": len(missions) - len(future),
@@ -3606,14 +3649,22 @@ def export_site(rows, days, path="forecast_data.js", history_days=0):
 
 
 def main():
+    global SITE_STAMP
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=30)
     ap.add_argument("--history-days", type=int, default=240)
     ap.add_argument("--refresh", action="store_true")
     ap.add_argument("--site", action="store_true", help="同时生成网页数据 forecast_data.js")
+    ap.add_argument("--notam-refresh", action="store_true",
+                    help="只刷新 NOTAM/FAA，其余上游数据复用本地缓存后重新匹配")
+    ap.add_argument("--stamp", default=None,
+                    help="固定数据生成时间，避免半小时刷新产生无意义差异")
     args = ap.parse_args()
+    if args.stamp:
+        SITE_STAMP = args.stamp
+    net_refresh = args.refresh or args.notam_refresh
 
-    ll2 = parse_ll2(http_json(LL2_URL, "ll2_upcoming.json", args.refresh))
+    ll2 = parse_ll2(http_json(LL2_URL, "ll2_upcoming.json", net_refresh))
     try:
         events = parse_ll2_events(http_json(LL2_EVENT_URL, "ll2_events.json", args.refresh))
     except Exception as e:
@@ -3642,12 +3693,22 @@ def main():
             if tl:
                 ev["_re"] = tl
                 ev["_re_model"] = fc
-    faa = parse_faa(http_json(FAA_TFR_URL, "faa_tfr_list.json", args.refresh))
     try:
-        nw = parse_nw(fetch_nw(args.refresh))
+        faa = parse_faa(http_json(FAA_TFR_URL, "faa_tfr_list.json", net_refresh))
     except Exception as e:
-        print(f"notam-whisper 数据获取失败，跳过: {e}")
-        nw = []
+        print(f"FAA TFR 获取失败，改用本地缓存: {e}")
+        try:
+            faa = parse_faa(http_json(FAA_TFR_URL, "faa_tfr_list.json", False))
+        except Exception:
+            faa = []
+    try:
+        nw = parse_nw(fetch_nw(net_refresh))
+    except Exception as e:
+        print(f"notam-whisper 数据获取失败，改用本地缓存: {e}")
+        try:
+            nw = parse_nw(fetch_nw(False))
+        except Exception:
+            nw = []
 
     rows = build_rows(ll2, faa, nw, args.days)
     rows += build_event_rows(events, nw, args.days)
