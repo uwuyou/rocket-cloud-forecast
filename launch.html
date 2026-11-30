@@ -585,8 +585,11 @@
                width:1.4, material:new Cesium.PolylineDashMaterialProperty({color:Cesium.Color.fromCssColorString('#ffbf74').withAlpha(.65)}) }
   });
 
-  const evColors = {stage:'#ffbf74', fairing:'#ffbf74', seco:'#61f2d6', deploy:'#8fb8ff'};
+  const evColors = {stage:'#ffbf74', fairing:'#ffbf74', seco:'#61f2d6', deploy:'#8fb8ff',
+                    'stage2_ignition':'#ffd9a6', 'stage3_ignition':'#ffd9a6'};
   R.events.forEach(function(e){
+    // 点火与分离同时同地，列表里保留即可，地图上不再叠一个标签
+    if(e.key.indexOf('ignition') >= 0) return;
     const p = Cesium.Cartesian3.fromDegrees(R.pad[1], R.pad[0], 0);
     const pt = flat.reduce(function(best,q){
       return Math.abs(q.met-e.met) < Math.abs(best.met-e.met) ? q : best;

@@ -1471,7 +1471,8 @@ def _ascent(row, spec, k, target_alt_km):
             mach = 0.0 if alt_km < 5 or alt_km > 100 else v / 300.0
             samples.append([round(t, 1), alt_km, v / 1000.0, mach,
                             max(0.0, min(6.0, g_force))])
-        if not fairing_done and t >= spec["fairing_t"]:
+        if (not fairing_done and stage >= 1 and t >= spec["fairing_t"]
+                and (sep_t is None or t >= sep_t + 40.0)):
             fairing_done = True
             fairing_state = (x, y, vx, vy)
             m -= spec["fairing"]
@@ -1496,6 +1497,8 @@ def _ascent(row, spec, k, target_alt_km):
                     break
                 burn = stages[stage]["burn"]
                 mdot = stages[stage]["prop"] / burn
+                # 分离后上面级立即点火，单独记一条事件，避免“一级分离→整流罩”的错觉
+                add_event("stage%d_ignition" % (stage + 1), "%d级点火" % (stage + 1))
     if seco_t is None:
         seco_t = t
     # 最大动压标记
