@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-11-30T04:31:26Z",
+ "generated_at": "2026-11-30T04:45:40Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -29269,7 +29269,7 @@ window.FORECAST = {
    "kind": "launch",
    "past": true,
    "level": "不满足",
-   "source": "LL2 历史",
+   "source": "LL2 历史+NOTAM 归档",
    "mission": "Falcon 9 Block 5 | USSF-380",
    "missionZh": "美国太空军 USSF-380",
    "rocket": "Falcon 9 Block 5",
@@ -29302,7 +29302,7 @@ window.FORECAST = {
    "sunlit100": "否",
    "sunlit200": "否",
    "reason": "夜间（h0 -42.7°），地影顶 2297 km，80~100 km 羽流不受光",
-   "direction": "无 NOTAM 数据",
+   "direction": "东南（约 155°，GLOBAL NOTAM）",
    "date": "2026-11-29",
    "time": "20:22",
    "curve": [
@@ -29514,7 +29514,68 @@ window.FORECAST = {
     ]
    ],
    "faa": null,
-   "dir": null,
+   "dir": {
+    "bearing": 155.2,
+    "compass": "东南",
+    "confidence": "中",
+    "polygons": [
+     [
+      [
+       31.6333,
+       -119.05
+      ],
+      [
+       31.7333,
+       -118.8333
+      ],
+      [
+       29.8,
+       -117.65
+      ],
+      [
+       29.6,
+       -117.2667
+      ],
+      [
+       28.8333,
+       -117.3167
+      ],
+      [
+       28.25,
+       -117.3167
+      ],
+      [
+       28.2333,
+       -117.3333
+      ],
+      [
+       28.8333,
+       -117.8167
+      ],
+      [
+       29.0333,
+       -117.9833
+      ],
+      [
+       29.25,
+       -118.0333
+      ],
+      [
+       29.4,
+       -118.1333
+      ],
+      [
+       29.5833,
+       -118.2
+      ]
+     ]
+    ],
+    "notams": [
+     "B4735/26"
+    ],
+    "source": "GLOBAL NOTAM",
+    "max_km": 623.2
+   },
    "reentry": null,
    "launchUrl": "launch.html?id=L202611300422-4ea2",
    "tle": null,
