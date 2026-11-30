@@ -1181,17 +1181,28 @@
         }
       }
 
-      // 发动机尾焰：随级分离/点火切换，模型时序与事件同步
+      // 发动机尾焰：内层橙焰 DD6F00 + 外层淡紫羽流 E0BAFF，随级分离/点火切换
       const flameH = Math.max(0.6, bodyH * 0.55);
-      const flame = new THREE.Mesh(
-        new THREE.ConeGeometry(r * 0.78, flameH, 20, 1, true),
+      const flame = new THREE.Group();
+      const innerFlame = new THREE.Mesh(
+        new THREE.ConeGeometry(r * 0.5, flameH * 0.8, 20, 1, true),
         new THREE.MeshBasicMaterial({
-          color:0xffa04d, transparent:true, opacity:0.8, side:THREE.DoubleSide,
+          color:0xDD6F00, transparent:true, opacity:0.95, side:THREE.DoubleSide,
           depthWrite:false, blending:THREE.AdditiveBlending
         })
       );
-      flame.position.y = -flameH / 2 - 0.02;
-      flame.rotation.x = Math.PI;
+      innerFlame.position.y = -flameH * 0.4 - 0.02;
+      innerFlame.rotation.x = Math.PI;
+      const outerFlame = new THREE.Mesh(
+        new THREE.ConeGeometry(r * 0.85, flameH, 20, 1, true),
+        new THREE.MeshBasicMaterial({
+          color:0xE0BAFF, transparent:true, opacity:0.45, side:THREE.DoubleSide,
+          depthWrite:false, blending:THREE.AdditiveBlending
+        })
+      );
+      outerFlame.position.y = -flameH / 2 - 0.02;
+      outerFlame.rotation.x = Math.PI;
+      flame.add(innerFlame, outerFlame);
       flame.visible = false;
       flame.userData = {kind:'flame', index:i};
       gst.add(flame);
