@@ -1749,38 +1749,49 @@ def synthetic_reentry_model(row, tle_start=None):
     仅用于三维可视化，不用于精确落点或再入预报。"""
     name = (row.get("任务") or "").lower()
     if "shenzhou" in name or "神舟" in (row.get("任务中文") or ""):
-        vehicle, incl = "神舟载人飞船", 41.8
+        vehicle = "神舟载人飞船"
     elif "soyuz" in name or "联盟号" in (row.get("任务中文") or ""):
-        vehicle, incl = "联盟号飞船", 51.6
+        vehicle = "联盟号飞船"
     else:
-        vehicle, incl = "载人飞船", 51.6
+        vehicle = "载人飞船"
     lat0, lon0 = float(row["_lat"]), float(row["_lon"])
     net = row["_net"]
     dur = float(REENTRY_SYNTH_EVENTS[-1][0])
     t0 = net - dt.timedelta(seconds=dur)
     t_start = -4200.0
-    incl = max(incl, abs(lat0) + 0.4)
-    inc_r = math.radians(incl)
-    u_land = math.pi - math.asin(max(-1.0, min(1.0, math.sin(math.radians(lat0)) / math.sin(inc_r))))
-    u_start = u_land - 0.95
 
-    def lam(u):
-        return math.atan2(math.cos(inc_r) * math.sin(u), math.cos(u))
+    # 再入界面（100 km）距落点约 1800 km，沿接近方位反推；
+    # 这样黑障/火流星段落在落点上游约 400–1600 km，而不是停在国外。
+    entry_dist = 1800.0
+    brg = _bearing((lat0, lon0), tuple(tle_start)) if tle_start else 225.0
+    ent_lat, ent_lon = _destination(lat0, lon0, brg, entry_dist)
+    if tle_start:
+        start_lat, start_lon = float(tle_start[0]), float(tle_start[1])
+    else:
+        start_lat, start_lon = _destination(ent_lat, ent_lon, brg, 6200.0)
+
+    # 再入地面行程比例：100 km 处为 0，落点为 1；黑障结束约剩 400 km
+    anchors = [(1710, 0.0), (1750, 0.10), (1830, 0.26), (1900, 0.42),
+               (1970, 0.58), (2050, 0.78), (2300, 0.93), (2600, 0.99), (2928, 1.0)]
+
+    def progress(met):
+        if met <= 1710:
+            return 0.0
+        if met >= 2928:
+            return 1.0
+        for i in range(1, len(anchors)):
+            m0, f0 = anchors[i - 1]
+            m1, f1 = anchors[i]
+            if met <= m1:
+                return f0 + (f1 - f0) * (met - m0) / (m1 - m0)
+        return 1.0
 
     def ground(met):
-        if tle_start:
-            if met <= 0:
-                return tle_start
-            fpos = (0.67 * met / 1710 if met < 1710
-                    else 0.67 + 0.33 * (met - 1710) / (dur - 1710))
-            return _slerp(tle_start[0], tle_start[1], lat0, lon0,
-                          max(0.0, min(1.0, fpos)))
-        f = (met - t_start) / (dur - t_start)
-        u = u_start + (u_land - u_start) * f
-        lat = math.degrees(math.asin(max(-1.0, min(1.0, math.sin(inc_r) * math.sin(u)))))
-        lon = lon0 + math.degrees(lam(u) - lam(u_land))
-        lon = (lon + 180) % 360 - 180
-        return lat, lon
+        if met <= 0:
+            return start_lat, start_lon
+        if met < 1710:
+            return _slerp(start_lat, start_lon, ent_lat, ent_lon, met / 1710.0)
+        return _slerp(ent_lat, ent_lon, lat0, lon0, progress(met))
 
     def track(name, label, color, t_a, t_b, alt_f, vin_f, mach_f, g_f, step):
         ts = []
