@@ -117,6 +117,20 @@
   .loading.hide{opacity:0;}
   .err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:30px;text-align:center;color:var(--amber);font-size:13px;line-height:2;z-index:7;background:#05060a;}
   footer{flex:none;padding:7px 20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--dim);display:flex;justify-content:space-between;gap:12px;}
+  .loc-btn{background:none;border:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:6px 10px;border-radius:2px;cursor:pointer;white-space:nowrap;}
+  .loc-btn:hover,.loc-btn.on{color:var(--ink);border-color:rgba(97,242,214,.5);background:rgba(97,242,214,.07);}
+  .loc-panel{position:fixed;right:14px;top:58px;width:300px;max-width:calc(100vw - 20px);background:rgba(6,10,18,.97);border:1px solid rgba(165,185,225,.28);border-radius:3px;z-index:45;display:none;padding:10px 12px 12px;box-shadow:0 18px 44px rgba(0,0,0,.6);backdrop-filter:blur(10px);}
+  .loc-panel.open{display:block;}
+  .loc-me{width:100%;background:rgba(97,242,214,.08);border:1px solid rgba(97,242,214,.35);color:var(--ink);font-family:var(--body);font-size:11px;padding:7px;border-radius:2px;cursor:pointer;}
+  .loc-me:hover{background:rgba(97,242,214,.14);}
+  .loc-row{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:8px;}
+  .loc-row label{display:flex;flex-direction:column;gap:3px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--dim);}
+  .loc-row input{width:100%;background:#0a0f18;border:1px solid var(--line);color:var(--ink);border-radius:2px;padding:6px;font-family:var(--mono);font-size:11px;}
+  .loc-row button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:2px;padding:0 10px;font-size:10px;cursor:pointer;align-self:end;height:31px;}
+  .loc-row button:hover{border-color:var(--line-strong);}
+  .loc-status{margin-top:7px;font-family:var(--mono);font-size:8.5px;line-height:1.6;color:var(--dim);min-height:13px;}
+  .loc-status.ok{color:var(--cyan);}
+  .loc-status.err{color:#ff9a6b;}
   @media(max-width:900px){
     html,body{height:100%;height:100dvh;}
     header{padding:9px 12px;gap:8px;}
@@ -131,6 +145,8 @@
     .controls{grid-template-columns:38px minmax(0,1fr) 80px;padding:8px 12px 10px;}
     .tlabel{display:none;}
     .sky{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:72vh;overflow:auto;}
+    .loc-btn{padding:5px 8px;font-size:9px;}
+    .loc-panel{left:8px;right:8px;top:50px;width:auto;}
     .legend{display:none;}
     .ticks{bottom:58px;}
   }
@@ -141,8 +157,18 @@
   <a class="back" href="index.html">← 火箭云预报</a>
   <div class="brand" id="brand">神舟二十三号再入<span>CESIUM · LOCAL MODEL</span></div>
   <div class="mission-pick"><select id="mission-select" aria-label="选择返回任务"></select></div>
+  <button class="loc-btn" id="loc-btn">定位</button>
   <div class="clock"><b id="clock-utc">—</b><br><span id="clock-local">—</span></div>
 </header>
+<div class="loc-panel" id="loc-panel">
+  <button class="loc-me" id="loc-me">使用我的位置</button>
+  <div class="loc-row">
+    <label>纬度 LAT<input id="loc-lat" inputmode="decimal" placeholder="41.30"></label>
+    <label>经度 LON<input id="loc-lon" inputmode="decimal" placeholder="100.10"></label>
+    <button id="loc-go">前往</button>
+  </div>
+  <div class="loc-status" id="loc-status"></div>
+</div>
 <main>
   <aside>
     <section class="sec">
@@ -1175,41 +1201,43 @@
       '<span class="' + cls + '">' + verdict + '</span>';
   }
 
+  function openSky(lat, lon){
+    skyObs = {lat:lat, lon:lon};
+    const pos = Cesium.Cartesian3.fromDegrees(lon, lat, 0);
+    if(!skyMarker){
+      skyMarker = viewer.entities.add({
+        position: pos,
+        point:{
+          pixelSize: 7, color: Cesium.Color.fromCssColorString('#61f2d6'),
+          outlineColor: Cesium.Color.WHITE, outlineWidth: 1,
+          heightReference: Cesium.HeightReference.CLAMP_TO_GROUND
+        },
+        label:{
+          text: '观测点', font: '11px sans-serif', fillColor: Cesium.Color.WHITE,
+          showBackground: true,
+          backgroundColor: Cesium.Color.fromCssColorString('#05060a').withAlpha(0.78),
+          pixelOffset: new Cesium.Cartesian2(0, -16),
+          heightReference: Cesium.HeightReference.CLAMP_TO_GROUND
+        }
+      });
+    } else {
+      skyMarker.position = pos;
+    }
+    skyEl.classList.add('open');
+    lastSkyMet = -1e9;
+    if(state.t < fbWin.start || state.t > fbWin.end){
+      state.t = peakMet;
+      lastMoonMet = -1e9;
+    }
+    drawSky(state.t);
+  }
   (function(){
     const h = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
     h.setInputAction(function(ev){
       const cart = viewer.camera.pickEllipsoid(ev.position, viewer.scene.globe.ellipsoid);
       if(!cart) return;
       const car = Cesium.Cartographic.fromCartesian(cart);
-      const lat = Cesium.Math.toDegrees(car.latitude), lon = Cesium.Math.toDegrees(car.longitude);
-      skyObs = {lat:lat, lon:lon};
-      const pos = Cesium.Cartesian3.fromDegrees(lon, lat, 0);
-      if(!skyMarker){
-        skyMarker = viewer.entities.add({
-          position: pos,
-          point:{
-            pixelSize: 7, color: Cesium.Color.fromCssColorString('#61f2d6'),
-            outlineColor: Cesium.Color.WHITE, outlineWidth: 1,
-            heightReference: Cesium.HeightReference.CLAMP_TO_GROUND
-          },
-          label:{
-            text: '观测点', font: '11px sans-serif', fillColor: Cesium.Color.WHITE,
-            showBackground: true,
-            backgroundColor: Cesium.Color.fromCssColorString('#05060a').withAlpha(0.78),
-            pixelOffset: new Cesium.Cartesian2(0, -16),
-            heightReference: Cesium.HeightReference.CLAMP_TO_GROUND
-          }
-        });
-      } else {
-        skyMarker.position = pos;
-      }
-      skyEl.classList.add('open');
-      lastSkyMet = -1e9;
-      if(state.t < fbWin.start || state.t > fbWin.end){
-        state.t = peakMet;
-        lastMoonMet = -1e9;
-      }
-      drawSky(state.t);
+      openSky(Cesium.Math.toDegrees(car.latitude), Cesium.Math.toDegrees(car.longitude));
     }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
   })();
   document.getElementById('sky-close').addEventListener('click', function(){
@@ -1223,6 +1251,65 @@
     obsEntities.forEach(function(e){ e.show = obsOn; });
   });
   buildFootprint();
+
+  /* ---------------- 定位 / 经纬度输入 ---------------- */
+  function goToLocation(lat, lon){
+    lat = Math.max(-89.9, Math.min(89.9, lat));
+    lon = ((lon + 540) % 360) - 180;
+    document.getElementById('loc-lat').value = lat.toFixed(3);
+    document.getElementById('loc-lon').value = lon.toFixed(3);
+    viewer.camera.flyTo({
+      destination: Cesium.Cartesian3.fromDegrees(lon, lat, 700000),
+      duration: 1.5
+    });
+    openSky(lat, lon);
+    const lp = document.getElementById('loc-panel');
+    if(lp) lp.classList.remove('open');
+    const lb = document.getElementById('loc-btn');
+    if(lb) lb.classList.remove('on');
+  }
+  (function(){
+    const btn = document.getElementById('loc-btn'), panel = document.getElementById('loc-panel');
+    const status = document.getElementById('loc-status');
+    const latIn = document.getElementById('loc-lat'), lonIn = document.getElementById('loc-lon');
+    btn.addEventListener('click', function(){
+      panel.classList.toggle('open');
+      btn.classList.toggle('on', panel.classList.contains('open'));
+    });
+    document.getElementById('loc-me').addEventListener('click', function(){
+      if(!navigator.geolocation){
+        status.textContent = '当前浏览器不支持定位，请手动输入';
+        status.className = 'loc-status err';
+        return;
+      }
+      status.textContent = '正在获取位置…';
+      status.className = 'loc-status';
+      navigator.geolocation.getCurrentPosition(function(p){
+        goToLocation(p.coords.latitude, p.coords.longitude);
+        status.textContent = '已定位：' + p.coords.latitude.toFixed(3) + ', ' + p.coords.longitude.toFixed(3) +
+          '（精度 ' + Math.round(p.coords.accuracy) + ' m）';
+        status.className = 'loc-status ok';
+      }, function(err){
+        status.textContent = err.code === 1 ? '定位权限被拒绝，请手动输入经纬度' : '定位失败，请手动输入经纬度';
+        status.className = 'loc-status err';
+      }, {enableHighAccuracy:true, timeout:10000, maximumAge:60000});
+    });
+    function submit(){
+      const la = parseFloat(latIn.value), lo = parseFloat(lonIn.value);
+      if(!isFinite(la) || !isFinite(lo) || la < -90 || la > 90 || lo < -180 || lo > 180){
+        status.textContent = '请输入有效纬度（-90~90）和经度（-180~180）';
+        status.className = 'loc-status err';
+        return;
+      }
+      goToLocation(la, lo);
+      status.textContent = '已定位：' + la.toFixed(3) + ', ' + lo.toFixed(3);
+      status.className = 'loc-status ok';
+    }
+    document.getElementById('loc-go').addEventListener('click', submit);
+    [latIn, lonIn].forEach(function(inp){
+      inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') submit(); });
+    });
+  })();
 
   /* ---------------- 时间格式 ---------------- */
   function pad(n){ return String(n).padStart(2, '0'); }
