@@ -235,13 +235,21 @@
         : '<div class="thumb">暂无发射图</div>';
       var lv = m.level || '';
       var lvCls = lv === '满足' ? ' ok' : (lv === '可能' ? ' warn' : '');
+      var phase = m.phase ? (' · ' + m.phase) : '';
       var h0 = (m.h0 === '' || m.h0 == null) ? '' : ('h0 ' + m.h0 + '°');
       var lit = m.lit || {};
       var litTxt = [];
       if(lit['80'] === '是') litTxt.push('80 km 受光');
       if(lit['100'] === '是') litTxt.push('100 km 受光');
       if(lit['200'] === '是') litTxt.push('200 km 受光');
-      var judge = m.judge || litTxt.join('，');
+      var wlv = m.wlv || '';
+      var winBadge = wlv
+        ? '<span class="lv' + (wlv === '满足' ? ' ok' : ' warn') + '">窗口 ' + esc(m.wl) + ' 可达 ' + esc(wlv) + '</span>'
+        : '';
+      var twTxt = (m.tw || []).map(function(w){
+        return w.p + ' ' + w.a + '–' + w.b + ' ' + w.lv;
+      }).join(' · ');
+      var judge = twTxt ? ('当日晨昏窗口：' + twTxt) : (m.judge || litTxt.join('，'));
       var gd = m.grade ? ('云追击 ' + m.grade + (m.score ? ' · ' + m.score : '')) : '';
       return '<div class="mc">' + thumb +
         '<div class="mn">' + esc(m.zh || '未命名任务') + '</div>' +
@@ -249,7 +257,8 @@
         '<div class="mt"><span class="tag' + (isUpcoming(m) ? ' live' : '') + '">' +
           (isUpcoming(m) ? '即将发射' : '历史任务') + '</span><span>' + bj(m.t0) + '</span></div>' +
         '<div class="rc">' +
-          (lv ? '<span class="lv' + lvCls + '">暮光 ' + esc(lv) + '</span>' : '') +
+          (lv ? '<span class="lv' + lvCls + '">暮光 ' + esc(lv) + phase + '</span>' : '') +
+          winBadge +
           (gd ? '<span class="gd">' + esc(gd) + '</span>' : '') +
         '</div>' +
         (m.fuel ? '<div class="fu">' + esc(m.fuel) + '</div>' : '') +

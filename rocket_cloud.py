@@ -249,9 +249,9 @@ def sunlit_at(h0, alt_km):
 
 
 def classify(h0):
-    """返回 (等级, 说明)。等级 ∈ 满足/可能/不满足。"""
+    """返回 (等级, 说明)。等级 ∈ 满足/可能/不满足。晨昏对称，文案不分东西。"""
     if h0 >= -0.833:
-        return "不满足", f"太阳未落或刚到地平线（h0 {h0:.1f}°），地面受光"
+        return "不满足", f"太阳在地平线附近（h0 {h0:.1f}°），地面受光"
     z = shadow_altitude(h0)
     if h0 > -4:
         return "可能", f"曙暮光较亮（h0 {h0:.1f}°，地影顶 {z:.0f} km），羽流受光但天空偏亮"
@@ -260,6 +260,31 @@ def classify(h0):
     if h0 > -13:
         return "可能", f"地影顶 {z:.0f} km，仅更高处上面级羽流受光"
     return "不满足", f"夜间（h0 {h0:.1f}°），地影顶 {z:.0f} km，80~100 km 羽流不受光"
+
+
+def day_twilight_runs(local_date, tz, lat, lon):
+    """该地该日出现「满足/可能」晨昏时段，晨、昏都包含。"""
+    start = dt.datetime.combine(local_date, dt.time(0, 0), tzinfo=tz)
+    runs, cur, cur_lvl = [], None, None
+    for i in range(0, 24 * 60 + 1):
+        t = start + dt.timedelta(minutes=i)
+        lvl = classify(solar_elevation(t.astimezone(dt.timezone.utc), lat, lon))[0]
+        lvl = lvl if lvl in ("满足", "可能") else None
+        if lvl != cur_lvl:
+            if cur_lvl and cur is not None:
+                runs.append((cur, t - dt.timedelta(minutes=1), cur_lvl))
+            cur = t if lvl else None
+            cur_lvl = lvl
+    if cur_lvl and cur is not None:
+        runs.append((cur, start + dt.timedelta(days=1), cur_lvl))
+    return runs
+
+
+def twilight_phase(t_utc, lat, lon):
+    """判晨/昏：10 分钟后太阳升高为晨，降低为昏。"""
+    h0 = solar_elevation(t_utc, lat, lon)
+    h1 = solar_elevation(t_utc + dt.timedelta(minutes=10), lat, lon)
+    return "晨" if h1 > h0 else "昏"
 
 
 def _chaikin(points, iterations=3):
@@ -1877,6 +1902,12 @@ def simulate_launch(row):
                    "100": row.get("100km受光") or "",
                    "200": row.get("200km受光") or ""},
         "judge": row.get("说明") or "",
+        "best": row.get("_best"),
+        "phase": (twilight_phase(row["_net"], row["_lat"], row["_lon"])
+                  if row.get("_net") and row.get("_precision") in PRECISE else ""),
+        "tzOff": (row["_net"].astimezone(row["_tz"]).utcoffset().total_seconds() / 3600
+                  if row.get("_tz") and row.get("_net") else None),
+        "precision": row.get("_precision") or "",
         "events": events,
         "stages": stages,
         "tracks": tracks,
@@ -3337,8 +3368,11 @@ def build_rows(ll2_rows, faa_rows, nw_rows, days, past=False):
         lvl, why, h0, w_lvl, w_t, w_h0 = judge_mission(r)
         shadow = shadow_altitude(h0) if h0 is not None and h0 < 0 else None
         note = why
+        best = None
         if (w_lvl in SCORE and lvl in SCORE
                 and w_lvl != lvl and SCORE[w_lvl] > SCORE[lvl]):
+            best = {"lvl": w_lvl, "t": w_t.isoformat(), "h0": round(w_h0, 1),
+                    "local": w_t.astimezone(r["tz"]).strftime("%H:%M")}
             note += (f"；窗口内 {w_t.strftime('%m-%d %H:%M')}Z"
                      f"（当地 {w_t.astimezone(r['tz']).strftime('%H:%M')}）"
                      f"可达「{w_lvl}」（h0={w_h0:.1f}°）")
@@ -3444,6 +3478,7 @@ def build_rows(ll2_rows, faa_rows, nw_rows, days, past=False):
             "_past": past,
             "_faa": faa,
             "_dir": direction,
+            "_best": best,
             "_image": r.get("image") or "",
         })
 
@@ -3722,6 +3757,31 @@ def export_launch_page(items, path="launch_data.js"):
     print(f"已写入 {path}（{len(missions)} 个发射任务）")
 
 
+def _day_twilight_for(sim, lat, lon):
+    """时间未定任务：给出当日晨、昏两个可观测时段，供发射场页展示。"""
+    if sim.get("precision") in PRECISE:
+        return []
+    t0, off = sim.get("t0"), sim.get("tzOff")
+    if not t0 or off is None:
+        return []
+    try:
+        t = dt.datetime.fromisoformat(t0.replace("Z", "+00:00"))
+        tz = dt.timezone(dt.timedelta(hours=float(off)))
+        merged = []
+        for a, b, lv in day_twilight_runs(t.astimezone(tz).date(), tz, lat, lon):
+            phase = "晨" if (a.hour + a.minute / 60.0) < 12 else "昏"
+            if merged and merged[-1]["p"] == phase:
+                merged[-1]["b"] = b.strftime("%H:%M")
+                if lv == "满足":
+                    merged[-1]["lv"] = "满足"
+            else:
+                merged.append({"a": a.strftime("%H:%M"), "b": b.strftime("%H:%M"),
+                               "lv": lv, "p": phase})
+        return merged
+    except Exception:
+        return []
+
+
 def export_sites(items, path="sites_data.js"):
     """全球发射场 + 各任务的官方发射图，用于发射场地图页。"""
     sites = {}
@@ -3748,6 +3808,10 @@ def export_sites(items, path="sites_data.js"):
             "grade": (sim.get("cloud") or {}).get("grade") or "",
             "score": (sim.get("cloud") or {}).get("score"),
             "model": (sim.get("cloud") or {}).get("model") or "",
+            "wlv": (sim.get("best") or {}).get("lvl") or "",
+            "wl": (sim.get("best") or {}).get("local") or "",
+            "phase": sim.get("phase") or "",
+            "tw": _day_twilight_for(sim, pad[0], pad[1]),
         })
     for s in sites.values():
         s["missions"].sort(key=lambda m: m.get("t0") or "")
