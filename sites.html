@@ -27,6 +27,21 @@
     position:fixed;left:14px;top:68px;bottom:14px;width:290px;z-index:800;display:flex;flex-direction:column;
     background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(10px);overflow:hidden;
   }
+  #fold{
+    position:absolute;right:8px;top:8px;z-index:2;width:24px;height:24px;border-radius:7px;
+    background:rgba(12,20,33,.95);border:1px solid var(--line);color:var(--dim);cursor:pointer;
+    font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;
+  }
+  #fold:hover{color:var(--mint);border-color:rgba(97,242,214,.45)}
+  #side.folded{display:none}
+  #sideMini{
+    display:none;position:fixed;left:14px;top:68px;z-index:800;align-items:center;gap:7px;
+    padding:8px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);
+    color:var(--ink);font-size:12px;cursor:pointer;backdrop-filter:blur(10px);
+  }
+  #sideMini:hover{border-color:rgba(97,242,214,.45)}
+  #sideMini b{color:var(--mint);font-weight:700}
+  #sideMini span{color:var(--dim);font-size:11px}
   .sw{padding:10px 12px;border-bottom:1px solid var(--line)}
   #q{width:100%;background:rgba(12,20,33,.92);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:12px;padding:8px 10px;outline:none}
   #q:focus{border-color:rgba(97,242,214,.55)}
@@ -90,6 +105,8 @@
     #side{
       left:8px;right:8px;bottom:8px;top:auto;width:auto;max-height:46vh;
     }
+    #sideMini{left:8px;top:auto;bottom:8px}
+    #fold{top:6px;right:6px}
     #list{display:flex;overflow-x:auto;overflow-y:hidden;gap:6px;padding:6px}
     .site{min-width:168px;margin:0;border-color:rgba(150,170,210,.1)}
     .pop{width:min(76vw,300px)}
@@ -104,6 +121,7 @@
   <div class="cnt">共 <b id="cnt">0</b> 个发射场 · 点击坐标查看任务与发射图</div>
 </header>
 <aside id="side">
+  <button id="fold" title="收起列表" aria-label="收起列表">«</button>
   <div class="sw">
     <input id="q" type="search" placeholder="搜索发射场 / 任务 / 火箭…" autocomplete="off">
     <div class="row">
@@ -113,6 +131,7 @@
   </div>
   <div id="list"></div>
 </aside>
+<button id="sideMini" title="展开发射场列表">🚀 发射场 <b id="miniCnt">0</b><span>▸</span></button>
 <script src="sites_data.js"></script>
 <script>
 (function(){
@@ -198,7 +217,23 @@
   var listEl = document.getElementById('list');
   var qEl = document.getElementById('q');
   var imgEl = document.getElementById('only-img');
+  var sideEl = document.getElementById('side');
+  var miniEl = document.getElementById('sideMini');
   var activeKey = '';
+
+  function setFolded(folded){
+    sideEl.classList.toggle('folded', folded);
+    miniEl.style.display = folded ? 'flex' : 'none';
+    try{ localStorage.setItem('sites.folded', folded ? '1' : '0'); }catch(e){}
+    if(!folded && activeKey){
+      var cur = listEl.querySelector('.site.on');
+      if(cur && cur.scrollIntoView) cur.scrollIntoView({block:'nearest', inline:'center'});
+    }
+  }
+  document.getElementById('fold').addEventListener('click', function(){ setFolded(true); });
+  miniEl.addEventListener('click', function(){ setFolded(false); });
+  try{ if(localStorage.getItem('sites.folded') === '1') setFolded(true); }catch(e){}
+  document.getElementById('miniCnt').textContent = SITES.length;
 
   function siteKey(s){ return s.lat.toFixed(3) + '|' + s.lon.toFixed(3); }
   function hasImg(s){ return (s.missions || []).some(function(m){ return !!m.img; }); }
