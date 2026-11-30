@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-11-30T06:31:07Z",
+ "generated_at": "2026-11-30T06:53:47Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -6735,7 +6735,7 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
     "estimated": false
    },
-   "vehicle": "cz2",
+   "vehicle": "cz2c",
    "payload": "sat",
    "site": "Taiyuan Satellite Launch Center, People's Republic of China",
    "siteZh": "太原卫星发射中心（中国·山西）",
@@ -14991,7 +14991,7 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
     "estimated": false
    },
-   "vehicle": "cz2",
+   "vehicle": "cz2d",
    "payload": "sat",
    "site": "Taiyuan Satellite Launch Center, People's Republic of China",
    "siteZh": "太原卫星发射中心（中国·山西）",
@@ -22770,7 +22770,7 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
     "estimated": false
    },
-   "vehicle": "cz2",
+   "vehicle": "cz2c",
    "payload": "sat",
    "site": "Xichang Satellite Launch Center, People's Republic of China",
    "siteZh": "Xichang Satellite Launch Center, People's Republic of China",
@@ -24060,7 +24060,7 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
     "estimated": false
    },
-   "vehicle": "cz2",
+   "vehicle": "cz2d",
    "payload": "sat",
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "siteZh": "酒泉卫星发射中心（中国·甘肃）",
@@ -25608,7 +25608,7 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
     "estimated": false
    },
-   "vehicle": "cz2",
+   "vehicle": "cz2d",
    "payload": "sat",
    "site": "Taiyuan Satellite Launch Center, People's Republic of China",
    "siteZh": "太原卫星发射中心（中国·山西）",
@@ -27672,7 +27672,7 @@ window.FORECAST = {
     "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
     "estimated": false
    },
-   "vehicle": "cz2",
+   "vehicle": "cz2d",
    "payload": "sat",
    "site": "Xichang Satellite Launch Center, People's Republic of China",
    "siteZh": "Xichang Satellite Launch Center, People's Republic of China",
@@ -28966,8 +28966,8 @@ window.FORECAST = {
    "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
-   "status": "In Flight",
-   "statusZh": "飞行中",
+   "status": "Success",
+   "statusZh": "成功",
    "utc": "2026-11-30 04:22",
    "local": "2026-11-29 20:22",
    "tzAbbr": "PST",
@@ -29536,7 +29536,7 @@ window.FORECAST = {
    "tle": {
     "name": "SHENZHOU-23 (SZ-23)",
     "norad": "69180",
-    "epoch": "2026-11-28T15:30Z"
+    "epoch": "2026-11-29T14:33Z"
    },
    "localFull": "2026-11-30 05:16",
    "lat": 41.3,
@@ -55930,17 +55930,17 @@ window.FORECAST = {
     "d": 4.2
    }
   },
-  "cz2": {
-   "name": "Long March 2C/2D",
-   "zh": "长征二号丙/丁",
+  "cz2c": {
+   "name": "Long March 2C",
+   "zh": "长征二号丙",
    "country": "中国",
    "height": 42.0,
    "diameter": 3.35,
    "mass": 233,
    "leo": 3.85,
-   "gto": 1.5,
+   "gto": 1.25,
    "reuse": "一次性",
-   "note": "四助推 + 两级，四氧化二氮/偏二甲肼",
+   "note": "两级，无助推器",
    "stages": [
     {
      "name": "一级",
@@ -55949,7 +55949,7 @@ window.FORECAST = {
      "prop": "四氧化二氮/偏二甲肼",
      "engine": "4 × YF-21C",
      "thrust": 2960,
-     "burn": 166,
+     "burn": 165,
      "color": "#dfe7f4"
     },
     {
@@ -55959,18 +55959,13 @@ window.FORECAST = {
      "prop": "四氧化二氮/偏二甲肼",
      "engine": "1 × YF-24C",
      "thrust": 742,
-     "burn": 300,
+     "burn": 290,
      "color": "#c2cee2"
     }
    ],
-   "boosters": {
-    "count": 4,
-    "h": 15.0,
-    "d": 2.25,
-    "color": "#eef3fb"
-   },
+   "boosters": null,
    "fairing": {
-    "h": 9.0,
+    "h": 6.5,
     "d": 3.35
    }
   },
@@ -56472,6 +56467,45 @@ window.FORECAST = {
     "d": 2.2
    }
   },
+  "cz2d": {
+   "name": "Long March 2D",
+   "zh": "长征二号丁",
+   "country": "中国",
+   "height": 41.0,
+   "diameter": 3.35,
+   "mass": 232,
+   "leo": 3.1,
+   "gto": 1.0,
+   "reuse": "一次性",
+   "note": "两级，无助推器",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 24.0,
+     "d": 3.35,
+     "prop": "四氧化二氮/偏二甲肼",
+     "engine": "4 × YF-21C",
+     "thrust": 2960,
+     "burn": 165,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "二级",
+     "h": 10.5,
+     "d": 3.35,
+     "prop": "四氧化二氮/偏二甲肼",
+     "engine": "1 × YF-24C",
+     "thrust": 742,
+     "burn": 290,
+     "color": "#c2cee2"
+    }
+   ],
+   "boosters": null,
+   "fairing": {
+    "h": 6.5,
+    "d": 3.35
+   }
+  },
   "cz6a": {
    "name": "Long March 6A",
    "zh": "长征六号甲",
@@ -56672,6 +56706,50 @@ window.FORECAST = {
    "fairing": {
     "h": 16.0,
     "d": 5.4
+   }
+  },
+  "cz2": {
+   "name": "Long March 2C/2D",
+   "zh": "长征二号丙/丁",
+   "country": "中国",
+   "height": 42.0,
+   "diameter": 3.35,
+   "mass": 233,
+   "leo": 3.85,
+   "gto": 1.5,
+   "reuse": "一次性",
+   "note": "四助推 + 两级，四氧化二氮/偏二甲肼",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 25.7,
+     "d": 3.35,
+     "prop": "四氧化二氮/偏二甲肼",
+     "engine": "4 × YF-21C",
+     "thrust": 2960,
+     "burn": 166,
+     "color": "#dfe7f4"
+    },
+    {
+     "name": "二级",
+     "h": 10.5,
+     "d": 3.35,
+     "prop": "四氧化二氮/偏二甲肼",
+     "engine": "1 × YF-24C",
+     "thrust": 742,
+     "burn": 300,
+     "color": "#c2cee2"
+    }
+   ],
+   "boosters": {
+    "count": 4,
+    "h": 15.0,
+    "d": 2.25,
+    "color": "#eef3fb"
+   },
+   "fairing": {
+    "h": 9.0,
+    "d": 3.35
    }
   },
   "heavy": {
