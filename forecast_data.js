@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-01T11:33:32Z",
+ "generated_at": "2026-12-01T23:49:29Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -30891,13 +30891,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-02T12:00",
-    "cloud": 9,
-    "wind": 12.8,
+    "cloud": 62,
+    "wind": 12.2,
     "precip": 0.0,
-    "temp": -0.2
+    "temp": 0.1
    },
-   "wea": 86,
-   "obs": 23,
+   "wea": 50,
+   "obs": 19,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -31163,366 +31163,6 @@ window.FORECAST = {
    "past": false,
    "level": "不满足",
    "source": "LL2",
-   "mission": "Falcon 9 Block 5 | NROL-132",
-   "missionZh": "国家侦察局 NROL-132",
-   "rocket": "Falcon 9 Block 5",
-   "rocketZh": "猎鹰9号 Block 5",
-   "cloud": {
-    "model": "猎鹰9号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 86,
-    "grade": "A",
-    "label": "较佳",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
-    "estimated": false
-   },
-   "vehicle": "falcon9",
-   "payload": "sat",
-   "site": "Vandenberg SFB, CA, USA",
-   "siteZh": "范登堡太空军基地（美国·加州）",
-   "status": "Go",
-   "statusZh": "计划发射",
-   "utc": "2026-12-03 20:16",
-   "local": "2026-12-03 12:16",
-   "tzAbbr": "PST",
-   "tzOffset": "UTC-08:00",
-   "h0": 32.9,
-   "shadow": "",
-   "sunlit80": "是",
-   "sunlit100": "是",
-   "sunlit200": "是",
-   "reason": "太阳在地平线附近（h0 32.9°），地面受光",
-   "direction": "东南（约 155°，GLOBAL NOTAM）",
-   "web": [
-    {
-     "url": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk",
-     "title": "NROL-132 Mission",
-     "src": "x.com",
-     "pub": "X",
-     "type": {
-      "id": 1,
-      "name": "Official Webcast"
-     }
-    }
-   ],
-   "st": "Go",
-   "wx": {
-    "t": "2026-12-03T20:00",
-    "cloud": 100,
-    "wind": 17.2,
-    "precip": 0.0,
-    "temp": 15.8
-   },
-   "wea": 16,
-   "obs": 16,
-   "land": {
-    "attempt": true,
-    "success": null,
-    "desc": "The Falcon 9 first stage B1088 will land on ASDS OCISLY after its 21st flight.",
-    "loc": "Of Course I Still Love You",
-    "downrange": 574.0,
-    "type": "Core",
-    "reused": true
-   },
-   "orbitName": "Low Earth Orbit",
-   "orbit": "LEO",
-   "incl": null,
-   "desc": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
-   "date": "2026-12-03",
-   "time": "12:16",
-   "curve": [
-    [
-     "00:00",
-     -77.36
-    ],
-    [
-     "00:30",
-     -74.99
-    ],
-    [
-     "01:00",
-     -70.58
-    ],
-    [
-     "01:30",
-     -65.22
-    ],
-    [
-     "02:00",
-     -59.41
-    ],
-    [
-     "02:30",
-     -53.39
-    ],
-    [
-     "03:00",
-     -47.26
-    ],
-    [
-     "03:30",
-     -41.1
-    ],
-    [
-     "04:00",
-     -34.94
-    ],
-    [
-     "04:30",
-     -28.81
-    ],
-    [
-     "05:00",
-     -22.74
-    ],
-    [
-     "05:30",
-     -16.75
-    ],
-    [
-     "06:00",
-     -10.87
-    ],
-    [
-     "06:30",
-     -5.13
-    ],
-    [
-     "07:00",
-     0.43
-    ],
-    [
-     "07:30",
-     5.78
-    ],
-    [
-     "08:00",
-     10.87
-    ],
-    [
-     "08:30",
-     15.63
-    ],
-    [
-     "09:00",
-     20.01
-    ],
-    [
-     "09:30",
-     23.91
-    ],
-    [
-     "10:00",
-     27.24
-    ],
-    [
-     "10:30",
-     29.92
-    ],
-    [
-     "11:00",
-     31.85
-    ],
-    [
-     "11:30",
-     32.94
-    ],
-    [
-     "12:00",
-     33.16
-    ],
-    [
-     "12:30",
-     32.48
-    ],
-    [
-     "13:00",
-     30.95
-    ],
-    [
-     "13:30",
-     28.63
-    ],
-    [
-     "14:00",
-     25.6
-    ],
-    [
-     "14:30",
-     21.96
-    ],
-    [
-     "15:00",
-     17.81
-    ],
-    [
-     "15:30",
-     13.23
-    ],
-    [
-     "16:00",
-     8.29
-    ],
-    [
-     "16:30",
-     3.06
-    ],
-    [
-     "17:00",
-     -2.41
-    ],
-    [
-     "17:30",
-     -8.06
-    ],
-    [
-     "18:00",
-     -13.88
-    ],
-    [
-     "18:30",
-     -19.82
-    ],
-    [
-     "19:00",
-     -25.85
-    ],
-    [
-     "19:30",
-     -31.96
-    ],
-    [
-     "20:00",
-     -38.11
-    ],
-    [
-     "20:30",
-     -44.28
-    ],
-    [
-     "21:00",
-     -50.43
-    ],
-    [
-     "21:30",
-     -56.52
-    ],
-    [
-     "22:00",
-     -62.46
-    ],
-    [
-     "22:30",
-     -68.1
-    ],
-    [
-     "23:00",
-     -73.09
-    ],
-    [
-     "23:30",
-     -76.67
-    ],
-    [
-     "00:00",
-     -77.51
-    ]
-   ],
-   "twilight": [
-    [
-     "06:05",
-     "06:36"
-    ],
-    [
-     "17:09",
-     "17:40"
-    ]
-   ],
-   "faa": null,
-   "dir": {
-    "source": "GLOBAL NOTAM",
-    "bearing": 155.2,
-    "compass": "东南",
-    "span": [
-     155.2,
-     155.2
-    ],
-    "max_km": 623.2,
-    "confidence": "中",
-    "notams": [
-     "B5029/26"
-    ],
-    "polygons": [
-     [
-      [
-       31.633333,
-       -119.05
-      ],
-      [
-       31.733333,
-       -118.833333
-      ],
-      [
-       29.8,
-       -117.65
-      ],
-      [
-       29.6,
-       -117.266667
-      ],
-      [
-       28.833333,
-       -117.316667
-      ],
-      [
-       28.25,
-       -117.316667
-      ],
-      [
-       28.233333,
-       -117.333333
-      ],
-      [
-       28.833333,
-       -117.816667
-      ],
-      [
-       29.033333,
-       -117.983333
-      ],
-      [
-       29.25,
-       -118.033333
-      ],
-      [
-       29.4,
-       -118.133333
-      ],
-      [
-       29.583333,
-       -118.2
-      ]
-     ]
-    ],
-    "note": "B5029/26（单危险区，严格几何校验未通过，按时间+方位近似）"
-   },
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612032016",
-   "tle": null,
-   "localFull": "2026-12-03 12:16",
-   "lat": 34.632,
-   "lon": -120.611
-  },
-  {
-   "id": 115,
-   "kind": "launch",
-   "past": false,
-   "level": "不满足",
-   "source": "LL2",
    "mission": "Falcon 9 Block 5 | CHORUS",
    "missionZh": "CHORUS",
    "rocket": "Falcon 9 Block 5",
@@ -31571,13 +31211,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-04T13:00",
-    "cloud": 92,
-    "wind": 7.1,
+    "cloud": 100,
+    "wind": 8.1,
     "precip": 0.0,
-    "temp": 23.4
+    "temp": 24.0
    },
-   "wea": 36,
-   "obs": 18,
+   "wea": 30,
+   "obs": 17,
    "land": {
     "attempt": true,
     "success": null,
@@ -31812,6 +31452,366 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
+   "id": 115,
+   "kind": "launch",
+   "past": false,
+   "level": "不满足",
+   "source": "LL2",
+   "mission": "Falcon 9 Block 5 | NROL-132",
+   "missionZh": "国家侦察局 NROL-132",
+   "rocket": "Falcon 9 Block 5",
+   "rocketZh": "猎鹰9号 Block 5",
+   "cloud": {
+    "model": "猎鹰9号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 86,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
+    "estimated": false
+   },
+   "vehicle": "falcon9",
+   "payload": "sat",
+   "site": "Vandenberg SFB, CA, USA",
+   "siteZh": "范登堡太空军基地（美国·加州）",
+   "status": "Go",
+   "statusZh": "计划发射",
+   "utc": "2026-12-04 20:02",
+   "local": "2026-12-04 12:02",
+   "tzAbbr": "PST",
+   "tzOffset": "UTC-08:00",
+   "h0": 33.0,
+   "shadow": "",
+   "sunlit80": "是",
+   "sunlit100": "是",
+   "sunlit200": "是",
+   "reason": "太阳在地平线附近（h0 33.0°），地面受光",
+   "direction": "东南（约 155°，GLOBAL NOTAM）",
+   "web": [
+    {
+     "url": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk",
+     "title": "NROL-132 Mission",
+     "src": "x.com",
+     "pub": "X",
+     "type": {
+      "id": 1,
+      "name": "Official Webcast"
+     }
+    }
+   ],
+   "st": "Go",
+   "wx": {
+    "t": "2026-12-04T20:00",
+    "cloud": 34,
+    "wind": 37.1,
+    "precip": 0.1,
+    "temp": 14.3
+   },
+   "wea": 60,
+   "obs": 20,
+   "land": {
+    "attempt": true,
+    "success": null,
+    "desc": "The Falcon 9 first stage B1088 will land on ASDS OCISLY after its 21st flight.",
+    "loc": "Of Course I Still Love You",
+    "downrange": 574.0,
+    "type": "Core",
+    "reused": true
+   },
+   "orbitName": "Low Earth Orbit",
+   "orbit": "LEO",
+   "incl": null,
+   "desc": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
+   "date": "2026-12-04",
+   "time": "12:02",
+   "curve": [
+    [
+     "00:00",
+     -77.51
+    ],
+    [
+     "00:30",
+     -75.16
+    ],
+    [
+     "01:00",
+     -70.75
+    ],
+    [
+     "01:30",
+     -65.37
+    ],
+    [
+     "02:00",
+     -59.56
+    ],
+    [
+     "02:30",
+     -53.53
+    ],
+    [
+     "03:00",
+     -47.41
+    ],
+    [
+     "03:30",
+     -41.24
+    ],
+    [
+     "04:00",
+     -35.08
+    ],
+    [
+     "04:30",
+     -28.95
+    ],
+    [
+     "05:00",
+     -22.88
+    ],
+    [
+     "05:30",
+     -16.9
+    ],
+    [
+     "06:00",
+     -11.02
+    ],
+    [
+     "06:30",
+     -5.29
+    ],
+    [
+     "07:00",
+     0.28
+    ],
+    [
+     "07:30",
+     5.62
+    ],
+    [
+     "08:00",
+     10.71
+    ],
+    [
+     "08:30",
+     15.47
+    ],
+    [
+     "09:00",
+     19.84
+    ],
+    [
+     "09:30",
+     23.74
+    ],
+    [
+     "10:00",
+     27.08
+    ],
+    [
+     "10:30",
+     29.76
+    ],
+    [
+     "11:00",
+     31.69
+    ],
+    [
+     "11:30",
+     32.8
+    ],
+    [
+     "12:00",
+     33.03
+    ],
+    [
+     "12:30",
+     32.37
+    ],
+    [
+     "13:00",
+     30.85
+    ],
+    [
+     "13:30",
+     28.55
+    ],
+    [
+     "14:00",
+     25.53
+    ],
+    [
+     "14:30",
+     21.91
+    ],
+    [
+     "15:00",
+     17.77
+    ],
+    [
+     "15:30",
+     13.2
+    ],
+    [
+     "16:00",
+     8.27
+    ],
+    [
+     "16:30",
+     3.05
+    ],
+    [
+     "17:00",
+     -2.41
+    ],
+    [
+     "17:30",
+     -8.06
+    ],
+    [
+     "18:00",
+     -13.87
+    ],
+    [
+     "18:30",
+     -19.8
+    ],
+    [
+     "19:00",
+     -25.83
+    ],
+    [
+     "19:30",
+     -31.94
+    ],
+    [
+     "20:00",
+     -38.09
+    ],
+    [
+     "20:30",
+     -44.25
+    ],
+    [
+     "21:00",
+     -50.41
+    ],
+    [
+     "21:30",
+     -56.5
+    ],
+    [
+     "22:00",
+     -62.45
+    ],
+    [
+     "22:30",
+     -68.11
+    ],
+    [
+     "23:00",
+     -73.13
+    ],
+    [
+     "23:30",
+     -76.75
+    ],
+    [
+     "00:00",
+     -77.65
+    ]
+   ],
+   "twilight": [
+    [
+     "06:06",
+     "06:36"
+    ],
+    [
+     "17:09",
+     "17:40"
+    ]
+   ],
+   "faa": null,
+   "dir": {
+    "source": "GLOBAL NOTAM",
+    "bearing": 155.2,
+    "compass": "东南",
+    "span": [
+     155.2,
+     155.2
+    ],
+    "max_km": 623.2,
+    "confidence": "中",
+    "notams": [
+     "B5029/26"
+    ],
+    "polygons": [
+     [
+      [
+       31.633333,
+       -119.05
+      ],
+      [
+       31.733333,
+       -118.833333
+      ],
+      [
+       29.8,
+       -117.65
+      ],
+      [
+       29.6,
+       -117.266667
+      ],
+      [
+       28.833333,
+       -117.316667
+      ],
+      [
+       28.25,
+       -117.316667
+      ],
+      [
+       28.233333,
+       -117.333333
+      ],
+      [
+       28.833333,
+       -117.816667
+      ],
+      [
+       29.033333,
+       -117.983333
+      ],
+      [
+       29.25,
+       -118.033333
+      ],
+      [
+       29.4,
+       -118.133333
+      ],
+      [
+       29.583333,
+       -118.2
+      ]
+     ]
+    ],
+    "note": "B5029/26（单危险区，严格几何校验未通过，按时间+方位近似）"
+   },
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612042002",
+   "tle": null,
+   "localFull": "2026-12-04 12:02",
+   "lat": 34.632,
+   "lon": -120.611
+  },
+  {
    "id": 116,
    "kind": "launch",
    "past": false,
@@ -31854,12 +31854,12 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-06T16:00",
-    "cloud": 4,
-    "wind": 4.7,
+    "cloud": 0,
+    "wind": 9.4,
     "precip": 0.0,
-    "temp": 10.9
+    "temp": 9.6
    },
-   "wea": 97,
+   "wea": 98,
    "obs": 25,
    "land": {
     "attempt": true,
@@ -32137,13 +32137,13 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-10T07:00",
-    "cloud": 79,
-    "wind": 14.3,
-    "precip": 0.1,
-    "temp": 27.1
+    "cloud": 28,
+    "wind": 14.1,
+    "precip": 0.2,
+    "temp": 27.9
    },
-   "wea": 34,
-   "obs": 18,
+   "wea": 70,
+   "obs": 22,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
