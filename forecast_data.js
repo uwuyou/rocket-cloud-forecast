@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-01T10:34:22Z",
+ "generated_at": "2026-12-01T10:52:05Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
