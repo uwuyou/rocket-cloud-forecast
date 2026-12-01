@@ -397,13 +397,29 @@
 
   const conf = R.confidence || '';
   const badge = conf === '高' ? 'b-high' : (conf === '中' ? 'b-mid' : 'b-low');
+  const stx = {Go:['b-high','GO'], TBC:['b-mid','TBC'], TBD:['b-low','TBD']}[R.status];
+  let wxLine = '';
+  if(R.wx){
+    const w = R.wx, p = [];
+    if(w.cloud != null) p.push('云 ' + Math.round(w.cloud) + '%');
+    if(w.wind != null) p.push('风 ' + Number(w.wind).toFixed(1) + ' m/s');
+    if(w.temp != null) p.push(Math.round(w.temp) + '°C');
+    if(w.precip) p.push('降水 ' + Number(w.precip).toFixed(1) + ' mm');
+    if(R.obs != null) p.push('可观测 ' + R.obs);
+    wxLine = '<br>发射场天气 ' + p.join(' · ');
+  }
   document.getElementById('m-sub').innerHTML =
     (R.rocketZh || '') + ' · ' + (R.siteZh || '') +
     '<br>射向 <b style="color:var(--ink)">' + R.bearing + '° ' + (R.compass || '') + '</b>' +
     (conf ? '<span class="badge ' + badge + '">置信度' + conf + '</span>' : '') +
+    (stx ? '<span class="badge ' + stx[0] + '">' + stx[1] + '</span>' : '') +
     (R.historical && R.dirEstimated ? '<span class="badge b-low">历史 · 射向推定</span>' : '') +
     (R.historical && !R.dirEstimated ? '<span class="badge b-mid">历史 · NOTAM 归档</span>' : '') +
-    '<br>' + R.localFull + ' ' + (R.tz || '') + ' · ' + R.t0;
+    '<br>' + R.localFull + ' ' + (R.tz || '') + ' · ' + R.t0 +
+    wxLine +
+    (R.web && R.web.length
+      ? '<br><a href="' + R.web[0].url + '" target="_blank" rel="noopener" style="color:var(--cloud);text-decoration:none">官方直播 ↗</a>'
+      : '');
 
   const cl = R.cloud;
   if(cl){

@@ -106,6 +106,102 @@
   .pop .rs{font-size:10px;color:#7f8da8;line-height:1.5;margin-top:3px}
   .pop .none{padding:14px 12px;color:var(--dim);font-size:11px}
 
+  /* 状态徽标 / 天气 / 操作 */
+  .pop .st{font-size:9.5px;font-weight:700;letter-spacing:.4px;border-radius:5px;padding:1px 6px;border:1px solid}
+  .pop .st.go{color:#61f2d6;border-color:rgba(97,242,214,.5);background:rgba(97,242,214,.1)}
+  .pop .st.tbc{color:#ffb15e;border-color:rgba(255,177,94,.5);background:rgba(255,177,94,.1)}
+  .pop .st.tbd{color:#9aa8c4;border-color:rgba(150,170,210,.4);background:rgba(150,170,210,.08)}
+  .pop .st.ok{color:#8fe6a8;border-color:rgba(143,230,168,.45)}
+  .pop .wx{font-size:10px;color:#a9c0e0;margin-top:4px;line-height:1.5}
+  .pop .wx b{color:#eef3ff;font-weight:600}
+  .pop .wx.warn b{color:#ffb15e}
+  .pop .acts{display:flex;gap:12px;align-items:center;margin-top:7px;flex-wrap:wrap}
+  .pop .lnk{font-size:10.5px;color:var(--mint);text-decoration:none;cursor:pointer;background:none;border:0;padding:0}
+  .pop .lnk:hover{text-decoration:underline}
+  .pop .lnk.live{color:#ff8a8a}
+  .pop .det{font-size:10.5px;color:#b9c9e6;border:1px solid rgba(150,170,210,.28);border-radius:6px;padding:2px 8px;cursor:pointer;background:rgba(255,255,255,.02)}
+  .pop .det:hover{border-color:rgba(97,242,214,.5);color:#61f2d6}
+
+  /* 顶部控件 */
+  .hctl{display:flex;align-items:center;gap:8px;margin-left:auto}
+  .tzsel{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .tzsel button{background:transparent;border:0;color:var(--dim);font-size:11px;padding:5px 10px;cursor:pointer}
+  .tzsel button+button{border-left:1px solid var(--line)}
+  .tzsel button.on{color:var(--mint);background:rgba(97,242,214,.1)}
+  .vbtn{background:rgba(12,20,33,.9);border:1px solid var(--line);color:var(--ink);font-size:11.5px;padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .vbtn:hover{border-color:rgba(97,242,214,.5);color:var(--mint)}
+
+  /* 详情抽屉 */
+  #drawerMask{position:fixed;inset:0;background:rgba(2,5,10,.55);z-index:1200;opacity:0;pointer-events:none;transition:opacity .2s}
+  #drawerMask.on{opacity:1;pointer-events:auto}
+  #drawer{position:fixed;top:0;right:0;bottom:0;width:min(94vw,410px);z-index:1300;background:#070d17;border-left:1px solid var(--line);
+    transform:translateX(102%);transition:transform .26s cubic-bezier(.22,.7,.3,1);overflow:auto;box-shadow:-20px 0 60px rgba(0,0,0,.6)}
+  #drawer.on{transform:none}
+  #drawerClose{position:absolute;right:12px;top:10px;z-index:2;width:28px;height:28px;border-radius:8px;background:rgba(10,16,26,.85);border:1px solid var(--line);color:var(--dim);font-size:16px;cursor:pointer}
+  #drawerClose:hover{color:var(--mint)}
+  .dw{padding:16px 18px 34px}
+  .dw .cap{aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0e1828;margin-bottom:12px}
+  .dw .cap img{width:100%;height:100%;object-fit:cover;display:block}
+  .dw h2{font-size:17px;margin:0 0 3px;line-height:1.35}
+  .dw .sub{font-size:11.5px;color:var(--dim)}
+  .dw .badges{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+  .dw .sec{border-top:1px solid rgba(150,170,210,.13);padding:11px 0}
+  .dw .k{font-size:9.5px;letter-spacing:.16em;color:#6f7d99;text-transform:uppercase;margin-bottom:5px}
+  .dw .v{font-size:12.5px;line-height:1.7;color:#dbe6fb}
+  .dw .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .dw .btns a{font-size:11.5px;text-decoration:none;color:#0a1420;background:var(--mint);border-radius:7px;padding:7px 12px;font-weight:600}
+  .dw .btns a.ghost{background:transparent;color:var(--mint);border:1px solid rgba(97,242,214,.5)}
+  .bdg{font-size:10px;border-radius:6px;padding:2px 8px;border:1px solid rgba(150,170,210,.3);color:#b9c9e6;display:inline-block;white-space:nowrap}
+  .bdg.go{color:#61f2d6;border-color:rgba(97,242,214,.5);background:rgba(97,242,214,.08)}
+  .bdg.warn{color:#ffb15e;border-color:rgba(255,177,94,.5)}
+  .bdg.bad{color:#8794ad}
+
+  /* 未来10发 / 月历 面板 */
+  #panel{position:fixed;inset:64px 14px 14px;z-index:1100;background:rgba(7,13,22,.97);border:1px solid var(--line);border-radius:16px;
+    display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+  #panel.on{display:flex}
+  .ph{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .ph .pt{font-size:14px;font-weight:700}
+  .ph button{background:rgba(12,20,33,.9);border:1px solid var(--line);color:var(--dim);width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:15px}
+  .ph button:hover{color:var(--mint)}
+  #panelBody{overflow:auto;padding:14px 16px 24px}
+  .n10{display:flex;flex-direction:column;gap:8px}
+  .n10 .row{display:grid;grid-template-columns:108px 1fr auto;gap:12px;align-items:center;border:1px solid rgba(150,170,210,.14);border-radius:10px;padding:10px 12px;cursor:pointer;background:rgba(12,20,33,.5)}
+  .n10 .row:hover{border-color:rgba(97,242,214,.4)}
+  .n10 .tm{font-family:ui-monospace,monospace;font-size:11px;color:#b9c9e6;line-height:1.5}
+  .n10 .nm{font-size:13px;font-weight:600;line-height:1.4}
+  .n10 .meta{font-size:10.5px;color:var(--dim);margin-top:2px}
+  .n10 .rt{text-align:right;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+  .calhead{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+  .calhead button{background:transparent;border:1px solid var(--line);color:var(--ink);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px}
+  .calhead .cm{font-size:16px;font-weight:700;letter-spacing:.5px}
+  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .calgrid .wd{text-align:center;font-size:10px;color:#6f7d99;padding:4px 0}
+  .calcell{min-height:66px;border:1px solid rgba(150,170,210,.12);border-radius:9px;padding:5px 6px;position:relative;background:rgba(10,16,26,.45)}
+  .calcell.has{cursor:pointer}
+  .calcell.has:hover{border-color:rgba(97,242,214,.45)}
+  .calcell.out{opacity:.28}
+  .calcell .dn{font-size:11px;color:#9fb2d6}
+  .calcell.ok{background:rgba(97,242,214,.1);border-color:rgba(97,242,214,.34)}
+  .calcell.warn{background:rgba(255,177,94,.08);border-color:rgba(255,177,94,.3)}
+  .calcell .ev{font-size:9px;color:#cfe0ff;margin-top:3px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .calcell .ct{position:absolute;right:5px;top:4px;font-size:9px;color:#61f2d6}
+  .daylist{margin-top:14px;display:flex;flex-direction:column;gap:7px}
+  .daylist .row{display:flex;gap:10px;align-items:center;border:1px solid rgba(150,170,210,.14);border-radius:9px;padding:9px 11px;cursor:pointer}
+  .daylist .row:hover{border-color:rgba(97,242,214,.4)}
+  .daylist .tm{font-family:ui-monospace,monospace;font-size:11px;color:#b9c9e6;min-width:44px}
+  .daylist .nm{font-size:12.5px;font-weight:600}
+  .daylist .meta{font-size:10px;color:var(--dim);margin-top:2px}
+  .daylist .none{color:var(--dim);font-size:11px}
+
+  @media (max-width:820px){
+    header .cnt{display:none}
+    header .t small{display:none}
+    .hctl .vbtn{display:none}
+    .tzsel button{padding:4px 8px}
+    #panel{inset:58px 6px 6px}
+  }
+
   @media (max-width:820px){
     header .cnt{display:none}
     header .t small{display:none}
@@ -125,7 +221,16 @@
 <header>
   <a class="back" href="index.html">← 火箭云预报</a>
   <div class="t">全球发射场<small>GLOBAL LAUNCH SITES</small></div>
-  <div class="cnt">共 <b id="cnt">0</b> 个发射场 · 点击坐标查看任务与发射图</div>
+  <div class="hctl">
+    <div class="tzsel" id="tzsel">
+      <button data-tz="cn" class="on">北京</button>
+      <button data-tz="local">当地</button>
+      <button data-tz="utc">UTC</button>
+    </div>
+    <button class="vbtn" id="btnNext10">未来 10 发</button>
+    <button class="vbtn" id="btnCal">月历</button>
+  </div>
+  <div class="cnt">共 <b id="cnt">0</b> 个发射场</div>
 </header>
 <aside id="side">
   <button id="fold" title="收起列表" aria-label="收起列表">«</button>
@@ -139,6 +244,9 @@
   <div id="list"></div>
 </aside>
 <button id="sideMini" title="展开发射场列表">🚀 发射场 <b id="miniCnt">0</b><span>▸</span></button>
+<div id="drawerMask"></div>
+<aside id="drawer"><button id="drawerClose" aria-label="关闭">×</button><div id="drawerBody"></div></aside>
+<section id="panel"><div class="ph"><div class="pt" id="panelTitle"></div><button id="panelClose" aria-label="关闭">×</button></div><div id="panelBody"></div></section>
 <script src="sites_data.js"></script>
 <script>
 (function(){
@@ -156,16 +264,61 @@
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
   }
-  function bj(iso){
+  var TZ = (function(){ try{ return localStorage.getItem('rcf.tz') || 'cn'; }catch(e){ return 'cn'; } })();
+  function pad2(n){ return (n<10?'0':'')+n; }
+  function fmtT(iso, tzOff){
     if(!iso) return '—';
     var d = new Date(iso);
     if(isNaN(d)) return esc(iso);
+    if(TZ === 'utc'){
+      return d.getUTCFullYear()+'-'+pad2(d.getUTCMonth()+1)+'-'+pad2(d.getUTCDate())+' '+pad2(d.getUTCHours())+':'+pad2(d.getUTCMinutes())+' UTC';
+    }
+    if(TZ === 'local' && typeof tzOff === 'number'){
+      var t = new Date(d.getTime() + tzOff*3600000);
+      var sg = tzOff >= 0 ? '+' : '-';
+      return t.getUTCFullYear()+'-'+pad2(t.getUTCMonth()+1)+'-'+pad2(t.getUTCDate())+' '+pad2(t.getUTCHours())+':'+pad2(t.getUTCMinutes())+' (UTC'+sg+Math.abs(tzOff)+')';
+    }
     try{
       return d.toLocaleString('zh-CN', {timeZone:'Asia/Shanghai', hour12:false,
         month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit'}).replace(/\//g,'-') + ' 北京';
     }catch(e){ return d.toISOString().slice(0,16).replace('T',' ') + ' UTC'; }
   }
   function isUpcoming(m){ return !m.past; }
+  function stInfo(st){
+    var s = String(st || '');
+    if(s === 'Go') return {cls:'go', label:'GO'};
+    if(s === 'TBC') return {cls:'tbc', label:'TBC'};
+    if(s === 'TBD') return {cls:'tbd', label:'TBD'};
+    if(/success/i.test(s)) return {cls:'ok', label:'已发射成功'};
+    if(/fail/i.test(s)) return {cls:'tbd', label:'发射失败'};
+    return s ? {cls:'tbd', label:s} : null;
+  }
+  function lvCls(lv){ return lv === '满足' ? ' ok' : (lv === '可能' ? ' warn' : ''); }
+  function wxText(wx){
+    if(!wx) return '';
+    var parts = [];
+    if(wx.cloud != null) parts.push('云 <b>' + Math.round(wx.cloud) + '%</b>');
+    if(wx.wind != null) parts.push('风 <b>' + Number(wx.wind).toFixed(1) + ' m/s</b>');
+    if(wx.temp != null) parts.push('<b>' + Math.round(wx.temp) + '°C</b>');
+    if(wx.precip) parts.push('降水 <b>' + Number(wx.precip).toFixed(1) + ' mm</b>');
+    return parts.join(' · ');
+  }
+  var MINDEX = {};
+  SITES.forEach(function(s){
+    (s.missions || []).forEach(function(m){
+      if(m.k) MINDEX[m.k] = Object.assign({_site:s.name, _lat:s.lat, _lon:s.lon}, m);
+    });
+  });
+  function allMissions(){
+    var out = [];
+    SITES.forEach(function(s){
+      (s.missions || []).forEach(function(m){ out.push(Object.assign({_site:s.name}, m)); });
+    });
+    return out;
+  }
+  function upcomingAll(){
+    return allMissions().filter(isUpcoming).sort(function(a,b){ return String(a.t0).localeCompare(String(b.t0)); });
+  }
 
   var map = L.map('map', {zoomControl:false, worldCopyJump:true, minZoom:2})
     .setView([22, 30], 2);
@@ -234,7 +387,6 @@
         ? '<div class="thumb"><img src="' + esc(m.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML=\'暂无发射图\'"></div>'
         : '<div class="thumb">暂无发射图</div>';
       var lv = m.level || '';
-      var lvCls = lv === '满足' ? ' ok' : (lv === '可能' ? ' warn' : '');
       var phase = m.phase ? (' · ' + m.phase) : '';
       var h0 = (m.h0 === '' || m.h0 == null) ? '' : ('h0 ' + m.h0 + '°');
       var lit = m.lit || {};
@@ -251,19 +403,29 @@
       }).join(' · ');
       var judge = twTxt ? ('当日晨昏窗口：' + twTxt) : (m.judge || litTxt.join('，'));
       var gd = m.grade ? ('云追击 ' + m.grade + (m.score ? ' · ' + m.score : '')) : '';
+      var si = stInfo(m.st);
+      var stBadge = si ? '<span class="st ' + si.cls + '">' + esc(si.label) + '</span>' : '';
+      var wxHtml = m.wx ? ('<div class="wx' + ((m.wea != null && m.wea < 40) ? ' warn' : '') + '">' +
+        wxText(m.wx) + (m.obs != null ? ' · 可观测 <b>' + m.obs + '</b>' : '') + '</div>') : '';
+      var live = (m.web && m.web.length)
+        ? '<a class="lnk live" href="' + esc(m.web[0].url) + '" target="_blank" rel="noopener">直播 ↗</a>' : '';
       return '<div class="mc">' + thumb +
         '<div class="mn">' + esc(m.zh || '未命名任务') + '</div>' +
         '<div class="mr">' + esc(m.rocket || '') + '</div>' +
         '<div class="mt"><span class="tag' + (isUpcoming(m) ? ' live' : '') + '">' +
-          (isUpcoming(m) ? '即将发射' : '历史任务') + '</span><span>' + bj(m.t0) + '</span></div>' +
+          (isUpcoming(m) ? '即将发射' : '历史任务') + '</span><span>' + fmtT(m.t0, m.tzOff) + '</span>' + stBadge + '</div>' +
         '<div class="rc">' +
-          (lv ? '<span class="lv' + lvCls + '">暮光 ' + esc(lv) + phase + '</span>' : '') +
+          (lv ? '<span class="lv' + lvCls(lv) + '">暮光 ' + esc(lv) + phase + '</span>' : '') +
           winBadge +
           (gd ? '<span class="gd">' + esc(gd) + '</span>' : '') +
         '</div>' +
+        wxHtml +
         (m.fuel ? '<div class="fu">' + esc(m.fuel) + '</div>' : '') +
         (judge ? '<div class="rs">' + esc(judge) + (h0 ? ' · ' + h0 : '') + '</div>' : '') +
-        (m.k ? '<a class="go" href="launch.html?id=' + encodeURIComponent(m.k) + '">三维轨迹 →</a>' : '') +
+        '<div class="acts">' + live +
+          '<button class="det" data-k="' + esc(m.k || '') + '">任务详情</button>' +
+          (m.k ? '<a class="lnk" href="launch.html?id=' + encodeURIComponent(m.k) + '">三维轨迹 →</a>' : '') +
+        '</div>' +
       '</div>';
     }).join('');
   }
@@ -334,7 +496,7 @@
       b.className = 'site' + (activeKey === siteKey(s) ? ' on' : '');
       b.innerHTML = '<span class="n">' + esc(s.name || '发射场') + '</span>' +
         '<span class="e"><span class="c">' + (s.missions || []).length + ' 场</span>' +
-        (up ? '<i>下次 ' + bj(up.t0).replace(' 北京','') + '</i>' : '<i>历史</i>') + '</span>';
+        (up ? '<i>下次 ' + fmtT(up.t0, up.tzOff).replace(' 北京','') + '</i>' : '<i>历史</i>') + '</span>';
       b.onclick = function(){ focusSite(s); };
       listEl.appendChild(b);
     });
@@ -364,6 +526,199 @@
   // 打开时定位到最近有任务的发射场
   var first = SITES.filter(function(s){ return s.missions.some(isUpcoming); })[0] || SITES[0];
   if(first){ setTimeout(function(){ map.flyTo([first.lat, first.lon], 4, {duration:1.0}); }, 300); }
+
+  // ---------------- 详情抽屉 / 未来10发 / 月历 ----------------
+  function badge(cls, txt){ return '<span class="bdg ' + cls + '">' + esc(txt) + '</span>'; }
+  function openDrawer(m){
+    if(!m) return;
+    var si = stInfo(m.st);
+    var lv = m.level || '';
+    var bs = '';
+    if(si) bs += badge(si.cls === 'ok' ? 'go' : si.cls, si.label);
+    if(lv) bs += badge(lv === '满足' ? 'go' : (lv === '可能' ? 'warn' : 'bad'), '暮光 ' + lv + (m.phase ? (' · ' + m.phase) : ''));
+    if(m.obs != null) bs += badge(m.obs >= 70 ? 'go' : (m.obs >= 45 ? 'warn' : 'bad'), '可观测 ' + m.obs);
+    if(m.wea != null) bs += badge(m.wea >= 70 ? 'go' : (m.wea >= 40 ? 'warn' : 'bad'), '天气适宜 ' + m.wea);
+    var orbit = [];
+    if(m.orbitName || m.orbit) orbit.push(esc(m.orbitName || m.orbit) + (m.orbit && m.orbitName ? ' (' + esc(m.orbit) + ')' : ''));
+    if(m.incl != null) orbit.push('倾角 ' + m.incl + '°');
+    if(m.apogee != null) orbit.push('远地点 ' + Math.round(m.apogee) + ' km');
+    if(m.perigee != null) orbit.push('近地点 ' + Math.round(m.perigee) + ' km');
+    var land = '';
+    if(m.land){
+      land = esc(m.land.loc || '') + (m.land.desc ? ' · ' + esc(m.land.desc) : '');
+      if(m.land.success === true) land += ' · 成功';
+      else if(m.land.success === false) land += ' · 失败';
+      if(m.land.downrange) land += ' · 距发射场 ' + m.land.downrange + ' km';
+    }
+    var judgeTxt = m.judge || (m.tw || []).map(function(w){ return w.p + ' ' + w.a + '–' + w.b + ' ' + w.lv; }).join(' · ');
+    var html = '<div class="dw">' +
+      (m.img ? '<div class="cap"><img src="' + esc(m.img) + '" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.style.display=\'none\'"></div>' : '') +
+      '<h2>' + esc(m.zh || '未命名任务') + '</h2>' +
+      '<div class="sub">' + esc(m.rocket || '') + ' · ' + esc(m._site || '') + '</div>' +
+      '<div class="badges">' + bs + '</div>' +
+      '<div class="sec"><div class="k">发射时刻</div><div class="v">' + fmtT(m.t0, m.tzOff) + '</div></div>' +
+      (orbit.length ? '<div class="sec"><div class="k">轨道</div><div class="v">' + orbit.join(' · ') + '</div></div>' : '') +
+      (land ? '<div class="sec"><div class="k">一级 / 助推器着陆</div><div class="v">' + land + '</div></div>' : '') +
+      (m.wx ? '<div class="sec"><div class="k">发射场天气 · Open-Meteo</div><div class="v">' + wxText(m.wx) +
+        (m.wea != null ? ' · 适宜度 ' + m.wea : '') + '</div></div>' : '') +
+      (m.prob != null || m.concerns ? '<div class="sec"><div class="k">发射条件</div><div class="v">' +
+        (m.prob != null ? '天气概率 ' + m.prob + '%' : '') +
+        (m.prob != null && m.concerns ? ' · ' : '') +
+        (m.concerns ? '关注：' + esc(m.concerns) : '') + '</div></div>' : '') +
+      (judgeTxt ? '<div class="sec"><div class="k">火箭云判定</div><div class="v">' + esc(judgeTxt) + '</div></div>' : '') +
+      (m.desc ? '<div class="sec"><div class="k">任务简介</div><div class="v" style="color:#b9c9e6">' + esc(m.desc) + '</div></div>' : '') +
+      '<div class="btns">' +
+        (m.k ? '<a href="launch.html?id=' + encodeURIComponent(m.k) + '">三维轨迹</a>' : '') +
+        (m.web && m.web.length ? '<a class="ghost" href="' + esc(m.web[0].url) + '" target="_blank" rel="noopener">官方直播 ↗</a>' : '') +
+        (m.url ? '<a class="ghost" href="' + esc(m.url) + '" target="_blank" rel="noopener">LL2 详情 ↗</a>' : '') +
+        '<a class="ghost" href="notam.html">NOTAM 查询</a>' +
+      '</div></div>';
+    document.getElementById('drawerBody').innerHTML = html;
+    document.getElementById('drawer').classList.add('on');
+    document.getElementById('drawerMask').classList.add('on');
+  }
+  function closeDrawer(){
+    document.getElementById('drawer').classList.remove('on');
+    document.getElementById('drawerMask').classList.remove('on');
+  }
+  function showPanel(title, body){
+    document.getElementById('panelTitle').textContent = title;
+    document.getElementById('panelBody').innerHTML = body;
+    document.getElementById('panel').classList.add('on');
+  }
+  function closePanel(){ document.getElementById('panel').classList.remove('on'); }
+
+  function openNext10(){
+    var list = upcomingAll().slice(0, 10);
+    var body = list.length ? '<div class="n10">' + list.map(function(m){
+      var si = stInfo(m.st);
+      return '<div class="row" data-k="' + esc(m.k || '') + '">' +
+        '<div class="tm">' + fmtT(m.t0, m.tzOff) + '</div>' +
+        '<div><div class="nm">' + esc(m.zh || '') + '</div>' +
+        '<div class="meta">' + esc(m.rocket || '') + ' · ' + esc(m._site || '') + '</div>' +
+        (m.wx ? '<div class="meta">' + wxText(m.wx) + '</div>' : '') + '</div>' +
+        '<div class="rt">' +
+          (si ? badge(si.cls === 'ok' ? 'go' : si.cls, si.label) : '') +
+          (m.level ? badge(m.level === '满足' ? 'go' : (m.level === '可能' ? 'warn' : 'bad'), '暮光 ' + m.level) : '') +
+          (m.obs != null ? badge(m.obs >= 70 ? 'go' : (m.obs >= 45 ? 'warn' : 'bad'), '可观测 ' + m.obs) : '') +
+        '</div></div>';
+    }).join('') + '</div>' : '<div class="none">暂无即将发射任务</div>';
+    showPanel('未来 10 发 · 按发射时刻排序', body);
+    document.querySelectorAll('#panelBody .n10 .row').forEach(function(r){
+      r.onclick = function(){ var m = MINDEX[r.getAttribute('data-k')]; if(m) openDrawer(m); };
+    });
+  }
+
+  var calMissions = [], calMonth = null;
+  function dkeyCN(iso){
+    var d = new Date(iso);
+    if(isNaN(d)) return '';
+    try{ return d.toLocaleDateString('en-CA', {timeZone:'Asia/Shanghai'}); }
+    catch(e){ return d.toISOString().slice(0,10); }
+  }
+  function missionsByDay(){
+    var map = {};
+    calMissions.forEach(function(m){
+      var k = dkeyCN(m.t0);
+      if(!k) return;
+      (map[k] = map[k] || []).push(m);
+    });
+    return map;
+  }
+  function openCal(){
+    calMissions = upcomingAll();
+    var base = calMissions.length ? new Date(calMissions[0].t0) : new Date();
+    calMonth = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), 1));
+    showPanel('任务月历 · 按暮光等级着色', '<div id="calWrap"></div>');
+    renderCal();
+  }
+  function renderCal(){
+    var wrap = document.getElementById('calWrap');
+    if(!wrap || !calMonth) return;
+    var by = missionsByDay();
+    var y = calMonth.getUTCFullYear(), mo = calMonth.getUTCMonth();
+    var startDow = (new Date(Date.UTC(y, mo, 1)).getUTCDay() + 6) % 7;
+    var daysIn = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
+    var cells = [];
+    for(var i = 0; i < startDow; i++) cells.push('<div class="calcell out"></div>');
+    for(var d = 1; d <= daysIn; d++){
+      var key = y + '-' + pad2(mo + 1) + '-' + pad2(d);
+      var ms = by[key] || [];
+      var best = '';
+      ms.forEach(function(m){
+        if(m.level === '满足') best = 'ok';
+        else if(m.level === '可能' && best !== 'ok') best = 'warn';
+      });
+      cells.push('<div class="calcell' + (ms.length ? ' has' : '') + (best ? ' ' + best : '') +
+        (ms.length ? '" data-day="' + key + '"' : '"') + '>' +
+        '<div class="dn">' + d + '</div>' +
+        (ms.length > 1 ? '<div class="ct">' + ms.length + '</div>' : '') +
+        (ms.length ? '<div class="ev">' + esc(ms[0].zh || '') + '</div>' : '') + '</div>');
+    }
+    while(cells.length % 7) cells.push('<div class="calcell out"></div>');
+    wrap.innerHTML = '<div class="calhead"><button id="calPrev">‹</button>' +
+      '<div class="cm">' + y + ' 年 ' + (mo + 1) + ' 月</div><button id="calNext">›</button></div>' +
+      '<div class="calgrid"><div class="wd">一</div><div class="wd">二</div><div class="wd">三</div><div class="wd">四</div>' +
+      '<div class="wd">五</div><div class="wd">六</div><div class="wd">日</div>' + cells.join('') + '</div>' +
+      '<div class="daylist" id="dayList"></div>';
+    document.getElementById('calPrev').onclick = function(){
+      calMonth = new Date(Date.UTC(y, mo - 1, 1)); renderCal();
+    };
+    document.getElementById('calNext').onclick = function(){
+      calMonth = new Date(Date.UTC(y, mo + 1, 1)); renderCal();
+    };
+    wrap.querySelectorAll('.calcell.has').forEach(function(c){
+      c.onclick = function(){ showDay(by, c.getAttribute('data-day')); };
+    });
+  }
+  function showDay(by, key){
+    var ms = by[key] || [];
+    var dl = document.getElementById('dayList');
+    if(!dl) return;
+    dl.innerHTML = ms.length ? ms.map(function(m){
+      return '<div class="row" data-k="' + esc(m.k || '') + '">' +
+        '<div class="tm">' + fmtT(m.t0, m.tzOff).split(' ')[1] + '</div>' +
+        '<div><div class="nm">' + esc(m.zh || '') + '</div>' +
+        '<div class="meta">' + esc(m.rocket || '') + ' · ' + esc(m._site || '') + '</div></div>' +
+        (m.level ? badge(m.level === '满足' ? 'go' : (m.level === '可能' ? 'warn' : 'bad'), m.level) : '') +
+        '</div>';
+    }).join('') : '<div class="none">当日无任务</div>';
+    dl.querySelectorAll('.row').forEach(function(r){
+      r.onclick = function(){ var m = MINDEX[r.getAttribute('data-k')]; if(m) openDrawer(m); };
+    });
+  }
+
+  document.getElementById('drawerClose').onclick = closeDrawer;
+  document.getElementById('drawerMask').onclick = closeDrawer;
+  document.getElementById('panelClose').onclick = closePanel;
+  document.getElementById('btnNext10').onclick = openNext10;
+  document.getElementById('btnCal').onclick = openCal;
+
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('.det') : null;
+    if(el){
+      e.preventDefault();
+      var m = MINDEX[el.getAttribute('data-k')];
+      if(m) openDrawer(m);
+    }
+  });
+
+  document.querySelectorAll('#tzsel button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-tz') === TZ);
+    b.onclick = function(){
+      TZ = b.getAttribute('data-tz');
+      try{ localStorage.setItem('rcf.tz', TZ); }catch(e){}
+      document.querySelectorAll('#tzsel button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      renderList();
+      SITES.forEach(function(s){
+        if(s._mk && s._mk.isPopupOpen()) s._mk.setPopupContent(popupHtml(s));
+      });
+      if(document.getElementById('panel').classList.contains('on')){
+        if(document.getElementById('calWrap')) renderCal();
+        else if(document.querySelector('#panelBody .n10')) openNext10();
+      }
+    };
+  });
 
   window.addEventListener('resize', function(){ map.invalidateSize(); });
 })();

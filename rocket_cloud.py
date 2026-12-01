@@ -40,7 +40,7 @@ except Exception:  # 未安装 sgp4 时退化为无 TLE
     jday = None
     gstime = None
 
-LL2_URL = "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=100&mode=normal"
+LL2_URL = "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=100&mode=detailed"
 LL2_EVENT_URL = "https://ll.thespacedevs.com/2.2.0/event/upcoming/?limit=100&mode=normal"
 LL2_PREV_URL = "https://ll.thespacedevs.com/2.2.0/launch/previous/?limit=100&mode=normal"
 LL2_EVENT_PREV_URL = "https://ll.thespacedevs.com/2.2.0/event/previous/?limit=100&mode=normal"
@@ -76,6 +76,115 @@ def http_json(url, cache_path, refresh=False):
     with open(cache_path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False)
     return data
+
+
+# ---------------------------------------------------------------- 发射天气（Open-Meteo）
+WX_CACHE = "wx_cache.json"
+WX_PARAMS = "cloud_cover,wind_speed_10m,precipitation,temperature_2m"
+OPEN_METEO = "https://api.open-meteo.com/v1/forecast"
+
+
+def fetch_weather(pads, refresh=False):
+    """按发射场坐标批量拉取未来 10 天逐小时云量/风/降水/气温（UTC）。"""
+    cache = None
+    if os.path.exists(WX_CACHE):
+        try:
+            with open(WX_CACHE, encoding="utf-8") as f:
+                cache = json.load(f)
+        except Exception:
+            cache = None
+    if not refresh and cache and cache.get("locations"):
+        return cache
+    uniq, seen = [], set()
+    for lat, lon in pads:
+        k = f"{round(float(lat), 3)},{round(float(lon), 3)}"
+        if k in seen:
+            continue
+        seen.add(k)
+        uniq.append((float(lat), float(lon), k))
+    locs = {}
+    for i in range(0, len(uniq), 20):
+        chunk = uniq[i:i + 20]
+        la = ",".join(f"{x[0]:.4f}" for x in chunk)
+        lo = ",".join(f"{x[1]:.4f}" for x in chunk)
+        url = (f"{OPEN_METEO}?latitude={la}&longitude={lo}"
+               f"&hourly={WX_PARAMS}&forecast_days=10&timezone=UTC")
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.load(resp)
+        except Exception as exc:
+            print(f"  ! 发射场天气获取失败（{len(chunk)} 个站点）：{exc}", file=sys.stderr)
+            continue
+        arr = data if isinstance(data, list) else [data]
+        for (la_, lo_, k), d in zip(chunk, arr):
+            h = d.get("hourly") or {}
+            if not h.get("time"):
+                continue
+            locs[k] = {"time": h["time"],
+                       "cloud": h.get("cloud_cover") or [],
+                       "wind": h.get("wind_speed_10m") or [],
+                       "precip": h.get("precipitation") or [],
+                       "temp": h.get("temperature_2m") or []}
+    if not locs and cache and cache.get("locations"):
+        return cache
+    out = {"generated_at": _stamp(), "locations": locs}
+    with open(WX_CACHE, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False)
+    return out
+
+
+def wx_lookup(wx, lat, lon, when):
+    """取指定时刻最近整点的天气；超出 90 分钟或超预报范围返回 None。"""
+    if not wx or when is None:
+        return None
+    loc = (wx.get("locations") or {}).get(f"{round(float(lat), 3)},{round(float(lon), 3)}")
+    if not loc:
+        return None
+    times = loc.get("time") or []
+    if not times:
+        return None
+    target = when.astimezone(dt.timezone.utc).replace(tzinfo=None)
+    best_i, best_d = None, None
+    for i, t in enumerate(times):
+        try:
+            ti = dt.datetime.fromisoformat(t)
+        except Exception:
+            continue
+        d = abs((ti - target).total_seconds())
+        if best_d is None or d < best_d:
+            best_d, best_i = d, i
+    if best_i is None or best_d > 5400:
+        return None
+
+    def g(key):
+        arr = loc.get(key) or []
+        return arr[best_i] if best_i < len(arr) else None
+
+    return {"t": times[best_i], "cloud": g("cloud"), "wind": g("wind"),
+            "precip": g("precip"), "temp": g("temp")}
+
+
+def weather_score(wx):
+    """云量/降水/风速折算的天气适宜度（0~100）。"""
+    if not wx:
+        return None
+    c = wx.get("cloud") or 0
+    p = wx.get("precip") or 0
+    w = wx.get("wind") or 0
+    s = 100 - min(70, c * 0.7) - min(20, p * 8) - min(15, max(0, w - 8) * 1.5)
+    return int(max(0, min(100, round(s))))
+
+
+def obs_score(level, wx):
+    """把暮光等级与天气适宜度合成为可观测性评分（0~100）。"""
+    base = {"满足": 100, "可能": 65, "不满足": 25}.get(level)
+    if base is None:
+        return None
+    ws = weather_score(wx)
+    if ws is None:
+        return base
+    return int(round(base * (0.55 + 0.45 * ws / 100)))
 
 
 # ---------------------------------------------------------------- TLE / SGP4
@@ -533,8 +642,56 @@ def parse_ll2(data):
             "window": sorted(set(window)),
             "status": (r.get("status") or {}).get("abbrev", ""),
             "image": r.get("image") or "",
+            "desc": ((r.get("mission") or {}).get("description") or "")[:700],
+            "mission_type": (r.get("mission") or {}).get("type") or "",
+            "webcast_live": bool(r.get("webcast_live")),
+            "probability": r.get("probability"),
+            "weather_concerns": r.get("weather_concerns") or "",
+            "vid": _ll2_video_urls(r),
+            "landing": _ll2_landing(r),
+            "ll2_url": r.get("url") or "",
+            "slug": r.get("slug") or "",
         })
     return rows
+
+
+def _ll2_video_urls(r):
+    """提取官方/直播视频链接，优先 YouTube 与官方频道。"""
+    raw = r.get("vidURLs") or (r.get("mission") or {}).get("vid_urls") or []
+    out = []
+    for v in raw:
+        url = v.get("url")
+        if not url:
+            continue
+        out.append({"url": url,
+                    "title": v.get("title") or "",
+                    "src": v.get("source") or "",
+                    "pub": v.get("publisher") or "",
+                    "type": v.get("type") or ""})
+    def rank(x):
+        src = (x.get("src") or "").lower()
+        return 0 if ("youtube" in src or "spacex" in src or "官方" in (x.get("pub") or "")) else 1
+    out.sort(key=rank)
+    return out[:3]
+
+
+def _ll2_landing(r):
+    """提取一级/助推器着陆信息（LL2 detailed 才有）。"""
+    for st in (r.get("rocket") or {}).get("launcher_stage") or []:
+        ld = st.get("landing")
+        if not ld:
+            continue
+        loc = ld.get("location") or {}
+        return {
+            "attempt": bool(ld.get("attempt")),
+            "success": ld.get("success"),
+            "desc": (ld.get("description") or "")[:200],
+            "loc": loc.get("name") or loc.get("abbrev") or "",
+            "downrange": ld.get("downrange_distance"),
+            "type": st.get("type") or "",
+            "reused": bool(st.get("reused")),
+        }
+    return None
 
 
 MONTHS = {m: i for i, m in enumerate(
@@ -1908,6 +2065,23 @@ def simulate_launch(row):
         "tzOff": (row["_net"].astimezone(row["_tz"]).utcoffset().total_seconds() / 3600
                   if row.get("_tz") and row.get("_net") else None),
         "precision": row.get("_precision") or "",
+        "status": row.get("_status") or "",
+        "statusZh": zh_status(row.get("_status") or ""),
+        "web": row.get("_web") or [],
+        "landing": row.get("_land"),
+        "orbit": row.get("_orbit") or "",
+        "orbitName": row.get("_orbit_name") or "",
+        "inclination": row.get("_inclination"),
+        "apogee": row.get("_apogee"),
+        "perigee": row.get("_perigee"),
+        "desc": row.get("_desc") or "",
+        "ll2": row.get("_ll2") or "",
+        "prob": row.get("_prob"),
+        "concerns": row.get("_concerns") or "",
+        "missionType": row.get("_mission_type") or "",
+        "wx": row.get("_wx"),
+        "wea": weather_score(row.get("_wx")),
+        "obs": obs_score(row.get("等级"), row.get("_wx")),
         "events": events,
         "stages": stages,
         "tracks": tracks,
@@ -3480,6 +3654,16 @@ def build_rows(ll2_rows, faa_rows, nw_rows, days, past=False):
             "_dir": direction,
             "_best": best,
             "_image": r.get("image") or "",
+            "_wx": r.get("_wx"),
+            "_desc": r.get("desc") or "",
+            "_web": r.get("vid") or [],
+            "_land": r.get("landing"),
+            "_ll2": r.get("ll2_url") or "",
+            "_orbit_name": r.get("orbit_name") or "",
+            "_status": r.get("status") or "",
+            "_prob": r.get("probability"),
+            "_concerns": r.get("weather_concerns") or "",
+            "_mission_type": r.get("mission_type") or "",
         })
 
     # 未能匹配到 LL2 任务的 FAA 窗口，仍单独列出（用 NOTAM 时刻判定）
@@ -3812,6 +3996,23 @@ def export_sites(items, path="sites_data.js"):
             "wl": (sim.get("best") or {}).get("local") or "",
             "phase": sim.get("phase") or "",
             "tw": _day_twilight_for(sim, pad[0], pad[1]),
+            "st": sim.get("status") or "",
+            "stZh": sim.get("statusZh") or "",
+            "web": (sim.get("web") or [])[:2],
+            "land": sim.get("landing"),
+            "orbit": sim.get("orbit") or "",
+            "orbitName": sim.get("orbitName") or "",
+            "incl": sim.get("inclination"),
+            "apogee": sim.get("apogee"),
+            "perigee": sim.get("perigee"),
+            "desc": (sim.get("desc") or "")[:520],
+            "url": sim.get("ll2") or "",
+            "prob": sim.get("prob"),
+            "concerns": sim.get("concerns") or "",
+            "wx": sim.get("wx"),
+            "wea": sim.get("wea"),
+            "obs": sim.get("obs"),
+            "tzOff": sim.get("tzOff"),
         })
     for s in sites.values():
         s["missions"].sort(key=lambda m: m.get("t0") or "")
@@ -3876,6 +4077,17 @@ def export_site(rows, days, path="forecast_data.js", history_days=0):
             "sunlit200": r["200km受光"],
             "reason": r["说明"],
             "direction": r.get("弹道方向", ""),
+            "web": (r.get("_web") or [])[:2],
+            "st": r.get("_status") or "",
+            "wx": r.get("_wx"),
+            "wea": weather_score(r.get("_wx")),
+            "obs": obs_score(r["等级"], r.get("_wx")),
+            "land": r.get("_land"),
+            "orbitName": r.get("_orbit_name") or "",
+            "orbit": r.get("_orbit") or "",
+            "incl": r.get("_inclination"),
+            "desc": (r.get("_desc") or "")[:520],
+            "ll2": r.get("_ll2") or "",
             "date": str(local_date),
             "time": "",
             "curve": [],
@@ -3948,6 +4160,18 @@ def main():
     net_refresh = args.refresh or args.notam_refresh
 
     ll2 = parse_ll2(http_json(LL2_URL, "ll2_upcoming.json", net_refresh))
+    # 未来 10 天内的任务挂接 Open-Meteo 发射场逐小时天气
+    try:
+        horizon = dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=10)
+        wx_pads = [(r["lat"], r["lon"]) for r in ll2 if r["net"] <= horizon]
+        wxc = fetch_weather(wx_pads, net_refresh) if wx_pads else None
+        for r in ll2:
+            if r["net"] <= horizon:
+                x = wx_lookup(wxc, r["lat"], r["lon"], r["net"])
+                if x:
+                    r["_wx"] = x
+    except Exception as e:
+        print(f"发射天气(Open-Meteo)获取失败，跳过: {e}")
     try:
         events = parse_ll2_events(http_json(LL2_EVENT_URL, "ll2_events.json", args.refresh))
     except Exception as e:

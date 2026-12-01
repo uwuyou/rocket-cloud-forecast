@@ -102,8 +102,15 @@
   .next{margin-bottom:2px;}
   .next-name{font-size:15px;line-height:1.4;color:var(--ink);margin-top:7px;}
   .next-meta{font-size:10.5px;color:var(--dim);margin-top:4px;line-height:1.6;}
-  .next-cd{font-family:var(--mono);font-size:25px;color:var(--cloud);margin-top:8px;letter-spacing:.04em;}
+  .next-cd{font-family:var(--mono);font-size:clamp(30px,3.4vw,40px);color:var(--cloud);margin-top:8px;letter-spacing:.04em;text-shadow:0 0 22px rgba(97,242,214,.25);}
   .next-cd small{font-family:var(--mono);font-size:9px;color:var(--muted);margin-left:8px;letter-spacing:.12em;}
+  .next-wx{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.6;}
+  .next-wx[hidden]{display:none;}
+  .next-wx b{color:var(--ink);font-weight:500;}
+  .next-st{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;padding:1px 6px;border-radius:3px;margin-left:8px;vertical-align:middle;}
+  .next-st.go{color:#61f2d6;border:1px solid rgba(97,242,214,.5);background:rgba(97,242,214,.1);}
+  .next-st.tbc{color:#ffc46b;border:1px solid rgba(255,196,107,.5);background:rgba(255,196,107,.1);}
+  .next-st.tbd{color:#8b95ad;border:1px solid rgba(150,165,200,.35);}
   .next-links{display:flex;gap:14px;margin-top:7px;font-size:11px;}
   .next-links a{color:var(--cloud);text-decoration:none;border-bottom:1px solid rgba(97,242,214,.28);padding-bottom:1px;}
   .next-links a[hidden]{display:none;}
@@ -442,13 +449,15 @@
     </div>
     <div class="verdict fade-up d2">
       <div class="next" id="next" hidden>
-        <div class="k">下一次发射 / NEXT LAUNCH</div>
+        <div class="k">下一次发射 / NEXT LAUNCH<span id="nx-st" class="next-st" style="display:none"></span></div>
         <div class="next-name" id="nx-name">—</div>
         <div class="next-meta" id="nx-meta">—</div>
+        <div class="next-wx" id="nx-wx" hidden></div>
         <div class="next-cd" id="nx-cd">—</div>
         <div class="next-links">
           <a id="nx-link" href="#list">查看预报 →</a>
           <a id="nx-3d" href="#" target="_blank" rel="noopener" hidden>三维轨迹 ↗</a>
+          <a id="nx-live" href="#" target="_blank" rel="noopener" hidden>官方直播 ↗</a>
         </div>
       </div>
       <div class="rule" id="next-rule" hidden></div>
@@ -1483,6 +1492,25 @@
     document.getElementById('nx-name').textContent = t.name || t.rocket || m.mission || '—';
     document.getElementById('nx-meta').textContent =
       [t.rocket, m.siteZh || shortSite(m.site), bjTime(parseU(m.utc))].filter(Boolean).join(' · ');
+    const stEl = document.getElementById('nx-st');
+    if(stEl){
+      const sx = {Go:['go','GO'], TBC:['tbc','TBC'], TBD:['tbd','TBD']}[m.st];
+      if(sx){ stEl.style.display = 'inline-block'; stEl.className = 'next-st ' + sx[0]; stEl.textContent = sx[1]; }
+      else stEl.style.display = 'none';
+    }
+    const wxEl = document.getElementById('nx-wx');
+    if(wxEl){
+      if(m.wx){
+        const w = m.wx, p = [];
+        if(w.cloud != null) p.push('云 <b>' + Math.round(w.cloud) + '%</b>');
+        if(w.wind != null) p.push('风 <b>' + Number(w.wind).toFixed(1) + ' m/s</b>');
+        if(w.temp != null) p.push('<b>' + Math.round(w.temp) + '°C</b>');
+        if(w.precip) p.push('降水 <b>' + Number(w.precip).toFixed(1) + ' mm</b>');
+        if(m.obs != null) p.push('可观测 <b>' + m.obs + '</b>');
+        wxEl.innerHTML = p.join(' · ');
+        wxEl.hidden = false;
+      } else wxEl.hidden = true;
+    }
     document.getElementById('nx-link').onclick = e => {
       e.preventDefault();
       state.scope = 'future'; state.filter = '全部';
@@ -1496,6 +1524,11 @@
     const b = document.getElementById('nx-3d');
     if(m.launchUrl){ b.hidden = false; b.href = m.launchUrl + '&v=' + Date.now(); }
     else b.hidden = true;
+    const lv = document.getElementById('nx-live');
+    if(lv){
+      if(m.web && m.web.length){ lv.hidden = false; lv.href = m.web[0].url; }
+      else lv.hidden = true;
+    }
   }
   function tickNext(){
     const el = document.getElementById('nx-cd');
