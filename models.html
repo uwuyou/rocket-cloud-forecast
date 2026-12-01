@@ -280,6 +280,19 @@
       g.fillStyle='rgba(18,28,46,.09)';
       for(var k=0;k<24;k++){ g.beginPath(); g.arc(W*(k+0.5)/24, yy, 1.1, 0, 7); g.fill(); }
     }
+    // 滚转标记
+    var rpW = W*0.11, rpH = Math.max(4, H*0.018), rpY = H*0.63;
+    for(var rb=0; rb<6; rb++){
+      g.fillStyle = rb%2 ? 'rgba(20,28,44,.82)' : 'rgba(240,245,255,.9)';
+      g.fillRect(W*0.5 - rpW/2 + rb*(rpW/6), rpY, rpW/6, rpH);
+    }
+    // 检修口 / 舱门
+    g.fillStyle='rgba(20,28,44,.28)';
+    g.fillRect(W*0.14, H*0.40, W*0.055, H*0.030);
+    g.fillRect(W*0.79, H*0.50, W*0.045, H*0.026);
+    g.strokeStyle='rgba(18,28,46,.22)'; g.lineWidth=1;
+    g.strokeRect(W*0.14, H*0.40, W*0.055, H*0.030);
+    g.strokeRect(W*0.79, H*0.50, W*0.045, H*0.026);
     if(o.interstage){
       var ih = Math.max(8, H*0.07);
       g.fillStyle='rgba(16,22,34,.92)'; g.fillRect(0,0,W,ih);
@@ -436,24 +449,83 @@
         side:THREE.DoubleSide, depthWrite:false, blending:THREE.AdditiveBlending})
     );
     outer.rotation.x = Math.PI; outer.position.y = -height*0.5;
-    fg.add(inner, outer);
+    var core = new THREE.Mesh(
+      new THREE.ConeGeometry(radius*0.26, height*0.55, 14, 1, true),
+      new THREE.MeshBasicMaterial({color:0xfff4d6, transparent:true, opacity:0.9,
+        side:THREE.DoubleSide, depthWrite:false, blending:THREE.AdditiveBlending})
+    );
+    core.rotation.x = Math.PI; core.position.y = -height*0.275;
+    fg.add(inner, outer, core);
     parent.add(fg);
     return {g:fg, inner:inner, outer:outer, base:height};
   }
 
+  function nozzleGeom(r, h){
+    var prof = [[r*0.09, 0], [r*0.12, -h*0.14], [r*0.18, -h*0.30], [r*0.28, -h*0.52],
+                [r*0.40, -h*0.74], [r*0.50, -h*0.92], [r*0.54, -h]];
+    return new THREE.LatheGeometry(prof.map(function(p){ return new THREE.Vector2(p[0], p[1]); }), 20);
+  }
+
   function addNozzles(g, r, y, n){
-    var nozH = Math.max(0.12, r*0.45);
-    var ringR = n > 1 ? r*0.55 : 0;
+    var nozH = Math.max(0.14, r*0.62);
+    var ringR = n > 1 ? r*0.48 : 0;
+    var mat = new THREE.MeshStandardMaterial({color:0x39435a, metalness:0.85, roughness:0.32, side:THREE.DoubleSide});
+    var inner = new THREE.MeshStandardMaterial({color:0x141a26, metalness:0.6, roughness:0.6, side:THREE.DoubleSide});
+    // 底部隔热板
+    var plate = new THREE.Mesh(
+      new THREE.CylinderGeometry(r*0.96, r*0.96, Math.max(0.02, r*0.05), 40, 1),
+      new THREE.MeshStandardMaterial({color:0x0e1420, metalness:0.5, roughness:0.65})
+    );
+    plate.position.y = y - Math.max(0.01, r*0.025);
+    g.add(plate);
     for(var k=0;k<n;k++){
       var a = (k/n)*Math.PI*2 + Math.PI/n;
-      var noz = new THREE.Mesh(
-        new THREE.CylinderGeometry(r*0.10, r*0.15, nozH, 16, 1, true),
-        new THREE.MeshStandardMaterial({color:0x2a3346, metalness:0.75, roughness:0.35, side:THREE.DoubleSide})
-      );
-      noz.position.set(Math.cos(a)*ringR, y - nozH/2, Math.sin(a)*ringR);
+      var nr = r * (n > 2 ? 0.34 : 0.62);
+      var noz = new THREE.Mesh(nozzleGeom(nr, nozH), mat);
+      noz.position.set(Math.cos(a)*ringR, y, Math.sin(a)*ringR);
       g.add(noz);
+      var th = new THREE.Mesh(
+        new THREE.CylinderGeometry(nr*0.42, nr*0.42, nozH*0.22, 10, 1, true), inner);
+      th.position.set(Math.cos(a)*ringR, y - nozH*0.10, Math.sin(a)*ringR);
+      g.add(th);
     }
     return nozH;
+  }
+
+  function addRaceway(root, r, y, h){
+    var m = new THREE.Mesh(
+      new THREE.BoxGeometry(Math.max(0.015, r*0.055), h*0.88, Math.max(0.012, r*0.045)),
+      new THREE.MeshStandardMaterial({color:0xaeb9cc, metalness:0.55, roughness:0.45})
+    );
+    m.position.set(r*0.96, y + h*0.5, 0);
+    root.add(m);
+    var clampMat = new THREE.MeshStandardMaterial({color:0x1c2638, metalness:0.6, roughness:0.5});
+    for(var i=1;i<=3;i++){
+      var c = new THREE.Mesh(new THREE.BoxGeometry(r*0.07, Math.max(0.01, r*0.02), r*0.06), clampMat);
+      c.position.set(r*0.96, y + h*(i/4), 0);
+      root.add(c);
+    }
+  }
+
+  function addRcsPods(root, r, y, h){
+    var mat = new THREE.MeshStandardMaterial({color:0x4a566e, metalness:0.7, roughness:0.4});
+    for(var i=0;i<4;i++){
+      var a = i*Math.PI/2 + Math.PI/4;
+      var pod = new THREE.Mesh(new THREE.BoxGeometry(r*0.11, r*0.08, r*0.07), mat);
+      pod.position.set(Math.cos(a)*r*1.0, y + h*0.84, Math.sin(a)*r*1.0);
+      pod.rotation.y = -a;
+      root.add(pod);
+    }
+  }
+
+  function ogiveGeom(r, h, segs){
+    var pts = [], N = 14;
+    for(var i=0;i<=N;i++){
+      var t = i/N;
+      var rr = r * Math.pow(Math.max(0, 1 - Math.pow(t, 1.8)), 0.62);
+      pts.push(new THREE.Vector2(Math.max(0.0001, rr), t*h));
+    }
+    return new THREE.LatheGeometry(pts, segs || 40);
   }
 
   function buildRocket(V){
@@ -494,6 +566,8 @@
       );
       ring.position.y = y + h - ringH/2;
       root.add(ring);
+      addRaceway(root, r, y, h);
+      if(i === 0) addRcsPods(root, r, y, h);
 
       if(i === 0){
         var n = engineCount(st.engine);
@@ -527,11 +601,25 @@
         bbody.position.y = baseY + bh/2;
         bbody.userData.info = '<b>助推器 ×' + count + '</b> · ' + b.h + ' m × ' + b.d + ' m';
         bg.add(bbody);
+        var darkMat = new THREE.MeshStandardMaterial({color:0x1c2638, metalness:0.7, roughness:0.42, side:THREE.DoubleSide});
+        var skirt = new THREE.Mesh(
+          new THREE.CylinderGeometry(br*0.86, br*1.05, Math.max(0.06, br*0.55), 32, 1, true), darkMat);
+        skirt.position.y = baseY + Math.max(0.03, br*0.275);
+        bg.add(skirt);
+        var bsep = new THREE.Mesh(
+          new THREE.CylinderGeometry(br*1.03, br*1.03, Math.max(0.015, br*0.07), 32, 1, true), darkMat);
+        bsep.position.y = baseY + bh - Math.max(0.008, br*0.035);
+        bg.add(bsep);
+        var bpipe = new THREE.Mesh(
+          new THREE.BoxGeometry(Math.max(0.012, br*0.05), bh*0.82, Math.max(0.01, br*0.04)),
+          new THREE.MeshStandardMaterial({color:0xaeb9cc, metalness:0.55, roughness:0.45}));
+        bpipe.position.set(br*0.95, baseY + bh*0.5, 0);
+        bg.add(bpipe);
         var nose = new THREE.Mesh(
-          new THREE.ConeGeometry(br, br*1.6, 32, 1),
+          ogiveGeom(br, br*1.9, 32),
           new THREE.MeshStandardMaterial({color:new THREE.Color(b.color || '#eef3fb'), metalness:0.3, roughness:0.5})
         );
-        nose.position.y = baseY + bh + br*0.8;
+        nose.position.y = baseY + bh;
         bg.add(nose);
         var nozH = addNozzles(bg, br, baseY, 1);
         flames.push(makeFlame(bg, br*0.7, baseY - nozH + 0.02, Math.max(0.55, br*2.0)));
@@ -565,12 +653,25 @@
       fb.userData.info = '<b>整流罩</b> · ' + V.fairing.h + ' m × ' + V.fairing.d + ' m';
       root.add(fb);
       var fn = new THREE.Mesh(
-        new THREE.ConeGeometry(fr, noseH, 48, 1),
+        ogiveGeom(fr, noseH, 48),
         new THREE.MeshStandardMaterial({color:0xf2f6fd, metalness:0.28, roughness:0.5})
       );
-      fn.position.y = y + barrelH + noseH/2;
+      fn.position.y = y + barrelH;
       fn.userData.info = fb.userData.info;
       root.add(fn);
+      var seamMat = new THREE.MeshStandardMaterial({color:0x9fb0c9, metalness:0.5, roughness:0.5});
+      [Math.PI/2, -Math.PI/2].forEach(function(a){
+        var seam = new THREE.Mesh(
+          new THREE.BoxGeometry(Math.max(0.008, fr*0.01), barrelH*0.98, Math.max(0.006, fr*0.008)), seamMat);
+        seam.position.set(Math.cos(a)*fr*1.0, y + barrelH*0.49, Math.sin(a)*fr*1.0);
+        seam.rotation.y = -a;
+        root.add(seam);
+      });
+      var fbase = new THREE.Mesh(
+        new THREE.CylinderGeometry(fr*1.015, fr*1.015, Math.max(0.018, fh*0.018), 40, 1, true),
+        new THREE.MeshStandardMaterial({color:0x1c2638, metalness:0.7, roughness:0.42, side:THREE.DoubleSide}));
+      fbase.position.y = y + Math.max(0.009, fh*0.009);
+      root.add(fbase);
       y += fh;
     } else {
       // 无整流罩（如星舰）：顶部补一个锥形头锥
@@ -595,25 +696,39 @@
 
   function addRecovery(root, r, y, h, V, S){
     if(!/回收|复用/.test(String(V.reuse || ''))) return;
-    // 着陆腿
+    var legMat = new THREE.MeshStandardMaterial({color:0x39445c, metalness:0.6, roughness:0.45});
+    var hingeMat = new THREE.MeshStandardMaterial({color:0x232b3d, metalness:0.7, roughness:0.4});
+    // 着陆腿：铰链 + 斜撑 + 着陆垫
     for(var i=0;i<4;i++){
       var a = i*Math.PI/2 + Math.PI/4;
-      var leg = new THREE.Mesh(
-        new THREE.BoxGeometry(r*0.10, h*0.26, r*0.11),
-        new THREE.MeshStandardMaterial({color:0x39445c, metalness:0.6, roughness:0.45})
-      );
-      leg.position.set(Math.cos(a)*r*0.97, y + h*0.10, Math.sin(a)*r*0.97);
+      var hx = Math.cos(a), hz = Math.sin(a);
+      var hinge = new THREE.Mesh(new THREE.BoxGeometry(r*0.12, r*0.10, r*0.12), hingeMat);
+      hinge.position.set(hx*r*0.94, y + h*0.22, hz*r*0.94);
+      hinge.rotation.y = -a;
+      root.add(hinge);
+      var leg = new THREE.Mesh(new THREE.CylinderGeometry(r*0.028, r*0.020, h*0.30, 10), legMat);
+      leg.position.set(hx*r*1.02, y + h*0.11, hz*r*1.02);
+      leg.rotation.z = hx*0.20;
+      leg.rotation.x = -hz*0.20;
       root.add(leg);
+      var foot = new THREE.Mesh(new THREE.CylinderGeometry(r*0.065, r*0.065, r*0.032, 12), hingeMat);
+      foot.position.set(hx*r*1.12, y + h*0.02, hz*r*1.12);
+      root.add(foot);
     }
-    // 栅格舵
+    // 栅格舵：外框 + 内部格栅
     for(var j=0;j<4;j++){
       var b = j*Math.PI/2 + Math.PI/4;
-      var fin = new THREE.Mesh(
-        new THREE.BoxGeometry(r*0.07, r*0.32, r*0.42),
-        new THREE.MeshStandardMaterial({color:0x232b3d, metalness:0.7, roughness:0.4})
-      );
-      fin.position.set(Math.cos(b)*r*1.0, y + h*0.90, Math.sin(b)*r*1.0);
+      var bx = Math.cos(b)*r*1.0, bz = Math.sin(b)*r*1.0;
+      var fin = new THREE.Mesh(new THREE.BoxGeometry(r*0.055, r*0.34, r*0.46), hingeMat);
+      fin.position.set(bx, y + h*0.90, bz);
+      fin.rotation.y = -b;
       root.add(fin);
+      for(var s=0;s<3;s++){
+        var slat = new THREE.Mesh(new THREE.BoxGeometry(r*0.062, r*0.02, r*0.42), legMat);
+        slat.position.set(bx, y + h*0.90 + (s-1)*r*0.085, bz);
+        slat.rotation.y = -b;
+        root.add(slat);
+      }
     }
   }
 
