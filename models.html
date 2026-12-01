@@ -696,7 +696,7 @@
     var q = (qEl.value || '').trim().toLowerCase();
     var html = '';
     vehicles.forEach(function(v){
-      var txt = ((v.zh||'') + ' ' + (v.name||'') + ' ' + (v.country||'')).toLowerCase();
+      var txt = ((v.zh||'') + ' ' + (v.name||'') + ' ' + (v.country||'') + ' ' + (v.note||'')).toLowerCase();
       if(q && txt.indexOf(q) < 0) return;
       html += '<button class="item' + (current && current.key === v.key ? ' on' : '') + '" data-k="' + v.key + '">' +
         '<span class="n">' + (v.zh || v.name) + '</span>' +

@@ -1185,6 +1185,19 @@ VEHICLES = {
         "boosters": {"count": 4, "h": 15.0, "d": 2.25, "color": "#eef3fb"},
         "fairing": {"h": 12.0, "d": 4.2},
     },
+    "cz7": {
+        "name": "Long March 7", "zh": "长征七号", "country": "中国",
+        "height": 53.1, "diameter": 3.35, "mass": 597, "leo": 13.5, "gto": 0,
+        "reuse": "一次性", "note": "全煤油两级 + 四助推，天舟货运飞船主力火箭",
+        "stages": [
+            {"name": "芯一级", "h": 25.0, "d": 3.35, "prop": "煤油/液氧", "engine": "2 × YF-100",
+             "thrust": 2400, "burn": 170, "color": "#dfe7f4"},
+            {"name": "芯二级", "h": 12.0, "d": 3.35, "prop": "煤油/液氧", "engine": "4 × YF-115",
+             "thrust": 720, "burn": 360, "color": "#c6d2e6"},
+        ],
+        "boosters": {"count": 4, "h": 15.0, "d": 2.25, "color": "#eef3fb"},
+        "fairing": {"h": 12.0, "d": 4.2},
+    },
     "cz6a": {
         "name": "Long March 6A", "zh": "长征六号甲", "country": "中国",
         "height": 50.0, "diameter": 3.35, "mass": 530, "leo": 6.0, "gto": 0,
@@ -1497,10 +1510,12 @@ VEHICLE_ALIASES = [
     ("falcon heavy", "falconheavy"), ("重型猎鹰", "falconheavy"),
     ("falcon 9", "falcon9"), ("猎鹰9", "falcon9"),
     ("electron", "electron"), ("电子号", "electron"),
+    ("long march 5b", "cz5"), ("长征五号b", "cz5"),
     ("long march 5", "cz5"), ("长征五号", "cz5"),
     ("long march 6a", "cz6a"), ("长征六号甲", "cz6a"),
     ("long march 6c", "cz6c"), ("长征六号丙", "cz6c"),
     ("long march 7a", "cz7a"), ("长征七号甲", "cz7a"),
+    ("long march 7", "cz7"), ("长征七号", "cz7"),
     ("long march 8", "cz8"), ("长征八号", "cz8"),
     ("long march 12", "cz12"), ("长征十二号", "cz12"),
     ("long march 4", "cz4"), ("长征四号", "cz4"),
@@ -1532,6 +1547,8 @@ PAYLOADS = {
                "note": "可载人/货运，加压舱 + 服务舱"},
     "cygnus": {"zh": "天鹅座货运飞船", "h": 6.4, "d": 3.07, "mass": 7.5, "shape": "cylinder",
                "note": "国际空间站货运飞船"},
+    "tianzhou": {"zh": "天舟货运飞船", "h": 10.6, "d": 3.35, "mass": 13.5, "shape": "cylinder",
+                 "note": "中国空间站货运飞船"},
     "shenzhou": {"zh": "神舟飞船", "h": 9.0, "d": 2.8, "mass": 8, "shape": "capsule",
                  "note": "返回舱 + 轨道舱 + 推进舱"},
     "soyuz": {"zh": "联盟号 / 进步号", "h": 7.5, "d": 2.7, "mass": 7, "shape": "capsule",
@@ -1570,6 +1587,8 @@ def payload_key_for(name):
         return "cygnus"
     if "shenzhou" in n or "神舟" in n:
         return "shenzhou"
+    if "tianzhou" in n or "天舟" in n:
+        return "tianzhou"
     if "starliner" in n or "星际客机" in n:
         return "starliner"
     if "soyuz" in n or "联盟号" in n or "progress" in n or "进步" in n:
@@ -3926,6 +3945,10 @@ def export_launch_page(items, path="launch_data.js"):
         pk = sim.get("payload")
         if pk and pk not in payloads:
             payloads[pk] = PAYLOADS.get(pk)
+    # 模型库常驻型号：即使当前窗口内没有对应任务，也保留可查看的三维模型
+    for vk in ("cz5", "cz7"):
+        if vk not in vehicles and VEHICLES.get(vk):
+            vehicles[vk] = VEHICLES[vk]
     order.sort(key=lambda k: missions[k].get("t0") or "")
     out = {
         "generated_at": _stamp(),
