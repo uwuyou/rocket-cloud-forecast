@@ -235,6 +235,17 @@
   const qs = new URLSearchParams(location.search);
   const MISSIONS = (window.FORECAST && window.FORECAST.missions) || [];
   let m = MISSIONS.find(function(x){ return String(x.id) === String(qs.get('id')); });
+  if(!m && qs.get('k')){
+    const k = String(qs.get('k'));
+    m = MISSIONS.find(function(x){
+      const lu = x.launchUrl || '';
+      return lu.indexOf('id=' + k) >= 0 || lu.indexOf('id=' + encodeURIComponent(k)) >= 0;
+    });
+  }
+  if(!m && qs.get('name')){
+    const nm = String(qs.get('name'));
+    m = MISSIONS.find(function(x){ return (x.missionZh || '') === nm || (x.mission || '') === nm; });
+  }
   if(!m) m = MISSIONS.find(function(x){ return !x.past; }) || MISSIONS[0];
 
   const $ = function(id){ return document.getElementById(id); };

@@ -571,7 +571,7 @@
         (m.k ? '<a href="launch.html?id=' + encodeURIComponent(m.k) + '">三维轨迹</a>' : '') +
         (m.web && m.web.length ? '<a class="ghost" href="' + esc(m.web[0].url) + '" target="_blank" rel="noopener">官方直播 ↗</a>' : '') +
         (m.url ? '<a class="ghost" href="' + esc(m.url) + '" target="_blank" rel="noopener">LL2 详情 ↗</a>' : '') +
-        '<a class="ghost" href="notam.html">NOTAM 查询</a>' +
+        '<a class="ghost" href="' + (m.k ? 'notam.html?k=' + encodeURIComponent(m.k) : 'notam.html') + '">NOTAM 查询</a>' +
       '</div></div>';
     document.getElementById('drawerBody').innerHTML = html;
     document.getElementById('drawer').classList.add('on');
