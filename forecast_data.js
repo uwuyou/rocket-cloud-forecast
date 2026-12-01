@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-01T09:03:52Z",
+ "generated_at": "2026-12-01T10:34:22Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -30891,12 +30891,12 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-02T12:00",
-    "cloud": 17,
-    "wind": 11.0,
+    "cloud": 9,
+    "wind": 12.8,
     "precip": 0.0,
-    "temp": -0.4
+    "temp": -0.2
    },
-   "wea": 84,
+   "wea": 86,
    "obs": 23,
    "land": null,
    "orbitName": "Unknown",
@@ -32137,13 +32137,13 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-10T07:00",
-    "cloud": 67,
-    "wind": 11.3,
-    "precip": 0.0,
-    "temp": 27.7
+    "cloud": 79,
+    "wind": 14.3,
+    "precip": 0.1,
+    "temp": 27.1
    },
-   "wea": 48,
-   "obs": 19,
+   "wea": 34,
+   "obs": 18,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
