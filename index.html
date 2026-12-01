@@ -1476,8 +1476,14 @@
     if(/atlas|vulcan|delta iv/.test(s)) out.push(['ULA','https://www.ulalaunch.com/']);
     if(/ariane|vega/.test(s)) out.push(['ESA Web TV','https://www.esa.int/ESA_Multimedia/ESA_Web_TV']);
     if(/nasa|artemis|crew-\d|iss/.test(s)) out.push(['NASA+','https://www.nasa.gov/live/']);
-    if(/长征|快舟|朱雀|谷神星|力箭|捷龙|引力|神舟|天舟|嫦娥|酒泉|西昌|太原|文昌|海阳/.test(s + zh)){
-      out.push(['中文直播聚合','https://launch.spacedaily.com.cn/live']);
+    if(/长征|快舟|朱雀|谷神星|力箭|捷龙|引力|神舟|天舟|嫦娥|双曲线|天龙|星云|酒泉|西昌|太原|文昌|海阳/.test(s + zh)){
+      out.push(['央视新闻频道','https://tv.cctv.com/live/cctv13/']);
+      out.push(['央视频','https://www.yangshipin.cn/']);
+      if(/神舟|天舟|空间站|载人|嫦娥|天问/.test(s + zh)){
+        out.push(['中国载人航天','https://www.cmse.gov.cn/']);
+      }
+      const kw = encodeURIComponent(((m.rocketZh || m.rocket || '') + ' 发射').trim());
+      out.push(['B站回放搜索','https://search.bilibili.com/all?keyword=' + kw]);
     }
     return out;
   }
@@ -1526,8 +1532,13 @@
     else b.hidden = true;
     const lv = document.getElementById('nx-live');
     if(lv){
-      if(m.web && m.web.length){ lv.hidden = false; lv.href = m.web[0].url; }
-      else lv.hidden = true;
+      if(m.web && m.web.length){
+        lv.hidden = false; lv.href = m.web[0].url; lv.textContent = '官方直播 ↗';
+      } else {
+        const ll = liveLinks(m);
+        if(ll.length){ lv.hidden = false; lv.href = ll[0][1]; lv.textContent = '直播入口 ↗'; }
+        else lv.hidden = true;
+      }
     }
   }
   function tickNext(){

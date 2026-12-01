@@ -408,6 +408,17 @@
     if(R.obs != null) p.push('可观测 ' + R.obs);
     wxLine = '<br>发射场天气 ' + p.join(' · ');
   }
+  const cnMission = /长征|快舟|朱雀|谷神星|力箭|捷龙|引力|神舟|天舟|嫦娥|双曲线|天龙|星云|酒泉|西昌|太原|文昌|海阳/.test(
+    (R.rocketZh || '') + ' ' + (R.title || '') + ' ' + (R.siteZh || '') + ' ' + (R.desc || '')
+  );
+  const biliQ = encodeURIComponent(((R.rocketZh || title || '') + ' 发射').trim());
+  const liveHtml = (R.web && R.web.length)
+    ? '<br><a href="' + R.web[0].url + '" target="_blank" rel="noopener" style="color:var(--cloud);text-decoration:none">官方直播 ↗</a>'
+    : (cnMission
+        ? '<br><span style="color:var(--dim)">直播/回放：</span>' +
+          '<a href="https://tv.cctv.com/live/cctv13/" target="_blank" rel="noopener" style="color:var(--cloud);text-decoration:none">央视新闻频道 ↗</a>' +
+          ' · <a href="https://search.bilibili.com/all?keyword=' + biliQ + '" target="_blank" rel="noopener" style="color:var(--cloud);text-decoration:none">B站回放搜索 ↗</a>'
+        : '');
   document.getElementById('m-sub').innerHTML =
     (R.rocketZh || '') + ' · ' + (R.siteZh || '') +
     '<br>射向 <b style="color:var(--ink)">' + R.bearing + '° ' + (R.compass || '') + '</b>' +
@@ -416,10 +427,7 @@
     (R.historical && R.dirEstimated ? '<span class="badge b-low">历史 · 射向推定</span>' : '') +
     (R.historical && !R.dirEstimated ? '<span class="badge b-mid">历史 · NOTAM 归档</span>' : '') +
     '<br>' + R.localFull + ' ' + (R.tz || '') + ' · ' + R.t0 +
-    wxLine +
-    (R.web && R.web.length
-      ? '<br><a href="' + R.web[0].url + '" target="_blank" rel="noopener" style="color:var(--cloud);text-decoration:none">官方直播 ↗</a>'
-      : '');
+    wxLine + liveHtml;
 
   const cl = R.cloud;
   if(cl){
