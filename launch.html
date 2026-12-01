@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{
-    --bg:#05060a;--panel:rgba(10,14,24,.86);--ink:#eef2ff;--muted:#8b95ad;--dim:#59627c;
-    --line:rgba(150,165,200,.16);--cloud:#61f2d6;--sun:#ffbf74;--blue:#8fb8ff;
+    --bg:#0a0a09;--panel:#0e0e0d;--ink:#ece7dd;--muted:#a09a8f;--dim:#6d6860;
+    --line:rgba(236,231,221,.14);--cloud:#e2703a;--sun:#d9a441;--blue:#93a7c4;
     --body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
     --mono:"JetBrains Mono","SFMono-Regular",ui-monospace,monospace;
   }
@@ -59,9 +59,9 @@
   .chase .t{min-width:0;}
   .chase .t b{display:block;font-size:11.5px;font-weight:500;color:var(--ink);}
   .chase .t span{display:block;font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:3px;line-height:1.6;}
-  .g-S{color:#61f2d6;border-color:rgba(97,242,214,.5);background:rgba(97,242,214,.09);}
+  .g-S{color:#e2703a;border-color:rgba(226,112,58,.5);background:rgba(226,112,58,.09);}
   .g-A{color:#a9e3a2;border-color:rgba(169,227,162,.45);background:rgba(169,227,162,.08);}
-  .g-B{color:#ffbf74;border-color:rgba(255,191,116,.45);background:rgba(255,191,116,.08);}
+  .g-B{color:#d9a441;border-color:rgba(255,191,116,.45);background:rgba(255,191,116,.08);}
   .g-C{color:#b0a3e0;border-color:rgba(176,163,224,.4);background:rgba(176,163,224,.07);}
   .g-D{color:#8b95ad;border-color:rgba(139,149,173,.4);background:rgba(139,149,173,.06);}
   .evlist{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;}
@@ -70,11 +70,11 @@
     display:grid;grid-template-columns:46px 1fr;gap:8px;padding:5px 4px;font-size:11px;cursor:pointer;border-radius:2px;
   }
   .ev:hover{background:rgba(255,255,255,.04);color:var(--ink);}
-  .ev.on{color:var(--cloud);background:rgba(97,242,214,.06);}
+  .ev.on{color:var(--cloud);background:rgba(226,112,58,.06);}
   .ev .t{font-family:var(--mono);font-size:9.5px;color:var(--dim);}
   .note{font-size:10px;color:var(--dim);line-height:1.65;margin-top:14px;border-top:1px solid var(--line);padding-top:10px;}
   .badge{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.08em;border:1px solid;padding:2px 5px;border-radius:2px;margin-left:6px;vertical-align:1px;}
-  .b-high{color:var(--cloud);border-color:rgba(97,242,214,.45);}
+  .b-high{color:var(--cloud);border-color:rgba(226,112,58,.45);}
   .b-mid{color:var(--sun);border-color:rgba(255,191,116,.4);}
   .b-low{color:var(--muted);border-color:var(--line);}
   .views{top:72px;right:14px;display:flex;gap:0;overflow:hidden;padding:0;}
@@ -83,7 +83,7 @@
     font-family:var(--body);font-size:11px;padding:7px 11px;cursor:pointer;
   }
   .views button:first-child{border-left:0;}
-  .views button:hover,.views button.on{color:var(--ink);background:rgba(97,242,214,.09);}
+  .views button:hover,.views button.on{color:var(--ink);background:rgba(226,112,58,.09);}
   .legend{right:14px;top:112px;padding:9px 11px;font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.9;}
   .legend i{display:inline-block;width:14px;height:2px;margin-right:6px;vertical-align:3px;}
   .minimap{right:14px;bottom:76px;width:238px;height:164px;padding:4px;z-index:6;}
@@ -106,22 +106,22 @@
     width:min(760px, calc(100vw - 56px));
   }
   .play button{
-    background:rgba(97,242,214,.1);border:1px solid rgba(97,242,214,.4);color:var(--cloud);
+    background:rgba(226,112,58,.1);border:1px solid rgba(226,112,58,.4);color:var(--cloud);
     width:28px;height:28px;border-radius:2px;cursor:pointer;font-size:13px;flex:none;
   }
-  input[type=range]{flex:1;accent-color:#61f2d6;height:3px;}
+  input[type=range]{flex:1;accent-color:#e2703a;height:3px;}
   .tlabel{font-family:var(--mono);font-size:11px;color:var(--ink);white-space:nowrap;min-width:74px;}
   .spd{display:flex;gap:0;flex:none;}
   .spd button{
     background:none;border:1px solid var(--line);color:var(--muted);font-family:var(--mono);
     font-size:9.5px;padding:4px 6px;cursor:pointer;width:auto;height:24px;border-radius:0;margin-left:-1px;
   }
-  .spd button.on{color:var(--cloud);border-color:rgba(97,242,214,.45);background:rgba(97,242,214,.08);}
+  .spd button.on{color:var(--cloud);border-color:rgba(226,112,58,.45);background:rgba(226,112,58,.08);}
   .model-btn{
-    background:none;border:1px solid rgba(97,242,214,.35);color:var(--cloud);
+    background:none;border:1px solid rgba(226,112,58,.35);color:var(--cloud);
     font-family:var(--body);font-size:10.5px;padding:5px 9px;border-radius:2px;cursor:pointer;
   }
-  .model-btn.on{background:rgba(97,242,214,.12);}
+  .model-btn.on{background:rgba(226,112,58,.12);}
   .model-panel{
     top:112px;right:14px;bottom:76px;width:344px;padding:14px 16px;overflow-y:auto;
     display:none;z-index:8;scrollbar-width:thin;
@@ -132,7 +132,7 @@
   .mp-head span{font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:.1em;}
   .mp-close{background:none;border:0;color:var(--dim);font-size:16px;cursor:pointer;padding:0 2px;}
   #mp-canvas{height:230px;border:1px solid var(--line);background:
-    radial-gradient(circle at 50% 20%,rgba(97,242,214,.10),rgba(5,8,15,.9) 70%);cursor:grab;}
+    radial-gradient(circle at 50% 20%,rgba(226,112,58,.10),rgba(5,8,15,.9) 70%);cursor:grab;}
   #mp-canvas:active{cursor:grabbing;}
   #mp-canvas canvas{display:block;width:100%;height:100%;}
   .mp-specs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0;}
@@ -144,7 +144,7 @@
     background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--muted);
     font-size:9.5px;padding:4px 7px;border-radius:2px;cursor:pointer;
   }
-  .mp-chips button.on{border-color:rgba(97,242,214,.5);color:var(--cloud);background:rgba(97,242,214,.08);}
+  .mp-chips button.on{border-color:rgba(226,112,58,.5);color:var(--cloud);background:rgba(226,112,58,.08);}
   .mp-chips button.dropped{opacity:.38;text-decoration:line-through;}
   .mp-detail{border-top:1px solid var(--line);padding-top:8px;font-size:10.5px;color:var(--muted);line-height:1.8;}
   .mp-detail b{color:var(--ink);font-weight:500;}
@@ -152,7 +152,7 @@
     padding:7px 9px;margin-top:9px;font-size:10.5px;color:var(--muted);line-height:1.7;}
   .mp-hint{margin-top:8px;font-family:var(--mono);font-size:8.5px;color:var(--dim);letter-spacing:.06em;}
   #err{
-    position:fixed;inset:0;z-index:20;display:none;place-items:center;background:#05060a;
+    position:fixed;inset:0;z-index:20;display:none;place-items:center;background:#0a0a09;
     color:var(--sun);font-size:13px;text-align:center;padding:30px;line-height:1.8;
   }
   .info,.legend-btn{
@@ -160,7 +160,7 @@
     font-family:var(--body);font-size:10.5px;padding:5px 9px;border-radius:2px;cursor:pointer;
   }
   .info:hover,.legend-btn:hover{color:var(--ink);border-color:rgba(165,185,225,.32);}
-  .info.on,.legend-btn.on{color:var(--cloud);border-color:rgba(97,242,214,.45);background:rgba(97,242,214,.08);}
+  .info.on,.legend-btn.on{color:var(--cloud);border-color:rgba(226,112,58,.45);background:rgba(226,112,58,.08);}
   .hud{display:none;}
   .sky-tip{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:var(--dim);border:1px solid var(--line);padding:4px 8px;border-radius:2px;white-space:nowrap;}
   .sky{position:fixed;right:14px;top:70px;width:392px;max-width:calc(100vw - 24px);background:rgba(5,9,16,.97);border:1px solid rgba(165,185,225,.26);border-radius:4px;z-index:40;display:none;box-shadow:0 22px 60px rgba(0,0,0,.65);backdrop-filter:blur(10px);}
@@ -175,11 +175,11 @@
   .sky-info .ok{color:var(--cloud);}
   .sky-info .warn{color:#ff9a6b;}
   .loc-btn{background:none;border:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:6px 10px;border-radius:2px;cursor:pointer;white-space:nowrap;}
-  .loc-btn:hover,.loc-btn.on{color:var(--ink);border-color:rgba(97,242,214,.5);background:rgba(97,242,214,.07);}
+  .loc-btn:hover,.loc-btn.on{color:var(--ink);border-color:rgba(226,112,58,.5);background:rgba(226,112,58,.07);}
   .loc-panel{position:fixed;right:14px;top:64px;width:300px;max-width:calc(100vw - 20px);background:rgba(6,10,18,.97);border:1px solid rgba(165,185,225,.28);border-radius:3px;z-index:46;display:none;padding:10px 12px 12px;box-shadow:0 18px 44px rgba(0,0,0,.6);backdrop-filter:blur(10px);}
   .loc-panel.open{display:block;}
-  .loc-me{width:100%;background:rgba(97,242,214,.08);border:1px solid rgba(97,242,214,.35);color:var(--ink);font-family:var(--body);font-size:11px;padding:7px;border-radius:2px;cursor:pointer;}
-  .loc-me:hover{background:rgba(97,242,214,.14);}
+  .loc-me{width:100%;background:rgba(226,112,58,.08);border:1px solid rgba(226,112,58,.35);color:var(--ink);font-family:var(--body);font-size:11px;padding:7px;border-radius:2px;cursor:pointer;}
+  .loc-me:hover{background:rgba(226,112,58,.14);}
   .loc-row{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:8px;}
   .loc-row label{display:flex;flex-direction:column;gap:3px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--dim);}
   .loc-row input{width:100%;background:#0a0f18;border:1px solid var(--line);color:var(--ink);border-radius:2px;padding:6px;font-family:var(--mono);font-size:11px;}
@@ -287,13 +287,13 @@
   <button data-view="fit" class="on">全程</button>
 </div>
 <div class="panel legend">
-  <div><i style="background:#ffbf74"></i>一级飞行</div>
-  <div><i style="background:#61f2d6"></i>二级飞行</div>
-  <div><i style="background:#8fb8ff"></i>入轨滑行</div>
-  <div><i style="background:#ffbf74;height:0;border-top:1px dashed #ffbf74"></i>射向</div>
-  <div><i style="background:#ffbf74;height:8px;opacity:.25"></i>NOTAM 落区</div>
-  <div><i style="background:#8fb8ff;height:0;border-top:1px dotted #8fb8ff"></i>模拟落区</div>
-  <div><i style="background:linear-gradient(90deg,#6f5bd6,#e29a63,#ffbf74,#a9e3a2);height:8px;opacity:.9"></i>可观测范围（弱→强）</div>
+  <div><i style="background:#d9a441"></i>一级飞行</div>
+  <div><i style="background:#e2703a"></i>二级飞行</div>
+  <div><i style="background:#93a7c4"></i>入轨滑行</div>
+  <div><i style="background:#d9a441;height:0;border-top:1px dashed #d9a441"></i>射向</div>
+  <div><i style="background:#d9a441;height:8px;opacity:.25"></i>NOTAM 落区</div>
+  <div><i style="background:#93a7c4;height:0;border-top:1px dotted #93a7c4"></i>模拟落区</div>
+  <div><i style="background:linear-gradient(90deg,#6f5bd6,#e29a63,#d9a441,#a9e3a2);height:8px;opacity:.9"></i>可观测范围（弱→强）</div>
 </div>
 
 <div class="panel minimap" id="minimap">
@@ -671,11 +671,11 @@
       });
       mmMap.fitBounds(all, {padding:[14,14], maxZoom:6});
       L.circleMarker([R.pad[0], R.pad[1]],
-        {radius:4, color:'#ffbf74', weight:1.5, fillColor:'#ffbf74', fillOpacity:1}).addTo(mmMap);
-      mmFlown = L.polyline([], {color:'#61f2d6', weight:2.5, opacity:.95}).addTo(mmMap);
+        {radius:4, color:'#d9a441', weight:1.5, fillColor:'#d9a441', fillOpacity:1}).addTo(mmMap);
+      mmFlown = L.polyline([], {color:'#e2703a', weight:2.5, opacity:.95}).addTo(mmMap);
       mmCraft = L.marker([R.pad[0], R.pad[1]], {interactive:false, zIndexOffset:900,
         icon:L.divIcon({className:'mm-craft', iconSize:[18,18], iconAnchor:[9,9],
-          html:'<i><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1 L15 16 L9 12 L3 16 Z" fill="#61f2d6" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/></svg></i>'})}).addTo(mmMap);
+          html:'<i><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1 L15 16 L9 12 L3 16 Z" fill="#e2703a" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/></svg></i>'})}).addTo(mmMap);
     }
   }catch(err){
     console.warn('2D minimap init failed', err);
@@ -779,7 +779,7 @@
 
   const pad = Cesium.Cartesian3.fromDegrees(R.pad[1], R.pad[0], 0);
   viewer.entities.add({ position:pad,
-    point:{pixelSize:9,color:Cesium.Color.fromCssColorString('#ffbf74'),outlineColor:Cesium.Color.WHITE,outlineWidth:1.5},
+    point:{pixelSize:9,color:Cesium.Color.fromCssColorString('#d9a441'),outlineColor:Cesium.Color.WHITE,outlineWidth:1.5},
     label:{text:(R.siteZh||'发射场'),font:'11px sans-serif',fillColor:Cesium.Color.WHITE,
            style:Cesium.LabelStyle.FILL_AND_OUTLINE,outlineColor:Cesium.Color.BLACK,outlineWidth:3,
            pixelOffset:new Cesium.Cartesian2(0,-16),horizontalOrigin:Cesium.HorizontalOrigin.CENTER}
@@ -794,10 +794,10 @@
   const ahead = dest(R.pad[0], R.pad[1], R.bearing, 260);
   viewer.entities.add({
     polyline:{ positions:[pad, Cesium.Cartesian3.fromDegrees(ahead[1], ahead[0], 0)],
-               width:1.4, material:new Cesium.PolylineDashMaterialProperty({color:Cesium.Color.fromCssColorString('#ffbf74').withAlpha(.65)}) }
+               width:1.4, material:new Cesium.PolylineDashMaterialProperty({color:Cesium.Color.fromCssColorString('#d9a441').withAlpha(.65)}) }
   });
 
-  const evColors = {stage:'#ffbf74', fairing:'#ffbf74', seco:'#61f2d6', deploy:'#8fb8ff',
+  const evColors = {stage:'#d9a441', fairing:'#d9a441', seco:'#e2703a', deploy:'#93a7c4',
                     'stage2_ignition':'#ffd9a6', 'stage3_ignition':'#ffd9a6'};
   R.events.forEach(function(e){
     // 点火与分离同时同地，列表里保留即可，地图上不再叠一个标签
@@ -808,9 +808,9 @@
     }, flat[0]);
     const pos = Cesium.Cartesian3.fromDegrees(pt.lon, pt.lat, pt.alt*1000);
     viewer.entities.add({ position:pos,
-      point:{pixelSize:6,color:Cesium.Color.fromCssColorString(evColors[e.key]||'#8fb8ff'),
+      point:{pixelSize:6,color:Cesium.Color.fromCssColorString(evColors[e.key]||'#93a7c4'),
              outlineColor:Cesium.Color.BLACK,outlineWidth:1},
-      label:{text:e.label,font:'10px sans-serif',fillColor:Cesium.Color.fromCssColorString(evColors[e.key]||'#8fb8ff'),
+      label:{text:e.label,font:'10px sans-serif',fillColor:Cesium.Color.fromCssColorString(evColors[e.key]||'#93a7c4'),
              style:Cesium.LabelStyle.FILL_AND_OUTLINE,outlineColor:Cesium.Color.BLACK,outlineWidth:3,
              pixelOffset:new Cesium.Cartesian2(9,-9),horizontalOrigin:Cesium.HorizontalOrigin.LEFT}
     });
@@ -898,7 +898,7 @@
     if(P){
       const w = Math.min(12, Math.max(5, 10 * (P.d || 2) / maxD));
       const h = Math.max(3, (P.h || 4) * s * 0.7);
-      g.fillStyle = '#8fb8ff';
+      g.fillStyle = '#93a7c4';
       g.fillRect(40 - w/2, y - h, w, h);
       y -= h;
     }
@@ -964,7 +964,7 @@
     if(cc.indexOf('欧洲') >= 0)   return ['#003399','#ffcc00','#003399'];
     if(cc.indexOf('印度') >= 0)   return ['#ff9933','#ffffff','#138808'];
     if(cc.indexOf('韩国') >= 0)   return ['#ffffff','#cd2e3a','#0047a0'];
-    return ['#9fb0cc','#61f2d6','#9fb0cc'];
+    return ['#9fb0cc','#e2703a','#9fb0cc'];
   }
 
   function starPath(g, cx, cy, r, n){
@@ -1053,9 +1053,9 @@
       });
     } else {
       g.fillStyle = '#18202f'; g.fillRect(x, y, w, h);
-      g.strokeStyle = '#61f2d6'; g.lineWidth = Math.max(1, k*0.05);
+      g.strokeStyle = '#e2703a'; g.lineWidth = Math.max(1, k*0.05);
       g.beginPath(); g.arc(x + w/2, y + h/2, k*0.22, 0, 7); g.stroke();
-      g.fillStyle = '#61f2d6';
+      g.fillStyle = '#e2703a';
       g.beginPath(); g.arc(x + w/2, y + h/2, k*0.06, 0, 7); g.fill();
     }
     g.restore();
@@ -1329,13 +1329,13 @@
       const ph = Math.max(0.5, (P.h || 4) * scale);
       let mesh;
       if(P.shape === 'box'){
-        mesh = new THREE.Mesh(new THREE.BoxGeometry(pr * 1.5, ph, pr * 1.5), mkMat('#8fb8ff', 0.5, 0.42));
+        mesh = new THREE.Mesh(new THREE.BoxGeometry(pr * 1.5, ph, pr * 1.5), mkMat('#93a7c4', 0.5, 0.42));
       } else {
         const geo = P.shape === 'capsule'
           ? new THREE.CylinderGeometry(pr * 0.72, pr, ph, 32)
           : new THREE.CylinderGeometry(pr, pr, ph, 32);
         const pm = new THREE.MeshStandardMaterial({
-          map: texFor('#8fb8ff', 2*Math.PI*pr, ph, {
+          map: texFor('#93a7c4', 2*Math.PI*pr, ph, {
             label:P.zh || '', sub:'PAYLOAD · ' + (P.mass || '') + ' t', country:''
           }), metalness:0.35, roughness:0.42
         });
@@ -1509,7 +1509,7 @@
     evlist.appendChild(b);
   });
 
-  const zoneColor = Cesium.Color.fromCssColorString('#ffbf74');
+  const zoneColor = Cesium.Color.fromCssColorString('#d9a441');
   (R.zones || []).forEach(function(z){
     if(!z.polygon || z.polygon.length < 3) return;
     const arr = [];
@@ -1529,10 +1529,10 @@
   });
   (R.impacts || []).forEach(function(imp){
     viewer.entities.add({ position:Cesium.Cartesian3.fromDegrees(imp.lon, imp.lat, 0),
-      point:{ pixelSize:7, color:Cesium.Color.fromCssColorString('#8fb8ff'),
+      point:{ pixelSize:7, color:Cesium.Color.fromCssColorString('#93a7c4'),
               outlineColor:Cesium.Color.WHITE, outlineWidth:1.5 },
       label:{ text:'模拟一级落区 · '+Math.round(imp.km)+' km', font:'9px monospace',
-              fillColor:Cesium.Color.fromCssColorString('#8fb8ff'),
+              fillColor:Cesium.Color.fromCssColorString('#93a7c4'),
               style:Cesium.LabelStyle.FILL_AND_OUTLINE, outlineColor:Cesium.Color.BLACK,
               outlineWidth:3, pixelOffset:new Cesium.Cartesian2(10,-10),
               horizontalOrigin:Cesium.HorizontalOrigin.LEFT }
@@ -1714,7 +1714,7 @@
     [30, 60].forEach(function(a){
       c.beginPath(); c.arc(cx, cy, R * (90 - a) / 90, 0, Math.PI * 2); c.stroke();
     });
-    c.strokeStyle = 'rgba(97,242,214,.45)'; c.lineWidth = 1.2;
+    c.strokeStyle = 'rgba(226,112,58,.45)'; c.lineWidth = 1.2;
     c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
     c.font = '9px ui-monospace,SFMono-Regular,monospace';
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(139,149,173,.85)';
@@ -1754,7 +1754,7 @@
     const raa = azAltOf(lat, lon, toECEF(rp.lat, rp.lon, rp.alt));
     if(raa.alt > 0){
       const p = proj(raa.alt, raa.az);
-      c.fillStyle = '#fffdf6'; c.shadowColor = '#ffbf74'; c.shadowBlur = 14;
+      c.fillStyle = '#fffdf6'; c.shadowColor = '#d9a441'; c.shadowBlur = 14;
       c.beginPath(); c.arc(p[0], p[1], 3.6, 0, Math.PI * 2); c.fill();
       c.shadowBlur = 0;
       c.fillStyle = 'rgba(255,225,190,.9)'; c.fillText('火箭', p[0], p[1] - 12);
@@ -1828,14 +1828,14 @@
       skyMarker = viewer.entities.add({
         position: pos,
         point:{
-          pixelSize: 7, color: Cesium.Color.fromCssColorString('#61f2d6'),
+          pixelSize: 7, color: Cesium.Color.fromCssColorString('#e2703a'),
           outlineColor: Cesium.Color.WHITE, outlineWidth: 1,
           heightReference: Cesium.HeightReference.CLAMP_TO_GROUND
         },
         label:{
           text: '观测点', font: '11px sans-serif', fillColor: Cesium.Color.WHITE,
           showBackground: true,
-          backgroundColor: Cesium.Color.fromCssColorString('#05060a').withAlpha(0.78),
+          backgroundColor: Cesium.Color.fromCssColorString('#0a0a09').withAlpha(0.78),
           pixelOffset: new Cesium.Cartesian2(0, -16),
           heightReference: Cesium.HeightReference.CLAMP_TO_GROUND
         }

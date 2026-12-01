@@ -7,9 +7,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Widgets/widgets.css">
 <style>
   :root{
-    --bg:#05060a; --panel:rgba(12,17,29,.86); --line:rgba(150,165,200,.15);
-    --ink:#eef2ff; --muted:#8b95ad; --dim:#59627c;
-    --cyan:#61f2d6; --amber:#ffbf74; --blue:#8fb8ff; --violet:#c792ea;
+    --bg:#0a0a09; --panel:#0e0e0d; --line:rgba(236,231,221,.14);
+    --ink:#ece7dd; --muted:#a09a8f; --dim:#6d6860;
+    --cyan:#e2703a; --amber:#d9a441; --blue:#93a7c4; --violet:#a99fbe;
     --mono:"JetBrains Mono","SFMono-Regular",Consolas,ui-monospace,monospace;
     --body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
     --display:"Noto Serif SC","Songti SC",serif;
@@ -19,7 +19,7 @@
   body{
     margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);
     background-image:
-      radial-gradient(1000px 600px at 80% -10%, rgba(97,242,214,.06), transparent 60%),
+      radial-gradient(1000px 600px at 80% -10%, rgba(226,112,58,.06), transparent 60%),
       radial-gradient(900px 600px at 0% 110%, rgba(143,184,255,.07), transparent 60%);
     display:flex;flex-direction:column;overflow:hidden;
   }
@@ -28,7 +28,7 @@
     border-bottom:1px solid var(--line);background:rgba(6,9,16,.72);backdrop-filter:blur(8px);z-index:5;
   }
   .back{color:var(--muted);text-decoration:none;font-size:12px;border:1px solid var(--line);padding:5px 9px;border-radius:2px;}
-  .back:hover{color:var(--ink);border-color:rgba(97,242,214,.45);}
+  .back:hover{color:var(--ink);border-color:rgba(226,112,58,.45);}
   .brand{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.06em;}
   .brand span{font-family:var(--mono);font-weight:400;font-size:9px;letter-spacing:.24em;color:var(--dim);margin-left:10px;}
   .mission-pick select{background:rgba(8,12,22,.7);color:var(--ink);border:1px solid var(--line);padding:5px 8px;border-radius:2px;font-family:var(--body);font-size:11px;max-width:230px;}
@@ -49,7 +49,7 @@
   .fb-grade{font-family:var(--display);font-size:16px;font-weight:700;}
   .fb-score{font-family:var(--mono);font-size:10.5px;color:var(--muted);}
   .fb-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin:8px 0 7px;overflow:hidden;}
-  .fb-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8fb8ff,#ffbf74,#ff7a4d);transition:width .35s ease;}
+  .fb-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#93a7c4,#d9a441,#ff7a4d);transition:width .35s ease;}
   .fb-meta{font-size:10px;line-height:1.75;color:var(--muted);}
   .fb-meta b{color:var(--ink);font-weight:500;}
   .fb-note{margin-top:6px;font-size:9px;color:var(--dim);line-height:1.6;}
@@ -70,7 +70,7 @@
   .events{display:flex;flex-direction:column;gap:1px;}
   .ev{display:grid;grid-template-columns:52px 1fr;gap:8px;text-align:left;background:transparent;border:0;border-left:2px solid transparent;color:var(--muted);padding:5px 6px;font-family:inherit;font-size:10.5px;cursor:pointer;line-height:1.45;}
   .ev:hover{background:rgba(255,255,255,.03);color:var(--ink);}
-  .ev.on{color:var(--ink);border-left-color:var(--cyan);background:rgba(97,242,214,.07);}
+  .ev.on{color:var(--ink);border-left-color:var(--cyan);background:rgba(226,112,58,.07);}
   .ev .tm{font-family:var(--mono);font-size:9.5px;color:var(--dim);}
   .ev.on .tm{color:var(--cyan);}
   .ev.major .lb{color:var(--ink);}
@@ -81,7 +81,7 @@
   .overlay{position:absolute;left:14px;top:14px;display:flex;gap:6px;align-items:center;z-index:3;}
   .ov-btn{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);background:rgba(8,12,22,.78);border:1px solid var(--line);padding:5px 9px;border-radius:2px;cursor:pointer;}
   .ov-btn:hover{color:var(--ink);border-color:var(--line-strong,rgba(165,185,225,.32));}
-  .ov-btn.on{color:var(--ink);border-color:rgba(97,242,214,.5);background:rgba(97,242,214,.08);}
+  .ov-btn.on{color:var(--ink);border-color:rgba(226,112,58,.5);background:rgba(226,112,58,.08);}
   .obs-hint{position:absolute;left:14px;top:46px;z-index:3;font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:var(--muted);background:rgba(8,12,22,.78);border:1px solid var(--line);padding:4px 8px;border-radius:2px;display:none;}
   .obs-hint.on{display:block;}
   .sky{position:fixed;right:16px;top:62px;width:392px;max-width:calc(100vw - 24px);background:rgba(5,9,16,.97);border:1px solid rgba(165,185,225,.26);border-radius:4px;z-index:40;display:none;box-shadow:0 22px 60px rgba(0,0,0,.65);backdrop-filter:blur(10px);}
@@ -100,12 +100,12 @@
   .legend{position:absolute;left:14px;bottom:92px;display:flex;gap:10px;flex-wrap:wrap;background:rgba(8,12,22,.72);border:1px solid var(--line);border-radius:2px;padding:6px 9px;z-index:3;font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;color:var(--muted);}
   .legend i{display:inline-block;width:14px;height:2px;margin-right:4px;vertical-align:middle;}
   .controls{flex:none;border-top:1px solid var(--line);background:rgba(6,9,16,.86);padding:10px 16px 12px;display:grid;grid-template-columns:38px minmax(0,1fr) 96px 150px;gap:12px;align-items:center;z-index:3;}
-  .play{width:34px;height:34px;border-radius:50%;border:1px solid rgba(97,242,214,.45);background:rgba(97,242,214,.1);color:var(--cyan);font-size:12px;cursor:pointer;}
-  input[type=range]{width:100%;accent-color:#61f2d6;}
+  .play{width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,112,58,.45);background:rgba(226,112,58,.1);color:var(--cyan);font-size:12px;cursor:pointer;}
+  input[type=range]{width:100%;accent-color:#e2703a;}
   .seek-wrap{position:relative;display:flex;align-items:center;min-width:0;width:100%;}
   .seek-wrap input{position:relative;z-index:2;width:100%;min-width:0;flex:1;background:transparent;}
   .fb-band{position:absolute;bottom:1px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(255,177,94,.2),#ff7a4d,rgba(255,177,94,.2));box-shadow:0 0 8px rgba(255,122,77,.55);pointer-events:none;z-index:3;}
-  .fb-band em{position:absolute;right:0;bottom:calc(100% + 2px);font-style:normal;font-size:8px;letter-spacing:.06em;color:#ffb15e;white-space:nowrap;}
+  .fb-band em{position:absolute;right:0;bottom:calc(100% + 2px);font-style:normal;font-size:8px;letter-spacing:.06em;color:#d9a441;white-space:nowrap;}
   select{background:#0c1014;color:var(--ink);border:1px solid var(--line);padding:6px;border-radius:2px;font-family:var(--mono);font-size:10.5px;}
   .tlabel{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:right;line-height:1.5;}
   .tlabel b{color:var(--ink);font-weight:500;}
@@ -113,16 +113,16 @@
   .ticks span{position:absolute;bottom:0;transform:translateX(-50%);font-family:var(--mono);font-size:8.5px;color:rgba(139,149,173,.75);white-space:nowrap;}
   .cesium-widget-credits{font-size:9px !important;opacity:.55;text-shadow:none !important;}
   .cesium-viewer-bottom{bottom:2px;right:6px;left:auto;}
-  .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#05060a;z-index:6;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted);transition:opacity .6s;pointer-events:none;}
+  .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0a0a09;z-index:6;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted);transition:opacity .6s;pointer-events:none;}
   .loading.hide{opacity:0;}
-  .err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:30px;text-align:center;color:var(--amber);font-size:13px;line-height:2;z-index:7;background:#05060a;}
+  .err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:30px;text-align:center;color:var(--amber);font-size:13px;line-height:2;z-index:7;background:#0a0a09;}
   footer{flex:none;padding:7px 20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--dim);display:flex;justify-content:space-between;gap:12px;}
   .loc-btn{background:none;border:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:6px 10px;border-radius:2px;cursor:pointer;white-space:nowrap;}
-  .loc-btn:hover,.loc-btn.on{color:var(--ink);border-color:rgba(97,242,214,.5);background:rgba(97,242,214,.07);}
+  .loc-btn:hover,.loc-btn.on{color:var(--ink);border-color:rgba(226,112,58,.5);background:rgba(226,112,58,.07);}
   .loc-panel{position:fixed;right:14px;top:58px;width:300px;max-width:calc(100vw - 20px);background:rgba(6,10,18,.97);border:1px solid rgba(165,185,225,.28);border-radius:3px;z-index:45;display:none;padding:10px 12px 12px;box-shadow:0 18px 44px rgba(0,0,0,.6);backdrop-filter:blur(10px);}
   .loc-panel.open{display:block;}
-  .loc-me{width:100%;background:rgba(97,242,214,.08);border:1px solid rgba(97,242,214,.35);color:var(--ink);font-family:var(--body);font-size:11px;padding:7px;border-radius:2px;cursor:pointer;}
-  .loc-me:hover{background:rgba(97,242,214,.14);}
+  .loc-me{width:100%;background:rgba(226,112,58,.08);border:1px solid rgba(226,112,58,.35);color:var(--ink);font-family:var(--body);font-size:11px;padding:7px;border-radius:2px;cursor:pointer;}
+  .loc-me:hover{background:rgba(226,112,58,.14);}
   .loc-row{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:8px;}
   .loc-row label{display:flex;flex-direction:column;gap:3px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--dim);}
   .loc-row input{width:100%;background:#0a0f18;border:1px solid var(--line);color:var(--ink);border-radius:2px;padding:6px;font-family:var(--mono);font-size:11px;}
@@ -251,7 +251,7 @@
   'use strict';
   const DB = window.REENTRIES;
   if(!DB || !DB.missions){
-    document.body.innerHTML = '<div style="padding:40px;color:#ffbf74">未找到 reentry_data.js，请先运行 python3 rocket_cloud.py --site</div>';
+    document.body.innerHTML = '<div style="padding:40px;color:#d9a441">未找到 reentry_data.js，请先运行 python3 rocket_cloud.py --site</div>';
     return;
   }
   const qs = new URLSearchParams(location.search);
@@ -272,9 +272,9 @@
 
   const PHASES = {
     orbit:   {name:'轨道段', color:'#6ea8ff'},
-    deorbit: {name:'离轨段', color:'#8fb8ff'},
-    entry:   {name:'再入段', color:'#ffb15e'},
-    descent: {name:'降落段', color:'#61f2d6'}
+    deorbit: {name:'离轨段', color:'#93a7c4'},
+    entry:   {name:'再入段', color:'#d9a441'},
+    descent: {name:'降落段', color:'#e2703a'}
   };
   const TRACK_LABEL = {orbit:'在轨飞行', deorbit:'离轨制动', entry:'再入大气', descent:'开伞降落'};
 
@@ -457,7 +457,7 @@
   }
 
   R.tracks.forEach(function(tr){
-    const ph = PHASES[tr.id] || {color:'#8fb8ff'};
+    const ph = PHASES[tr.id] || {color:'#93a7c4'};
     const col = Cesium.Color.fromCssColorString(ph.color);
     if(tr.points.length < 2) return;
     if(tr.id === 'entry'){
@@ -506,13 +506,13 @@
   /* ---------------- 着陆区与 NOTAM ---------------- */
   viewer.entities.add({
     position: Cesium.Cartesian3.fromDegrees(landing.lon, landing.lat, 0),
-    point:{ pixelSize:10, color: Cesium.Color.fromCssColorString('#ffbf74'), outlineColor: Cesium.Color.fromCssColorString('#05060a'), outlineWidth:2, disableDepthTestDistance:Number.POSITIVE_INFINITY },
+    point:{ pixelSize:10, color: Cesium.Color.fromCssColorString('#d9a441'), outlineColor: Cesium.Color.fromCssColorString('#0a0a09'), outlineWidth:2, disableDepthTestDistance:Number.POSITIVE_INFINITY },
     label:{
       text: landing.name || '着陆场',
       font:'13px "Noto Sans SC", "Microsoft YaHei", sans-serif',
-      fillColor: Cesium.Color.fromCssColorString('#ffbf74'),
+      fillColor: Cesium.Color.fromCssColorString('#d9a441'),
       style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-      outlineColor: Cesium.Color.fromCssColorString('#05060a'),
+      outlineColor: Cesium.Color.fromCssColorString('#0a0a09'),
       outlineWidth:3,
       pixelOffset:new Cesium.Cartesian2(0, -20),
       disableDepthTestDistance:Number.POSITIVE_INFINITY
@@ -520,7 +520,7 @@
   });
 
   if(R.notam && R.notam.polygons){
-    const amber = Cesium.Color.fromCssColorString('#ffbf74');
+    const amber = Cesium.Color.fromCssColorString('#d9a441');
     R.notam.polygons.forEach(function(ring, idx){
       if(!ring || ring.length < 3) return;
       const flat = [];
@@ -543,7 +543,7 @@
           font:'10px monospace',
           fillColor: amber,
           showBackground:true,
-          backgroundColor: Cesium.Color.fromCssColorString('#05060a').withAlpha(0.7),
+          backgroundColor: Cesium.Color.fromCssColorString('#0a0a09').withAlpha(0.7),
           backgroundPadding:new Cesium.Cartesian2(5, 3),
           pixelOffset:new Cesium.Cartesian2(0, 16),
           disableDepthTestDistance:Number.POSITIVE_INFINITY
@@ -560,7 +560,7 @@
       point:{ pixelSize:6, color: Cesium.Color.fromCssColorString('#6ea8ff').withAlpha(0.9) },
       label:{
         text:'轨迹起点', font:'10px "Noto Sans SC", sans-serif',
-        fillColor: Cesium.Color.fromCssColorString('#8fb8ff'),
+        fillColor: Cesium.Color.fromCssColorString('#93a7c4'),
         pixelOffset:new Cesium.Cartesian2(0, -14), disableDepthTestDistance:Number.POSITIVE_INFINITY
       }
     });
@@ -570,13 +570,13 @@
   let capPos = Cesium.Cartesian3.fromDegrees(landing.lon, landing.lat, 0);
   const capsule = viewer.entities.add({
     position: new Cesium.CallbackProperty(function(){ return capPos; }, false),
-    point:{ pixelSize:11, color: Cesium.Color.fromCssColorString('#eef2ff'), outlineColor: Cesium.Color.fromCssColorString('#61f2d6'), outlineWidth:3, disableDepthTestDistance:Number.POSITIVE_INFINITY },
+    point:{ pixelSize:11, color: Cesium.Color.fromCssColorString('#ece7dd'), outlineColor: Cesium.Color.fromCssColorString('#e2703a'), outlineWidth:3, disableDepthTestDistance:Number.POSITIVE_INFINITY },
     label:{
       text:'返回舱',
       font:'11px "Noto Sans SC", sans-serif',
-      fillColor: Cesium.Color.fromCssColorString('#61f2d6'),
+      fillColor: Cesium.Color.fromCssColorString('#e2703a'),
       showBackground:true,
-      backgroundColor: Cesium.Color.fromCssColorString('#05060a').withAlpha(0.72),
+      backgroundColor: Cesium.Color.fromCssColorString('#0a0a09').withAlpha(0.72),
       backgroundPadding:new Cesium.Cartesian2(5, 3),
       pixelOffset:new Cesium.Cartesian2(0, -18),
       disableDepthTestDistance:Number.POSITIVE_INFINITY
@@ -691,8 +691,8 @@
   document.getElementById('legend').innerHTML = Object.keys(PHASES).map(function(k){
     return '<span><i style="background:' + PHASES[k].color + '"></i>' + PHASES[k].name + '</span>';
   }).join('') + '<span><i style="background:#ff7a4d"></i>黑障</span>' +
-    '<span><i style="height:6px;border-radius:3px;background:linear-gradient(90deg,#8fb8ff,#ffd9a6,#fff3d6,#ff7a4d)"></i>火流星时段</span>' +
-    '<span><i style="background:rgba(97,242,214,.45);border:1px solid rgba(97,242,214,.7)"></i>推荐观测区</span>';
+    '<span><i style="height:6px;border-radius:3px;background:linear-gradient(90deg,#93a7c4,#ffd9a6,#fff3d6,#ff7a4d)"></i>火流星时段</span>' +
+    '<span><i style="background:rgba(226,112,58,.45);border:1px solid rgba(226,112,58,.7)"></i>推荐观测区</span>';
 
   document.getElementById('gen').textContent = 'BUILD ' + new Date(R.generated_at).toLocaleString('zh-CN', { hour12:false });
 
@@ -791,9 +791,9 @@
   }
   function fireballGrade(s){
     if(s >= 75) return {name:'极亮火流星', color:'#ff7a4d', note:'可能照亮邻云并伴随声爆'};
-    if(s >= 55) return {name:'明亮火流星', color:'#ffbf74', note:'肉眼易见，亮度接近满月'};
+    if(s >= 55) return {name:'明亮火流星', color:'#d9a441', note:'肉眼易见，亮度接近满月'};
     if(s >= 35) return {name:'清晰可见',   color:'#ffd9a6', note:'暗处可见橙色火球与尾迹'};
-    if(s >= 18) return {name:'较暗',       color:'#8fb8ff', note:'需远离灯光且天气通透'};
+    if(s >= 18) return {name:'较暗',       color:'#93a7c4', note:'需远离灯光且天气通透'};
     return {name:'几乎不可见', color:'#7381a1', note:'受天光或月光压制'};
   }
 
@@ -821,7 +821,7 @@
     document.getElementById('fb-score').textContent = score + ' / 100';
     const bar = document.getElementById('fb-bar');
     bar.style.width = score + '%';
-    bar.style.background = 'linear-gradient(90deg,#8fb8ff,' + grade.color + ')';
+    bar.style.background = 'linear-gradient(90deg,#93a7c4,' + grade.color + ')';
     document.getElementById('fb-meta').innerHTML =
       '再入质量约 <b>' + mass.t.toFixed(0) + ' t</b> · 再入速度 <b>' + vel.toFixed(1) + ' km/s</b><br>' +
       '动能 <b>' + (energy / 1e9).toFixed(1) + ' GJ</b>（约 ' + (energy / 4.184e9).toFixed(0) + ' t TNT）' +
@@ -1061,7 +1061,7 @@
         vals[i*ny+j] = heat > 0 ? heat : 0;
       }
     }
-    const base = Cesium.Color.fromCssColorString('#61f2d6');
+    const base = Cesium.Color.fromCssColorString('#e2703a');
     [[0.06, 0.10, 0.42], [0.45, 0.20, 0.8]].forEach(function(spec){
       const shifted = new Float32Array(vals.length);
       for(let k=0;k<vals.length;k++) shifted[k] = vals[k] - spec[0];
@@ -1144,7 +1144,7 @@
     [30, 60].forEach(function(a){
       c.beginPath(); c.arc(cx, cy, R * (90 - a) / 90, 0, Math.PI * 2); c.stroke();
     });
-    c.strokeStyle = 'rgba(97,242,214,.45)'; c.lineWidth = 1.2;
+    c.strokeStyle = 'rgba(226,112,58,.45)'; c.lineWidth = 1.2;
     c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
     c.font = '9px ui-monospace,SFMono-Regular,monospace';
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(139,149,173,.85)';
@@ -1194,7 +1194,7 @@
         const aa = azAltOf(lat, lon, near.vec);
         if(aa.alt > 0){
           const p = proj(aa.alt, aa.az);
-          c.fillStyle = '#fffdf6'; c.shadowColor = '#ffbf74'; c.shadowBlur = 14;
+          c.fillStyle = '#fffdf6'; c.shadowColor = '#d9a441'; c.shadowBlur = 14;
           c.beginPath(); c.arc(p[0], p[1], 3.5, 0, Math.PI * 2); c.fill();
           c.shadowBlur = 0;
         }
@@ -1265,14 +1265,14 @@
       skyMarker = viewer.entities.add({
         position: pos,
         point:{
-          pixelSize: 7, color: Cesium.Color.fromCssColorString('#61f2d6'),
+          pixelSize: 7, color: Cesium.Color.fromCssColorString('#e2703a'),
           outlineColor: Cesium.Color.WHITE, outlineWidth: 1,
           heightReference: Cesium.HeightReference.CLAMP_TO_GROUND
         },
         label:{
           text: '观测点', font: '11px sans-serif', fillColor: Cesium.Color.WHITE,
           showBackground: true,
-          backgroundColor: Cesium.Color.fromCssColorString('#05060a').withAlpha(0.78),
+          backgroundColor: Cesium.Color.fromCssColorString('#0a0a09').withAlpha(0.78),
           pixelOffset: new Cesium.Cartesian2(0, -16),
           heightReference: Cesium.HeightReference.CLAMP_TO_GROUND
         }
