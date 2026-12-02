@@ -213,6 +213,7 @@
     <div class="err" id="err">Cesium 加载失败：请检查网络是否能访问 cdn.jsdelivr.net，或本地预览时允许外部脚本。</div>
     <div class="overlay">
       <button class="ov-btn" data-view="world">全球</button>
+      <button class="ov-btn" data-view="orbit">轨道</button>
       <button class="ov-btn on" data-view="corridor">再入走廊</button>
       <button class="ov-btn" data-view="landing">落区</button>
       <button class="ov-btn on" id="btn-obs">观测范围</button>
@@ -626,11 +627,21 @@
   const VIEWS = {
     world: Cesium.Rectangle.fromDegrees(-179, -78, 179, 78)
   };
+  const orbitTrack = (R.tracks || []).filter(function(t){ return t.id === 'orbit'; })[0];
+  const orbitSphere = (orbitTrack && orbitTrack.points && orbitTrack.points.length > 1)
+    ? Cesium.BoundingSphere.fromPoints(flatPositions(orbitTrack.points)) : null;
   function setView(name, fly){
     document.querySelectorAll('.ov-btn').forEach(function(btn){
       if(!btn.dataset.view) return;
       btn.classList.toggle('on', btn.dataset.view === name);
     });
+    if(name === 'orbit' && orbitSphere){
+      viewer.camera.flyToBoundingSphere(orbitSphere, {
+        offset:new Cesium.HeadingPitchRange(0, -Math.PI/2.2, Math.max(orbitSphere.radius*2.4, 2.4e6)),
+        duration: fly ? 1.4 : 0
+      });
+      return;
+    }
     if(name === 'landing'){
       const dest = Cesium.Cartesian3.fromDegrees(landing.lon, landing.lat - 0.8, 260000);
       const opt = { destination:dest, orientation:{ heading:0, pitch:-1.35, roll:0 } };
