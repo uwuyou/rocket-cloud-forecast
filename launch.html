@@ -285,6 +285,7 @@
   <button data-view="globe">全球</button>
   <button data-view="pad">发射场</button>
   <button data-view="fit" class="on">全程</button>
+  <button data-view="orbit">轨道</button>
 </div>
 <div class="panel legend">
   <div><i style="background:#d9a441"></i>一级飞行</div>
@@ -570,6 +571,62 @@
     });
     return t;
   });
+
+  /* ---------- 入轨段：把上升轨迹接到完整轨道 ---------- */
+  let orbitPts = [];
+  (function buildOrbit(){
+    const seco = (R.events || []).find(function(e){ return e.key === 'seco'; });
+    if(!seco || !isFinite(seco.lat) || !isFinite(seco.lon)) return;
+    const type = String(R.orbit || '').toUpperCase();
+    if(/^(N\/A|SUB|MARS|L2|LO|\?)/.test(type)) return;
+    const D = Math.PI / 180, ER = 6378137;
+    const lat = seco.lat * D, lon = seco.lon * D;
+    const up = [Math.cos(lat)*Math.cos(lon), Math.cos(lat)*Math.sin(lon), Math.sin(lat)];
+    const east = [-Math.sin(lon), Math.cos(lon), 0];
+    const north = [-Math.sin(lat)*Math.cos(lon), -Math.sin(lat)*Math.sin(lon), Math.cos(lat)];
+    const brg = (isFinite(Number(R.bearing)) ? Number(R.bearing) : 90) * D;
+    let tx = north[0]*Math.cos(brg) + east[0]*Math.sin(brg);
+    let ty = north[1]*Math.cos(brg) + east[1]*Math.sin(brg);
+    let tz = north[2]*Math.cos(brg) + east[2]*Math.sin(brg);
+    const dot = tx*up[0] + ty*up[1] + tz*up[2];
+    tx -= up[0]*dot; ty -= up[1]*dot; tz -= up[2]*dot;
+    const tl = Math.sqrt(tx*tx + ty*ty + tz*tz) || 1;
+    tx /= tl; ty /= tl; tz /= tl;
+    const rSeco = ER + (Number(seco.alt) || 0) * 1000;
+    const altKm = Number(R.altKm) || 0;
+    const pts = [];
+    if(/GTO|GEO/.test(type)){
+      const ra = ER + 35786000, rp = rSeco;
+      const a = (rp + ra) / 2, e = (ra - rp) / (ra + rp);
+      for(let i=0; i<=360; i++){
+        const nu = i * D, r = a * (1 - e*e) / (1 + e * Math.cos(nu));
+        const c = Math.cos(nu), s = Math.sin(nu);
+        pts.push(new Cesium.Cartesian3(r*(up[0]*c + tx*s), r*(up[1]*c + ty*s), r*(up[2]*c + tz*s)));
+      }
+    } else {
+      let targetAlt = altKm;
+      if(/MEO/.test(type) && targetAlt < 5000) targetAlt = 20200;
+      if(/SSO/.test(type) && targetAlt < 300) targetAlt = 550;
+      if(/LEO|PO/.test(type) && targetAlt < 160) targetAlt = 200;
+      const rOrb = ER + Math.max(targetAlt, Number(seco.alt) || 0) * 1000;
+      if(rOrb > rSeco + 1000){
+        pts.push(new Cesium.Cartesian3(up[0]*rSeco, up[1]*rSeco, up[2]*rSeco));
+      }
+      for(let i=0; i<=360; i++){
+        const th = i * D, c = Math.cos(th), s = Math.sin(th);
+        pts.push(new Cesium.Cartesian3(rOrb*(up[0]*c + tx*s), rOrb*(up[1]*c + ty*s), rOrb*(up[2]*c + tz*s)));
+      }
+    }
+    orbitPts = pts;
+    viewer.entities.add({
+      polyline:{
+        positions:pts, width:1.35, arcType:Cesium.ArcType.NONE,
+        material:new Cesium.PolylineDashMaterialProperty({
+          color:Cesium.Color.fromCssColorString('#8fb7ff').withAlpha(.5), dashLength:14
+        })
+      }
+    });
+  })();
   const flat = [];
   tracks.forEach(function(t){
     for(let i=0;i<t.lat.length;i++){
@@ -1963,10 +2020,19 @@
       orientation:{heading:0,pitch:-Math.PI/2.2,roll:0}, duration:1.4
     });
   }
+  function viewOrbit(){
+    if(!orbitPts.length) return viewFit();
+    const sphere = Cesium.BoundingSphere.fromPoints(allPts.concat(orbitPts));
+    viewer.camera.flyToBoundingSphere(sphere, {
+      offset:new Cesium.HeadingPitchRange(0, -Math.PI/2.2, Math.max(sphere.radius*2.4, 2.2e6)),
+      duration:1.4
+    });
+  }
   document.querySelector('.views').addEventListener('click', function(e){    const b = e.target.closest('button'); if(!b) return;
     this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); });
     if(b.dataset.view==='globe') viewGlobe();
     else if(b.dataset.view==='pad') viewPad();
+    else if(b.dataset.view==='orbit') viewOrbit();
     else viewFit();
   });
 
