@@ -578,6 +578,7 @@
 
   /* ---------- 入轨段：把上升轨迹接到完整轨道 ---------- */
   let orbitPts = [];
+  let orbitEntity = null;
   (function buildOrbit(){
     const seco = (R.events || []).find(function(e){ return e.key === 'seco'; });
     if(!seco || !isFinite(seco.lat) || !isFinite(seco.lon)) return;
@@ -622,11 +623,11 @@
       }
     }
     orbitPts = pts;
-    viewer.entities.add({
+    orbitEntity = viewer.entities.add({
       polyline:{
-        positions:pts, width:1.35, arcType:Cesium.ArcType.NONE,
+        positions:pts, width:1.8, arcType:Cesium.ArcType.NONE,
         material:new Cesium.PolylineDashMaterialProperty({
-          color:Cesium.Color.fromCssColorString('#8fb7ff').withAlpha(.5), dashLength:14
+          color:Cesium.Color.fromCssColorString('#8fb7ff').withAlpha(.62), dashLength:14
         })
       }
     });
@@ -2028,10 +2029,38 @@
     });
   }
   function viewOrbit(){
-    if(!orbitPts.length) return viewFit();
-    const sphere = Cesium.BoundingSphere.fromPoints(allPts.concat(orbitPts));
-    viewer.camera.flyToBoundingSphere(sphere, {
-      offset:new Cesium.HeadingPitchRange(0, -Math.PI/2.2, Math.max(sphere.radius*2.4, 2.2e6)),
+    if(!orbitPts.length){ viewFit(); return; }
+    const ring = orbitPts.length > 3 ? orbitPts.slice(1) : orbitPts;
+    const p0 = ring[0];
+    const p1 = ring[Math.floor(ring.length / 3)];
+    const p2 = ring[Math.floor(ring.length * 2 / 3)];
+    const v1 = Cesium.Cartesian3.subtract(p1, p0, new Cesium.Cartesian3());
+    const v2 = Cesium.Cartesian3.subtract(p2, p0, new Cesium.Cartesian3());
+    const normal = Cesium.Cartesian3.cross(v1, v2, new Cesium.Cartesian3());
+    if(Cesium.Cartesian3.magnitude(normal) < 1e-3){ viewFit(); return; }
+    Cesium.Cartesian3.normalize(normal, normal);
+    let up = new Cesium.Cartesian3(0, 0, 1);
+    const dn = Cesium.Cartesian3.dot(up, normal);
+    up = Cesium.Cartesian3.subtract(up, Cesium.Cartesian3.multiplyByScalar(normal, dn, new Cesium.Cartesian3()), new Cesium.Cartesian3());
+    if(Cesium.Cartesian3.magnitude(up) < 0.1){
+      up = Cesium.Cartesian3.clone(p0, new Cesium.Cartesian3());
+      const d = Cesium.Cartesian3.dot(up, normal);
+      up = Cesium.Cartesian3.subtract(up, Cesium.Cartesian3.multiplyByScalar(normal, d, new Cesium.Cartesian3()), new Cesium.Cartesian3());
+    }
+    Cesium.Cartesian3.normalize(up, up);
+    const sphere = Cesium.BoundingSphere.fromPoints(ring);
+    const dist = Math.max(sphere.radius * 2.25, 2.2e6);
+    const dest = Cesium.Cartesian3.add(
+      sphere.center,
+      Cesium.Cartesian3.multiplyByScalar(normal, dist, new Cesium.Cartesian3()),
+      new Cesium.Cartesian3()
+    );
+    viewer.camera.flyTo({
+      destination:dest,
+      orientation:{
+        direction:Cesium.Cartesian3.negate(normal, new Cesium.Cartesian3()),
+        up:up
+      },
       duration:1.4
     });
   }
