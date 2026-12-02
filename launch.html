@@ -122,6 +122,12 @@
     font-family:var(--body);font-size:10.5px;padding:5px 9px;border-radius:2px;cursor:pointer;
   }
   .model-btn.on{background:rgba(226,112,58,.12);}
+  .sim-btn{
+    background:rgba(255,177,94,.08);border:1px solid rgba(255,177,94,.45);color:#ffb15e;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:6px 10px;border-radius:2px;cursor:pointer;white-space:nowrap;
+  }
+  .sim-btn:hover,.sim-btn.on{background:rgba(255,177,94,.2);color:#fff1dc;border-color:#ffb15e;}
+  @media (max-width:720px){ .sim-btn{padding:5px 7px;font-size:8.5px;letter-spacing:.02em;} }
   .model-panel{
     top:112px;right:14px;bottom:76px;width:344px;padding:14px 16px;overflow-y:auto;
     display:none;z-index:8;scrollbar-width:thin;
@@ -239,6 +245,7 @@
   <select id="mission-select" aria-label="选择发射任务"></select>
   <button class="info" id="btn-info">信息</button>
   <button class="legend-btn" id="btn-legend">图例</button>
+  <button class="sim-btn" id="btn-sim">模拟发射</button>
   <button class="model-btn" id="btn-model">型号</button>
   <button class="loc-btn" id="loc-btn">定位</button>
   <span class="sky-tip">点击地球 · 当地星空</span>
@@ -1633,9 +1640,11 @@
 
   /* ---------- 播放 ---------- */
   let met = 0, playing = true, speed = 10, last = performance.now();
+  let simMode = false;
   const prog = document.getElementById('progress'); prog.max = Math.round(maxMet*10);
   const tlabel = document.getElementById('tlabel');
   const btnPlay = document.getElementById('btn-play');
+  const simBtn = document.getElementById('btn-sim');
 
   function fmt(s){
     s = Math.max(0, Math.round(s));
@@ -1992,9 +2001,61 @@
       met += dt*speed;
       if(met >= maxMet){ met = maxMet; playing = false; btnPlay.textContent='▶'; }
       setMet(met);
+      if(simMode) followCraft();
     }
     requestAnimationFrame(tick);
   }
+
+  /* ---------- 模拟发射：跟随箭体的追尾镜头 ---------- */
+  function followCraft(){
+    const p = craft.position.getValue(viewer.clock.currentTime);
+    if(!p) return;
+    const up = Cesium.Cartesian3.normalize(Cesium.Cartesian3.clone(p, new Cesium.Cartesian3()), new Cesium.Cartesian3());
+    const alt = Cesium.Cartesian3.magnitude(p) - 6378137;
+    let v = Cesium.Cartesian3.clone(velDir, new Cesium.Cartesian3());
+    if(alt < 2500){
+      const east = new Cesium.Cartesian3(-p.y, p.x, 0);
+      if(Cesium.Cartesian3.magnitudeSquared(east) < 1) return;
+      Cesium.Cartesian3.normalize(east, east);
+      v = Cesium.Cartesian3.normalize(Cesium.Cartesian3.add(
+        Cesium.Cartesian3.multiplyByScalar(east, 0.9, new Cesium.Cartesian3()),
+        Cesium.Cartesian3.multiplyByScalar(up, 0.3, new Cesium.Cartesian3()),
+        new Cesium.Cartesian3()), new Cesium.Cartesian3());
+    }
+    const dist = Math.max(700, Math.min(140000, 700 + alt * 0.8));
+    const back = Cesium.Cartesian3.multiplyByScalar(v, -dist, new Cesium.Cartesian3());
+    const lift = Cesium.Cartesian3.multiplyByScalar(up, dist * 0.4, new Cesium.Cartesian3());
+    const camPos = Cesium.Cartesian3.add(p, Cesium.Cartesian3.add(back, lift, new Cesium.Cartesian3()), new Cesium.Cartesian3());
+    const dir = Cesium.Cartesian3.normalize(Cesium.Cartesian3.subtract(p, camPos, new Cesium.Cartesian3()), new Cesium.Cartesian3());
+    const up2 = Cesium.Cartesian3.subtract(up, Cesium.Cartesian3.multiplyByScalar(dir, Cesium.Cartesian3.dot(up, dir), new Cesium.Cartesian3()), new Cesium.Cartesian3());
+    if(Cesium.Cartesian3.magnitudeSquared(up2) < 1e-6) return;
+    Cesium.Cartesian3.normalize(up2, up2);
+    viewer.camera.setView({ destination:camPos, orientation:{ direction:dir, up:up2 } });
+  }
+  function enterSim(){
+    simMode = true;
+    viewer.camera.cancelFlight();
+    met = 0;
+    setMet(0);
+    playing = true;
+    btnPlay.textContent = '❚❚';
+    speed = 10;
+    document.querySelectorAll('#spd button').forEach(function(x){
+      x.classList.toggle('on', +x.dataset.spd === 10);
+    });
+    last = performance.now();
+    simBtn.classList.add('on');
+    simBtn.textContent = '退出模拟';
+    followCraft();
+  }
+  function exitSim(){
+    simMode = false;
+    simBtn.classList.remove('on');
+    simBtn.textContent = '模拟发射';
+  }
+  simBtn.addEventListener('click', function(){
+    if(simMode) exitSim(); else enterSim();
+  });
 
   btnPlay.addEventListener('click', function(){
     if(met >= maxMet) met = 0;
@@ -2065,6 +2126,7 @@
     });
   }
   document.querySelector('.views').addEventListener('click', function(e){    const b = e.target.closest('button'); if(!b) return;
+    if(simMode) exitSim();
     this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); });
     if(b.dataset.view==='globe') viewGlobe();
     else if(b.dataset.view==='pad') viewPad();
