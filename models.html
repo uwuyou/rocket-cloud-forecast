@@ -231,6 +231,106 @@
 (function(){
   'use strict';
   var DB = window.LAUNCHES || {vehicles:{}};
+
+  /* ---------------- 扩展型号目录（公开参数近似，独立于发射记录） ---------------- */
+  function stg(name, h, d, prop, engine, thrust, burn){
+    return {name:name, h:h, d:d, prop:prop, engine:engine, thrust:thrust, burn:burn, color:'#dfe7f4'};
+  }
+  var EXTRA_VEHICLES = {
+    cz3b:{name:'Long March 3B/E',zh:'长征三号乙',country:'中国',height:56.3,diameter:3.35,mass:459,leo:11.2,gto:5.5,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',23.3,3.35,'四氧化二氮/偏二甲肼','4 × YF-21C',2960,145),stg('二级',12.9,3.35,'四氧化二氮/偏二甲肼','1 × YF-24E',740,127),stg('三级',12.4,3,'液氢/液氧','2 × YF-75',157,470)],
+      boosters:{count:4,h:15.3,d:2.25},fairing:{h:9.6,d:4.2}},
+    cz5b:{name:'Long March 5B',zh:'长征五号B',country:'中国',height:53.7,diameter:5,mass:837,leo:25,gto:0,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('芯一级',33.2,5,'液氢/液氧','2 × YF-77',1020,510)],
+      boosters:{count:4,h:27.6,d:3.35},fairing:{h:20.5,d:5.2}},
+    cz11:{name:'Long March 11',zh:'长征十一号',country:'中国',height:20.8,diameter:2,mass:58,leo:0.7,gto:0,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',7,2,'固体','1 × 固体',1200,70),stg('二级',4,2,'固体','1 × 固体',500,60),stg('三级',3,1.8,'固体','1 × 固体',200,55),stg('四级',2,1.6,'固体','1 × 固体',80,50)],
+      boosters:null,fairing:{h:3,d:1.8}},
+    kz1a:{name:'Kuaizhou-1A',zh:'快舟一号甲',country:'中国',height:20,diameter:1.4,mass:30,leo:0.3,gto:0,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',8,1.4,'固体','1 × 固体',600,65),stg('二级',4,1.4,'固体','1 × 固体',250,55),stg('三级',3,1.2,'固体','1 × 固体',100,50)],
+      boosters:null,fairing:{h:3,d:1.4}},
+    lijian1:{name:'Lijian-1',zh:'力箭一号',country:'中国',height:30,diameter:2.65,mass:135,leo:2,gto:0,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',11,2.65,'固体','1 × 固体',2000,80),stg('二级',7,2.65,'固体','1 × 固体',900,70),stg('三级',5,2.65,'固体','1 × 固体',400,60),stg('四级',4,2.65,'固体','1 × 固体',150,50)],
+      boosters:null,fairing:{h:5,d:2.65}},
+    lijian2:{name:'Kinetica-2',zh:'力箭二号',country:'中国',height:53,diameter:3.35,mass:500,leo:12,gto:0,reuse:'可回收',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',30,3.35,'煤油/液氧','2 × YF-102',2500,180),stg('二级',12,3.35,'煤油/液氧','1 × YF-102V',400,300)],
+      boosters:null,fairing:{h:5,d:3.35}},
+    hyperbola1:{name:'Hyperbola-1',zh:'双曲线一号',country:'中国',height:24,diameter:1.4,mass:42,leo:0.3,gto:0,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',9,1.4,'固体','1 × 固体',700,70),stg('二级',5,1.4,'固体','1 × 固体',300,60),stg('三级',4,1.4,'固体','1 × 固体',120,55)],
+      boosters:null,fairing:{h:3,d:1.4}},
+    hyperbola3:{name:'Hyperbola-3',zh:'双曲线三号',country:'中国',height:69,diameter:4.2,mass:490,leo:13.4,gto:0,reuse:'可回收',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',42,4.2,'甲烷/液氧','9 × 焦点二号',4500,180),stg('二级',16,4.2,'甲烷/液氧','1 × 焦点二号V',500,400)],
+      boosters:null,fairing:{h:6,d:4.2}},
+    nebula1:{name:'Nebula-1',zh:'星云一号',country:'中国',height:41,diameter:3.35,mass:240,leo:2,gto:0,reuse:'可回收',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',27,3.35,'煤油/液氧','9 × 雷霆-R1',1800,170),stg('二级',7,3.35,'煤油/液氧','1 × 雷霆-R1V',300,300)],
+      boosters:null,fairing:{h:4,d:3.35}},
+    gravity2:{name:'Gravity-2',zh:'引力二号',country:'中国',height:70,diameter:4.2,mass:700,leo:21.5,gto:0,reuse:'可回收',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',45,4.2,'煤油/液氧','9 × 原力-85',4500,180),stg('二级',13,4.2,'煤油/液氧','1 × 原力-85V',500,350)],
+      boosters:null,fairing:{h:6,d:4.2}},
+    cz10a:{name:'Long March 10A',zh:'长征十号甲',country:'中国',height:67,diameter:5,mass:750,leo:14,gto:0,reuse:'可回收',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('芯一级',40,5,'煤油/液氧','7 × YF-100K',7000,180),stg('芯二级',13,5,'液氢/液氧','2 × YF-75E',300,500)],
+      boosters:null,fairing:{h:8,d:5}},
+    pallas1:{name:'Pallas-1',zh:'智神星一号',country:'中国',height:52,diameter:3.35,mass:283,leo:8,gto:0,reuse:'可回收',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',33,3.35,'煤油/液氧','7 × CQ-50',2500,170),stg('二级',10,3.35,'煤油/液氧','1 × CQ-50V',400,300)],
+      boosters:null,fairing:{h:5,d:3.35}},
+    tianlong2:{name:'Tianlong-2',zh:'天龙二号',country:'中国',height:32,diameter:3.35,mass:150,leo:2,gto:0,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',20,3.35,'煤油/液氧','3 × TH-11',700,160),stg('二级',7,3.35,'煤油/液氧','1 × TH-11V',150,300)],
+      boosters:null,fairing:{h:5,d:3.35}},
+    spectrum:{name:'Spectrum',zh:'光谱号',country:'德国',height:28,diameter:2,mass:50,leo:1,gto:0,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',18,2,'煤油/液氧','9 × Aquila',1000,160),stg('二级',4.5,2,'煤油/液氧','1 × AquilaV',100,300)],
+      boosters:null,fairing:{h:4,d:2}},
+    atlasv:{name:'Atlas V N22',zh:'宇宙神5号',country:'美国',height:58.3,diameter:3.81,mass:590,leo:15.6,gto:6.9,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',32.5,3.81,'煤油/液氧','1 × RD-180',4000,253),stg('半人马座',12.6,3.05,'液氢/液氧','1 × RL10A-4-2',100,842)],
+      boosters:{count:2,h:20.7,d:1.58},fairing:{h:6.5,d:4.2}},
+    ariane5:{name:'Ariane 5 ECA',zh:'阿丽亚娜5',country:'欧洲',height:53,diameter:5.4,mass:780,leo:21,gto:10.5,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('芯级',30.5,5.4,'液氢/液氧','1 × Vulcain 2',1390,540),stg('上面级',4.7,5.4,'液氢/液氧','1 × HM-7B',67,945)],
+      boosters:{count:2,h:31.6,d:3.05},fairing:{h:17,d:5.4}},
+    delta4h:{name:'Delta IV Heavy',zh:'德尔塔4重型',country:'美国',height:71.6,diameter:5.1,mass:733,leo:28.8,gto:14.2,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('芯级',40.8,5.1,'液氢/液氧','1 × RS-68A',3137,245),stg('上面级',12,5.1,'液氢/液氧','1 × RL10B-2',110,1125)],
+      boosters:{count:2,h:40.8,d:5.1},fairing:{h:19.8,d:5.1}},
+    antaras:{name:'Antares 230+',zh:'安塔瑞斯 230+',country:'美国',height:42.5,diameter:3.9,mass:240,leo:8.5,gto:3.5,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',27,3.9,'煤油/液氧','2 × RD-181',3844,215),stg('二级',8,3.9,'固体','1 × Castor 30XL',470,156)],
+      boosters:null,fairing:{h:6,d:3.9}},
+    h2a:{name:'H-IIA 202',zh:'H-IIA 202',country:'日本',height:53,diameter:4,mass:285,leo:10,gto:4,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',37,4,'液氢/液氧','1 × LE-7A',1098,390),stg('二级',10,4,'液氢/液氧','1 × LE-5B',137,534)],
+      boosters:{count:2,h:15,d:2.5},fairing:{h:12,d:4}},
+    protonm:{name:'Proton-M',zh:'质子-M',country:'俄罗斯',height:58.2,diameter:4.1,mass:705,leo:23,gto:6.9,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',21,4.1,'四氧化二氮/偏二甲肼','6 × RD-275M',10500,108),stg('二级',14,4.1,'四氧化二氮/偏二甲肼','3 × RD-0210',2400,230),stg('三级',6.5,4.1,'四氧化二氮/偏二甲肼','1 × RD-0212',630,250)],
+      boosters:null,fairing:{h:10,d:4.35}},
+    alpha:{name:'Firefly Alpha',zh:'萤火虫阿尔法',country:'美国',height:29,diameter:1.8,mass:54,leo:1,gto:0,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',18,1.8,'煤油/液氧','4 × Reaver',800,165),stg('二级',5,1.8,'煤油/液氧','1 × Lightning',100,300)],
+      boosters:null,fairing:{h:4,d:1.8}},
+    sslv:{name:'SSLV',zh:'SSLV',country:'印度',height:34,diameter:2,mass:120,leo:0.5,gto:0,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',12,2,'固体','1 × 固体',2000,80),stg('二级',6,2,'固体','1 × 固体',800,70),stg('三级',3.5,2,'固体','1 × 固体',300,60),stg('末级',2,2,'单组元','1 × 液体',10,300)],
+      boosters:null,fairing:{h:3,d:2}},
+    epsilon_s:{name:'Epsilon S',zh:'艾普西隆S',country:'日本',height:27.5,diameter:2.6,mass:91,leo:1.5,gto:0,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',12,2.6,'固体','1 × 固体',2200,100),stg('二级',7,2.6,'固体','1 × 固体',800,80),stg('三级',3,2.2,'固体','1 × 固体',200,70)],
+      boosters:null,fairing:{h:3,d:2.6}},
+    minotaur4:{name:'Minotaur IV',zh:'米诺陶四号',country:'美国',height:23.9,diameter:2.34,mass:86,leo:1.7,gto:0,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',9,2.34,'固体','1 × 固体',1600,60),stg('二级',5,2.34,'固体','1 × 固体',600,55),stg('三级',4,2.34,'固体','1 × 固体',250,55),stg('四级',2,2.34,'固体','1 × 固体',80,50)],
+      boosters:null,fairing:{h:3,d:2.34}},
+    miura5:{name:'Miura 5',zh:'缪拉五号',country:'西班牙',height:35.7,diameter:2,mass:69,leo:1,gto:0,reuse:'可回收',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',20,2,'煤油/液氧','5 × TEPREL-C',900,180),stg('二级',7,2,'煤油/液氧','1 × TEPREL-CV',150,300)],
+      boosters:null,fairing:{h:4,d:2}},
+    kairos:{name:'KAIROS',zh:'凯罗斯',country:'日本',height:18,diameter:1.2,mass:23,leo:0.15,gto:0,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',8,1.2,'固体','1 × 固体',500,60),stg('二级',5,1.2,'固体','1 × 固体',200,55),stg('三级',3,1.2,'固体','1 × 固体',80,50)],
+      boosters:null,fairing:{h:2.5,d:1.2}},
+    hanbit:{name:'HANBIT-Nano',zh:'HANBIT-Nano',country:'韩国',height:21,diameter:1.5,mass:20,leo:0.1,gto:0,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',12,1.5,'固体','1 × 固体',400,60),stg('二级',5,1.5,'固体','1 × 固体',120,55)],
+      boosters:null,fairing:{h:3,d:1.5}},
+    vikram1:{name:'Vikram-1',zh:'维克拉姆一号',country:'印度',height:20,diameter:1.6,mass:40,leo:0.5,gto:0,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',10,1.6,'固体','1 × 固体',800,65),stg('二级',5,1.6,'固体','1 × 固体',300,60),stg('三级',3,1.6,'固体','1 × 固体',100,55)],
+      boosters:null,fairing:{h:3,d:1.6}},
+    eris:{name:'Eris Block 1',zh:'Eris Block 1',country:'澳大利亚',height:23,diameter:1.5,mass:35,leo:0.3,gto:0,reuse:'一次性',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',12,1.5,'固体','1 × 固体',700,70),stg('二级',5,1.5,'固体','1 × 固体',250,60),stg('三级',3,1.5,'固体','1 × 固体',90,55)],
+      boosters:null,fairing:{h:3,d:1.5}},
+    nova:{name:'Nova',zh:'新星',country:'美国',height:40,diameter:5,mass:300,leo:5,gto:0,reuse:'可回收',ext:true,note:'扩展型号 · 公开参数近似',
+      stages:[stg('一级',26,5,'甲烷/液氧','7 × 甲烷发动机',3500,180),stg('二级',10,5,'甲烷/液氧','1 × 甲烷发动机',600,400)],
+      boosters:null,fairing:{h:5,d:5}}
+  };
+  Object.keys(EXTRA_VEHICLES).forEach(function(k){
+    if(DB.vehicles && !DB.vehicles[k]) DB.vehicles[k] = EXTRA_VEHICLES[k];
+  });
   var vehicles = Object.keys(DB.vehicles || {}).map(function(k){
     var v = DB.vehicles[k]; if(!v) return null;
     v.key = k; return v;
@@ -907,6 +1007,7 @@
     if(V.gto) tags.push('GTO <b>' + V.gto + '</b> t');
     if(V.boosters && V.boosters.count) tags.push('助推 <b>' + V.boosters.count + '</b>');
     tags.push('级数 <b>' + ((V.stages||[]).length) + '</b>');
+    if(V.ext) tags.push('扩展型号 <b>近似</b>');
     if(REAL_MODELS[V.key]) tags.push('真实模型 <b>Sketchfab</b>');
     document.getElementById('tags').innerHTML = tags.map(function(t){ return '<span class="tag">' + t + '</span>'; }).join('');
     updateJelly(V);
