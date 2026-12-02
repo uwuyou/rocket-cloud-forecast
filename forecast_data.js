@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-02T06:04:43Z",
+ "generated_at": "2026-12-02T06:17:03Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -30889,15 +30889,9 @@ window.FORECAST = {
    "direction": "东（约 98°，GLOBAL NOTAM）",
    "web": [],
    "st": "Go",
-   "wx": {
-    "t": "2026-12-02T12:00",
-    "cloud": 68,
-    "wind": 12.1,
-    "precip": 0.0,
-    "temp": -0.4
-   },
-   "wea": 46,
-   "obs": 19,
+   "wx": null,
+   "wea": null,
+   "obs": 25,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -31209,15 +31203,9 @@ window.FORECAST = {
     }
    ],
    "st": "Go",
-   "wx": {
-    "t": "2026-12-04T13:00",
-    "cloud": 100,
-    "wind": 5.4,
-    "precip": 0.0,
-    "temp": 23.8
-   },
-   "wea": 30,
-   "obs": 17,
+   "wx": null,
+   "wea": null,
+   "obs": 25,
    "land": {
     "attempt": true,
     "success": null,
@@ -31503,15 +31491,9 @@ window.FORECAST = {
     }
    ],
    "st": "Go",
-   "wx": {
-    "t": "2026-12-04T20:00",
-    "cloud": 79,
-    "wind": 34.2,
-    "precip": 0.1,
-    "temp": 14.2
-   },
-   "wea": 29,
-   "obs": 17,
+   "wx": null,
+   "wea": null,
+   "obs": 25,
    "land": {
     "attempt": true,
     "success": null,
@@ -31852,15 +31834,9 @@ window.FORECAST = {
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "TBC",
-   "wx": {
-    "t": "2026-12-06T16:00",
-    "cloud": 66,
-    "wind": 10.1,
-    "precip": 0.0,
-    "temp": 9.6
-   },
-   "wea": 51,
-   "obs": 19,
+   "wx": null,
+   "wea": null,
+   "obs": 25,
    "land": {
     "attempt": true,
     "success": null,
@@ -32135,15 +32111,9 @@ window.FORECAST = {
    "direction": "东南（约 141°，GLOBAL NOTAM）",
    "web": [],
    "st": "TBC",
-   "wx": {
-    "t": "2026-12-10T07:00",
-    "cloud": 28,
-    "wind": 14.1,
-    "precip": 0.2,
-    "temp": 27.9
-   },
-   "wea": 70,
-   "obs": 22,
+   "wx": null,
+   "wea": null,
+   "obs": 25,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
