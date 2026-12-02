@@ -66,7 +66,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html launch.html reentry.html obs.html notam.html models.html sites.html _site/
-          cp forecast_data.js launch_data.js reentry_data.js sites_data.js _site/
+          cp forecast_data.js launch_data.js reentry_data.js sites_data.js stations.js _site/
           cp map_view.js map_view.css _site/
 
       - uses: actions/configure-pages@v5

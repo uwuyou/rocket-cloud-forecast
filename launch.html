@@ -295,6 +295,8 @@
   <div><i style="background:#d9a441;height:8px;opacity:.25"></i>NOTAM 落区</div>
   <div><i style="background:#93a7c4;height:0;border-top:1px dotted #93a7c4"></i>模拟落区</div>
   <div><i style="background:linear-gradient(90deg,#6f5bd6,#e29a63,#d9a441,#a9e3a2);height:8px;opacity:.9"></i>可观测范围（弱→强）</div>
+  <div><i style="background:#ff8a5c;height:0;border-top:1px dashed #ff8a5c"></i>中国空间站轨道</div>
+  <div><i style="background:#7fd4ff;height:0;border-top:1px dashed #7fd4ff"></i>国际空间站轨道</div>
 </div>
 
 <div class="panel minimap" id="minimap">
@@ -333,6 +335,7 @@
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="stations.js"></script>
 <script>
 (function(){
   var v = new URLSearchParams(location.search).get('v') || '';
@@ -627,6 +630,34 @@
       }
     });
   })();
+
+  /* ---------- 空间站参考轨道 ---------- */
+  ((window.STATIONS && window.STATIONS.stations) || []).forEach(function(st){
+    if(!window.stationOrbit) return;
+    try{
+      const o = window.stationOrbit(st, new Date(R.t0));
+      const pos = o.pts.map(function(p){ return new Cesium.Cartesian3(p[0], p[1], p[2]); });
+      const col = Cesium.Color.fromCssColorString(st.color);
+      viewer.entities.add({
+        polyline:{
+          positions:pos, width:1.15, arcType:Cesium.ArcType.NONE,
+          material:new Cesium.PolylineDashMaterialProperty({ color:col.withAlpha(.5), dashLength:10 })
+        }
+      });
+      let hi = pos[0];
+      for(let i=1;i<pos.length;i++){ if(pos[i].z > hi.z) hi = pos[i]; }
+      viewer.entities.add({
+        position:hi,
+        label:{
+          text:st.name, font:'11px "Noto Sans SC", "Microsoft YaHei", sans-serif',
+          fillColor:col.withAlpha(.92), showBackground:true,
+          backgroundColor:Cesium.Color.fromCssColorString('#07090f').withAlpha(.65),
+          backgroundPadding:new Cesium.Cartesian2(5,2),
+          pixelOffset:new Cesium.Cartesian2(0,-10), scale:.85
+        }
+      });
+    }catch(e){ console.warn('station orbit failed', e); }
+  });
   const flat = [];
   tracks.forEach(function(t){
     for(let i=0;i<t.lat.length;i++){
