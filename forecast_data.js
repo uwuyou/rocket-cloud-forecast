@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-02T10:11:27Z",
+ "generated_at": "2026-12-02T11:25:35Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -31212,9 +31212,9 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-04T13:00",
     "cloud": 100,
-    "wind": 5.4,
+    "wind": 5.0,
     "precip": 0.0,
-    "temp": 23.8
+    "temp": 23.7
    },
    "wea": 30,
    "obs": 17,
@@ -31505,13 +31505,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-04T20:00",
-    "cloud": 79,
-    "wind": 34.2,
-    "precip": 0.1,
-    "temp": 14.2
+    "cloud": 0,
+    "wind": 29.0,
+    "precip": 0.0,
+    "temp": 13.8
    },
-   "wea": 29,
-   "obs": 17,
+   "wea": 85,
+   "obs": 23,
    "land": {
     "attempt": true,
     "success": null,
@@ -31854,13 +31854,13 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-06T16:00",
-    "cloud": 66,
-    "wind": 10.1,
+    "cloud": 100,
+    "wind": 8.5,
     "precip": 0.0,
     "temp": 9.6
    },
-   "wea": 51,
-   "obs": 19,
+   "wea": 29,
+   "obs": 17,
    "land": {
     "attempt": true,
     "success": null,
