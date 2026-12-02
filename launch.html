@@ -450,9 +450,10 @@
   (function(){
     const el = document.getElementById('orbit-name');
     if(!el) return;
-    const detail = ORB.kind === 'GTO'
+    let detail = ORB.kind === 'GTO'
       ? ' · 远地点 ' + Math.round(ORB.apogee).toLocaleString('en-US') + ' km'
       : (ORB.alt ? ' · ' + Math.round(ORB.alt) + ' km' : '');
+    if(ORB.draw && ORB.inc != null) detail += ' · 倾角 ' + Number(ORB.inc).toFixed(1) + '°';
     el.innerHTML = ORB.label + detail + (ORB.estimated ? '<i>推定</i>' : '');
   })();
 
@@ -610,45 +611,46 @@
     const txt = [R.title, R.missionZh, R.desc, R.missionType, name,
                  payload.zh, payload.name, vehicle.zh, vehicle.name].join(' ');
     const altKm = Number(R.altKm) || 0;
+    const padLat = Math.abs((R.pad && R.pad[0]) || 28.5);
+    const leoInc = /STARLINK|星链/i.test(txt) ? 53
+      : (/ISS|CRS|CYGNUS|DRAGON/i.test(txt) ? 51.6
+      : (/空间站|TIANGONG|天宫|神舟|天舟/i.test(txt) ? 41.5 : padLat));
     /* 先信任任务数据里明确给出的轨道类型 */
     if(type === 'MARS') return { kind:'MARS', label:'火星转移轨道', draw:false };
     if(type === 'L2') return { kind:'L2', label:'日地 L2 转移轨道', draw:false };
     if(type === 'LO') return { kind:'LUNAR', label:'地月转移 / 环月轨道', draw:false };
-    if(type === 'DIRECT-GEO') return { kind:'GEO', label:'地球同步轨道 GEO（直入）', alt:35786, draw:true };
-    if(type === 'GTO') return { kind:'GTO', label:'地球同步转移轨道 GTO', apogee:35786, draw:true };
-    if(type === 'GEO') return { kind:'GEO', label:'地球同步轨道 GEO', alt:35786, draw:true };
+    if(type === 'DIRECT-GEO') return { kind:'GTO', label:'地球同步转移轨道 GTO（直入 GEO）', apogee:35786, perigee:200, inc:padLat, draw:true };
+    if(type === 'GTO') return { kind:'GTO', label:'地球同步转移轨道 GTO', apogee:35786, perigee:200, inc:padLat, draw:true };
+    if(type === 'GEO') return { kind:'GEO', label:'地球同步轨道 GEO', alt:35786, inc:0, draw:true };
     if(type === 'MEO'){
-      let alt = 20200;
-      if(/GLONASS|格洛纳斯/i.test(txt)) alt = 19100;
-      else if(/GALILEO|伽利略/i.test(txt)) alt = 23222;
-      else if(/BEIDOU|北斗/i.test(txt)) alt = 21528;
-      return { kind:'MEO', label:'中地球轨道 MEO', alt:alt, draw:true };
+      let alt = 20200, inc = 55;
+      if(/GLONASS|格洛纳斯/i.test(txt)){ alt = 19100; inc = 64.8; }
+      else if(/GALILEO|伽利略/i.test(txt)){ alt = 23222; inc = 56; }
+      else if(/BEIDOU|北斗/i.test(txt)){ alt = 21528; inc = 55; }
+      return { kind:'MEO', label:'中地球轨道 MEO', alt:alt, inc:inc, draw:true };
     }
-    if(type === 'SSO') return { kind:'SSO', label:'太阳同步轨道 SSO', alt: altKm >= 300 ? altKm : 550, draw:true };
-    if(type === 'PO') return { kind:'POLAR', label:'极地轨道 PO', alt: altKm >= 300 ? altKm : 550, draw:true };
+    if(type === 'SSO') return { kind:'SSO', label:'太阳同步轨道 SSO', alt: altKm >= 300 ? altKm : 550, inc:98, draw:true };
+    if(type === 'PO') return { kind:'POLAR', label:'极地轨道 PO', alt: altKm >= 300 ? altKm : 550, inc:90, draw:true };
     if(type === 'LEO'){
-      let alt = altKm >= 300 ? altKm : 500;
-      if(/STARLINK|星链/i.test(txt)) alt = altKm >= 300 ? altKm : 550;
-      if(/ISS|空间站|TIANGONG|天宫|神舟|天舟|CRS|CYGNUS|DRAGON/i.test(txt)) alt = altKm >= 300 ? alt : 420;
-      return { kind:'LEO', label:'低地球轨道 LEO', alt:alt, draw:true };
+      return { kind:'LEO', label:'低地球轨道 LEO', alt: altKm >= 300 ? altKm : (leoInc === 53 ? 550 : 500), inc:leoInc, draw:true };
     }
     if(type === 'SUB') return { kind:'SUB', label:'亚轨道 / 试验飞行', draw:false };
     /* 类型缺失时，用轨道名称补判 */
-    if(/GTO|GEOSTATIONARY TRANSFER/i.test(name)) return { kind:'GTO', label:'地球同步转移轨道 GTO', apogee:35786, draw:true };
-    if(/GEO|GEOSTATIONARY ORBIT/i.test(name)) return { kind:'GEO', label:'地球同步轨道 GEO', alt:35786, draw:true };
-    if(/MEO|MEDIUM EARTH/i.test(name)) return { kind:'MEO', label:'中地球轨道 MEO', alt:20200, draw:true };
-    if(/SSO|SUN-SYNCHRONOUS/i.test(name)) return { kind:'SSO', label:'太阳同步轨道 SSO', alt: altKm >= 300 ? altKm : 550, draw:true };
-    if(/POLAR/i.test(name)) return { kind:'POLAR', label:'极地轨道 PO', alt: altKm >= 300 ? altKm : 550, draw:true };
-    if(/LOW EARTH/i.test(name)) return { kind:'LEO', label:'低地球轨道 LEO', alt: altKm >= 300 ? altKm : 500, draw:true };
+    if(/GTO|GEOSTATIONARY TRANSFER/i.test(name)) return { kind:'GTO', label:'地球同步转移轨道 GTO', apogee:35786, perigee:200, inc:padLat, draw:true };
+    if(/GEO|GEOSTATIONARY ORBIT/i.test(name)) return { kind:'GEO', label:'地球同步轨道 GEO', alt:35786, inc:0, draw:true };
+    if(/MEO|MEDIUM EARTH/i.test(name)) return { kind:'MEO', label:'中地球轨道 MEO', alt:20200, inc:55, draw:true };
+    if(/SSO|SUN-SYNCHRONOUS/i.test(name)) return { kind:'SSO', label:'太阳同步轨道 SSO', alt: altKm >= 300 ? altKm : 550, inc:98, draw:true };
+    if(/POLAR/i.test(name)) return { kind:'POLAR', label:'极地轨道 PO', alt: altKm >= 300 ? altKm : 550, inc:90, draw:true };
+    if(/LOW EARTH/i.test(name)) return { kind:'LEO', label:'低地球轨道 LEO', alt: altKm >= 300 ? altKm : 500, inc:leoInc, draw:true };
     /* 完全未知：用任务文本与高度推断 */
     if(/MARS|火星|MARTIAN/i.test(txt)) return { kind:'MARS', label:'火星转移轨道', draw:false };
     if(/L2|拉格朗日/i.test(txt)) return { kind:'L2', label:'日地 L2 转移轨道', draw:false };
     if(/LUNAR|月球|环月/i.test(txt)) return { kind:'LUNAR', label:'地月转移 / 环月轨道', draw:false };
     if(/SUBORBITAL|亚轨道|TEST FLIGHT|演示飞行/i.test(txt)) return { kind:'SUB', label:'亚轨道 / 试验飞行', draw:false };
     if(/GOVERNMENT|TOP SECRET|NROL|USSF/i.test(txt))
-      return { kind:'LEO', label:'低地球轨道 LEO', alt: altKm >= 300 ? altKm : 500, draw:true, estimated:true };
+      return { kind:'LEO', label:'低地球轨道 LEO', alt: altKm >= 300 ? altKm : 500, inc:padLat, draw:true, estimated:true };
     if(altKm >= 300)
-      return { kind:'LEO', label:'低地球轨道 LEO', alt:altKm, draw:true, estimated:true };
+      return { kind:'LEO', label:'低地球轨道 LEO', alt:altKm, inc:padLat, draw:true, estimated:true };
     return { kind:'UNKNOWN', label:'轨道待定', draw:false };
   }
 
@@ -666,11 +668,6 @@
     if(tr && tr.lat.length > 1){
       const n = tr.lat.length;
       latD = tr.lat[n-1]; lonD = tr.lon[n-1]; altKm = tr.alt[n-1];
-      const a = ecef(tr.lat[Math.max(0,n-8)], tr.lon[Math.max(0,n-8)], tr.alt[Math.max(0,n-8)]);
-      const b = ecef(latD, lonD, altKm);
-      let dx=b[0]-a[0], dy=b[1]-a[1], dz=b[2]-a[2];
-      const dl = Math.sqrt(dx*dx+dy*dy+dz*dz) || 1;
-      vx=dx/dl; vy=dy/dl; vz=dz/dl;
       const la1=tr.lat[0]*D, lo1=tr.lon[0]*D, la2=latD*D, lo2=lonD*D;
       const dlon=lo2-lo1;
       const yy=Math.sin(dlon)*Math.cos(la2);
@@ -685,62 +682,72 @@
     const up = [Math.cos(la)*Math.cos(lo), Math.cos(la)*Math.sin(lo), Math.sin(la)];
     const east = [-Math.sin(lo), Math.cos(lo), 0];
     const north = [-Math.sin(la)*Math.cos(lo), -Math.sin(la)*Math.sin(lo), Math.cos(la)];
-    if(!isFinite(vx)){
-      vx = north[0]*Math.cos(az) + east[0]*Math.sin(az);
-      vy = north[1]*Math.cos(az) + east[1]*Math.sin(az);
-      vz = north[2]*Math.cos(az) + east[2]*Math.sin(az);
+    /* 用实际地面航迹方位作为参考切向 */
+    let tx = north[0]*Math.cos(az) + east[0]*Math.sin(az);
+    let ty = north[1]*Math.cos(az) + east[1]*Math.sin(az);
+    let tz = north[2]*Math.cos(az) + east[2]*Math.sin(az);
+    let dt = tx*up[0] + ty*up[1] + tz*up[2];
+    tx -= up[0]*dt; ty -= up[1]*dt; tz -= up[2]*dt;
+    let tlen = Math.sqrt(tx*tx + ty*ty + tz*tz) || 1;
+    tx /= tlen; ty /= tlen; tz /= tlen;
+    /* 按目标倾角构造过入轨点的轨道面，切向取与航迹最接近的一支 */
+    function planeTangent(upv, incRad, ref){
+      const cz = Math.cos(incRad);
+      const rx=upv[0], ry=upv[1], rz=upv[2];
+      const L2 = rx*rx + ry*ry;
+      if(L2 < 1e-8) return ref;
+      const bx = -cz*rz*rx/L2, by = -cz*rz*ry/L2;
+      let rem = 1 - cz*cz - (bx*bx + by*by);
+      if(rem < 0) rem = 0;
+      const k = Math.sqrt(rem/L2);
+      const cands = [[bx - k*ry, by + k*rx, cz], [bx + k*ry, by - k*rx, cz]];
+      let best = null, bestDot = -2;
+      cands.forEach(function(nn){
+        let tt = [nn[1]*upv[2]-nn[2]*upv[1], nn[2]*upv[0]-nn[0]*upv[2], nn[0]*upv[1]-nn[1]*upv[0]];
+        const l = Math.sqrt(tt[0]*tt[0]+tt[1]*tt[1]+tt[2]*tt[2]) || 1;
+        tt = [tt[0]/l, tt[1]/l, tt[2]/l];
+        const dd = tt[0]*ref[0] + tt[1]*ref[1] + tt[2]*ref[2];
+        if(dd > bestDot){ bestDot = dd; best = tt; }
+      });
+      if(!best) return ref;
+      if(bestDot < 0) best = [-best[0], -best[1], -best[2]];
+      return best;
     }
-    /* 末段数据太陡（轨迹提前结束）时，改用地面航迹方位定轨道面 */
-    const gamma = Math.asin(Math.max(-1, Math.min(1, vx*up[0] + vy*up[1] + vz*up[2])));
-    if(Math.abs(gamma) > 25*D){
-      vx = north[0]*Math.cos(az) + east[0]*Math.sin(az);
-      vy = north[1]*Math.cos(az) + east[1]*Math.sin(az);
-      vz = north[2]*Math.cos(az) + east[2]*Math.sin(az);
-    }
-    const dot = vx*up[0] + vy*up[1] + vz*up[2];
-    vx -= up[0]*dot; vy -= up[1]*dot; vz -= up[2]*dot;
-    let tl = Math.sqrt(vx*vx + vy*vy + vz*vz);
-    if(tl < 1e-6){
-      vx = 1; vy = 0; vz = 0;
-      const d2 = vx*up[0] + vy*up[1] + vz*up[2];
-      vx -= up[0]*d2; vy -= up[1]*d2; vz -= up[2]*d2;
-      tl = Math.sqrt(vx*vx + vy*vy + vz*vz) || 1;
-    }
-    vx /= tl; vy /= tl; vz /= tl;
+    const orbT = planeTangent(up, (det.inc != null ? Number(det.inc) : 90) * D, [tx,ty,tz]);
+    vx = orbT[0]; vy = orbT[1]; vz = orbT[2];
     const rSeco = ER + (Number(altKm) || 0) * 1000;
     const pSeco = [up[0]*rSeco, up[1]*rSeco, up[2]*rSeco];
     const ringPts = [], linkPts = [];
+    function linkTo(target, span){
+      if(!(span > 1000)) return;
+      const c0 = [pSeco[0]+up[0]*span*0.55, pSeco[1]+up[1]*span*0.55, pSeco[2]+up[2]*span*0.55];
+      const c1 = [target[0]-vx*span*0.55, target[1]-vy*span*0.55, target[2]-vz*span*0.55];
+      for(let i=0; i<=32; i++){
+        const u=i/32, s=1-u;
+        const b0=s*s*s, b1=3*s*s*u, b2=3*s*u*u, b3=u*u*u;
+        linkPts.push([
+          b0*pSeco[0]+b1*c0[0]+b2*c1[0]+b3*target[0],
+          b0*pSeco[1]+b1*c0[1]+b2*c1[1]+b3*target[1],
+          b0*pSeco[2]+b1*c0[2]+b2*c1[2]+b3*target[2]
+        ]);
+      }
+    }
     if(det.kind === 'GTO'){
-      const ra = ER + (Number(det.apogee) || 35786) * 1000, rp = rSeco;
+      const rp = ER + (Number(det.perigee) || 200) * 1000;
+      const ra = ER + (Number(det.apogee) || 35786) * 1000;
       const a = (rp + ra) / 2, e = (ra - rp) / (ra + rp);
+      const pP = [up[0]*rp, up[1]*rp, up[2]*rp];
+      linkTo(pP, Math.abs(rp - rSeco));
       for(let i=0; i<=720; i++){
         const nu = i * D / 2, r = a * (1 - e*e) / (1 + e * Math.cos(nu));
         const c = Math.cos(nu), s = Math.sin(nu);
         ringPts.push(new Cesium.Cartesian3(r*(up[0]*c + vx*s), r*(up[1]*c + vy*s), r*(up[2]*c + vz*s)));
       }
-      linkPts.push(pSeco, [pSeco[0]+vx*80000, pSeco[1]+vy*80000, pSeco[2]+vz*80000]);
     } else {
       const targetAlt = Number(det.alt) || 0;
-      const close = Math.abs(targetAlt - altKm) < 150;
-      const rOrb = close ? rSeco : ER + targetAlt*1000;
+      const rOrb = ER + targetAlt*1000;
       const pOrb = [up[0]*rOrb, up[1]*rOrb, up[2]*rOrb];
-      const L = rOrb - rSeco;
-      if(L > 500){
-        // 从末级位置竖直抬起，再切向并入目标轨道；实线绘制，确保看得见连接
-        const c0 = [pSeco[0]+up[0]*L*0.55, pSeco[1]+up[1]*L*0.55, pSeco[2]+up[2]*L*0.55];
-        const c1 = [pOrb[0]-vx*L*0.55, pOrb[1]-vy*L*0.55, pOrb[2]-vz*L*0.55];
-        for(let i=0; i<=32; i++){
-          const u=i/32, s=1-u;
-          const b0=s*s*s, b1=3*s*s*u, b2=3*s*u*u, b3=u*u*u;
-          linkPts.push([
-            b0*pSeco[0]+b1*c0[0]+b2*c1[0]+b3*pOrb[0],
-            b0*pSeco[1]+b1*c0[1]+b2*c1[1]+b3*pOrb[1],
-            b0*pSeco[2]+b1*c0[2]+b2*c1[2]+b3*pOrb[2]
-          ]);
-        }
-      }else{
-        linkPts.push(pSeco, [pSeco[0]+vx*100000, pSeco[1]+vy*100000, pSeco[2]+vz*100000]);
-      }
+      linkTo(pOrb, Math.abs(rOrb - rSeco));
       for(let i=0; i<=720; i++){
         const th = i * D / 2, c = Math.cos(th), s = Math.sin(th);
         ringPts.push(new Cesium.Cartesian3(rOrb*(up[0]*c + vx*s), rOrb*(up[1]*c + vy*s), rOrb*(up[2]*c + vz*s)));
