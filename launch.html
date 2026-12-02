@@ -335,6 +335,7 @@
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
 <script src="stations.js"></script>
 <script>
 (function(){
@@ -631,33 +632,8 @@
     });
   })();
 
-  /* ---------- 空间站参考轨道 ---------- */
-  ((window.STATIONS && window.STATIONS.stations) || []).forEach(function(st){
-    if(!window.stationOrbit) return;
-    try{
-      const o = window.stationOrbit(st, new Date(R.t0));
-      const pos = o.pts.map(function(p){ return new Cesium.Cartesian3(p[0], p[1], p[2]); });
-      const col = Cesium.Color.fromCssColorString(st.color);
-      viewer.entities.add({
-        polyline:{
-          positions:pos, width:1.15, arcType:Cesium.ArcType.NONE,
-          material:new Cesium.PolylineDashMaterialProperty({ color:col.withAlpha(.5), dashLength:10 })
-        }
-      });
-      let hi = pos[0];
-      for(let i=1;i<pos.length;i++){ if(pos[i].z > hi.z) hi = pos[i]; }
-      viewer.entities.add({
-        position:hi,
-        label:{
-          text:st.name, font:'11px "Noto Sans SC", "Microsoft YaHei", sans-serif',
-          fillColor:col.withAlpha(.92), showBackground:true,
-          backgroundColor:Cesium.Color.fromCssColorString('#07090f').withAlpha(.65),
-          backgroundPadding:new Cesium.Cartesian2(5,2),
-          pixelOffset:new Cesium.Cartesian2(0,-10), scale:.85
-        }
-      });
-    }catch(e){ console.warn('station orbit failed', e); }
-  });
+  /* ---------- 空间站实时轨道（SGP4） ---------- */
+  if(window.initStationOrbits) window.initStationOrbits(viewer);
   const flat = [];
   tracks.forEach(function(t){
     for(let i=0;i<t.lat.length;i++){
