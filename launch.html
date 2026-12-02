@@ -42,6 +42,10 @@
   .eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:var(--dim);margin:0 0 8px;}
   h1{font-size:19px;margin:0 0 6px;line-height:1.35;font-weight:600;}
   .sub{font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:14px;}
+  .orbit-tag{display:flex;justify-content:space-between;gap:8px;align-items:baseline;border:1px solid rgba(143,183,255,.25);background:rgba(143,183,255,.05);padding:6px 8px;margin:-4px 0 12px;font-size:10.5px;color:var(--muted);}
+  .orbit-tag span{font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--dim);}
+  .orbit-tag b{color:#cfe0ff;font-weight:500;text-align:right;}
+  .orbit-tag i{font-style:normal;color:#ffb15e;font-size:8px;border:1px solid rgba(255,177,94,.4);padding:1px 4px;margin-left:4px;}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
   .cell{border:1px solid var(--line);padding:7px 8px;border-radius:2px;background:rgba(255,255,255,.015);}
   .cell .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--dim);}
@@ -256,6 +260,7 @@
   <div class="eyebrow">MISSION</div>
   <h1 id="m-title">—</h1>
   <div class="sub" id="m-sub">—</div>
+  <div class="orbit-tag"><span>TARGET ORBIT</span><b id="orbit-name">—</b></div>
   <div class="chase" id="chase" hidden></div>
   <div class="grid2">
     <div class="cell"><div class="k">ALT · 高度</div><div class="v" id="t-alt">0<small>km</small></div></div>
@@ -441,6 +446,16 @@
     '<br>' + R.localFull + ' ' + (R.tz || '') + ' · ' + R.t0 +
     wxLine + liveHtml;
 
+  const ORB = detectOrbit(R);
+  (function(){
+    const el = document.getElementById('orbit-name');
+    if(!el) return;
+    const detail = ORB.kind === 'GTO'
+      ? ' · 远地点 ' + Math.round(ORB.apogee).toLocaleString('en-US') + ' km'
+      : (ORB.alt ? ' · ' + Math.round(ORB.alt) + ' km' : '');
+    el.innerHTML = ORB.label + detail + (ORB.estimated ? '<i>推定</i>' : '');
+  })();
+
   const cl = R.cloud;
   if(cl){
     const box = document.getElementById('chase');
@@ -586,9 +601,60 @@
   /* ---------- 入轨段：把上升轨迹接到完整轨道 ---------- */
   let orbitPts = [];
   let orbitEntity = null;
-  (function buildOrbit(){
+  /* ---------- 自动识别目标轨道 ---------- */
+  function detectOrbit(R){
     const type = String(R.orbit || '').toUpperCase();
-    if(/^(N\/A|SUB|MARS|L2|LO|\?)/.test(type)) return;
+    const name = String(R.orbitName || '');
+    const payload = (DB.payloads || {})[R.payload] || {};
+    const vehicle = (DB.vehicles || {})[R.vehicle] || {};
+    const txt = [R.title, R.missionZh, R.desc, R.missionType, name,
+                 payload.zh, payload.name, vehicle.zh, vehicle.name].join(' ');
+    const altKm = Number(R.altKm) || 0;
+    /* 先信任任务数据里明确给出的轨道类型 */
+    if(type === 'MARS') return { kind:'MARS', label:'火星转移轨道', draw:false };
+    if(type === 'L2') return { kind:'L2', label:'日地 L2 转移轨道', draw:false };
+    if(type === 'LO') return { kind:'LUNAR', label:'地月转移 / 环月轨道', draw:false };
+    if(type === 'DIRECT-GEO') return { kind:'GEO', label:'地球同步轨道 GEO（直入）', alt:35786, draw:true };
+    if(type === 'GTO') return { kind:'GTO', label:'地球同步转移轨道 GTO', apogee:35786, draw:true };
+    if(type === 'GEO') return { kind:'GEO', label:'地球同步轨道 GEO', alt:35786, draw:true };
+    if(type === 'MEO'){
+      let alt = 20200;
+      if(/GLONASS|格洛纳斯/i.test(txt)) alt = 19100;
+      else if(/GALILEO|伽利略/i.test(txt)) alt = 23222;
+      else if(/BEIDOU|北斗/i.test(txt)) alt = 21528;
+      return { kind:'MEO', label:'中地球轨道 MEO', alt:alt, draw:true };
+    }
+    if(type === 'SSO') return { kind:'SSO', label:'太阳同步轨道 SSO', alt: altKm >= 300 ? altKm : 550, draw:true };
+    if(type === 'PO') return { kind:'POLAR', label:'极地轨道 PO', alt: altKm >= 300 ? altKm : 550, draw:true };
+    if(type === 'LEO'){
+      let alt = altKm >= 300 ? altKm : 500;
+      if(/STARLINK|星链/i.test(txt)) alt = altKm >= 300 ? altKm : 550;
+      if(/ISS|空间站|TIANGONG|天宫|神舟|天舟|CRS|CYGNUS|DRAGON/i.test(txt)) alt = altKm >= 300 ? alt : 420;
+      return { kind:'LEO', label:'低地球轨道 LEO', alt:alt, draw:true };
+    }
+    if(type === 'SUB') return { kind:'SUB', label:'亚轨道 / 试验飞行', draw:false };
+    /* 类型缺失时，用轨道名称补判 */
+    if(/GTO|GEOSTATIONARY TRANSFER/i.test(name)) return { kind:'GTO', label:'地球同步转移轨道 GTO', apogee:35786, draw:true };
+    if(/GEO|GEOSTATIONARY ORBIT/i.test(name)) return { kind:'GEO', label:'地球同步轨道 GEO', alt:35786, draw:true };
+    if(/MEO|MEDIUM EARTH/i.test(name)) return { kind:'MEO', label:'中地球轨道 MEO', alt:20200, draw:true };
+    if(/SSO|SUN-SYNCHRONOUS/i.test(name)) return { kind:'SSO', label:'太阳同步轨道 SSO', alt: altKm >= 300 ? altKm : 550, draw:true };
+    if(/POLAR/i.test(name)) return { kind:'POLAR', label:'极地轨道 PO', alt: altKm >= 300 ? altKm : 550, draw:true };
+    if(/LOW EARTH/i.test(name)) return { kind:'LEO', label:'低地球轨道 LEO', alt: altKm >= 300 ? altKm : 500, draw:true };
+    /* 完全未知：用任务文本与高度推断 */
+    if(/MARS|火星|MARTIAN/i.test(txt)) return { kind:'MARS', label:'火星转移轨道', draw:false };
+    if(/L2|拉格朗日/i.test(txt)) return { kind:'L2', label:'日地 L2 转移轨道', draw:false };
+    if(/LUNAR|月球|环月/i.test(txt)) return { kind:'LUNAR', label:'地月转移 / 环月轨道', draw:false };
+    if(/SUBORBITAL|亚轨道|TEST FLIGHT|演示飞行/i.test(txt)) return { kind:'SUB', label:'亚轨道 / 试验飞行', draw:false };
+    if(/GOVERNMENT|TOP SECRET|NROL|USSF/i.test(txt))
+      return { kind:'LEO', label:'低地球轨道 LEO', alt: altKm >= 300 ? altKm : 500, draw:true, estimated:true };
+    if(altKm >= 300)
+      return { kind:'LEO', label:'低地球轨道 LEO', alt:altKm, draw:true, estimated:true };
+    return { kind:'UNKNOWN', label:'轨道待定', draw:false };
+  }
+
+  (function buildOrbit(){
+    const det = ORB;
+    if(!det || !det.draw) return;
     const D = Math.PI / 180, ER = 6378137;
     function ecef(latDeg, lonDeg, alt){
       const la = latDeg*D, lo = lonDeg*D, r = ER + (Number(alt)||0)*1000;
@@ -630,10 +696,9 @@
     }
     vx /= tl; vy /= tl; vz /= tl;
     const rSeco = ER + (Number(altKm) || 0) * 1000;
-    const altTarget = Number(R.altKm) || 0;
     const pts = [];
-    if(/GTO|GEO/.test(type)){
-      const ra = ER + 35786000, rp = rSeco;
+    if(det.kind === 'GTO'){
+      const ra = ER + (Number(det.apogee) || 35786) * 1000, rp = rSeco;
       const a = (rp + ra) / 2, e = (ra - rp) / (ra + rp);
       for(let i=0; i<=720; i++){
         const nu = i * D / 2, r = a * (1 - e*e) / (1 + e * Math.cos(nu));
@@ -641,10 +706,7 @@
         pts.push(new Cesium.Cartesian3(r*(up[0]*c + vx*s), r*(up[1]*c + vy*s), r*(up[2]*c + vz*s)));
       }
     } else {
-      let targetAlt = altTarget;
-      if(/MEO/.test(type) && targetAlt < 5000) targetAlt = 20200;
-      if(/SSO/.test(type) && targetAlt < 300) targetAlt = 550;
-      if(/LEO|PO/.test(type) && targetAlt < 160) targetAlt = 200;
+      let targetAlt = Number(det.alt) || 0;
       const close = Math.abs(targetAlt - altKm) < 150;
       const rOrb = close ? rSeco : ER + targetAlt*1000;
       if(!close){
