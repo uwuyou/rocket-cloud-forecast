@@ -1079,7 +1079,8 @@
   function obsSection(m){
     if(m.kind === 'return') return '';
     const map = obsMap(m);
-    if(!map) return '';
+    const sep = sepSection(m);
+    if(!map) return sep;
     return `<div class="notamrow">
       <div class="notam-map"><div class="obs-map" id="obs-map">${map.svg}</div></div>
       <div class="notam-body">
@@ -1091,28 +1092,75 @@
     </div>${sepSection(m)}`;
   }
 
+  function hm2min(s){
+    const a = String(s).split(':');
+    return (Number(a[0]) || 0) * 60 + (Number(a[1]) || 0);
+  }
+  function min2hm(v){
+    v = ((Math.round(v) % 1440) + 1440) % 1440;
+    return ('0' + Math.floor(v / 60)).slice(-2) + ':' + ('0' + (v % 60)).slice(-2);
+  }
+  function eveningSepWindow(curve){
+    const pts = (curve || []).filter(p => Array.isArray(p) && p.length >= 2 &&
+      p[0] !== undefined && isFinite(Number(p[1])));
+    if(pts.length < 2) return null;
+    function cross(a, b, target){
+      const ha = Number(a[1]), hb = Number(b[1]);
+      if(hb === ha) return a[0];
+      const f = (target - ha) / (hb - ha);
+      return min2hm(hm2min(a[0]) + (hm2min(b[0]) - hm2min(a[0])) * f);
+    }
+    for(let i=1; i<pts.length; i++){
+      const hp = Number(pts[i-1][1]), h = Number(pts[i][1]);
+      if(hp >= 0 && h < 0){
+        const start = cross(pts[i-1], pts[i], 0);
+        let j = i;
+        while(j < pts.length && Number(pts[j][1]) >= -8) j++;
+        const end = j < pts.length ? cross(pts[j-1], pts[j], -8) : pts[pts.length-1][0];
+        return {start:start, end:end};
+      }
+    }
+    return null;
+  }
+
   function sepShot(m){
-    if(m.kind === 'return' || m.level !== '不满足') return null;
-    const h0 = Number(m.h0);
-    if(!isFinite(h0) || h0 >= 0 || h0 < -8) return null;
-    if(m.sunlit80 !== '是') return null;
-    if(!utcDate(m.utc)) return null;
+    if(m.kind === 'return') return null;
     const lat = Number(m.lat), lon = Number(m.lon);
     if(!isFinite(lat) || !isFinite(lon)) return null;
-    return {inner:8, outer:80, alt:65};
+    const raw = m.h0;
+    const h0 = (raw === '' || raw === null || raw === undefined) ? NaN : Number(raw);
+    if(m.level === '不满足' && isFinite(h0) && h0 < 0 && h0 >= -8 && m.sunlit80 === '是'){
+      if(!utcDate(m.utc)) return null;
+      return {inner:8, outer:80, alt:65, approx:false};
+    }
+    if(m.level === '时间未定' && !m.past && !isFinite(h0)){
+      const w = eveningSepWindow(m.curve);
+      if(w) return {inner:8, outer:80, alt:65, approx:true, window:w};
+    }
+    return null;
   }
 
   function sepSection(m){
     const s = sepShot(m);
     if(!s) return '';
+    const trigger = s.approx
+      ? '当日日落后窗口 · 分离段受光（发射时刻未定）'
+      : '火箭云不满足 · 日落后天空转暗、分离段仍受光';
+    const winRow = s.approx
+      ? `<div class="kv"><span>可拍窗口</span><div>${s.window.start}–${s.window.end}（当地）</div></div>`
+      : '';
+    const caveat = s.approx
+      ? '发射时刻未公布，窗口按当日太阳高度角估算：日落后至地影升过分离高度前。时刻确定后以任务为准；环带内选择视野开阔、无遮挡处，朝上升段方向使用长焦。'
+      : '日落后至地影升过分离高度前是最佳窗口：天空够暗、助推器仍被阳光照亮，分离羽流对比更清晰。环带内选择视野开阔、无遮挡的位置，朝上升段方向使用长焦；实际分离时刻与轨迹以任务为准，并遵守现场安全与空域管制。';
     return `<div class="notamrow">
       <div class="notam-map"><div class="obs-map" id="sep-map"></div></div>
       <div class="notam-body">
         <div class="viz-h"><span class="zh">助推器分离拍摄范围</span><span class="en">BOOSTER SEPARATION</span></div>
-        <div class="kv"><span>触发</span><div>火箭云不满足 · 日落后天空转暗、分离段仍受光</div></div>
+        <div class="kv"><span>触发</span><div>${trigger}</div></div>
+        ${winRow}
         <div class="kv"><span>拍摄带</span><div>距发射场 ${s.inner}–${s.outer} km 环带</div></div>
         <div class="kv"><span>关键节点</span><div>T+2:30 一级/助推器分离 · 约 ${s.alt} km 高度</div></div>
-        <p class="caveat">日落后至地影升过分离高度前是最佳窗口：天空够暗、助推器仍被阳光照亮，分离羽流对比更清晰。环带内选择视野开阔、无遮挡的位置，朝上升段方向使用长焦；实际分离时刻与轨迹以任务为准，并遵守现场安全与空域管制。</p>
+        <p class="caveat">${caveat}</p>
       </div>
     </div>`;
   }
