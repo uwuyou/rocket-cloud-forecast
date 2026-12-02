@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-02T01:42:23Z",
+ "generated_at": "2026-12-02T03:04:22Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -7,7 +7,7 @@ window.FORECAST = {
   "满足": 0,
   "可能": 0,
   "不满足": 9,
-  "时间未定": 90,
+  "时间未定": 91,
   "返回": 2
  },
  "missions": [
@@ -36215,7 +36215,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 138,
+   "id": 137,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -36484,7 +36484,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 140,
+   "id": 139,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -36753,7 +36753,7 @@ window.FORECAST = {
    "lon": -75.488235
   },
   {
-   "id": 141,
+   "id": 140,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -37022,7 +37022,7 @@ window.FORECAST = {
    "lon": -75.488235
   },
   {
-   "id": 142,
+   "id": 141,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -37291,7 +37291,7 @@ window.FORECAST = {
    "lon": -75.488235
   },
   {
-   "id": 212,
+   "id": 213,
    "kind": "return",
    "past": false,
    "level": "返回",
@@ -37581,7 +37581,7 @@ window.FORECAST = {
    "lon": -106.3
   },
   {
-   "id": 213,
+   "id": 214,
    "kind": "return",
    "past": false,
    "level": "返回",
@@ -38414,275 +38414,6 @@ window.FORECAST = {
    "past": false,
    "level": "时间未定",
    "source": "LL2",
-   "mission": "Spectrum | AT-Astra and Others (Spectrum Flight 3)",
-   "missionZh": "AT-Astra and Others (Spectrum Flight 3)",
-   "rocket": "Spectrum",
-   "rocketZh": "光谱号",
-   "cloud": {
-    "model": "光谱号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 76,
-    "grade": "B",
-    "label": "一般",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
-    "estimated": false
-   },
-   "vehicle": "small",
-   "payload": "sat",
-   "site": "Andøya Spaceport",
-   "siteZh": "安岛航天港（挪威）",
-   "status": "TBD",
-   "statusZh": "待定",
-   "utc": "",
-   "local": "时间未定",
-   "tzAbbr": "CET",
-   "tzOffset": "UTC+01:00",
-   "h0": "",
-   "shadow": "",
-   "sunlit80": "",
-   "sunlit100": "",
-   "sunlit200": "",
-   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
-   "direction": "无 NOTAM 数据",
-   "web": [],
-   "st": "TBD",
-   "wx": null,
-   "wea": null,
-   "obs": null,
-   "land": null,
-   "orbitName": "Sun-Synchronous Orbit",
-   "orbit": "SSO",
-   "incl": null,
-   "desc": "Third test flight of the Isar Spectrum launch vehicle. This launch will carry various satellites including R-Space’s AT-Astra/IOD-01, which will perform in-orbit demonstrations for ENPULSION, SUNBOOSTER GmbH, and Synopsis Planet.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/dff42a2e-f047-48d7-b260-3888d3a4fe33/",
-   "date": "2026-12-31",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -44.01
-    ],
-    [
-     "00:30",
-     -43.79
-    ],
-    [
-     "01:00",
-     -43.13
-    ],
-    [
-     "01:30",
-     -42.06
-    ],
-    [
-     "02:00",
-     -40.62
-    ],
-    [
-     "02:30",
-     -38.85
-    ],
-    [
-     "03:00",
-     -36.8
-    ],
-    [
-     "03:30",
-     -34.52
-    ],
-    [
-     "04:00",
-     -32.08
-    ],
-    [
-     "04:30",
-     -29.52
-    ],
-    [
-     "05:00",
-     -26.88
-    ],
-    [
-     "05:30",
-     -24.2
-    ],
-    [
-     "06:00",
-     -21.54
-    ],
-    [
-     "06:30",
-     -18.93
-    ],
-    [
-     "07:00",
-     -16.39
-    ],
-    [
-     "07:30",
-     -13.98
-    ],
-    [
-     "08:00",
-     -11.71
-    ],
-    [
-     "08:30",
-     -9.63
-    ],
-    [
-     "09:00",
-     -7.76
-    ],
-    [
-     "09:30",
-     -6.12
-    ],
-    [
-     "10:00",
-     -4.74
-    ],
-    [
-     "10:30",
-     -3.64
-    ],
-    [
-     "11:00",
-     -2.84
-    ],
-    [
-     "11:30",
-     -2.36
-    ],
-    [
-     "12:00",
-     -2.19
-    ],
-    [
-     "12:30",
-     -2.34
-    ],
-    [
-     "13:00",
-     -2.81
-    ],
-    [
-     "13:30",
-     -3.59
-    ],
-    [
-     "14:00",
-     -4.68
-    ],
-    [
-     "14:30",
-     -6.04
-    ],
-    [
-     "15:00",
-     -7.67
-    ],
-    [
-     "15:30",
-     -9.53
-    ],
-    [
-     "16:00",
-     -11.6
-    ],
-    [
-     "16:30",
-     -13.86
-    ],
-    [
-     "17:00",
-     -16.27
-    ],
-    [
-     "17:30",
-     -18.79
-    ],
-    [
-     "18:00",
-     -21.4
-    ],
-    [
-     "18:30",
-     -24.06
-    ],
-    [
-     "19:00",
-     -26.73
-    ],
-    [
-     "19:30",
-     -29.37
-    ],
-    [
-     "20:00",
-     -31.93
-    ],
-    [
-     "20:30",
-     -34.38
-    ],
-    [
-     "21:00",
-     -36.66
-    ],
-    [
-     "21:30",
-     -38.71
-    ],
-    [
-     "22:00",
-     -40.49
-    ],
-    [
-     "22:30",
-     -41.95
-    ],
-    [
-     "23:00",
-     -43.03
-    ],
-    [
-     "23:30",
-     -43.7
-    ],
-    [
-     "00:00",
-     -43.93
-    ]
-   ],
-   "twilight": [
-    [
-     "08:25",
-     "10:19"
-    ],
-    [
-     "13:43",
-     "15:37"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612310000-04ca",
-   "tle": null,
-   "localFull": "",
-   "lat": 69.1084,
-   "lon": 15.5895
-  },
-  {
-   "id": 135,
-   "kind": "launch",
-   "past": false,
-   "level": "时间未定",
-   "source": "LL2",
    "mission": "Themis Demonstrator | T1H-1",
    "missionZh": "T1H-1",
    "rocket": "Themis Demonstrator",
@@ -38955,7 +38686,7 @@ window.FORECAST = {
    "lon": 21.165001
   },
   {
-   "id": 136,
+   "id": 135,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -39224,7 +38955,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 137,
+   "id": 136,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -39493,7 +39224,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 139,
+   "id": 138,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -39762,7 +39493,7 @@ window.FORECAST = {
    "lon": 121.235103
   },
   {
-   "id": 143,
+   "id": 142,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -40031,7 +39762,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 144,
+   "id": 143,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -40300,7 +40031,7 @@ window.FORECAST = {
    "lon": 110.944443
   },
   {
-   "id": 145,
+   "id": 144,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -40577,7 +40308,7 @@ window.FORECAST = {
    "lon": 100.217289
   },
   {
-   "id": 146,
+   "id": 145,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -40846,7 +40577,7 @@ window.FORECAST = {
    "lon": 126.366667
   },
   {
-   "id": 147,
+   "id": 146,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -41115,7 +40846,7 @@ window.FORECAST = {
    "lon": 121.188333
   },
   {
-   "id": 148,
+   "id": 147,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -41384,7 +41115,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 149,
+   "id": 148,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -41653,7 +41384,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 150,
+   "id": 149,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -41922,7 +41653,7 @@ window.FORECAST = {
    "lon": 56.822
   },
   {
-   "id": 151,
+   "id": 150,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -42199,7 +41930,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 152,
+   "id": 151,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -42468,7 +42199,7 @@ window.FORECAST = {
    "lon": -80.58303644
   },
   {
-   "id": 153,
+   "id": 152,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -42737,7 +42468,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 154,
+   "id": 153,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -43006,7 +42737,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 155,
+   "id": 154,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -43283,7 +43014,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 156,
+   "id": 155,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -43552,7 +43283,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 157,
+   "id": 156,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -43821,7 +43552,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 158,
+   "id": 157,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -44090,7 +43821,7 @@ window.FORECAST = {
    "lon": -80.542194
   },
   {
-   "id": 159,
+   "id": 158,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -44359,7 +44090,7 @@ window.FORECAST = {
    "lon": -75.4594162
   },
   {
-   "id": 160,
+   "id": 159,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -44628,7 +44359,7 @@ window.FORECAST = {
    "lon": -120.6224
   },
   {
-   "id": 161,
+   "id": 160,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -44897,7 +44628,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 162,
+   "id": 161,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -45166,7 +44897,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 163,
+   "id": 162,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -45435,7 +45166,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 164,
+   "id": 163,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -45704,7 +45435,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 165,
+   "id": 164,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -45973,7 +45704,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 166,
+   "id": 165,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -46250,7 +45981,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 167,
+   "id": 166,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -46519,7 +46250,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 169,
+   "id": 168,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -46788,7 +46519,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 172,
+   "id": 171,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -47057,7 +46788,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 173,
+   "id": 172,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -47334,7 +47065,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 174,
+   "id": 173,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -47603,7 +47334,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 175,
+   "id": 174,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -47872,7 +47603,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 176,
+   "id": 175,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -48141,7 +47872,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 178,
+   "id": 177,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -48418,7 +48149,7 @@ window.FORECAST = {
    "lon": -80.542194
   },
   {
-   "id": 179,
+   "id": 178,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -48687,7 +48418,7 @@ window.FORECAST = {
    "lon": -80.54687
   },
   {
-   "id": 168,
+   "id": 167,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -48956,7 +48687,7 @@ window.FORECAST = {
    "lon": 63.564003
   },
   {
-   "id": 170,
+   "id": 169,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -49225,7 +48956,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 171,
+   "id": 170,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -49494,7 +49225,7 @@ window.FORECAST = {
    "lon": 148.1129553
   },
   {
-   "id": 177,
+   "id": 176,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -49763,7 +49494,7 @@ window.FORECAST = {
    "lon": 80.2304
   },
   {
-   "id": 180,
+   "id": 179,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -50032,7 +49763,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 181,
+   "id": 180,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -50299,6 +50030,275 @@ window.FORECAST = {
    "localFull": "",
    "lat": 13.733,
    "lon": 80.235
+  },
+  {
+   "id": 181,
+   "kind": "launch",
+   "past": false,
+   "level": "时间未定",
+   "source": "LL2",
+   "mission": "Spectrum | AT-Astra and Others (Spectrum Flight 3)",
+   "missionZh": "AT-Astra and Others (Spectrum Flight 3)",
+   "rocket": "Spectrum",
+   "rocketZh": "光谱号",
+   "cloud": {
+    "model": "光谱号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 76,
+    "grade": "B",
+    "label": "一般",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
+    "estimated": false
+   },
+   "vehicle": "small",
+   "payload": "sat",
+   "site": "Andøya Spaceport",
+   "siteZh": "安岛航天港（挪威）",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "时间未定",
+   "tzAbbr": "CEST",
+   "tzOffset": "UTC+02:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "web": [],
+   "st": "TBD",
+   "wx": null,
+   "wea": null,
+   "obs": null,
+   "land": null,
+   "orbitName": "Sun-Synchronous Orbit",
+   "orbit": "SSO",
+   "incl": null,
+   "desc": "Third test flight of the Isar Spectrum launch vehicle. This launch will carry various satellites including R-Space’s AT-Astra/IOD-01, which will perform in-orbit demonstrations for ENPULSION, SUNBOOSTER GmbH, and Synopsis Planet.",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/dff42a2e-f047-48d7-b260-3888d3a4fe33/",
+   "date": "2027-03-31",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -16.17
+    ],
+    [
+     "00:30",
+     -16.73
+    ],
+    [
+     "01:00",
+     -16.92
+    ],
+    [
+     "01:30",
+     -16.76
+    ],
+    [
+     "02:00",
+     -16.23
+    ],
+    [
+     "02:30",
+     -15.36
+    ],
+    [
+     "03:00",
+     -14.15
+    ],
+    [
+     "03:30",
+     -12.64
+    ],
+    [
+     "04:00",
+     -10.85
+    ],
+    [
+     "04:30",
+     -8.82
+    ],
+    [
+     "05:00",
+     -6.59
+    ],
+    [
+     "05:30",
+     -4.19
+    ],
+    [
+     "06:00",
+     -1.66
+    ],
+    [
+     "06:30",
+     0.95
+    ],
+    [
+     "07:00",
+     3.62
+    ],
+    [
+     "07:30",
+     6.3
+    ],
+    [
+     "08:00",
+     8.95
+    ],
+    [
+     "08:30",
+     11.54
+    ],
+    [
+     "09:00",
+     14.0
+    ],
+    [
+     "09:30",
+     16.32
+    ],
+    [
+     "10:00",
+     18.45
+    ],
+    [
+     "10:30",
+     20.33
+    ],
+    [
+     "11:00",
+     21.95
+    ],
+    [
+     "11:30",
+     23.26
+    ],
+    [
+     "12:00",
+     24.22
+    ],
+    [
+     "12:30",
+     24.83
+    ],
+    [
+     "13:00",
+     25.05
+    ],
+    [
+     "13:30",
+     24.89
+    ],
+    [
+     "14:00",
+     24.35
+    ],
+    [
+     "14:30",
+     23.44
+    ],
+    [
+     "15:00",
+     22.19
+    ],
+    [
+     "15:30",
+     20.63
+    ],
+    [
+     "16:00",
+     18.79
+    ],
+    [
+     "16:30",
+     16.7
+    ],
+    [
+     "17:00",
+     14.42
+    ],
+    [
+     "17:30",
+     11.98
+    ],
+    [
+     "18:00",
+     9.43
+    ],
+    [
+     "18:30",
+     6.8
+    ],
+    [
+     "19:00",
+     4.14
+    ],
+    [
+     "19:30",
+     1.48
+    ],
+    [
+     "20:00",
+     -1.13
+    ],
+    [
+     "20:30",
+     -3.66
+    ],
+    [
+     "21:00",
+     -6.06
+    ],
+    [
+     "21:30",
+     -8.3
+    ],
+    [
+     "22:00",
+     -10.33
+    ],
+    [
+     "22:30",
+     -12.13
+    ],
+    [
+     "23:00",
+     -13.66
+    ],
+    [
+     "23:30",
+     -14.89
+    ],
+    [
+     "00:00",
+     -15.79
+    ]
+   ],
+   "twilight": [
+    [
+     "04:14",
+     "05:32"
+    ],
+    [
+     "20:35",
+     "21:54"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202703310000-04ca",
+   "tle": null,
+   "localFull": "",
+   "lat": 69.1084,
+   "lon": 15.5895
   },
   {
    "id": 182,
@@ -56490,6 +56490,275 @@ window.FORECAST = {
    "dir": null,
    "reentry": null,
    "launchUrl": "launch.html?id=L202706300000-1c83",
+   "tle": null,
+   "localFull": "",
+   "lat": 28.60822681,
+   "lon": -80.60428186
+  },
+  {
+   "id": 212,
+   "kind": "launch",
+   "past": false,
+   "level": "时间未定",
+   "source": "LL2",
+   "mission": "Falcon Heavy | USSF-155",
+   "missionZh": "USSF-155",
+   "rocket": "Falcon Heavy",
+   "rocketZh": "猎鹰重型",
+   "cloud": {
+    "model": "猎鹰重型",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧 · 煤油/液氧助推",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "煤油/液氧",
+    "score": 88,
+    "grade": "S",
+    "label": "极佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；三芯并联，羽流量大",
+    "estimated": false
+   },
+   "vehicle": "falconheavy",
+   "payload": "sat",
+   "site": "Kennedy Space Center, FL, USA",
+   "siteZh": "肯尼迪航天中心（美国·佛罗里达）",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "时间未定",
+   "tzAbbr": "EDT",
+   "tzOffset": "UTC-04:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "web": [],
+   "st": "TBD",
+   "wx": null,
+   "wea": null,
+   "obs": null,
+   "land": null,
+   "orbitName": "Unknown",
+   "orbit": "N/A",
+   "incl": null,
+   "desc": "Classified payload for the US Space Force.",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/1c4ac109-3f35-42a0-9105-3205ae4a38d4/",
+   "date": "2027-06-29",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -34.18
+    ],
+    [
+     "00:30",
+     -36.44
+    ],
+    [
+     "01:00",
+     -37.78
+    ],
+    [
+     "01:30",
+     -38.15
+    ],
+    [
+     "02:00",
+     -37.51
+    ],
+    [
+     "02:30",
+     -35.9
+    ],
+    [
+     "03:00",
+     -33.42
+    ],
+    [
+     "03:30",
+     -30.15
+    ],
+    [
+     "04:00",
+     -26.24
+    ],
+    [
+     "04:30",
+     -21.79
+    ],
+    [
+     "05:00",
+     -16.89
+    ],
+    [
+     "05:30",
+     -11.65
+    ],
+    [
+     "06:00",
+     -6.11
+    ],
+    [
+     "06:30",
+     -0.34
+    ],
+    [
+     "07:00",
+     5.62
+    ],
+    [
+     "07:30",
+     11.73
+    ],
+    [
+     "08:00",
+     17.97
+    ],
+    [
+     "08:30",
+     24.3
+    ],
+    [
+     "09:00",
+     30.72
+    ],
+    [
+     "09:30",
+     37.2
+    ],
+    [
+     "10:00",
+     43.73
+    ],
+    [
+     "10:30",
+     50.3
+    ],
+    [
+     "11:00",
+     56.88
+    ],
+    [
+     "11:30",
+     63.45
+    ],
+    [
+     "12:00",
+     69.97
+    ],
+    [
+     "12:30",
+     76.33
+    ],
+    [
+     "13:00",
+     82.06
+    ],
+    [
+     "13:30",
+     84.52
+    ],
+    [
+     "14:00",
+     80.63
+    ],
+    [
+     "14:30",
+     74.63
+    ],
+    [
+     "15:00",
+     68.21
+    ],
+    [
+     "15:30",
+     61.67
+    ],
+    [
+     "16:00",
+     55.09
+    ],
+    [
+     "16:30",
+     48.51
+    ],
+    [
+     "17:00",
+     41.95
+    ],
+    [
+     "17:30",
+     35.43
+    ],
+    [
+     "18:00",
+     28.96
+    ],
+    [
+     "18:30",
+     22.56
+    ],
+    [
+     "19:00",
+     16.25
+    ],
+    [
+     "19:30",
+     10.05
+    ],
+    [
+     "20:00",
+     3.97
+    ],
+    [
+     "20:30",
+     -1.94
+    ],
+    [
+     "21:00",
+     -7.66
+    ],
+    [
+     "21:30",
+     -13.13
+    ],
+    [
+     "22:00",
+     -18.29
+    ],
+    [
+     "22:30",
+     -23.08
+    ],
+    [
+     "23:00",
+     -27.4
+    ],
+    [
+     "23:30",
+     -31.15
+    ],
+    [
+     "00:00",
+     -34.22
+    ]
+   ],
+   "twilight": [
+    [
+     "05:40",
+     "06:11"
+    ],
+    [
+     "20:41",
+     "21:12"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202706300000-3982",
    "tle": null,
    "localFull": "",
    "lat": 28.60822681,
