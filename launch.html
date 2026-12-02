@@ -587,46 +587,86 @@
   let orbitPts = [];
   let orbitEntity = null;
   (function buildOrbit(){
-    const seco = (R.events || []).find(function(e){ return e.key === 'seco'; });
-    if(!seco || !isFinite(seco.lat) || !isFinite(seco.lon)) return;
     const type = String(R.orbit || '').toUpperCase();
     if(/^(N\/A|SUB|MARS|L2|LO|\?)/.test(type)) return;
     const D = Math.PI / 180, ER = 6378137;
-    const lat = seco.lat * D, lon = seco.lon * D;
-    const up = [Math.cos(lat)*Math.cos(lon), Math.cos(lat)*Math.sin(lon), Math.sin(lat)];
-    const east = [-Math.sin(lon), Math.cos(lon), 0];
-    const north = [-Math.sin(lat)*Math.cos(lon), -Math.sin(lat)*Math.sin(lon), Math.cos(lat)];
-    const brg = (isFinite(Number(R.bearing)) ? Number(R.bearing) : 90) * D;
-    let tx = north[0]*Math.cos(brg) + east[0]*Math.sin(brg);
-    let ty = north[1]*Math.cos(brg) + east[1]*Math.sin(brg);
-    let tz = north[2]*Math.cos(brg) + east[2]*Math.sin(brg);
-    const dot = tx*up[0] + ty*up[1] + tz*up[2];
-    tx -= up[0]*dot; ty -= up[1]*dot; tz -= up[2]*dot;
-    const tl = Math.sqrt(tx*tx + ty*ty + tz*tz) || 1;
-    tx /= tl; ty /= tl; tz /= tl;
-    const rSeco = ER + (Number(seco.alt) || 0) * 1000;
-    const altKm = Number(R.altKm) || 0;
+    function ecef(latDeg, lonDeg, alt){
+      const la = latDeg*D, lo = lonDeg*D, r = ER + (Number(alt)||0)*1000;
+      return [r*Math.cos(la)*Math.cos(lo), r*Math.cos(la)*Math.sin(lo), r*Math.sin(la)];
+    }
+    let latD, lonD, altKm, vx, vy, vz;
+    const tr = (R.tracks || []).filter(function(t){ return t && t.lat && t.lat.length; }).pop();
+    if(tr && tr.lat.length > 1){
+      const n = tr.lat.length;
+      latD = tr.lat[n-1]; lonD = tr.lon[n-1]; altKm = tr.alt[n-1];
+      const a = ecef(tr.lat[Math.max(0,n-8)], tr.lon[Math.max(0,n-8)], tr.alt[Math.max(0,n-8)]);
+      const b = ecef(latD, lonD, altKm);
+      let dx=b[0]-a[0], dy=b[1]-a[1], dz=b[2]-a[2];
+      const dl = Math.sqrt(dx*dx+dy*dy+dz*dz) || 1;
+      vx=dx/dl; vy=dy/dl; vz=dz/dl;
+    } else {
+      const seco = (R.events || []).find(function(e){ return e.key === 'seco'; });
+      if(!seco || !isFinite(seco.lat)) return;
+      latD = seco.lat; lonD = seco.lon; altKm = Number(seco.alt) || 0;
+    }
+    const la = latD*D, lo = lonD*D;
+    const up = [Math.cos(la)*Math.cos(lo), Math.cos(la)*Math.sin(lo), Math.sin(la)];
+    if(!isFinite(vx)){
+      const east = [-Math.sin(lo), Math.cos(lo), 0];
+      const north = [-Math.sin(la)*Math.cos(lo), -Math.sin(la)*Math.sin(lo), Math.cos(la)];
+      const brg = (isFinite(Number(R.bearing)) ? Number(R.bearing) : 90) * D;
+      vx = north[0]*Math.cos(brg) + east[0]*Math.sin(brg);
+      vy = north[1]*Math.cos(brg) + east[1]*Math.sin(brg);
+      vz = north[2]*Math.cos(brg) + east[2]*Math.sin(brg);
+    }
+    const dot = vx*up[0] + vy*up[1] + vz*up[2];
+    vx -= up[0]*dot; vy -= up[1]*dot; vz -= up[2]*dot;
+    let tl = Math.sqrt(vx*vx + vy*vy + vz*vz);
+    if(tl < 1e-6){
+      vy = 0; vx = 1; vz = 0;
+      const d2 = vx*up[0] + vy*up[1] + vz*up[2];
+      vx -= up[0]*d2; vy -= up[1]*d2; vz -= up[2]*d2;
+      tl = Math.sqrt(vx*vx + vy*vy + vz*vz) || 1;
+    }
+    vx /= tl; vy /= tl; vz /= tl;
+    const rSeco = ER + (Number(altKm) || 0) * 1000;
+    const altTarget = Number(R.altKm) || 0;
     const pts = [];
     if(/GTO|GEO/.test(type)){
       const ra = ER + 35786000, rp = rSeco;
       const a = (rp + ra) / 2, e = (ra - rp) / (ra + rp);
-      for(let i=0; i<=360; i++){
-        const nu = i * D, r = a * (1 - e*e) / (1 + e * Math.cos(nu));
+      for(let i=0; i<=720; i++){
+        const nu = i * D / 2, r = a * (1 - e*e) / (1 + e * Math.cos(nu));
         const c = Math.cos(nu), s = Math.sin(nu);
-        pts.push(new Cesium.Cartesian3(r*(up[0]*c + tx*s), r*(up[1]*c + ty*s), r*(up[2]*c + tz*s)));
+        pts.push(new Cesium.Cartesian3(r*(up[0]*c + vx*s), r*(up[1]*c + vy*s), r*(up[2]*c + vz*s)));
       }
     } else {
-      let targetAlt = altKm;
+      let targetAlt = altTarget;
       if(/MEO/.test(type) && targetAlt < 5000) targetAlt = 20200;
       if(/SSO/.test(type) && targetAlt < 300) targetAlt = 550;
       if(/LEO|PO/.test(type) && targetAlt < 160) targetAlt = 200;
-      const rOrb = ER + Math.max(targetAlt, Number(seco.alt) || 0) * 1000;
-      if(rOrb > rSeco + 1000){
-        pts.push(new Cesium.Cartesian3(up[0]*rSeco, up[1]*rSeco, up[2]*rSeco));
+      const close = Math.abs(targetAlt - altKm) < 150;
+      const rOrb = close ? rSeco : ER + targetAlt*1000;
+      if(!close){
+        // 从入轨点平滑抬升到目标轨道，起止切向分别对齐上升速度和轨道切向
+        const p0 = [up[0]*rSeco, up[1]*rSeco, up[2]*rSeco];
+        const p1 = [up[0]*rOrb, up[1]*rOrb, up[2]*rOrb];
+        const L = rOrb - rSeco;
+        const c0 = [p0[0]+vx*L*0.6, p0[1]+vy*L*0.6, p0[2]+vz*L*0.6];
+        const c1 = [p1[0]-vx*L*0.6, p1[1]-vy*L*0.6, p1[2]-vz*L*0.6];
+        for(let i=0; i<=24; i++){
+          const u = i/24, s = 1-u;
+          const b0=s*s*s, b1=3*s*s*u, b2=3*s*u*u, b3=u*u*u;
+          pts.push(new Cesium.Cartesian3(
+            b0*p0[0]+b1*c0[0]+b2*c1[0]+b3*p1[0],
+            b0*p0[1]+b1*c0[1]+b2*c1[1]+b3*p1[1],
+            b0*p0[2]+b1*c0[2]+b2*c1[2]+b3*p1[2]));
+        }
       }
-      for(let i=0; i<=360; i++){
-        const th = i * D, c = Math.cos(th), s = Math.sin(th);
-        pts.push(new Cesium.Cartesian3(rOrb*(up[0]*c + tx*s), rOrb*(up[1]*c + ty*s), rOrb*(up[2]*c + tz*s)));
+      const start = close ? 0 : 1;
+      for(let i=start; i<=720; i++){
+        const th = i * D / 2, c = Math.cos(th), s = Math.sin(th);
+        pts.push(new Cesium.Cartesian3(rOrb*(up[0]*c + vx*s), rOrb*(up[1]*c + vy*s), rOrb*(up[2]*c + vz*s)));
       }
     }
     orbitPts = pts;
