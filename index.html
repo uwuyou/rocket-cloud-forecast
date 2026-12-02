@@ -1094,8 +1094,8 @@
   function sepShot(m){
     if(m.kind === 'return' || m.level !== '不满足') return null;
     const h0 = Number(m.h0);
-    if(!isFinite(h0) || h0 < 0) return null;
-    if(m.sunlit80 !== '是' && m.sunlit100 !== '是') return null;
+    if(!isFinite(h0) || h0 >= 0 || h0 < -8) return null;
+    if(m.sunlit80 !== '是') return null;
     if(!utcDate(m.utc)) return null;
     const lat = Number(m.lat), lon = Number(m.lon);
     if(!isFinite(lat) || !isFinite(lon)) return null;
@@ -1109,10 +1109,10 @@
       <div class="notam-map"><div class="obs-map" id="sep-map"></div></div>
       <div class="notam-body">
         <div class="viz-h"><span class="zh">助推器分离拍摄范围</span><span class="en">BOOSTER SEPARATION</span></div>
-        <div class="kv"><span>触发</span><div>火箭云不满足 · 但分离段处于日照</div></div>
+        <div class="kv"><span>触发</span><div>火箭云不满足 · 日落后天空转暗、分离段仍受光</div></div>
         <div class="kv"><span>拍摄带</span><div>距发射场 ${s.inner}–${s.outer} km 环带</div></div>
         <div class="kv"><span>关键节点</span><div>T+2:30 一级/助推器分离 · 约 ${s.alt} km 高度</div></div>
-        <p class="caveat">在环带内选择视野开阔、无遮挡的位置，朝上升段方向使用长焦；实际分离时刻与轨迹以任务为准，并遵守现场安全与空域管制。</p>
+        <p class="caveat">日落后至地影升过分离高度前是最佳窗口：天空够暗、助推器仍被阳光照亮，分离羽流对比更清晰。环带内选择视野开阔、无遮挡的位置，朝上升段方向使用长焦；实际分离时刻与轨迹以任务为准，并遵守现场安全与空域管制。</p>
       </div>
     </div>`;
   }
