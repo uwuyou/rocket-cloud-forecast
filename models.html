@@ -79,6 +79,9 @@
   .jelly-top b{margin-left:auto;font-family:var(--display);font-weight:600;font-size:27px;line-height:1;color:var(--amber)}
   .jelly-bar{position:relative;height:1px;background:var(--line);margin:9px 0 7px}
   .jelly-bar i{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--amber);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+  .jelly-meta{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--dim)}
+  .jelly-meta b{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0;color:var(--ink)}
+  .jelly-meta .d{font-size:8.5px;border:1px solid var(--line);padding:1px 5px;color:var(--muted);letter-spacing:.1em}
   .jelly-note{font-size:10px;line-height:1.65;color:var(--dim);letter-spacing:.02em}
   .jelly-note b{color:var(--ink);font-weight:500}
 
@@ -192,6 +195,11 @@
           <b id="jellyP">—</b>
         </div>
         <div class="jelly-bar"><i id="jellyBar"></i></div>
+        <div class="jelly-meta">
+          <span>距离衰减指数</span>
+          <b id="jellyD">—</b>
+          <span class="d" id="jellyDTag">—</span>
+        </div>
         <div class="jelly-note" id="jellyNote"></div>
       </div>
       <div class="hint">拖动旋转 · 滚轮缩放 · 点击箭体部件查看参数 · ← → 切换型号</div>
@@ -258,14 +266,24 @@
   /* ---------------- 壮观水母云概率（仅按型号自身条件评分） ---------------- */
   function propClass(prop){
     var p = String(prop || '');
-    if(/固体/.test(p)) return {label:'固体', base:56};
+    if(/固体/.test(p)) return {label:'固体', base:40};
     if(/液氢/.test(p)) return {label:'液氢/液氧', base:80};
     if(/甲烷/.test(p)) return {label:'甲烷/液氧', base:80};
     if(/煤油/.test(p)) return {label:'煤油/液氧', base:80};
-    if(/偏二甲肼|四氧化二氮|肼/.test(p)) return {label:'肼类', base:64};
-    if(/单组元/.test(p)) return {label:'单组元', base:52};
+    if(/偏二甲肼|四氧化二氮|肼/.test(p)) return {label:'肼类', base:26};
+    if(/单组元/.test(p)) return {label:'单组元', base:24};
     if(/液氧/.test(p)) return {label:p, base:80};
-    return {label:(p || '未知末级'), base:60};
+    return {label:(p || '未知末级'), base:50};
+  }
+  function fuelRetention(prop){
+    var p = String(prop || '');
+    if(/液氢/.test(p)) return 1;
+    if(/甲烷/.test(p)) return .96;
+    if(/煤油/.test(p)) return .9;
+    if(/固体/.test(p)) return .42;
+    if(/偏二甲肼|四氧化二氮|肼/.test(p)) return .28;
+    if(/单组元/.test(p)) return .22;
+    return .6;
   }
   function jellyOf(V){
     var stages = V.stages || [];
@@ -281,8 +299,13 @@
     var boostBonus = Math.min(8, bc * 1.5) + (bc ? Math.min(2, Math.max(0, (bd - 2.5) * 1)) : 0);
     var leoBonus = leo > 0 ? Math.min(12, Math.max(0, Math.log(leo / 0.3) / Math.log(100 / 0.3) * 12)) : 0;
     var smallPenalty = leo ? (leo < 1 ? -10 : (leo < 2 ? -5 : 0)) : 0;
+    var leoF = leo > 0 ? Math.min(1, Math.max(0, Math.log(leo / 0.3) / Math.log(100 / 0.3))) : 0;
+    var burnF = Math.min(1, Math.max(0, (burn - 120) / 1030));
+    var decay = Math.round(Math.min(.98, Math.max(.15,
+      .3 + .4 * fuelRetention(last.prop) + .2 * leoF + .1 * burnF)) * 100) / 100;
     return {
       score: Math.round(Math.min(98, Math.max(5, pc.base + burnBonus + diaBonus + boostBonus + leoBonus + smallPenalty))),
+      decay: decay,
       prop: pc.label,
       burn: burn,
       boosters: bc,
@@ -897,9 +920,12 @@
                   ' · ' + (s.boosters ? s.boosters + ' 台助推' : '无助推') +
                   (s.leo ? ' · LEO ' + s.leo + ' t' : '');
     el.hidden = false;
-    el.title = '评分依据：末级推进剂类型（液体/肼类/固体）、末级燃烧时长、箭体直径、助推器数量与尺寸、LEO 运力。液体末级的高空羽流更易形成大尺度水母云；不含发射时刻、太阳高度角等外部条件。';
+    el.title = '评分依据：末级推进剂（液氢/甲烷/煤油/肼类/固体）、末级燃烧时长、箭体直径、助推器数量与尺寸、LEO 运力。液体末级的高空羽流更易形成水母云；肼类与固体尾迹扩散快、几乎不成云。距离衰减指数 0–1，越大表示在远距离衰减越慢；均不含发射时刻、太阳高度角等外部条件。';
     document.getElementById('jellyP').textContent = s.score + '%';
     document.getElementById('jellyBar').style.width = s.score + '%';
+    document.getElementById('jellyD').textContent = s.decay.toFixed(2);
+    document.getElementById('jellyDTag').textContent =
+      s.decay >= .8 ? '衰减慢' : (s.decay >= .62 ? '中等' : '衰减快');
     document.getElementById('jellyNote').innerHTML = factors +
       '<br><span style="opacity:.7">仅按型号自身条件评分 · 不含发射时刻</span>';
   }
