@@ -258,13 +258,14 @@
   /* ---------------- 壮观水母云概率（仅按型号自身条件评分） ---------------- */
   function propClass(prop){
     var p = String(prop || '');
-    if(/液氢|氢/.test(p)) return {label:'液氢/液氧', base:70};
-    if(/甲烷/.test(p)) return {label:'甲烷/液氧', base:66};
-    if(/煤油/.test(p)) return {label:'煤油/液氧', base:58};
-    if(/固体/.test(p)) return {label:'固体', base:46};
-    if(/偏二甲肼|四氧化二氮|肼/.test(p)) return {label:'肼类', base:50};
-    if(/单组元/.test(p)) return {label:'单组元', base:42};
-    return {label:p || '未知推进剂', base:45};
+    if(/固体/.test(p)) return {label:'固体', base:56};
+    if(/液氢/.test(p)) return {label:'液氢/液氧', base:80};
+    if(/甲烷/.test(p)) return {label:'甲烷/液氧', base:80};
+    if(/煤油/.test(p)) return {label:'煤油/液氧', base:80};
+    if(/偏二甲肼|四氧化二氮|肼/.test(p)) return {label:'肼类', base:64};
+    if(/单组元/.test(p)) return {label:'单组元', base:52};
+    if(/液氧/.test(p)) return {label:p, base:80};
+    return {label:(p || '未知末级'), base:60};
   }
   function jellyOf(V){
     var stages = V.stages || [];
@@ -272,17 +273,20 @@
     var pc = propClass(last.prop);
     var burn = Number(last.burn) || 0;
     var dia = Number(V.diameter || last.d) || 0;
+    var leo = Number(V.leo) || 0;
     var bc = Number(V.boosters && V.boosters.count) || 0;
     var bd = Number(V.boosters && V.boosters.d) || 0;
-    var burnBonus = Math.min(18, Math.max(0, (burn - 120) / 980 * 18));
-    var diaBonus = Math.min(10, Math.max(0, (dia - 1.5) / 8.5 * 10));
-    var boostBonus = Math.min(12, bc * 2.5) + (bc ? Math.min(4, Math.max(0, (bd - 2.5) * 1.5)) : 0);
+    var burnBonus = Math.min(16, Math.max(0, (burn - 120) / 1030 * 16));
+    var diaBonus = Math.min(8, Math.max(0, (dia - 2) / 8 * 8));
+    var boostBonus = Math.min(8, bc * 1.5) + (bc ? Math.min(2, Math.max(0, (bd - 2.5) * 1)) : 0);
+    var leoBonus = leo > 0 ? Math.min(12, Math.max(0, Math.log(leo / 0.3) / Math.log(100 / 0.3) * 12)) : 0;
+    var smallPenalty = leo ? (leo < 1 ? -10 : (leo < 2 ? -5 : 0)) : 0;
     return {
-      score: Math.round(Math.min(95, Math.max(5, pc.base + burnBonus + diaBonus + boostBonus))),
+      score: Math.round(Math.min(98, Math.max(5, pc.base + burnBonus + diaBonus + boostBonus + leoBonus + smallPenalty))),
       prop: pc.label,
       burn: burn,
       boosters: bc,
-      dia: dia
+      leo: leo
     };
   }
 
@@ -891,9 +895,9 @@
     var s = jellyOf(V);
     var factors = s.prop + (s.burn ? '（燃烧 ' + s.burn + ' s）' : '') +
                   ' · ' + (s.boosters ? s.boosters + ' 台助推' : '无助推') +
-                  (s.dia ? ' · 箭体 ' + (Math.round(s.dia * 10) / 10) + ' m' : '');
+                  (s.leo ? ' · LEO ' + s.leo + ' t' : '');
     el.hidden = false;
-    el.title = '评分依据：末级推进剂、末级燃烧时长、箭体直径、助推器数量与尺寸。氢氧/甲烷末级的水汽羽流更易形成大尺度发光云；不含发射时刻、太阳高度角等外部条件。';
+    el.title = '评分依据：末级推进剂类型（液体/肼类/固体）、末级燃烧时长、箭体直径、助推器数量与尺寸、LEO 运力。液体末级的高空羽流更易形成大尺度水母云；不含发射时刻、太阳高度角等外部条件。';
     document.getElementById('jellyP').textContent = s.score + '%';
     document.getElementById('jellyBar').style.width = s.score + '%';
     document.getElementById('jellyNote').innerHTML = factors +
