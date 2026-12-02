@@ -71,6 +71,17 @@
   .tag b{color:var(--mint);font-weight:600}
   .hint{font-size:10.5px;color:var(--dim);margin-top:8px}
 
+  .jelly{margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+  .jelly[hidden]{display:none}
+  .jelly-top{display:flex;align-items:baseline;gap:8px}
+  .jelly-top .k{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--dim)}
+  .jelly-top .e{font-family:var(--mono);font-size:8px;letter-spacing:.2em;color:var(--dim);opacity:.65}
+  .jelly-top b{margin-left:auto;font-family:var(--display);font-weight:600;font-size:27px;line-height:1;color:var(--amber)}
+  .jelly-bar{position:relative;height:1px;background:var(--line);margin:9px 0 7px}
+  .jelly-bar i{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--amber);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+  .jelly-note{font-size:10px;line-height:1.65;color:var(--dim);letter-spacing:.02em}
+  .jelly-note b{color:var(--ink);font-weight:500}
+
   .btns{position:absolute;right:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   .btn{
     font-size:11px;color:var(--ink);background:var(--panel);border:1px solid var(--line);
@@ -174,6 +185,15 @@
       <div class="zh" id="hz">—</div>
       <div class="en" id="he"></div>
       <div class="tags" id="tags"></div>
+      <div class="jelly" id="jelly" hidden>
+        <div class="jelly-top">
+          <span class="k">壮观水母云概率</span>
+          <span class="e">JELLYFISH</span>
+          <b id="jellyP">—</b>
+        </div>
+        <div class="jelly-bar"><i id="jellyBar"></i></div>
+        <div class="jelly-note" id="jellyNote"></div>
+      </div>
       <div class="hint">拖动旋转 · 滚轮缩放 · 点击箭体部件查看参数 · ← → 切换型号</div>
     </div>
     <div class="btns">
@@ -234,6 +254,31 @@
     vega:       {id:'8b74cf8d08bc419e966d7ede30c27bf6', title:'Vega-C', author:'SethAlevy', note:'Vega-C 构型'}
   };
   document.getElementById('rcnt').textContent = vehicles.filter(function(v){ return !!REAL_MODELS[v.key]; }).length;
+
+  /* ---------------- 水母云概率（按型号统计本站任务样本） ---------------- */
+  var MISSIONS = Object.keys(DB.missions || {}).map(function(k){ return DB.missions[k]; }).filter(function(m){
+    return m && m.kind !== 'return';
+  });
+  function isLevelKnown(m){ return m.level === '满足' || m.level === '可能' || m.level === '不满足'; }
+  var JELLY_BASE = (function(){
+    var n = 0, hit = 0;
+    MISSIONS.forEach(function(m){ if(isLevelKnown(m)){ n++; if(m.level === '满足') hit++; } });
+    return n ? hit / n : 0;
+  })();
+  function jellyOf(key){
+    var n = 0, meet = 0, maybe = 0;
+    MISSIONS.forEach(function(m){
+      if(m.vehicle !== key || !isLevelKnown(m)) return;
+      n++;
+      if(m.level === '满足') meet++;
+      else if(m.level === '可能') maybe++;
+    });
+    return {n:n, meet:meet, maybe:maybe};
+  }
+  function pctText(x){
+    var v = x * 100;
+    return (v > 0 && v < 10) ? (Math.round(v * 10) / 10) + '%' : Math.round(v) + '%';
+  }
 
   /* ---------------- 纹理与旗标 ---------------- */
   function tint(hex, target, t){
@@ -831,6 +876,28 @@
     tags.push('级数 <b>' + ((V.stages||[]).length) + '</b>');
     if(REAL_MODELS[V.key]) tags.push('真实模型 <b>Sketchfab</b>');
     document.getElementById('tags').innerHTML = tags.map(function(t){ return '<span class="tag">' + t + '</span>'; }).join('');
+    updateJelly(V);
+  }
+
+  function updateJelly(V){
+    var el = document.getElementById('jelly');
+    if(!el) return;
+    var s = jellyOf(V.key);
+    var p, note;
+    if(s.n >= 5){
+      p = s.meet / s.n;
+      note = '本站该型号 <b>' + s.n + '</b> 次定时任务 · 满足 <b>' + s.meet + '</b> · 可能 <b>' + s.maybe + '</b>' +
+             ' · 含可能 ' + pctText((s.meet + s.maybe) / s.n);
+    } else {
+      p = JELLY_BASE;
+      note = (s.n ? ('该型号样本不足（<b>' + s.n + '</b> 次）· ') : '该型号暂无任务样本 · ') +
+             '参考全站基准 <b>' + pctText(JELLY_BASE) + '</b>';
+    }
+    el.hidden = false;
+    el.title = '统计口径：本站数据集中该型号有确定发射时刻的任务，发射场处于暮光且高空羽流受光（判定「满足」）的比例；「可能」为边缘条件。样本含历史与预报任务，仅供观测参考。';
+    document.getElementById('jellyP').textContent = pctText(p);
+    document.getElementById('jellyBar').style.width = (Math.round(p * 1000) / 10) + '%';
+    document.getElementById('jellyNote').innerHTML = note;
   }
 
   function updateSpec(V){
@@ -1022,7 +1089,13 @@
     document.getElementById('loading').textContent = '三维引擎未加载，请检查网络后刷新';
     document.getElementById('loading').style.display = 'flex';
   } else {
-    initThree();
+    try{
+      initThree();
+    }catch(e){
+      threeOK = false;
+      document.getElementById('loading').textContent = '三维引擎初始化失败，型号参数仍可查看';
+      document.getElementById('loading').style.display = 'flex';
+    }
   }
 
   paintList();
