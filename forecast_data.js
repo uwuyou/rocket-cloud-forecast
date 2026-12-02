@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-02T00:09:19Z",
+ "generated_at": "2026-12-02T00:55:50Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -30891,12 +30891,12 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-02T12:00",
-    "cloud": 62,
-    "wind": 12.2,
+    "cloud": 68,
+    "wind": 12.1,
     "precip": 0.0,
-    "temp": 0.1
+    "temp": -0.4
    },
-   "wea": 50,
+   "wea": 46,
    "obs": 19,
    "land": null,
    "orbitName": "Unknown",
