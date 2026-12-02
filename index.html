@@ -1088,6 +1088,32 @@
         <div class="kv"><span>覆盖</span><div>${map.cells ? map.cells + ' 个网格单元' : '当前时刻发射场附近不满足'}</div></div>
         <p class="caveat">颜色由紫到绿表示可观测性由弱到强，综合天空暗度与距离；未考虑云量、地形遮挡与实际羽流亮度。</p>
       </div>
+    </div>${sepSection(m)}`;
+  }
+
+  function sepShot(m){
+    if(m.kind === 'return' || m.level !== '不满足') return null;
+    const h0 = Number(m.h0);
+    if(!isFinite(h0) || h0 < 0) return null;
+    if(m.sunlit80 !== '是' && m.sunlit100 !== '是') return null;
+    if(!utcDate(m.utc)) return null;
+    const lat = Number(m.lat), lon = Number(m.lon);
+    if(!isFinite(lat) || !isFinite(lon)) return null;
+    return {inner:8, outer:80, alt:65};
+  }
+
+  function sepSection(m){
+    const s = sepShot(m);
+    if(!s) return '';
+    return `<div class="notamrow">
+      <div class="notam-map"><div class="obs-map" id="sep-map"></div></div>
+      <div class="notam-body">
+        <div class="viz-h"><span class="zh">助推器分离拍摄范围</span><span class="en">BOOSTER SEPARATION</span></div>
+        <div class="kv"><span>触发</span><div>火箭云不满足 · 但分离段处于日照</div></div>
+        <div class="kv"><span>拍摄带</span><div>距发射场 ${s.inner}–${s.outer} km 环带</div></div>
+        <div class="kv"><span>关键节点</span><div>T+2:30 一级/助推器分离 · 约 ${s.alt} km 高度</div></div>
+        <p class="caveat">在环带内选择视野开阔、无遮挡的位置，朝上升段方向使用长焦；实际分离时刻与轨迹以任务为准，并遵守现场安全与空域管制。</p>
+      </div>
     </div>`;
   }
 
@@ -1428,6 +1454,29 @@
     __obsMap = map;
   }
 
+  let __sepMap = null;
+  function initSepMap(m){
+    if(__sepMap){ try{ __sepMap.remove(); }catch(e){} __sepMap = null; }
+    const host = document.getElementById('sep-map');
+    if(!host || !window.L) return;
+    const lat = Number(m.lat), lon = Number(m.lon);
+    if(!isFinite(lat) || !isFinite(lon)) return;
+    host.innerHTML = '';
+    const map = L.map(host, {zoomControl:false, attributionControl:true, scrollWheelZoom:false})
+      .setView([lat, lon], 7);
+    setupBase(map, 'obs');
+    L.circle([lat, lon], {radius:80000, color:'#d9a441', weight:1, opacity:.85,
+      fillColor:'#d9a441', fillOpacity:.08, interactive:false}).addTo(map);
+    L.circle([lat, lon], {radius:8000, color:'#d9a441', weight:1, opacity:.6,
+      dashArray:'3 4', fill:false, interactive:false}).addTo(map);
+    L.circleMarker([lat, lon], {radius:5, color:'#0a0a09', weight:1.5,
+      fillColor:'#d9a441', fillOpacity:1}).addTo(map)
+      .bindTooltip('发射场', {direction:'top', offset:[0,-6]});
+    map.fitBounds([[lat-.78, lon-.95], [lat+.78, lon+.95]]);
+    setTimeout(function(){ map.invalidateSize(); }, 60);
+    __sepMap = map;
+  }
+
   let __notamMap = null;
   function initNotamMap(m){
     if(__notamMap){ try{ __notamMap.remove(); }catch(e){} __notamMap = null; }
@@ -1555,6 +1604,7 @@
     if(!isRet){
       const seq = ++__obsSeq;
       setTimeout(function(){ if(seq === __obsSeq) initObsMap(m); }, 0);
+      setTimeout(function(){ initSepMap(m); }, 0);
     }
     setTimeout(function(){ initNotamMap(m); }, 0);
   }
