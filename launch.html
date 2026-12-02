@@ -661,6 +661,7 @@
       return [r*Math.cos(la)*Math.cos(lo), r*Math.cos(la)*Math.sin(lo), r*Math.sin(la)];
     }
     let latD, lonD, altKm, vx, vy, vz;
+    let az = (isFinite(Number(R.bearing)) ? Number(R.bearing) : 90) * D;
     const tr = (R.tracks || []).filter(function(t){ return t && t.lat && t.lat.length; }).pop();
     if(tr && tr.lat.length > 1){
       const n = tr.lat.length;
@@ -670,6 +671,11 @@
       let dx=b[0]-a[0], dy=b[1]-a[1], dz=b[2]-a[2];
       const dl = Math.sqrt(dx*dx+dy*dy+dz*dz) || 1;
       vx=dx/dl; vy=dy/dl; vz=dz/dl;
+      const la1=tr.lat[0]*D, lo1=tr.lon[0]*D, la2=latD*D, lo2=lonD*D;
+      const dlon=lo2-lo1;
+      const yy=Math.sin(dlon)*Math.cos(la2);
+      const xx=Math.cos(la1)*Math.sin(la2)-Math.sin(la1)*Math.cos(la2)*Math.cos(dlon);
+      if(Math.abs(xx)+Math.abs(yy) > 1e-9) az = Math.atan2(yy, xx);
     } else {
       const seco = (R.events || []).find(function(e){ return e.key === 'seco'; });
       if(!seco || !isFinite(seco.lat)) return;
@@ -677,64 +683,82 @@
     }
     const la = latD*D, lo = lonD*D;
     const up = [Math.cos(la)*Math.cos(lo), Math.cos(la)*Math.sin(lo), Math.sin(la)];
+    const east = [-Math.sin(lo), Math.cos(lo), 0];
+    const north = [-Math.sin(la)*Math.cos(lo), -Math.sin(la)*Math.sin(lo), Math.cos(la)];
     if(!isFinite(vx)){
-      const east = [-Math.sin(lo), Math.cos(lo), 0];
-      const north = [-Math.sin(la)*Math.cos(lo), -Math.sin(la)*Math.sin(lo), Math.cos(la)];
-      const brg = (isFinite(Number(R.bearing)) ? Number(R.bearing) : 90) * D;
-      vx = north[0]*Math.cos(brg) + east[0]*Math.sin(brg);
-      vy = north[1]*Math.cos(brg) + east[1]*Math.sin(brg);
-      vz = north[2]*Math.cos(brg) + east[2]*Math.sin(brg);
+      vx = north[0]*Math.cos(az) + east[0]*Math.sin(az);
+      vy = north[1]*Math.cos(az) + east[1]*Math.sin(az);
+      vz = north[2]*Math.cos(az) + east[2]*Math.sin(az);
+    }
+    /* 末段数据太陡（轨迹提前结束）时，改用地面航迹方位定轨道面 */
+    const gamma = Math.asin(Math.max(-1, Math.min(1, vx*up[0] + vy*up[1] + vz*up[2])));
+    if(Math.abs(gamma) > 25*D){
+      vx = north[0]*Math.cos(az) + east[0]*Math.sin(az);
+      vy = north[1]*Math.cos(az) + east[1]*Math.sin(az);
+      vz = north[2]*Math.cos(az) + east[2]*Math.sin(az);
     }
     const dot = vx*up[0] + vy*up[1] + vz*up[2];
     vx -= up[0]*dot; vy -= up[1]*dot; vz -= up[2]*dot;
     let tl = Math.sqrt(vx*vx + vy*vy + vz*vz);
     if(tl < 1e-6){
-      vy = 0; vx = 1; vz = 0;
+      vx = 1; vy = 0; vz = 0;
       const d2 = vx*up[0] + vy*up[1] + vz*up[2];
       vx -= up[0]*d2; vy -= up[1]*d2; vz -= up[2]*d2;
       tl = Math.sqrt(vx*vx + vy*vy + vz*vz) || 1;
     }
     vx /= tl; vy /= tl; vz /= tl;
     const rSeco = ER + (Number(altKm) || 0) * 1000;
-    const pts = [];
+    const pSeco = [up[0]*rSeco, up[1]*rSeco, up[2]*rSeco];
+    const ringPts = [], linkPts = [];
     if(det.kind === 'GTO'){
       const ra = ER + (Number(det.apogee) || 35786) * 1000, rp = rSeco;
       const a = (rp + ra) / 2, e = (ra - rp) / (ra + rp);
       for(let i=0; i<=720; i++){
         const nu = i * D / 2, r = a * (1 - e*e) / (1 + e * Math.cos(nu));
         const c = Math.cos(nu), s = Math.sin(nu);
-        pts.push(new Cesium.Cartesian3(r*(up[0]*c + vx*s), r*(up[1]*c + vy*s), r*(up[2]*c + vz*s)));
+        ringPts.push(new Cesium.Cartesian3(r*(up[0]*c + vx*s), r*(up[1]*c + vy*s), r*(up[2]*c + vz*s)));
       }
+      linkPts.push(pSeco, [pSeco[0]+vx*80000, pSeco[1]+vy*80000, pSeco[2]+vz*80000]);
     } else {
-      let targetAlt = Number(det.alt) || 0;
+      const targetAlt = Number(det.alt) || 0;
       const close = Math.abs(targetAlt - altKm) < 150;
       const rOrb = close ? rSeco : ER + targetAlt*1000;
-      if(!close){
-        // 从入轨点平滑抬升到目标轨道，起止切向分别对齐上升速度和轨道切向
-        const p0 = [up[0]*rSeco, up[1]*rSeco, up[2]*rSeco];
-        const p1 = [up[0]*rOrb, up[1]*rOrb, up[2]*rOrb];
-        const L = rOrb - rSeco;
-        const c0 = [p0[0]+vx*L*0.6, p0[1]+vy*L*0.6, p0[2]+vz*L*0.6];
-        const c1 = [p1[0]-vx*L*0.6, p1[1]-vy*L*0.6, p1[2]-vz*L*0.6];
-        for(let i=0; i<=24; i++){
-          const u = i/24, s = 1-u;
+      const pOrb = [up[0]*rOrb, up[1]*rOrb, up[2]*rOrb];
+      const L = rOrb - rSeco;
+      if(L > 500){
+        // 从末级位置竖直抬起，再切向并入目标轨道；实线绘制，确保看得见连接
+        const c0 = [pSeco[0]+up[0]*L*0.55, pSeco[1]+up[1]*L*0.55, pSeco[2]+up[2]*L*0.55];
+        const c1 = [pOrb[0]-vx*L*0.55, pOrb[1]-vy*L*0.55, pOrb[2]-vz*L*0.55];
+        for(let i=0; i<=32; i++){
+          const u=i/32, s=1-u;
           const b0=s*s*s, b1=3*s*s*u, b2=3*s*u*u, b3=u*u*u;
-          pts.push(new Cesium.Cartesian3(
-            b0*p0[0]+b1*c0[0]+b2*c1[0]+b3*p1[0],
-            b0*p0[1]+b1*c0[1]+b2*c1[1]+b3*p1[1],
-            b0*p0[2]+b1*c0[2]+b2*c1[2]+b3*p1[2]));
+          linkPts.push([
+            b0*pSeco[0]+b1*c0[0]+b2*c1[0]+b3*pOrb[0],
+            b0*pSeco[1]+b1*c0[1]+b2*c1[1]+b3*pOrb[1],
+            b0*pSeco[2]+b1*c0[2]+b2*c1[2]+b3*pOrb[2]
+          ]);
         }
+      }else{
+        linkPts.push(pSeco, [pSeco[0]+vx*100000, pSeco[1]+vy*100000, pSeco[2]+vz*100000]);
       }
-      const start = close ? 0 : 1;
-      for(let i=start; i<=720; i++){
+      for(let i=0; i<=720; i++){
         const th = i * D / 2, c = Math.cos(th), s = Math.sin(th);
-        pts.push(new Cesium.Cartesian3(rOrb*(up[0]*c + vx*s), rOrb*(up[1]*c + vy*s), rOrb*(up[2]*c + vz*s)));
+        ringPts.push(new Cesium.Cartesian3(rOrb*(up[0]*c + vx*s), rOrb*(up[1]*c + vy*s), rOrb*(up[2]*c + vz*s)));
       }
     }
-    orbitPts = pts;
+    orbitPts = ringPts;
+    if(linkPts.length > 1){
+      viewer.entities.add({
+        polyline:{
+          positions:linkPts.map(function(p){ return new Cesium.Cartesian3(p[0],p[1],p[2]); }),
+          width:1.8, arcType:Cesium.ArcType.NONE,
+          material:Cesium.Color.fromCssColorString('#8fb7ff').withAlpha(.85)
+        }
+      });
+    }
     orbitEntity = viewer.entities.add({
       polyline:{
-        positions:pts, width:1.8, arcType:Cesium.ArcType.NONE,
+        positions:ringPts, width:1.8, arcType:Cesium.ArcType.NONE,
         material:new Cesium.PolylineDashMaterialProperty({
           color:Cesium.Color.fromCssColorString('#8fb7ff').withAlpha(.62), dashLength:14
         })
