@@ -1,13 +1,13 @@
 window.FORECAST = {
- "generated_at": "2026-12-02T12:21:57Z",
+ "generated_at": "2026-12-02T23:51:55Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
  "summary": {
   "满足": 0,
   "可能": 0,
-  "不满足": 9,
-  "时间未定": 91,
+  "不满足": 10,
+  "时间未定": 88,
   "返回": 2
  },
  "missions": [
@@ -3492,7 +3492,7 @@ window.FORECAST = {
    "lon": 67.77
   },
   {
-   "id": 26,
+   "id": 25,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -3761,276 +3761,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 25,
-   "kind": "launch",
-   "past": true,
-   "level": "不满足",
-   "source": "LL2 历史",
-   "mission": "Smart Dragon 3 | OSE HS-01 & 02",
-   "missionZh": "OSE HS-01 & 02",
-   "rocket": "Smart Dragon 3",
-   "rocketZh": "Smart Dragon 3",
-   "cloud": {
-    "model": "捷龙",
-    "fuel": "一级 固体推进剂 · 末级 固体推进剂",
-    "first": "固体推进剂",
-    "upper": "固体推进剂",
-    "booster": "",
-    "score": 64,
-    "grade": "C",
-    "label": "偏低",
-    "summary": "含铝固体羽流亮白、颗粒多，持续时间短、扩散较差；固体火箭，亮白尾迹但持续短",
-    "estimated": false
-   },
-   "vehicle": "sd3",
-   "payload": "dragon",
-   "site": "Haiyang Oriental Spaceport",
-   "siteZh": "海阳东方航天港（中国·山东）",
-   "status": "Success",
-   "statusZh": "成功",
-   "utc": "2026-08-05 02:38",
-   "local": "2026-08-05 10:38",
-   "tzAbbr": "北京时间",
-   "tzOffset": "UTC+08:00",
-   "h0": 63.1,
-   "shadow": "",
-   "sunlit80": "是",
-   "sunlit100": "是",
-   "sunlit200": "是",
-   "reason": "太阳在地平线附近（h0 63.1°），地面受光",
-   "direction": "无 NOTAM 数据",
-   "web": [],
-   "st": "Success",
-   "wx": null,
-   "wea": null,
-   "obs": 25,
-   "land": null,
-   "orbitName": "Sun-Synchronous Orbit",
-   "orbit": "SSO",
-   "incl": null,
-   "desc": "2 hyper-spectral Earth observation satellites from Chinese company STAR.VISION. Both satellites are built in corporation with foreign customers:\r\n\r\n* Lampung-1: Built in close partnership with Lampung Province, Indonesia, to accelerate marine economy growth, environmental governance, and regional industry collaboration.\r\n\r\n* Samarkand 2028: Jointly created with Uzcosmos, Uzbekistan, to support regional ecological monitoring and technological innovation.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/d46cab82-dcf5-4d70-b698-d7bead7f638c/",
-   "date": "2026-08-05",
-   "time": "10:38",
-   "curve": [
-    [
-     "00:00",
-     -36.26
-    ],
-    [
-     "00:30",
-     -35.84
-    ],
-    [
-     "01:00",
-     -34.51
-    ],
-    [
-     "01:30",
-     -32.34
-    ],
-    [
-     "02:00",
-     -29.42
-    ],
-    [
-     "02:30",
-     -25.85
-    ],
-    [
-     "03:00",
-     -21.73
-    ],
-    [
-     "03:30",
-     -17.18
-    ],
-    [
-     "04:00",
-     -12.25
-    ],
-    [
-     "04:30",
-     -7.04
-    ],
-    [
-     "05:00",
-     -1.59
-    ],
-    [
-     "05:30",
-     4.04
-    ],
-    [
-     "06:00",
-     9.82
-    ],
-    [
-     "06:30",
-     15.7
-    ],
-    [
-     "07:00",
-     21.67
-    ],
-    [
-     "07:30",
-     27.67
-    ],
-    [
-     "08:00",
-     33.68
-    ],
-    [
-     "08:30",
-     39.67
-    ],
-    [
-     "09:00",
-     45.57
-    ],
-    [
-     "09:30",
-     51.32
-    ],
-    [
-     "10:00",
-     56.81
-    ],
-    [
-     "10:30",
-     61.86
-    ],
-    [
-     "11:00",
-     66.14
-    ],
-    [
-     "11:30",
-     69.17
-    ],
-    [
-     "12:00",
-     70.34
-    ],
-    [
-     "12:30",
-     69.34
-    ],
-    [
-     "13:00",
-     66.43
-    ],
-    [
-     "13:30",
-     62.23
-    ],
-    [
-     "14:00",
-     57.23
-    ],
-    [
-     "14:30",
-     51.77
-    ],
-    [
-     "15:00",
-     46.03
-    ],
-    [
-     "15:30",
-     40.13
-    ],
-    [
-     "16:00",
-     34.14
-    ],
-    [
-     "16:30",
-     28.12
-    ],
-    [
-     "17:00",
-     22.11
-    ],
-    [
-     "17:30",
-     16.14
-    ],
-    [
-     "18:00",
-     10.23
-    ],
-    [
-     "18:30",
-     4.44
-    ],
-    [
-     "19:00",
-     -1.22
-    ],
-    [
-     "19:30",
-     -6.7
-    ],
-    [
-     "20:00",
-     -11.95
-    ],
-    [
-     "20:30",
-     -16.92
-    ],
-    [
-     "21:00",
-     -21.53
-    ],
-    [
-     "21:30",
-     -25.7
-    ],
-    [
-     "22:00",
-     -29.34
-    ],
-    [
-     "22:30",
-     -32.34
-    ],
-    [
-     "23:00",
-     -34.6
-    ],
-    [
-     "23:30",
-     -36.02
-    ],
-    [
-     "00:00",
-     -36.53
-    ]
-   ],
-   "twilight": [
-    [
-     "04:14",
-     "04:46"
-    ],
-    [
-     "19:16",
-     "19:48"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202608050238",
-   "tle": null,
-   "localFull": "2026-08-05 10:38",
-   "lat": 36.631333,
-   "lon": 121.198361
-  },
-  {
-   "id": 27,
+   "id": 26,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -4299,7 +4030,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 28,
+   "id": 27,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -4837,7 +4568,7 @@ window.FORECAST = {
    "lon": 110.955356
   },
   {
-   "id": 29,
+   "id": 28,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -5106,7 +4837,7 @@ window.FORECAST = {
    "lon": 130.97564
   },
   {
-   "id": 30,
+   "id": 29,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -5375,7 +5106,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 31,
+   "id": 30,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -5644,7 +5375,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 33,
+   "id": 32,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -5691,7 +5422,7 @@ window.FORECAST = {
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
    "incl": null,
-   "desc": "USSF-366 is a classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches.",
+   "desc": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data ",
    "ll2": "https://ll.thespacedevs.com/2.2.0/launch/55b79515-ddbf-4198-8a59-29a12ed21330/",
    "date": "2026-08-15",
    "time": "18:50",
@@ -5913,7 +5644,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 32,
+   "id": 31,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -6182,7 +5913,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 34,
+   "id": 33,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -6451,7 +6182,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 35,
+   "id": 34,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -6720,7 +6451,7 @@ window.FORECAST = {
    "lon": 111.589567
   },
   {
-   "id": 37,
+   "id": 36,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -6989,7 +6720,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 36,
+   "id": 35,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -7258,7 +6989,7 @@ window.FORECAST = {
    "lon": 100.25129
   },
   {
-   "id": 38,
+   "id": 37,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -7527,7 +7258,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 39,
+   "id": 38,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -7796,7 +7527,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 40,
+   "id": 39,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -8065,7 +7796,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 41,
+   "id": 40,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -8334,7 +8065,7 @@ window.FORECAST = {
    "lon": 40.45
   },
   {
-   "id": 43,
+   "id": 42,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -8603,7 +8334,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 42,
+   "id": 41,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -8872,7 +8603,7 @@ window.FORECAST = {
    "lon": 111.5802
   },
   {
-   "id": 44,
+   "id": 43,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -9141,7 +8872,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 45,
+   "id": 44,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -9410,7 +9141,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 46,
+   "id": 45,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -9679,7 +9410,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 47,
+   "id": 46,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -9948,7 +9679,7 @@ window.FORECAST = {
    "lon": 100.107214
   },
   {
-   "id": 48,
+   "id": 47,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -10217,7 +9948,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 49,
+   "id": 48,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -10486,7 +10217,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 50,
+   "id": 49,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -11024,7 +10755,7 @@ window.FORECAST = {
    "lon": 15.5895
   },
   {
-   "id": 51,
+   "id": 50,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -11293,7 +11024,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 53,
+   "id": 52,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -11340,7 +11071,7 @@ window.FORECAST = {
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
    "incl": null,
-   "desc": "USSF-153 is a classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches.",
+   "desc": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data ",
    "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3e0456da-14b1-4ac3-b59e-35fefb1d1530/",
    "date": "2026-09-10",
    "time": "08:42",
@@ -11562,7 +11293,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 52,
+   "id": 51,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -11831,7 +11562,7 @@ window.FORECAST = {
    "lon": 100.298059
   },
   {
-   "id": 54,
+   "id": 53,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -12100,7 +11831,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 55,
+   "id": 54,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -12369,7 +12100,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 56,
+   "id": 55,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -12638,7 +12369,7 @@ window.FORECAST = {
    "lon": -52.775
   },
   {
-   "id": 57,
+   "id": 56,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -12907,7 +12638,7 @@ window.FORECAST = {
    "lon": 100.245488
   },
   {
-   "id": 58,
+   "id": 57,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -13176,7 +12907,7 @@ window.FORECAST = {
    "lon": 123.7
   },
   {
-   "id": 61,
+   "id": 60,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -13223,7 +12954,7 @@ window.FORECAST = {
    "orbitName": "Polar Orbit",
    "orbit": "PO",
    "incl": null,
-   "desc": "USSF-259 is a classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of ascent rocket stage drop zones being fits with previous SDA Transport Layer launches.",
+   "desc": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti",
    "ll2": "https://ll.thespacedevs.com/2.2.0/launch/17c71937-dd80-406f-bb47-0c9ee9a24276/",
    "date": "2026-09-16",
    "time": "18:07",
@@ -13445,7 +13176,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 59,
+   "id": 58,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -13714,7 +13445,7 @@ window.FORECAST = {
    "lon": 63.564003
   },
   {
-   "id": 60,
+   "id": 59,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -13983,7 +13714,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 62,
+   "id": 61,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -14521,7 +14252,7 @@ window.FORECAST = {
    "lon": 40.45
   },
   {
-   "id": 63,
+   "id": 62,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -14790,7 +14521,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 64,
+   "id": 63,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -15328,7 +15059,7 @@ window.FORECAST = {
    "lon": 111.589567
   },
   {
-   "id": 65,
+   "id": 64,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -15597,7 +15328,7 @@ window.FORECAST = {
    "lon": 100.22514
   },
   {
-   "id": 66,
+   "id": 65,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -15866,7 +15597,7 @@ window.FORECAST = {
    "lon": 110.930753
   },
   {
-   "id": 67,
+   "id": 66,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -16135,7 +15866,7 @@ window.FORECAST = {
    "lon": 111.5802
   },
   {
-   "id": 69,
+   "id": 68,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -16182,7 +15913,7 @@ window.FORECAST = {
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
    "incl": null,
-   "desc": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches.",
+   "desc": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data ",
    "ll2": "https://ll.thespacedevs.com/2.2.0/launch/7330d83b-c478-426c-8859-f9e3a335876d/",
    "date": "2026-09-26",
    "time": "07:00",
@@ -16404,7 +16135,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 68,
+   "id": 67,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -16673,7 +16404,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 70,
+   "id": 69,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -16942,7 +16673,7 @@ window.FORECAST = {
    "lon": -97.15799
   },
   {
-   "id": 71,
+   "id": 70,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -17211,7 +16942,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 72,
+   "id": 71,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -17480,7 +17211,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 73,
+   "id": 72,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -17749,7 +17480,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 74,
+   "id": 73,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -18018,7 +17749,7 @@ window.FORECAST = {
    "lon": 127.535069
   },
   {
-   "id": 76,
+   "id": 75,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -18287,7 +18018,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 75,
+   "id": 74,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -18556,7 +18287,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 77,
+   "id": 76,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -19363,7 +19094,7 @@ window.FORECAST = {
    "lon": 100.245488
   },
   {
-   "id": 78,
+   "id": 77,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -19410,7 +19141,7 @@ window.FORECAST = {
    "orbitName": "Polar Orbit",
    "orbit": "PO",
    "incl": null,
-   "desc": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of ascent rocket stage drop zones being fits with previous SDA Transport Layer launches.",
+   "desc": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti",
    "ll2": "https://ll.thespacedevs.com/2.2.0/launch/df88cfbf-f504-4e11-8370-e33dd6280b5b/",
    "date": "2026-10-15",
    "time": "17:01",
@@ -19632,7 +19363,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 79,
+   "id": 78,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -20170,7 +19901,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 80,
+   "id": 79,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -20439,7 +20170,7 @@ window.FORECAST = {
    "lon": 119.598667
   },
   {
-   "id": 82,
+   "id": 81,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -21285,7 +21016,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 81,
+   "id": 80,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -21554,7 +21285,7 @@ window.FORECAST = {
    "lon": 100.298059
   },
   {
-   "id": 83,
+   "id": 82,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -21823,7 +21554,7 @@ window.FORECAST = {
    "lon": 110.930753
   },
   {
-   "id": 84,
+   "id": 83,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -22092,7 +21823,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 86,
+   "id": 85,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -22361,7 +22092,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 85,
+   "id": 84,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -22899,7 +22630,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 87,
+   "id": 86,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -23168,7 +22899,7 @@ window.FORECAST = {
    "lon": 100.21939
   },
   {
-   "id": 88,
+   "id": 87,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -23437,7 +23168,7 @@ window.FORECAST = {
    "lon": 102.029008
   },
   {
-   "id": 89,
+   "id": 88,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -23484,7 +23215,7 @@ window.FORECAST = {
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
    "incl": null,
-   "desc": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches.",
+   "desc": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data ",
    "ll2": "https://ll.thespacedevs.com/2.2.0/launch/54d471e8-695c-4fa7-a3cf-dbd8b389e8ae/",
    "date": "2026-11-06",
    "time": "16:48",
@@ -24244,7 +23975,7 @@ window.FORECAST = {
    "lon": 40.45
   },
   {
-   "id": 90,
+   "id": 89,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -24513,7 +24244,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 91,
+   "id": 90,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -24782,7 +24513,7 @@ window.FORECAST = {
    "lon": 100.298059
   },
   {
-   "id": 92,
+   "id": 91,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -24829,7 +24560,7 @@ window.FORECAST = {
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
    "incl": null,
-   "desc": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches.",
+   "desc": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data ",
    "ll2": "https://ll.thespacedevs.com/2.2.0/launch/6aa7b90b-e5ed-45d8-a52e-04fbf399d178/",
    "date": "2026-11-11",
    "time": "20:36",
@@ -25051,7 +24782,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 93,
+   "id": 92,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -25320,7 +25051,7 @@ window.FORECAST = {
    "lon": -97.15799
   },
   {
-   "id": 94,
+   "id": 93,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -25589,7 +25320,7 @@ window.FORECAST = {
    "lon": 128.333932
   },
   {
-   "id": 95,
+   "id": 94,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -25858,7 +25589,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 96,
+   "id": 95,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -26396,7 +26127,7 @@ window.FORECAST = {
    "lon": 111.589567
   },
   {
-   "id": 97,
+   "id": 96,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -26665,7 +26396,7 @@ window.FORECAST = {
    "lon": 110.930753
   },
   {
-   "id": 98,
+   "id": 97,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -26712,7 +26443,7 @@ window.FORECAST = {
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
    "incl": null,
-   "desc": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches.",
+   "desc": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data ",
    "ll2": "https://ll.thespacedevs.com/2.2.0/launch/76617033-4dc0-4448-b50c-e5b0d5a18539/",
    "date": "2026-11-20",
    "time": "20:20",
@@ -26934,7 +26665,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 99,
+   "id": 98,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -27203,7 +26934,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 102,
+   "id": 101,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -27250,7 +26981,7 @@ window.FORECAST = {
    "orbitName": "Polar Orbit",
    "orbit": "PO",
    "incl": null,
-   "desc": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of ascent rocket stage drop zones being fits with previous SDA Transport Layer launches.",
+   "desc": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti",
    "ll2": "https://ll.thespacedevs.com/2.2.0/launch/460d9db7-eaf6-4cd9-b095-cff433534c09/",
    "date": "2026-11-24",
    "time": "08:08",
@@ -27472,7 +27203,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 101,
+   "id": 100,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -27741,7 +27472,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 100,
+   "id": 99,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -28010,7 +27741,7 @@ window.FORECAST = {
    "lon": 63.564003
   },
   {
-   "id": 103,
+   "id": 102,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -28279,7 +28010,7 @@ window.FORECAST = {
    "lon": 100.290944
   },
   {
-   "id": 104,
+   "id": 103,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -28548,7 +28279,7 @@ window.FORECAST = {
    "lon": 102.029008
   },
   {
-   "id": 105,
+   "id": 104,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -28817,7 +28548,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 106,
+   "id": 105,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -29086,7 +28817,7 @@ window.FORECAST = {
    "lon": 111.5802
   },
   {
-   "id": 108,
+   "id": 107,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -29355,7 +29086,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 107,
+   "id": 106,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -29624,7 +29355,7 @@ window.FORECAST = {
    "lon": 111.57956
   },
   {
-   "id": 110,
+   "id": 109,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -29671,7 +29402,7 @@ window.FORECAST = {
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
    "incl": null,
-   "desc": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches.",
+   "desc": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data ",
    "ll2": "https://ll.thespacedevs.com/2.2.0/launch/b0d27def-0a88-44c3-a947-1fd5b8503e2c/",
    "date": "2026-11-29",
    "time": "20:22",
@@ -29954,7 +29685,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 109,
+   "id": 108,
    "kind": "return",
    "past": true,
    "level": "返回",
@@ -30244,7 +29975,7 @@ window.FORECAST = {
    "lon": 100.1
   },
   {
-   "id": 111,
+   "id": 110,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -30580,322 +30311,13 @@ window.FORECAST = {
    "lon": 112.683333
   },
   {
-   "id": 112,
-   "kind": "launch",
-   "past": false,
-   "level": "不满足",
-   "source": "LL2",
-   "mission": "Kuaizhou 11 | Unknown Payload",
-   "missionZh": "未知载荷",
-   "rocket": "Kuaizhou 11",
-   "rocketZh": "快舟十一号",
-   "cloud": {
-    "model": "快舟",
-    "fuel": "一级 固体推进剂 · 末级 固体推进剂",
-    "first": "固体推进剂",
-    "upper": "固体推进剂",
-    "booster": "",
-    "score": 64,
-    "grade": "C",
-    "label": "偏低",
-    "summary": "含铝固体羽流亮白、颗粒多，持续时间短、扩散较差；固体火箭，亮白尾迹但持续短",
-    "estimated": false
-   },
-   "vehicle": "kz11",
-   "payload": "sat",
-   "site": "Jiuquan Satellite Launch Center, People's Republic of China",
-   "siteZh": "酒泉卫星发射中心（中国·甘肃）",
-   "status": "Go",
-   "statusZh": "计划发射",
-   "utc": "2026-12-02 11:55",
-   "local": "2026-12-02 19:55",
-   "tzAbbr": "北京时间",
-   "tzOffset": "UTC+08:00",
-   "h0": -22.8,
-   "shadow": 542.0,
-   "sunlit80": "否",
-   "sunlit100": "否",
-   "sunlit200": "否",
-   "reason": "夜间（h0 -22.8°），地影顶 542 km，80~100 km 羽流不受光",
-   "direction": "东（约 98°，GLOBAL NOTAM）",
-   "web": [],
-   "st": "Go",
-   "wx": {
-    "t": "2026-12-02T12:00",
-    "cloud": 42,
-    "wind": 12.3,
-    "precip": 0.0,
-    "temp": -0.4
-   },
-   "wea": 64,
-   "obs": 21,
-   "land": null,
-   "orbitName": "Unknown",
-   "orbit": "N/A",
-   "incl": null,
-   "desc": "Details TBD.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/e2523821-9760-4cb4-ad1f-7ce2e30419bd/",
-   "date": "2026-12-02",
-   "time": "19:55",
-   "curve": [
-    [
-     "00:00",
-     -66.15
-    ],
-    [
-     "00:30",
-     -69.31
-    ],
-    [
-     "01:00",
-     -70.84
-    ],
-    [
-     "01:30",
-     -70.34
-    ],
-    [
-     "02:00",
-     -67.96
-    ],
-    [
-     "02:30",
-     -64.21
-    ],
-    [
-     "03:00",
-     -59.62
-    ],
-    [
-     "03:30",
-     -54.53
-    ],
-    [
-     "04:00",
-     -49.15
-    ],
-    [
-     "04:30",
-     -43.6
-    ],
-    [
-     "05:00",
-     -37.97
-    ],
-    [
-     "05:30",
-     -32.31
-    ],
-    [
-     "06:00",
-     -26.67
-    ],
-    [
-     "06:30",
-     -21.08
-    ],
-    [
-     "07:00",
-     -15.58
-    ],
-    [
-     "07:30",
-     -10.2
-    ],
-    [
-     "08:00",
-     -4.97
-    ],
-    [
-     "08:30",
-     0.05
-    ],
-    [
-     "09:00",
-     4.84
-    ],
-    [
-     "09:30",
-     9.34
-    ],
-    [
-     "10:00",
-     13.48
-    ],
-    [
-     "10:30",
-     17.2
-    ],
-    [
-     "11:00",
-     20.44
-    ],
-    [
-     "11:30",
-     23.11
-    ],
-    [
-     "12:00",
-     25.14
-    ],
-    [
-     "12:30",
-     26.47
-    ],
-    [
-     "13:00",
-     27.05
-    ],
-    [
-     "13:30",
-     26.87
-    ],
-    [
-     "14:00",
-     25.92
-    ],
-    [
-     "14:30",
-     24.25
-    ],
-    [
-     "15:00",
-     21.9
-    ],
-    [
-     "15:30",
-     18.95
-    ],
-    [
-     "16:00",
-     15.47
-    ],
-    [
-     "16:30",
-     11.54
-    ],
-    [
-     "17:00",
-     7.22
-    ],
-    [
-     "17:30",
-     2.58
-    ],
-    [
-     "18:00",
-     -2.33
-    ],
-    [
-     "18:30",
-     -7.46
-    ],
-    [
-     "19:00",
-     -12.77
-    ],
-    [
-     "19:30",
-     -18.21
-    ],
-    [
-     "20:00",
-     -23.76
-    ],
-    [
-     "20:30",
-     -29.38
-    ],
-    [
-     "21:00",
-     -35.04
-    ],
-    [
-     "21:30",
-     -40.69
-    ],
-    [
-     "22:00",
-     -46.3
-    ],
-    [
-     "22:30",
-     -51.79
-    ],
-    [
-     "23:00",
-     -57.06
-    ],
-    [
-     "23:30",
-     -61.96
-    ],
-    [
-     "00:00",
-     -66.22
-    ]
-   ],
-   "twilight": [
-    [
-     "07:32",
-     "08:05"
-    ],
-    [
-     "18:10",
-     "18:44"
-    ]
-   ],
-   "faa": null,
-   "dir": {
-    "source": "GLOBAL NOTAM",
-    "bearing": 98.0,
-    "compass": "东",
-    "span": [
-     98.0,
-     98.0
-    ],
-    "max_km": 1964.9,
-    "confidence": "中",
-    "notams": [
-     "A6234/26"
-    ],
-    "polygons": [
-     [
-      [
-       36.366667,
-       121.566667
-      ],
-      [
-       36.733333,
-       121.733333
-      ],
-      [
-       36.3,
-       122.95
-      ],
-      [
-       35.983333,
-       122.766667
-      ]
-     ]
-    ],
-    "note": "A6234/26（单危险区，严格几何校验未通过，按时间+方位近似）"
-   },
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612021155",
-   "tle": null,
-   "localFull": "2026-12-02 19:55",
-   "lat": 40.969117,
-   "lon": 100.343333
-  },
-  {
-   "id": 113,
+   "id": 111,
    "kind": "launch",
    "past": true,
    "level": "不满足",
    "source": "LL2 历史+NOTAM 归档",
-   "mission": "Kuaizhou 11 | Unknown Payload",
-   "missionZh": "未知载荷",
+   "mission": "Kuaizhou 11 | DEAR-6 & DEAR-11",
+   "missionZh": "DEAR-6 & DEAR-11",
    "rocket": "Kuaizhou 11",
    "rocketZh": "快舟十一号",
    "cloud": {
@@ -30914,32 +30336,32 @@ window.FORECAST = {
    "payload": "sat",
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "siteZh": "酒泉卫星发射中心（中国·甘肃）",
-   "status": "Go",
-   "statusZh": "计划发射",
-   "utc": "2026-12-02 11:55",
-   "local": "2026-12-02 19:55",
+   "status": "Success",
+   "statusZh": "成功",
+   "utc": "2026-12-02 11:56",
+   "local": "2026-12-02 19:56",
    "tzAbbr": "北京时间",
    "tzOffset": "UTC+08:00",
-   "h0": -22.8,
-   "shadow": 542.0,
+   "h0": -23.0,
+   "shadow": 551.0,
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -22.8°），地影顶 542 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -23.0°），地影顶 551 km，80~100 km 羽流不受光",
    "direction": "东（约 98°，GLOBAL NOTAM）",
    "web": [],
-   "st": "Go",
+   "st": "Success",
    "wx": null,
    "wea": null,
    "obs": 25,
    "land": null,
-   "orbitName": "Unknown",
-   "orbit": "N/A",
+   "orbitName": "Low Earth Orbit",
+   "orbit": "LEO",
    "incl": null,
-   "desc": "Details TBD.",
+   "desc": "2 commercial experiments hoisting spacecraft developed and operated by Chinese company AZSPACE. DEAR-11 carries an additional experiment return capsule for returning payload back to Earth.",
    "ll2": "https://ll.thespacedevs.com/2.2.0/launch/e2523821-9760-4cb4-ad1f-7ce2e30419bd/",
    "date": "2026-12-02",
-   "time": "19:55",
+   "time": "19:56",
    "curve": [
     [
      "00:00",
@@ -31180,18 +30602,18 @@ window.FORECAST = {
     "max_km": 1964.9
    },
    "reentry": null,
-   "launchUrl": "launch.html?id=L202612021155-7341",
+   "launchUrl": "launch.html?id=L202612021156",
    "tle": null,
-   "localFull": "2026-12-02 19:55",
+   "localFull": "2026-12-02 19:56",
    "lat": 40.969117,
    "lon": 100.343333
   },
   {
-   "id": 114,
+   "id": 112,
    "kind": "launch",
    "past": false,
    "level": "不满足",
-   "source": "LL2",
+   "source": "LL2+FAA",
    "mission": "Falcon 9 Block 5 | CHORUS",
    "missionZh": "CHORUS",
    "rocket": "Falcon 9 Block 5",
@@ -31213,7 +30635,7 @@ window.FORECAST = {
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
    "status": "Go",
-   "statusZh": "计划发射",
+   "statusZh": "计划发射 / FAA TFR",
    "utc": "2026-12-04 12:55",
    "local": "2026-12-04 07:55",
    "tzAbbr": "EST",
@@ -31223,8 +30645,8 @@ window.FORECAST = {
    "sunlit80": "是",
    "sunlit100": "是",
    "sunlit200": "是",
-   "reason": "太阳在地平线附近（h0 9.8°），地面受光",
-   "direction": "无 NOTAM 数据",
+   "reason": "太阳在地平线附近（h0 9.8°），地面受光；FAA TFR 窗口 12/04 07:35–09:17、12/05 07:35–09:17、12/06 07:35–09:17（当地）",
+   "direction": "东北（约 52°，FAA TFR）",
    "web": [
     {
      "url": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM",
@@ -31241,9 +30663,9 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-04T13:00",
     "cloud": 100,
-    "wind": 5.0,
+    "wind": 5.5,
     "precip": 0.0,
-    "temp": 23.7
+    "temp": 22.4
    },
    "wea": 30,
    "obs": 17,
@@ -31471,8 +30893,372 @@ window.FORECAST = {
      "18:10"
     ]
    ],
-   "faa": null,
-   "dir": null,
+   "faa": {
+    "windows": [
+     {
+      "date": "2026-12-04",
+      "utc": "12:35–14:17Z",
+      "local": "12/04 07:35–09:17",
+      "notams": [
+       "6/0518",
+       "6/0513"
+      ]
+     },
+     {
+      "date": "2026-12-05",
+      "utc": "12:35–14:17Z",
+      "local": "12/05 07:35–09:17",
+      "notams": [
+       "6/0515",
+       "6/0514"
+      ]
+     },
+     {
+      "date": "2026-12-06",
+      "utc": "12:35–14:17Z",
+      "local": "12/06 07:35–09:17",
+      "notams": [
+       "6/0517",
+       "6/0516"
+      ]
+     }
+    ],
+    "notams": [
+     "6/0513",
+     "6/0514",
+     "6/0515",
+     "6/0516",
+     "6/0517",
+     "6/0518"
+    ],
+    "polygon": [
+     [
+      28.85444,
+      -80.70528
+     ],
+     [
+      29.125,
+      -80.5
+     ],
+     [
+      29.09917,
+      -80.455
+     ],
+     [
+      29.085,
+      -80.40806
+     ],
+     [
+      29.0675,
+      -80.36222
+     ],
+     [
+      29.04667,
+      -80.31861
+     ],
+     [
+      29.02222,
+      -80.27722
+     ],
+     [
+      28.995,
+      -80.23861
+     ],
+     [
+      28.96472,
+      -80.2025
+     ],
+     [
+      28.93167,
+      -80.16972
+     ],
+     [
+      28.89639,
+      -80.14056
+     ],
+     [
+      28.85917,
+      -80.11472
+     ],
+     [
+      28.82,
+      -80.09278
+     ],
+     [
+      28.77917,
+      -80.07472
+     ],
+     [
+      28.73722,
+      -80.06111
+     ],
+     [
+      28.69417,
+      -80.05139
+     ],
+     [
+      28.65083,
+      -80.04611
+     ],
+     [
+      28.60694,
+      -80.045
+     ],
+     [
+      28.56333,
+      -80.04833
+     ],
+     [
+      28.52,
+      -80.05611
+     ],
+     [
+      28.47778,
+      -80.06778
+     ],
+     [
+      28.43639,
+      -80.08389
+     ],
+     [
+      28.39639,
+      -80.10389
+     ],
+     [
+      28.35806,
+      -80.1275
+     ],
+     [
+      28.32167,
+      -80.155
+     ],
+     [
+      28.2875,
+      -80.18611
+     ],
+     [
+      28.25583,
+      -80.22028
+     ],
+     [
+      28.22694,
+      -80.25722
+     ],
+     [
+      28.225,
+      -80.26667
+     ],
+     [
+      28.41694,
+      -80.50806
+     ],
+     [
+      28.41694,
+      -80.63306
+     ],
+     [
+      28.41694,
+      -80.69556
+     ],
+     [
+      28.5225,
+      -80.73028
+     ],
+     [
+      28.63361,
+      -80.78361
+     ],
+     [
+      28.81944,
+      -80.84556
+     ],
+     [
+      28.85444,
+      -80.78722
+     ]
+    ],
+    "stats": {
+     "bearing": 52.1,
+     "compass": "东北",
+     "span": [
+      6.8,
+      140.9
+     ],
+     "max_km": 63.1,
+     "centroid": [
+      28.6784,
+      -80.4068
+     ]
+    }
+   },
+   "dir": {
+    "source": "FAA TFR",
+    "bearing": 52.1,
+    "compass": "东北",
+    "span": [
+     6.8,
+     140.9
+    ],
+    "max_km": 63.1,
+    "confidence": "中",
+    "notams": [
+     "6/0513",
+     "6/0514",
+     "6/0515",
+     "6/0516",
+     "6/0517",
+     "6/0518"
+    ],
+    "polygons": [
+     [
+      [
+       28.85444,
+       -80.70528
+      ],
+      [
+       29.125,
+       -80.5
+      ],
+      [
+       29.09917,
+       -80.455
+      ],
+      [
+       29.085,
+       -80.40806
+      ],
+      [
+       29.0675,
+       -80.36222
+      ],
+      [
+       29.04667,
+       -80.31861
+      ],
+      [
+       29.02222,
+       -80.27722
+      ],
+      [
+       28.995,
+       -80.23861
+      ],
+      [
+       28.96472,
+       -80.2025
+      ],
+      [
+       28.93167,
+       -80.16972
+      ],
+      [
+       28.89639,
+       -80.14056
+      ],
+      [
+       28.85917,
+       -80.11472
+      ],
+      [
+       28.82,
+       -80.09278
+      ],
+      [
+       28.77917,
+       -80.07472
+      ],
+      [
+       28.73722,
+       -80.06111
+      ],
+      [
+       28.69417,
+       -80.05139
+      ],
+      [
+       28.65083,
+       -80.04611
+      ],
+      [
+       28.60694,
+       -80.045
+      ],
+      [
+       28.56333,
+       -80.04833
+      ],
+      [
+       28.52,
+       -80.05611
+      ],
+      [
+       28.47778,
+       -80.06778
+      ],
+      [
+       28.43639,
+       -80.08389
+      ],
+      [
+       28.39639,
+       -80.10389
+      ],
+      [
+       28.35806,
+       -80.1275
+      ],
+      [
+       28.32167,
+       -80.155
+      ],
+      [
+       28.2875,
+       -80.18611
+      ],
+      [
+       28.25583,
+       -80.22028
+      ],
+      [
+       28.22694,
+       -80.25722
+      ],
+      [
+       28.225,
+       -80.26667
+      ],
+      [
+       28.41694,
+       -80.50806
+      ],
+      [
+       28.41694,
+       -80.63306
+      ],
+      [
+       28.41694,
+       -80.69556
+      ],
+      [
+       28.5225,
+       -80.73028
+      ],
+      [
+       28.63361,
+       -80.78361
+      ],
+      [
+       28.81944,
+       -80.84556
+      ],
+      [
+       28.85444,
+       -80.78722
+      ]
+     ]
+    ],
+    "note": "FAA TFR 危险区质心方位，FAA 未公布精确射向"
+   },
    "reentry": null,
    "launchUrl": "launch.html?id=L202612041255",
    "tle": null,
@@ -31481,7 +31267,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 115,
+   "id": 113,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -31534,12 +31320,12 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-04T20:00",
-    "cloud": 0,
-    "wind": 29.0,
+    "cloud": 5,
+    "wind": 27.3,
     "precip": 0.0,
-    "temp": 13.8
+    "temp": 13.9
    },
-   "wea": 85,
+   "wea": 82,
    "obs": 23,
    "land": {
     "attempt": true,
@@ -31841,7 +31627,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 116,
+   "id": 114,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -31883,13 +31669,13 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-06T16:00",
-    "cloud": 100,
-    "wind": 8.5,
+    "cloud": 0,
+    "wind": 9.7,
     "precip": 0.0,
     "temp": 9.6
    },
-   "wea": 29,
-   "obs": 17,
+   "wea": 97,
+   "obs": 25,
    "land": {
     "attempt": true,
     "success": null,
@@ -32124,7 +31910,290 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 117,
+   "id": 116,
+   "kind": "launch",
+   "past": false,
+   "level": "不满足",
+   "source": "LL2",
+   "mission": "Falcon 9 Block 5 | NROL-53",
+   "missionZh": "NROL-53",
+   "rocket": "Falcon 9 Block 5",
+   "rocketZh": "猎鹰9号 Block 5",
+   "cloud": {
+    "model": "猎鹰9号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 86,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
+    "estimated": false
+   },
+   "vehicle": "falcon9",
+   "payload": "sat",
+   "site": "Vandenberg SFB, CA, USA",
+   "siteZh": "范登堡太空军基地（美国·加州）",
+   "status": "TBC",
+   "statusZh": "待确认",
+   "utc": "2026-12-10 13:50",
+   "local": "2026-12-10 05:50",
+   "tzAbbr": "PST",
+   "tzOffset": "UTC-08:00",
+   "h0": -13.8,
+   "shadow": 190.0,
+   "sunlit80": "否",
+   "sunlit100": "否",
+   "sunlit200": "是",
+   "reason": "夜间（h0 -13.8°），地影顶 190 km，80~100 km 羽流不受光",
+   "direction": "无 NOTAM 数据",
+   "web": [],
+   "st": "TBC",
+   "wx": {
+    "t": "2026-12-10T14:00",
+    "cloud": 18,
+    "wind": 9.2,
+    "precip": 0.0,
+    "temp": 10.7
+   },
+   "wea": 86,
+   "obs": 23,
+   "land": {
+    "attempt": true,
+    "success": null,
+    "desc": "The Falcon 9 first stage will land on Landing Zone 4 after its flight.",
+    "loc": "Landing Zone 4",
+    "downrange": 0.4,
+    "type": "Core",
+    "reused": false
+   },
+   "orbitName": "Unknown",
+   "orbit": "N/A",
+   "incl": null,
+   "desc": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/8fca9e92-5fe8-405e-8713-a4c9ccff9c95/",
+   "date": "2026-12-10",
+   "time": "05:50",
+   "curve": [
+    [
+     "00:00",
+     -78.24
+    ],
+    [
+     "00:30",
+     -76.04
+    ],
+    [
+     "01:00",
+     -71.64
+    ],
+    [
+     "01:30",
+     -66.24
+    ],
+    [
+     "02:00",
+     -60.41
+    ],
+    [
+     "02:30",
+     -54.37
+    ],
+    [
+     "03:00",
+     -48.24
+    ],
+    [
+     "03:30",
+     -42.08
+    ],
+    [
+     "04:00",
+     -35.92
+    ],
+    [
+     "04:30",
+     -29.79
+    ],
+    [
+     "05:00",
+     -23.73
+    ],
+    [
+     "05:30",
+     -17.75
+    ],
+    [
+     "06:00",
+     -11.88
+    ],
+    [
+     "06:30",
+     -6.15
+    ],
+    [
+     "07:00",
+     -0.6
+    ],
+    [
+     "07:30",
+     4.74
+    ],
+    [
+     "08:00",
+     9.82
+    ],
+    [
+     "08:30",
+     14.58
+    ],
+    [
+     "09:00",
+     18.96
+    ],
+    [
+     "09:30",
+     22.87
+    ],
+    [
+     "10:00",
+     26.23
+    ],
+    [
+     "10:30",
+     28.95
+    ],
+    [
+     "11:00",
+     30.93
+    ],
+    [
+     "11:30",
+     32.09
+    ],
+    [
+     "12:00",
+     32.39
+    ],
+    [
+     "12:30",
+     31.82
+    ],
+    [
+     "13:00",
+     30.39
+    ],
+    [
+     "13:30",
+     28.18
+    ],
+    [
+     "14:00",
+     25.25
+    ],
+    [
+     "14:30",
+     21.71
+    ],
+    [
+     "15:00",
+     17.64
+    ],
+    [
+     "15:30",
+     13.14
+    ],
+    [
+     "16:00",
+     8.27
+    ],
+    [
+     "16:30",
+     3.1
+    ],
+    [
+     "17:00",
+     -2.31
+    ],
+    [
+     "17:30",
+     -7.92
+    ],
+    [
+     "18:00",
+     -13.7
+    ],
+    [
+     "18:30",
+     -19.6
+    ],
+    [
+     "19:00",
+     -25.61
+    ],
+    [
+     "19:30",
+     -31.7
+    ],
+    [
+     "20:00",
+     -37.84
+    ],
+    [
+     "20:30",
+     -44.0
+    ],
+    [
+     "21:00",
+     -50.16
+    ],
+    [
+     "21:30",
+     -56.28
+    ],
+    [
+     "22:00",
+     -62.27
+    ],
+    [
+     "22:30",
+     -68.01
+    ],
+    [
+     "23:00",
+     -73.19
+    ],
+    [
+     "23:30",
+     -77.1
+    ],
+    [
+     "00:00",
+     -78.33
+    ]
+   ],
+   "twilight": [
+    [
+     "06:10",
+     "06:41"
+    ],
+    [
+     "17:10",
+     "17:40"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612101350",
+   "tle": null,
+   "localFull": "2026-12-10 05:50",
+   "lat": 34.632,
+   "lon": -120.611
+  },
+  {
+   "id": 115,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -32166,13 +32235,13 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-10T07:00",
-    "cloud": 93,
-    "wind": 17.3,
+    "cloud": 74,
+    "wind": 16.6,
     "precip": 0.0,
-    "temp": 27.4
+    "temp": 27.7
    },
-   "wea": 21,
-   "obs": 16,
+   "wea": 35,
+   "obs": 18,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -32431,6 +32500,283 @@ window.FORECAST = {
    "localFull": "2026-12-10 15:00",
    "lat": 19.59755,
    "lon": 110.936481
+  },
+  {
+   "id": 117,
+   "kind": "launch",
+   "past": false,
+   "level": "不满足",
+   "source": "LL2",
+   "mission": "Falcon 9 Block 5 | USSF-xxx (\"TH-4\")",
+   "missionZh": "USSF-xxx (\"TH-4\")",
+   "rocket": "Falcon 9 Block 5",
+   "rocketZh": "猎鹰9号 Block 5",
+   "cloud": {
+    "model": "猎鹰9号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 86,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
+    "estimated": false
+   },
+   "vehicle": "falcon9",
+   "payload": "sat",
+   "site": "Vandenberg SFB, CA, USA",
+   "siteZh": "范登堡太空军基地（美国·加州）",
+   "status": "TBC",
+   "statusZh": "待确认",
+   "utc": "2026-12-13 00:20",
+   "local": "2026-12-12 16:20",
+   "tzAbbr": "PST",
+   "tzOffset": "UTC-08:00",
+   "h0": 4.9,
+   "shadow": "",
+   "sunlit80": "是",
+   "sunlit100": "是",
+   "sunlit200": "是",
+   "reason": "太阳在地平线附近（h0 4.9°），地面受光",
+   "direction": "无 NOTAM 数据",
+   "web": [],
+   "st": "TBC",
+   "wx": null,
+   "wea": null,
+   "obs": 25,
+   "land": {
+    "attempt": true,
+    "success": null,
+    "desc": "The Falcon 9 first stage will land on ASDS OCISLY after its flight.",
+    "loc": "Of Course I Still Love You",
+    "downrange": 574.0,
+    "type": "Core",
+    "reused": false
+   },
+   "orbitName": "Polar Orbit",
+   "orbit": "PO",
+   "incl": null,
+   "desc": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversar",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/204d06d4-dc38-4551-9f8b-129db30504c5/",
+   "date": "2026-12-12",
+   "time": "16:20",
+   "curve": [
+    [
+     "00:00",
+     -78.42
+    ],
+    [
+     "00:30",
+     -76.29
+    ],
+    [
+     "01:00",
+     -71.9
+    ],
+    [
+     "01:30",
+     -66.51
+    ],
+    [
+     "02:00",
+     -60.68
+    ],
+    [
+     "02:30",
+     -54.64
+    ],
+    [
+     "03:00",
+     -48.5
+    ],
+    [
+     "03:30",
+     -42.34
+    ],
+    [
+     "04:00",
+     -36.18
+    ],
+    [
+     "04:30",
+     -30.06
+    ],
+    [
+     "05:00",
+     -23.99
+    ],
+    [
+     "05:30",
+     -18.01
+    ],
+    [
+     "06:00",
+     -12.15
+    ],
+    [
+     "06:30",
+     -6.42
+    ],
+    [
+     "07:00",
+     -0.86
+    ],
+    [
+     "07:30",
+     4.48
+    ],
+    [
+     "08:00",
+     9.56
+    ],
+    [
+     "08:30",
+     14.33
+    ],
+    [
+     "09:00",
+     18.71
+    ],
+    [
+     "09:30",
+     22.63
+    ],
+    [
+     "10:00",
+     26.0
+    ],
+    [
+     "10:30",
+     28.73
+    ],
+    [
+     "11:00",
+     30.73
+    ],
+    [
+     "11:30",
+     31.91
+    ],
+    [
+     "12:00",
+     32.24
+    ],
+    [
+     "12:30",
+     31.7
+    ],
+    [
+     "13:00",
+     30.3
+    ],
+    [
+     "13:30",
+     28.11
+    ],
+    [
+     "14:00",
+     25.22
+    ],
+    [
+     "14:30",
+     21.7
+    ],
+    [
+     "15:00",
+     17.66
+    ],
+    [
+     "15:30",
+     13.17
+    ],
+    [
+     "16:00",
+     8.32
+    ],
+    [
+     "16:30",
+     3.17
+    ],
+    [
+     "17:00",
+     -2.23
+    ],
+    [
+     "17:30",
+     -7.83
+    ],
+    [
+     "18:00",
+     -13.6
+    ],
+    [
+     "18:30",
+     -19.49
+    ],
+    [
+     "19:00",
+     -25.5
+    ],
+    [
+     "19:30",
+     -31.58
+    ],
+    [
+     "20:00",
+     -37.71
+    ],
+    [
+     "20:30",
+     -43.88
+    ],
+    [
+     "21:00",
+     -50.04
+    ],
+    [
+     "21:30",
+     -56.16
+    ],
+    [
+     "22:00",
+     -62.17
+    ],
+    [
+     "22:30",
+     -67.93
+    ],
+    [
+     "23:00",
+     -73.15
+    ],
+    [
+     "23:30",
+     -77.14
+    ],
+    [
+     "00:00",
+     -78.5
+    ]
+   ],
+   "twilight": [
+    [
+     "06:12",
+     "06:42"
+    ],
+    [
+     "17:10",
+     "17:41"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612130020",
+   "tle": null,
+   "localFull": "2026-12-12 16:20",
+   "lat": 34.632,
+   "lon": -120.611
   },
   {
    "id": 118,
@@ -33507,6 +33853,275 @@ window.FORECAST = {
    "localFull": "2027-02-01 12:30",
    "lat": 31.2509794,
    "lon": 131.0821319
+  },
+  {
+   "id": 212,
+   "kind": "launch",
+   "past": true,
+   "level": "时间未定",
+   "source": "LL2 历史",
+   "mission": "Soyuz 2.1b | 16 x Rassvet-3",
+   "missionZh": "16 x Rassvet-3",
+   "rocket": "Soyuz 2.1b",
+   "rocketZh": "Soyuz 2.1b",
+   "cloud": {
+    "model": "联盟2号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧 · 煤油/液氧助推",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "煤油/液氧",
+    "score": 84,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油芯级与助推，尾迹橙亮",
+    "estimated": false
+   },
+   "vehicle": "soyuz",
+   "payload": "soyuz",
+   "site": "Plesetsk Cosmodrome, Russian Federation",
+   "siteZh": "Plesetsk Cosmodrome, Russian Federation",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "2026-12-03（仅日期）",
+   "tzAbbr": "MSK",
+   "tzOffset": "UTC+03:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "web": [],
+   "st": "TBD",
+   "wx": null,
+   "wea": null,
+   "obs": null,
+   "land": null,
+   "orbitName": "Polar Orbit",
+   "orbit": "PO",
+   "incl": null,
+   "desc": "Note: Payload identities uncertain.\r\n\r\nBatch of 16 Rassvet-3 Low Earth Orbit communication satellites for the Russian Byuro-1440 (Bureau 1440) constellation for broadband high-speed internet access in Russia.",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef/",
+   "date": "2026-12-03",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -49.1
+    ],
+    [
+     "00:30",
+     -48.94
+    ],
+    [
+     "01:00",
+     -48.16
+    ],
+    [
+     "01:30",
+     -46.81
+    ],
+    [
+     "02:00",
+     -44.93
+    ],
+    [
+     "02:30",
+     -42.62
+    ],
+    [
+     "03:00",
+     -39.95
+    ],
+    [
+     "03:30",
+     -37.0
+    ],
+    [
+     "04:00",
+     -33.85
+    ],
+    [
+     "04:30",
+     -30.56
+    ],
+    [
+     "05:00",
+     -27.18
+    ],
+    [
+     "05:30",
+     -23.77
+    ],
+    [
+     "06:00",
+     -20.38
+    ],
+    [
+     "06:30",
+     -17.05
+    ],
+    [
+     "07:00",
+     -13.82
+    ],
+    [
+     "07:30",
+     -10.73
+    ],
+    [
+     "08:00",
+     -7.81
+    ],
+    [
+     "08:30",
+     -5.12
+    ],
+    [
+     "09:00",
+     -2.67
+    ],
+    [
+     "09:30",
+     -0.51
+    ],
+    [
+     "10:00",
+     1.32
+    ],
+    [
+     "10:30",
+     2.81
+    ],
+    [
+     "11:00",
+     3.92
+    ],
+    [
+     "11:30",
+     4.64
+    ],
+    [
+     "12:00",
+     4.94
+    ],
+    [
+     "12:30",
+     4.83
+    ],
+    [
+     "13:00",
+     4.31
+    ],
+    [
+     "13:30",
+     3.39
+    ],
+    [
+     "14:00",
+     2.08
+    ],
+    [
+     "14:30",
+     0.41
+    ],
+    [
+     "15:00",
+     -1.59
+    ],
+    [
+     "15:30",
+     -3.91
+    ],
+    [
+     "16:00",
+     -6.49
+    ],
+    [
+     "16:30",
+     -9.3
+    ],
+    [
+     "17:00",
+     -12.31
+    ],
+    [
+     "17:30",
+     -15.49
+    ],
+    [
+     "18:00",
+     -18.78
+    ],
+    [
+     "18:30",
+     -22.15
+    ],
+    [
+     "19:00",
+     -25.56
+    ],
+    [
+     "19:30",
+     -28.96
+    ],
+    [
+     "20:00",
+     -32.31
+    ],
+    [
+     "20:30",
+     -35.55
+    ],
+    [
+     "21:00",
+     -38.61
+    ],
+    [
+     "21:30",
+     -41.43
+    ],
+    [
+     "22:00",
+     -43.94
+    ],
+    [
+     "22:30",
+     -46.05
+    ],
+    [
+     "23:00",
+     -47.68
+    ],
+    [
+     "23:30",
+     -48.77
+    ],
+    [
+     "00:00",
+     -49.24
+    ]
+   ],
+   "twilight": [
+    [
+     "07:38",
+     "08:43"
+    ],
+    [
+     "15:32",
+     "16:37"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612022100",
+   "tle": null,
+   "localFull": "",
+   "lat": 62.925556,
+   "lon": 40.577778
   },
   {
    "id": 122,
@@ -37320,7 +37935,7 @@ window.FORECAST = {
    "lon": -75.488235
   },
   {
-   "id": 213,
+   "id": 210,
    "kind": "return",
    "past": false,
    "level": "返回",
@@ -37610,7 +38225,7 @@ window.FORECAST = {
    "lon": -106.3
   },
   {
-   "id": 214,
+   "id": 211,
    "kind": "return",
    "past": false,
    "level": "返回",
@@ -55987,813 +56602,6 @@ window.FORECAST = {
    "lon": -52.775
   },
   {
-   "id": 210,
-   "kind": "launch",
-   "past": false,
-   "level": "时间未定",
-   "source": "LL2",
-   "mission": "Falcon 9 Block 5 | USSF-149",
-   "missionZh": "USSF-149",
-   "rocket": "Falcon 9 Block 5",
-   "rocketZh": "猎鹰9号 Block 5",
-   "cloud": {
-    "model": "猎鹰9号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 86,
-    "grade": "A",
-    "label": "较佳",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
-    "estimated": false
-   },
-   "vehicle": "falcon9",
-   "payload": "sat",
-   "site": "Cape Canaveral SFS, FL, USA",
-   "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
-   "status": "TBD",
-   "statusZh": "待定",
-   "utc": "",
-   "local": "时间未定",
-   "tzAbbr": "EDT",
-   "tzOffset": "UTC-04:00",
-   "h0": "",
-   "shadow": "",
-   "sunlit80": "",
-   "sunlit100": "",
-   "sunlit200": "",
-   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
-   "direction": "无 NOTAM 数据",
-   "web": [],
-   "st": "TBD",
-   "wx": null,
-   "wea": null,
-   "obs": null,
-   "land": null,
-   "orbitName": "Unknown",
-   "orbit": "N/A",
-   "incl": null,
-   "desc": "Classified payload for the US Space Force.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/c75c006e-43f7-4abd-9c48-2252c2284586/",
-   "date": "2027-06-29",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -34.35
-    ],
-    [
-     "00:30",
-     -36.6
-    ],
-    [
-     "01:00",
-     -37.94
-    ],
-    [
-     "01:30",
-     -38.29
-    ],
-    [
-     "02:00",
-     -37.64
-    ],
-    [
-     "02:30",
-     -36.02
-    ],
-    [
-     "03:00",
-     -33.52
-    ],
-    [
-     "03:30",
-     -30.24
-    ],
-    [
-     "04:00",
-     -26.31
-    ],
-    [
-     "04:30",
-     -21.85
-    ],
-    [
-     "05:00",
-     -16.94
-    ],
-    [
-     "05:30",
-     -11.68
-    ],
-    [
-     "06:00",
-     -6.13
-    ],
-    [
-     "06:30",
-     -0.35
-    ],
-    [
-     "07:00",
-     5.62
-    ],
-    [
-     "07:30",
-     11.74
-    ],
-    [
-     "08:00",
-     17.99
-    ],
-    [
-     "08:30",
-     24.33
-    ],
-    [
-     "09:00",
-     30.76
-    ],
-    [
-     "09:30",
-     37.25
-    ],
-    [
-     "10:00",
-     43.78
-    ],
-    [
-     "10:30",
-     50.36
-    ],
-    [
-     "11:00",
-     56.95
-    ],
-    [
-     "11:30",
-     63.53
-    ],
-    [
-     "12:00",
-     70.07
-    ],
-    [
-     "12:30",
-     76.44
-    ],
-    [
-     "13:00",
-     82.21
-    ],
-    [
-     "13:30",
-     84.66
-    ],
-    [
-     "14:00",
-     80.66
-    ],
-    [
-     "14:30",
-     74.61
-    ],
-    [
-     "15:00",
-     68.17
-    ],
-    [
-     "15:30",
-     61.61
-    ],
-    [
-     "16:00",
-     55.02
-    ],
-    [
-     "16:30",
-     48.43
-    ],
-    [
-     "17:00",
-     41.87
-    ],
-    [
-     "17:30",
-     35.34
-    ],
-    [
-     "18:00",
-     28.87
-    ],
-    [
-     "18:30",
-     22.46
-    ],
-    [
-     "19:00",
-     16.14
-    ],
-    [
-     "19:30",
-     9.93
-    ],
-    [
-     "20:00",
-     3.85
-    ],
-    [
-     "20:30",
-     -2.07
-    ],
-    [
-     "21:00",
-     -7.79
-    ],
-    [
-     "21:30",
-     -13.27
-    ],
-    [
-     "22:00",
-     -18.44
-    ],
-    [
-     "22:30",
-     -23.23
-    ],
-    [
-     "23:00",
-     -27.56
-    ],
-    [
-     "23:30",
-     -31.31
-    ],
-    [
-     "00:00",
-     -34.38
-    ]
-   ],
-   "twilight": [
-    [
-     "05:40",
-     "06:11"
-    ],
-    [
-     "20:40",
-     "21:11"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202706300000-1fcd",
-   "tle": null,
-   "localFull": "",
-   "lat": 28.458,
-   "lon": -80.528
-  },
-  {
-   "id": 211,
-   "kind": "launch",
-   "past": false,
-   "level": "时间未定",
-   "source": "LL2",
-   "mission": "Falcon Heavy | NROL-86",
-   "missionZh": "NROL-86",
-   "rocket": "Falcon Heavy",
-   "rocketZh": "猎鹰重型",
-   "cloud": {
-    "model": "猎鹰重型",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧 · 煤油/液氧助推",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "煤油/液氧",
-    "score": 88,
-    "grade": "S",
-    "label": "极佳",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；三芯并联，羽流量大",
-    "estimated": false
-   },
-   "vehicle": "falconheavy",
-   "payload": "sat",
-   "site": "Kennedy Space Center, FL, USA",
-   "siteZh": "肯尼迪航天中心（美国·佛罗里达）",
-   "status": "TBD",
-   "statusZh": "待定",
-   "utc": "",
-   "local": "时间未定",
-   "tzAbbr": "EDT",
-   "tzOffset": "UTC-04:00",
-   "h0": "",
-   "shadow": "",
-   "sunlit80": "",
-   "sunlit100": "",
-   "sunlit200": "",
-   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
-   "direction": "无 NOTAM 数据",
-   "web": [],
-   "st": "TBD",
-   "wx": null,
-   "wea": null,
-   "obs": null,
-   "land": null,
-   "orbitName": "Unknown",
-   "orbit": "N/A",
-   "incl": null,
-   "desc": "Classified payload for the US National Reconnaissance Office",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/11e5e716-ba29-4472-815b-0ebf4a126c6e/",
-   "date": "2027-06-29",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -34.18
-    ],
-    [
-     "00:30",
-     -36.44
-    ],
-    [
-     "01:00",
-     -37.78
-    ],
-    [
-     "01:30",
-     -38.15
-    ],
-    [
-     "02:00",
-     -37.51
-    ],
-    [
-     "02:30",
-     -35.9
-    ],
-    [
-     "03:00",
-     -33.42
-    ],
-    [
-     "03:30",
-     -30.15
-    ],
-    [
-     "04:00",
-     -26.24
-    ],
-    [
-     "04:30",
-     -21.79
-    ],
-    [
-     "05:00",
-     -16.89
-    ],
-    [
-     "05:30",
-     -11.65
-    ],
-    [
-     "06:00",
-     -6.11
-    ],
-    [
-     "06:30",
-     -0.34
-    ],
-    [
-     "07:00",
-     5.62
-    ],
-    [
-     "07:30",
-     11.73
-    ],
-    [
-     "08:00",
-     17.97
-    ],
-    [
-     "08:30",
-     24.3
-    ],
-    [
-     "09:00",
-     30.72
-    ],
-    [
-     "09:30",
-     37.2
-    ],
-    [
-     "10:00",
-     43.73
-    ],
-    [
-     "10:30",
-     50.3
-    ],
-    [
-     "11:00",
-     56.88
-    ],
-    [
-     "11:30",
-     63.45
-    ],
-    [
-     "12:00",
-     69.97
-    ],
-    [
-     "12:30",
-     76.33
-    ],
-    [
-     "13:00",
-     82.06
-    ],
-    [
-     "13:30",
-     84.52
-    ],
-    [
-     "14:00",
-     80.63
-    ],
-    [
-     "14:30",
-     74.63
-    ],
-    [
-     "15:00",
-     68.21
-    ],
-    [
-     "15:30",
-     61.67
-    ],
-    [
-     "16:00",
-     55.09
-    ],
-    [
-     "16:30",
-     48.51
-    ],
-    [
-     "17:00",
-     41.95
-    ],
-    [
-     "17:30",
-     35.43
-    ],
-    [
-     "18:00",
-     28.96
-    ],
-    [
-     "18:30",
-     22.56
-    ],
-    [
-     "19:00",
-     16.25
-    ],
-    [
-     "19:30",
-     10.05
-    ],
-    [
-     "20:00",
-     3.97
-    ],
-    [
-     "20:30",
-     -1.94
-    ],
-    [
-     "21:00",
-     -7.66
-    ],
-    [
-     "21:30",
-     -13.13
-    ],
-    [
-     "22:00",
-     -18.29
-    ],
-    [
-     "22:30",
-     -23.08
-    ],
-    [
-     "23:00",
-     -27.4
-    ],
-    [
-     "23:30",
-     -31.15
-    ],
-    [
-     "00:00",
-     -34.22
-    ]
-   ],
-   "twilight": [
-    [
-     "05:40",
-     "06:11"
-    ],
-    [
-     "20:41",
-     "21:12"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202706300000-1c83",
-   "tle": null,
-   "localFull": "",
-   "lat": 28.60822681,
-   "lon": -80.60428186
-  },
-  {
-   "id": 212,
-   "kind": "launch",
-   "past": false,
-   "level": "时间未定",
-   "source": "LL2",
-   "mission": "Falcon Heavy | USSF-155",
-   "missionZh": "USSF-155",
-   "rocket": "Falcon Heavy",
-   "rocketZh": "猎鹰重型",
-   "cloud": {
-    "model": "猎鹰重型",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧 · 煤油/液氧助推",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "煤油/液氧",
-    "score": 88,
-    "grade": "S",
-    "label": "极佳",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；三芯并联，羽流量大",
-    "estimated": false
-   },
-   "vehicle": "falconheavy",
-   "payload": "sat",
-   "site": "Kennedy Space Center, FL, USA",
-   "siteZh": "肯尼迪航天中心（美国·佛罗里达）",
-   "status": "TBD",
-   "statusZh": "待定",
-   "utc": "",
-   "local": "时间未定",
-   "tzAbbr": "EDT",
-   "tzOffset": "UTC-04:00",
-   "h0": "",
-   "shadow": "",
-   "sunlit80": "",
-   "sunlit100": "",
-   "sunlit200": "",
-   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
-   "direction": "无 NOTAM 数据",
-   "web": [],
-   "st": "TBD",
-   "wx": null,
-   "wea": null,
-   "obs": null,
-   "land": null,
-   "orbitName": "Unknown",
-   "orbit": "N/A",
-   "incl": null,
-   "desc": "Classified payload for the US Space Force.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/1c4ac109-3f35-42a0-9105-3205ae4a38d4/",
-   "date": "2027-06-29",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -34.18
-    ],
-    [
-     "00:30",
-     -36.44
-    ],
-    [
-     "01:00",
-     -37.78
-    ],
-    [
-     "01:30",
-     -38.15
-    ],
-    [
-     "02:00",
-     -37.51
-    ],
-    [
-     "02:30",
-     -35.9
-    ],
-    [
-     "03:00",
-     -33.42
-    ],
-    [
-     "03:30",
-     -30.15
-    ],
-    [
-     "04:00",
-     -26.24
-    ],
-    [
-     "04:30",
-     -21.79
-    ],
-    [
-     "05:00",
-     -16.89
-    ],
-    [
-     "05:30",
-     -11.65
-    ],
-    [
-     "06:00",
-     -6.11
-    ],
-    [
-     "06:30",
-     -0.34
-    ],
-    [
-     "07:00",
-     5.62
-    ],
-    [
-     "07:30",
-     11.73
-    ],
-    [
-     "08:00",
-     17.97
-    ],
-    [
-     "08:30",
-     24.3
-    ],
-    [
-     "09:00",
-     30.72
-    ],
-    [
-     "09:30",
-     37.2
-    ],
-    [
-     "10:00",
-     43.73
-    ],
-    [
-     "10:30",
-     50.3
-    ],
-    [
-     "11:00",
-     56.88
-    ],
-    [
-     "11:30",
-     63.45
-    ],
-    [
-     "12:00",
-     69.97
-    ],
-    [
-     "12:30",
-     76.33
-    ],
-    [
-     "13:00",
-     82.06
-    ],
-    [
-     "13:30",
-     84.52
-    ],
-    [
-     "14:00",
-     80.63
-    ],
-    [
-     "14:30",
-     74.63
-    ],
-    [
-     "15:00",
-     68.21
-    ],
-    [
-     "15:30",
-     61.67
-    ],
-    [
-     "16:00",
-     55.09
-    ],
-    [
-     "16:30",
-     48.51
-    ],
-    [
-     "17:00",
-     41.95
-    ],
-    [
-     "17:30",
-     35.43
-    ],
-    [
-     "18:00",
-     28.96
-    ],
-    [
-     "18:30",
-     22.56
-    ],
-    [
-     "19:00",
-     16.25
-    ],
-    [
-     "19:30",
-     10.05
-    ],
-    [
-     "20:00",
-     3.97
-    ],
-    [
-     "20:30",
-     -1.94
-    ],
-    [
-     "21:00",
-     -7.66
-    ],
-    [
-     "21:30",
-     -13.13
-    ],
-    [
-     "22:00",
-     -18.29
-    ],
-    [
-     "22:30",
-     -23.08
-    ],
-    [
-     "23:00",
-     -27.4
-    ],
-    [
-     "23:30",
-     -31.15
-    ],
-    [
-     "00:00",
-     -34.22
-    ]
-   ],
-   "twilight": [
-    [
-     "05:40",
-     "06:11"
-    ],
-    [
-     "20:41",
-     "21:12"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202706300000-3982",
-   "tle": null,
-   "localFull": "",
-   "lat": 28.60822681,
-   "lon": -80.60428186
-  },
-  {
    "id": 186,
    "kind": "launch",
    "past": false,
@@ -58745,45 +58553,6 @@ window.FORECAST = {
    "fairing": {
     "h": 13.1,
     "d": 5.2
-   }
-  },
-  "sd3": {
-   "name": "Smart Dragon 3",
-   "zh": "捷龙三号",
-   "country": "中国",
-   "height": 31.0,
-   "diameter": 2.64,
-   "mass": 140,
-   "leo": 1.5,
-   "gto": 0,
-   "reuse": "一次性",
-   "note": "固体运载，海上发射",
-   "stages": [
-    {
-     "name": "一级",
-     "h": 19.0,
-     "d": 2.64,
-     "prop": "固体",
-     "engine": "固体一级",
-     "thrust": 2000,
-     "burn": 80,
-     "color": "#dfe7f4"
-    },
-    {
-     "name": "上面级",
-     "h": 8.0,
-     "d": 2.0,
-     "prop": "固体",
-     "engine": "固体上面级",
-     "thrust": 260,
-     "burn": 150,
-     "color": "#c6d2e6"
-    }
-   ],
-   "boosters": null,
-   "fairing": {
-    "h": 5.0,
-    "d": 2.64
    }
   },
   "electron": {
