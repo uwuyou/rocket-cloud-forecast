@@ -2905,6 +2905,7 @@ def _ref_geom(s):
 
 def fetch_ref_notams(refresh=False):
     """抓取参考站全球 NOTAM 快照，转成与 notam-whisper 相同的行结构。"""
+    import re
     data = None
     if os.path.exists(REF_NOTAM_CACHE) and not refresh:
         try:
@@ -2947,11 +2948,16 @@ def fetch_ref_notams(refresh=False):
         firs = col("FIR")
         clat = sum(p[0] for p in poly) / len(poly)
         clon = sum(p[1] for p in poly) / len(poly)
+        # D) 项里的每日窗口，如 “DAILY 0200-0600”
+        daily = ""
+        md = re.search(r"D\)\s*([^\n]*)", raw)
+        if md and re.search(r"\d{4}\s*-\s*\d{4}", md.group(1)):
+            daily = md.group(1).strip()
         out.append({
             "id": cid, "country": firs[i] if i < len(firs) else "",
             "q": "", "raw": raw, "from": f, "to": to,
             "lat": clat, "lon": clon, "poly": poly,
-            "rings": [poly], "radius": "",
+            "rings": [poly], "radius": "", "daily": daily,
         })
     return out
 
@@ -3954,15 +3960,30 @@ def build_rows(ll2_rows, faa_rows, nw_rows, days, past=False):
             "note": f"{nid} 落区质心方位（{n.get('country') or ''}）",
         }
         site_zh = zh_site(site["site"], site["lat"], site["lon"])
+        # 通告若带每日窗口（如 DAILY 0200-0600），时间按时段展示而不是假装精确到分钟
+        daily = n.get("daily") or ""
+        hm = re.search(r"(\d{2}):?(\d{2})\s*-\s*(\d{2}):?(\d{2})", daily)
+        utc_txt = begin.strftime("%Y-%m-%d %H:%M")
+        local_txt = fmt_local(begin, tz)
+        status_zh = "NOTAM 窗口（任务待确认）"
+        daily_note = ""
+        if hm:
+            h1, m1, h2, m2 = (int(x) for x in hm.groups())
+            e1 = begin.replace(hour=h1, minute=m1)
+            e2 = begin.replace(hour=h2, minute=m2)
+            utc_txt = f"{e1:%Y-%m-%d %H:%M}–{e2:%H:%M}"
+            local_txt = f"{fmt_local(e1, tz)}–{e2.astimezone(tz):%H:%M}（每日）"
+            status_zh = f"NOTAM 窗口（每日 {h1:02d}:{m1:02d}–{h2:02d}:{m2:02d}Z）"
+            daily_note = f"；每日 {h1:02d}:{m1:02d}–{h2:02d}:{m2:02d}Z，至 {n['to']:%m-%d}"
         out.append({
             "来源": "GLOBAL NOTAM", "等级": lvl,
             "任务": f"{site['site']} aerospace activity",
             "任务中文": f"{site_zh} · 航天发射（NOTAM 推定）",
             "火箭": "", "火箭中文": "待确认",
             "发射场": site["site"], "发射场中文": site_zh,
-            "状态": "NOTAM", "状态中文": "NOTAM 窗口（任务待确认）",
-            "UTC时间": begin.strftime("%Y-%m-%d %H:%M"),
-            "当地时间": fmt_local(begin, tz),
+            "状态": "NOTAM", "状态中文": status_zh,
+            "UTC时间": utc_txt,
+            "当地时间": local_txt,
             "时区": tz_label(begin, tz),
             "太阳高度角": round(h0, 1),
             "地影顶km": round(shadow_altitude(h0)) if h0 < 0 else "",
@@ -3974,7 +3995,8 @@ def build_rows(ll2_rows, faa_rows, nw_rows, days, past=False):
             "依据NOTAM": nid,
             "FAA窗口(当地)": "",
             "说明": (f"{nid} 航天活动窗口 {begin:%m-%d %H:%M}Z"
-                     f"–{n['to']:%m-%d %H:%M}Z（{why}）；LL2 暂无对应任务，按落区反推发射场"),
+                     f"–{n['to']:%m-%d %H:%M}Z{daily_note}（{why}）；"
+                     f"LL2 暂无对应任务，按落区反推发射场"),
             "_localdate": begin.astimezone(tz).date(), "_site": site["site"],
             "_orbit": orbit, "_apogee": None, "_perigee": None, "_inclination": None,
             "_lat": site["lat"], "_lon": site["lon"], "_tz": tz,
