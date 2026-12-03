@@ -2842,6 +2842,160 @@ def _polygon_rings(poly):
             if isinstance(ring, list) and len(ring) >= 3]
 
 
+# ------------------------------------------------ 参考站全球 NOTAM（补充 notam-whisper）
+# 数据来自公开的 joey0609/notams 站点快照，覆盖中国周边 FIR 的航天活动通告；
+# notam-whisper 的 CSV 条目较少，缺的中国发射多由这里补齐。
+REF_NOTAM_URL = "https://joey0609.github.io/notams/data_dict.json"
+REF_NOTAM_CACHE = "ref_notams.json"
+_REF_MONTHS = {m: i for i, m in enumerate(
+    ["JAN", "FEB", "MAR", "APR", "MAY", "JUN",
+     "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"], 1)}
+
+
+def _ref_time(s):
+    """'11 DEC 02:00 2026 UNTIL 15 DEC 06:00 2026' -> (from, to)。"""
+    import re
+    m = re.search(r"(\d{1,2})\s+([A-Z]{3})\s+(\d{2}):(\d{2})\s+(\d{4})\s+UNTIL\s+"
+                  r"(\d{1,2})\s+([A-Z]{3})\s+(\d{2}):(\d{2})\s+(\d{4})", s or "")
+    if not m:
+        return None, None
+    try:
+        f = dt.datetime(int(m.group(5)), _REF_MONTHS[m.group(2)], int(m.group(1)),
+                        int(m.group(3)), int(m.group(4)), tzinfo=dt.timezone.utc)
+        t = dt.datetime(int(m.group(10)), _REF_MONTHS[m.group(7)], int(m.group(6)),
+                        int(m.group(8)), int(m.group(9)), tzinfo=dt.timezone.utc)
+        return f, t
+    except (KeyError, ValueError):
+        return None, None
+
+
+def _ref_point(tok):
+    """N142200E1104300 / S0652E15253 -> (lat, lon)。"""
+    import re
+    m = re.match(r"([NS])(\d{2,6})([EW])(\d{3,7})$", tok or "")
+    if not m:
+        return None
+
+    def conv(digits, deg_len):
+        if len(digits) <= deg_len:
+            return float(digits)
+        rest = digits[deg_len:]
+        if len(rest) == 2:
+            return float(digits[:deg_len]) + float(rest) / 60.0
+        if len(rest) == 4:
+            return (float(digits[:deg_len]) + float(rest[:2]) / 60.0
+                    + float(rest[2:]) / 3600.0)
+        return float(digits[:deg_len])
+
+    la = conv(m.group(2), 2)
+    lo = conv(m.group(4), 3)
+    return (-la if m.group(1) == "S" else la, -lo if m.group(3) == "W" else lo)
+
+
+def _ref_geom(s):
+    """'PATH|M=N142200E1104300|L=...|Z' -> [[lat, lon], ...]。"""
+    pts = []
+    for tok in (s or "").split("|"):
+        if tok[:2] in ("M=", "L="):
+            p = _ref_point(tok[2:])
+            if p:
+                pts.append([round(p[0], 5), round(p[1], 5)])
+    return pts
+
+
+def fetch_ref_notams(refresh=False):
+    """抓取参考站全球 NOTAM 快照，转成与 notam-whisper 相同的行结构。"""
+    data = None
+    if os.path.exists(REF_NOTAM_CACHE) and not refresh:
+        try:
+            data = json.load(open(REF_NOTAM_CACHE, encoding="utf-8"))
+        except (OSError, ValueError):
+            data = None
+    if data is None:
+        try:
+            req = urllib.request.Request(REF_NOTAM_URL, headers={"User-Agent": UA})
+            data = json.load(urllib.request.urlopen(req, timeout=45))
+            with open(REF_NOTAM_CACHE, "w", encoding="utf-8") as fh:
+                json.dump(data, fh, ensure_ascii=False)
+        except Exception:
+            if not os.path.exists(REF_NOTAM_CACHE):
+                return []
+            try:
+                data = json.load(open(REF_NOTAM_CACHE, encoding="utf-8"))
+            except (OSError, ValueError):
+                return []
+
+    F = (data or {}).get("FOCUSED_NOTAM_DATA") or {}
+
+    def col(name):
+        v = F.get(name)
+        return v if isinstance(v, list) else []
+
+    out = []
+    for i, cid in enumerate(col("CODE")):
+        if not cid:
+            continue
+        times = col("TIME")
+        f, to = _ref_time(times[i] if i < len(times) else "")
+        if not f:
+            continue
+        raw = (col("RAWMESSAGE")[i] if i < len(col("RAWMESSAGE")) else "") or ""
+        geo = col("GEOMETRY")
+        poly = _ref_geom(geo[i] if i < len(geo) else "")
+        if len(poly) < 3:
+            continue
+        firs = col("FIR")
+        clat = sum(p[0] for p in poly) / len(poly)
+        clon = sum(p[1] for p in poly) / len(poly)
+        out.append({
+            "id": cid, "country": firs[i] if i < len(firs) else "",
+            "q": "", "raw": raw, "from": f, "to": to,
+            "lat": clat, "lon": clon, "poly": poly,
+            "rings": [poly], "radius": "",
+        })
+    return out
+
+
+def _is_launch_notam(n):
+    """只保留与航天发射/残骸相关的通告。"""
+    import re
+    raw = n.get("raw") or ""
+    if n.get("q") and n["q"] in NW_QCODES:
+        return True
+    return re.search(r"AEROSPACE|SPACE ACTIVITY|SPACE DEBRIS|UNBURNED DEBRIS|"
+                     r"ROCKET|LAUNCH VEHICLE|MISSILE", raw, re.I) is not None
+
+
+def _site_from_zone(n, ll2_rows):
+    """按落区质心反推最近的发射场（80–3000 km），用于 LL2 未收录的 NOTAM 活动。"""
+    import re
+    pts = _ring_points(n.get("rings") or [])
+    if len(pts) < 3:
+        return None
+    clat = sum(p[0] for p in pts) / len(pts)
+    clon = sum(p[1] for p in pts) / len(pts)
+    raw = n.get("raw") or ""
+    explicit = re.search(r"AEROSPACE|SPACE ACTIVITY|LAUNCH VEHICLE|ROCKET",
+                         raw, re.I) is not None
+    best, seen = None, set()
+    for r in ll2_rows:
+        if r.get("lat") is None or r.get("lon") is None:
+            continue
+        key = (round(r["lat"], 2), round(r["lon"], 2))
+        if key in seen:
+            continue
+        seen.add(key)
+        d = _dist_km((r["lat"], r["lon"]), (clat, clon))
+        # 近场落区（一级）≤900 km 直接采信；远场必须明确是航天活动且 ≤1200 km，
+        # 避免把残骸再入或境外活动误判成某个发射场的任务
+        if d < 80 or d > (1200 if explicit else 900):
+            continue
+        if best is None or d < best["d"]:
+            best = {"site": r["site"], "lat": r["lat"], "lon": r["lon"],
+                    "tz": r["tz"], "d": d}
+    return best
+
+
 COMPASS8 = ["北", "东北", "东", "东南", "南", "西南", "西", "西北"]
 
 
@@ -3747,6 +3901,91 @@ def build_rows(ll2_rows, faa_rows, nw_rows, days, past=False):
                 "notams": f["notams"], "polygon": poly, "stats": stats},
             "_dir": direction,
         })
+
+    # LL2 未收录、但全球 NOTAM 已发布窗口的航天活动：按落区反推发射场后单独列出
+    used_ids = set()
+    for row in out:
+        used_ids.update((row.get("_dir") or {}).get("notams") or [])
+    inferred = []
+    for n in nw_rows:
+        nid = n.get("id")
+        if not nid or nid in used_ids or not n.get("from"):
+            continue
+        if not _is_launch_notam(n):
+            continue
+        begin = n["from"]
+        if not (lower <= begin <= upper):
+            continue
+        site = _site_from_zone(n, ll2_rows)
+        if not site:
+            continue
+        same = next((c for c in inferred
+                     if c["site"] == site["site"]
+                     and abs((c["begin"] - begin).total_seconds()) <= 3 * 3600), None)
+        if same:
+            d = same["direction"]
+            for poly in (n.get("rings") or []):
+                if poly not in d["polygons"]:
+                    d["polygons"].append(poly)
+            if nid not in d["notams"]:
+                d["notams"].append(nid)
+            row = same["row"]
+            row["依据NOTAM"] = "、".join(d["notams"])
+            if nid not in row["说明"]:
+                row["说明"] += f"；另含 {nid}"
+            continue
+        rings = n.get("rings") or []
+        pts = _ring_points(rings)
+        st = polygon_stats((site["lat"], site["lon"]), pts) if len(pts) >= 3 else None
+        if not st:
+            continue
+        h0 = solar_elevation(begin, site["lat"], site["lon"])
+        lvl, why = classify(h0)
+        tz = site["tz"]
+        bearing = float(st["bearing"])
+        d180 = abs(((bearing - 180 + 540) % 360) - 180)
+        d000 = abs(((bearing + 540) % 360) - 180)
+        orbit = "SSO" if min(d180, d000) <= 22 else ""
+        direction = {
+            "source": "GLOBAL NOTAM", "bearing": bearing,
+            "compass": st["compass"], "span": st["span"],
+            "max_km": st["max_km"], "confidence": "中",
+            "notams": [nid], "polygons": rings[:3],
+            "note": f"{nid} 落区质心方位（{n.get('country') or ''}）",
+        }
+        site_zh = zh_site(site["site"], site["lat"], site["lon"])
+        out.append({
+            "来源": "GLOBAL NOTAM", "等级": lvl,
+            "任务": f"{site['site']} aerospace activity",
+            "任务中文": f"{site_zh} · 航天发射（NOTAM 推定）",
+            "火箭": "", "火箭中文": "待确认",
+            "发射场": site["site"], "发射场中文": site_zh,
+            "状态": "NOTAM", "状态中文": "NOTAM 窗口（任务待确认）",
+            "UTC时间": begin.strftime("%Y-%m-%d %H:%M"),
+            "当地时间": fmt_local(begin, tz),
+            "时区": tz_label(begin, tz),
+            "太阳高度角": round(h0, 1),
+            "地影顶km": round(shadow_altitude(h0)) if h0 < 0 else "",
+            "80km受光": "是" if sunlit_at(h0, 80) else "否",
+            "100km受光": "是" if sunlit_at(h0, 100) else "否",
+            "200km受光": "是" if sunlit_at(h0, 200) else "否",
+            "弹道方向": f"{direction['compass']}（约 {bearing:.0f}°，GLOBAL NOTAM）",
+            "弹道置信度": direction["confidence"],
+            "依据NOTAM": nid,
+            "FAA窗口(当地)": "",
+            "说明": (f"{nid} 航天活动窗口 {begin:%m-%d %H:%M}Z"
+                     f"–{n['to']:%m-%d %H:%M}Z（{why}）；LL2 暂无对应任务，按落区反推发射场"),
+            "_localdate": begin.astimezone(tz).date(), "_site": site["site"],
+            "_orbit": orbit, "_apogee": None, "_perigee": None, "_inclination": None,
+            "_lat": site["lat"], "_lon": site["lon"], "_tz": tz,
+            "_precision": "Minute", "_net": begin, "_kind": "launch",
+            "_faa": None, "_dir": direction, "_image": "", "_desc": "",
+            "_web": [], "_orbit_name": "", "_status": "NOTAM",
+            "_prob": None, "_concerns": "", "_mission_type": "", "_wx": None,
+            "_notam_only": True,
+        })
+        inferred.append({"site": site["site"], "begin": begin,
+                         "direction": direction, "row": out[-1]})
     return out
 
 
@@ -4239,6 +4478,14 @@ def main():
             nw = parse_nw(fetch_nw(False))
         except Exception:
             nw = []
+    # 补充参考站的全球 NOTAM（含中国周边 FIR 的航天活动通告）
+    try:
+        ref = fetch_ref_notams(net_refresh)
+        if ref:
+            have = {n.get("id") for n in nw}
+            nw += [n for n in ref if n.get("id") not in have]
+    except Exception as e:
+        print(f"参考站 NOTAM 获取失败: {e}")
 
     rows = build_rows(ll2, faa, nw, args.days)
     rows += build_event_rows(events, nw, args.days)

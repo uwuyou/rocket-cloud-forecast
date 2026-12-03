@@ -10,6 +10,7 @@ ll2_*.json
 faa_tfr_list.json
 faa_tfr_texts.json
 notam_whisper.csv
+ref_notams.json
 wx_cache.json
 tle_stations.txt
 reentry_profiles.json
