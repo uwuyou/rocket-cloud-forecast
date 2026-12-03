@@ -1976,7 +1976,8 @@ def simulate_launch(row):
         clon = sum(p[1] for p in poly) / len(poly)
         d = _dist_km((pad_lat, pad_lon), (clat, clon))
         zones.append({"polygon": poly, "lat": clat, "lon": clon, "distKm": round(d, 1)})
-    usable = [z["distKm"] for z in zones if 100 <= z["distKm"] <= 2500]
+    km_max = 3200 if row.get("_notam_only") else 2500
+    usable = [z["distKm"] for z in zones if 100 <= z["distKm"] <= km_max]
     target_km = max(usable) if usable else None
     mode = None
     if target_km:
@@ -2972,6 +2973,18 @@ def _is_launch_notam(n):
                      r"ROCKET|LAUNCH VEHICLE|MISSILE", raw, re.I) is not None
 
 
+# 人工校正：落区在数千公里外的上面级/残骸区，最近发射场启发式会误判，
+# 按已知任务归属覆盖（坐标为对应发射场工位）。
+NOTAM_SITE_OVERRIDES = {
+    "A4747/26": (38.863128, 111.589567,
+                 "Taiyuan Satellite Launch Center, People's Republic of China"),
+    "D3775/26": (40.960482, 100.298059,
+                 "Jiuquan Satellite Launch Center, People's Republic of China"),
+    "P6086/26": (40.960482, 100.298059,
+                 "Jiuquan Satellite Launch Center, People's Republic of China"),
+}
+
+
 def _site_from_zone(n, ll2_rows):
     """按落区质心反推最近的发射场（80–3000 km），用于 LL2 未收录的 NOTAM 活动。"""
     import re
@@ -2980,6 +2993,12 @@ def _site_from_zone(n, ll2_rows):
         return None
     clat = sum(p[0] for p in pts) / len(pts)
     clon = sum(p[1] for p in pts) / len(pts)
+    ov = NOTAM_SITE_OVERRIDES.get(n.get("id"))
+    if ov:
+        lat, lon, site = ov
+        return {"site": site, "lat": lat, "lon": lon,
+                "tz": ZoneInfo("Asia/Shanghai"), "override": True,
+                "d": round(_dist_km((lat, lon), (clat, clon)), 1)}
     raw = n.get("raw") or ""
     explicit = re.search(r"AEROSPACE|SPACE ACTIVITY|LAUNCH VEHICLE|ROCKET",
                          raw, re.I) is not None
@@ -4011,8 +4030,8 @@ def build_rows(ll2_rows, faa_rows, nw_rows, days, past=False):
             "依据NOTAM": nid,
             "FAA窗口(当地)": "",
             "说明": (f"{nid} 航天活动窗口 {begin:%m-%d %H:%M}Z"
-                     f"–{n['to']:%m-%d %H:%M}Z{daily_note}（{why}）；"
-                     f"LL2 暂无对应任务，按落区反推发射场"),
+                     f"–{n['to']:%m-%d %H:%M}Z{daily_note}（{why}）；LL2 暂无对应任务，"
+                     f"{'发射场按已知任务归属校正' if site.get('override') else '按落区反推发射场'}"),
             "_localdate": begin.astimezone(tz).date(), "_site": site["site"],
             "_orbit": orbit, "_apogee": None, "_perigee": None, "_inclination": None,
             "_lat": site["lat"], "_lon": site["lon"], "_tz": tz,
