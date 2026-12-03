@@ -2983,9 +2983,18 @@ def _site_from_zone(n, ll2_rows):
     raw = n.get("raw") or ""
     explicit = re.search(r"AEROSPACE|SPACE ACTIVITY|LAUNCH VEHICLE|ROCKET",
                          raw, re.I) is not None
+    # 海上发射点常不在当次 LL2 快照里，固定补充已知的东方航天港海域位置
+    cands = [{"site": r["site"], "lat": r["lat"], "lon": r["lon"], "tz": r["tz"]}
+             for r in ll2_rows
+             if r.get("lat") is not None and r.get("lon") is not None]
+    for la, lo in ((31.2, 123.7), (21.133333, 112.683333)):
+        cands.append({"site": "Haiyang Oriental Spaceport", "lat": la, "lon": lo,
+                      "tz": ZoneInfo("Asia/Shanghai")})
     best, seen = None, set()
-    for r in ll2_rows:
-        if r.get("lat") is None or r.get("lon") is None:
+    for r in cands:
+        # 排除 LL2 中的占位/错误坐标（如 Sea Launch 的海上平台被标在黄海）
+        if re.search(r"Sea Launch|ADD Offshore|Unknown launch location",
+                     (r.get("site") or ""), re.I):
             continue
         key = (round(r["lat"], 2), round(r["lon"], 2))
         if key in seen:
@@ -2995,6 +3004,9 @@ def _site_from_zone(n, ll2_rows):
         # 近场落区（一级）≤900 km 直接采信；远场必须明确是航天活动且 ≤1200 km，
         # 避免把残骸再入或境外活动误判成某个发射场的任务
         if d < 80 or d > (1200 if explicit else 900):
+            continue
+        # 向西发射不合常理（如种子岛→黄海），排除此类几何反推
+        if 200 < _bearing((r["lat"], r["lon"]), (clat, clon)) < 340:
             continue
         if best is None or d < best["d"]:
             best = {"site": r["site"], "lat": r["lat"], "lon": r["lon"],
@@ -3925,12 +3937,18 @@ def build_rows(ll2_rows, faa_rows, nw_rows, days, past=False):
         site = _site_from_zone(n, ll2_rows)
         if not site:
             continue
+        rings = n.get("rings") or []
+        pts = _ring_points(rings)
+        clat = sum(p[0] for p in pts) / len(pts)
+        clon = sum(p[1] for p in pts) / len(pts)
+        # 同一时间窗内落区相邻的通告视为同一次活动（韩国/日本 FIR 常成对出现）
         same = next((c for c in inferred
-                     if c["site"] == site["site"]
-                     and abs((c["begin"] - begin).total_seconds()) <= 3 * 3600), None)
+                     if abs((c["begin"] - begin).total_seconds()) <= 3 * 3600
+                     and (c["site"] == site["site"]
+                          or _dist_km((c["clat"], c["clon"]), (clat, clon)) <= 500)), None)
         if same:
             d = same["direction"]
-            for poly in (n.get("rings") or []):
+            for poly in rings:
                 if poly not in d["polygons"]:
                     d["polygons"].append(poly)
             if nid not in d["notams"]:
@@ -3940,8 +3958,6 @@ def build_rows(ll2_rows, faa_rows, nw_rows, days, past=False):
             if nid not in row["说明"]:
                 row["说明"] += f"；另含 {nid}"
             continue
-        rings = n.get("rings") or []
-        pts = _ring_points(rings)
         st = polygon_stats((site["lat"], site["lon"]), pts) if len(pts) >= 3 else None
         if not st:
             continue
@@ -4007,7 +4023,8 @@ def build_rows(ll2_rows, faa_rows, nw_rows, days, past=False):
             "_notam_only": True,
         })
         inferred.append({"site": site["site"], "begin": begin,
-                         "direction": direction, "row": out[-1]})
+                         "direction": direction, "row": out[-1],
+                         "clat": clat, "clon": clon})
     return out
 
 
