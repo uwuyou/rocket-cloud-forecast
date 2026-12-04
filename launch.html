@@ -968,10 +968,10 @@
         const hObs = solarElevationJS(when, la, lo);
         const dx = (la-p.lat)*111, dy = (lo-p.lon)*111*Math.cos(p.lat*Math.PI/180);
         const dist = Math.sqrt(dx*dx + dy*dy);
-        const margin = Math.min(-4 - hObs, (maxDist - dist)/90);
+        const margin = Math.min(-1 - hObs, (maxDist - dist)/90);
         vals[i*ny+j] = margin;
         if(margin > 0){
-          const dark = Math.max(0, Math.min(1, (-4 - hObs)/8));
+          const dark = Math.max(0, Math.min(1, (-1 - hObs)/17));
           const prox = Math.max(0, Math.min(1, 1 - dist/maxDist));
           const illum = Math.max(0, Math.min(1, (altKm - shadow)/Math.max(1, altKm)));
           scores[i*ny+j] = 0.5*dark + 0.4*prox + 0.1*illum;
@@ -1785,7 +1785,7 @@
     '目标轨道高度约 ' + R.altKm + ' km，' +
     '关机航程约 ' + R.rangeKm + ' km。' +
     (R.visibility && R.visibility.cells
-      ? '紫—绿渐变覆盖区随任务时间沿弹道移动，按当前羽流位置、观测者太阳高度（≤ -4°）与 950 km 有效距离实时重算。'
+      ? '紫—绿渐变覆盖区随任务时间沿弹道移动，按当前羽流位置、观测者太阳高度（≤ -1°）与 950 km 有效距离实时重算。'
       : '当前发射时刻没有满足条件的羽流可见区。') +
     (cal ? (cal.matched ? calName + '已按 NOTAM 校准（偏差 ' + Math.round(cal.deltaKm) + ' km）。'
                         : calName + '模拟 ' + Math.round(cal.achievedKm) + ' km，NOTAM 参考 ' + Math.round(cal.targetKm) + ' km，未强行匹配。')
@@ -2037,7 +2037,7 @@
     const sunlit = rp.alt > shadow + 1;
     let verdict, cls;
     if(raa.alt < 0){ verdict = '火箭位于地平线下（距离或方位不合适）'; cls = 'warn'; }
-    else if(sunAA.alt > -4){ verdict = '天光仍亮，尾迹与天空对比偏弱'; cls = 'warn'; }
+    else if(sunAA.alt > -1){ verdict = '天光仍亮，尾迹与天空对比偏弱'; cls = 'warn'; }
     else if(sunlit && rp.alt > 10){ verdict = '可见：火箭在高空仍受阳光照射，可能出现火箭云'; cls = 'ok'; }
     else { verdict = '火箭已进入地球阴影，尾迹不被照亮'; cls = 'warn'; }
     if(cls === 'ok' && moon.alt > 0 && moon.illum > 0.6) verdict += '；月光较亮，尾迹会被冲淡';

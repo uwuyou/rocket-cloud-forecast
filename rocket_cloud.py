@@ -8,13 +8,14 @@
   1. 地面观测者处于地影中：发射场太阳高度角 h0 < 0°；
   2. 高空羽流仍被太阳照亮：羽流高度 A 需高于地影顶高
         z = R * (1 / cos(h0) - 1)
-     即 80~100 km 处的羽流受光，要求 h0 低于约 -4°~-10°；
-  3. 天空不能太亮，也不能完全黑：
-        -4° >= h0 >= -10°  -> 典型火箭云（地面已暗、100 km 羽流受光）
-        -0.83° > h0 > -4°  -> 曙暮光仍亮，可能出现但偏弱
-        -13° < h0 < -10°   -> 只有更高处（二级/上面级）羽流受光
+     羽流高度越高，可受光的太阳高度越低；80~100 km 主发光层约到 -10°，
+     上面级羽流可延伸到 -18°；
+  3. 天空不能太亮，也不能完全黑（观测带 -1°~-18°，覆盖主发光层到上面级）：
+        -1° >= h0 >= -18°  -> 火箭云观测带（地面已暗、羽流受光）
+        -0.83° > h0 > -1°  -> 曙暮光仍亮，可能出现但偏弱
+        -21° < h0 < -18°  -> 只有更高处（二级/上面级）羽流受光
         h0 >= -0.83°       -> 太阳未落，地面受光，不满足
-        h0 <= -13°         -> 地面全黑，需 >166 km 才有光，不满足
+        h0 <= -21°         -> 地面全黑，需 >453 km 才有光，不满足
 
 用法:
     python3 rocket_cloud.py [--days 30] [--refresh]
@@ -358,17 +359,22 @@ def sunlit_at(h0, alt_km):
 
 
 def classify(h0):
-    """返回 (等级, 说明)。等级 ∈ 满足/可能/不满足。晨昏对称，文案不分东西。"""
+    """返回 (等级, 说明)。等级 ∈ 满足/可能/不满足。晨昏对称，文案不分东西。
+
+    火箭云观测带：太阳高度 -1° ~ -18°。
+    """
     if h0 >= -0.833:
         return "不满足", f"太阳在地平线附近（h0 {h0:.1f}°），地面受光"
     z = shadow_altitude(h0)
-    if h0 > -4:
+    if h0 > -1:
         return "可能", f"曙暮光较亮（h0 {h0:.1f}°，地影顶 {z:.0f} km），羽流受光但天空偏亮"
-    if h0 >= -10:
-        return "满足", f"地面已暗（h0 {h0:.1f}°，地影顶 {z:.0f} km），80~100 km 羽流受光"
-    if h0 > -13:
+    if h0 >= -18:
+        note = ("80~100 km 羽流受光" if h0 >= -10
+                else f"{z:.0f} km 以上羽流受光（主发光层已入影）")
+        return "满足", f"地面已暗（h0 {h0:.1f}°，地影顶 {z:.0f} km），{note}"
+    if h0 > -21:
         return "可能", f"地影顶 {z:.0f} km，仅更高处上面级羽流受光"
-    return "不满足", f"夜间（h0 {h0:.1f}°），地影顶 {z:.0f} km，80~100 km 羽流不受光"
+    return "不满足", f"夜间（h0 {h0:.1f}°），地影顶 {z:.0f} km，羽流不受光"
 
 
 def day_twilight_runs(local_date, tz, lat, lon):
@@ -535,7 +541,7 @@ def _visibility_png(vals, scores, nx, ny, lat_span, lon_span):
 def observation_region(when_utc, lat, lon, alt_km=100.0):
     """返回发射时刻 100 km 主发光层羽流的有效观测范围。
 
-    观测者只负责“天空够暗”（太阳高度 ≤ -4°）；羽流受光由发射场上空
+    观测者只负责“天空够暗”（太阳高度 ≤ -1°）；羽流受光由发射场上空
     太阳高度计算。距离同时受两个条件限制：
       1. 100 km 羽流的地平距离（约 1130 km）；
       2. 有效观测仰角 ≥ 6°（约 950 km，避免贴地平线的大气消光）。
@@ -560,13 +566,13 @@ def observation_region(when_utc, lat, lon, alt_km=100.0):
             lo = lon_min + j * step
             h_obs = solar_elevation(when_utc, la, lo)
             dist = _dist_km((lat, lon), (la, lo))
-            margin = min(-4.0 - h_obs,
+            margin = min(-1.0 - h_obs,
                          (alt_km - shadow_pad) / 10.0,
                          (max_dist - dist) / 100.0)
             vals[i * ny + j] = margin
             if margin > 0:
                 cells += 1
-                dark = max(0.0, min(1.0, (-4.0 - h_obs) / 8.0))
+                dark = max(0.0, min(1.0, (-1.0 - h_obs) / 17.0))
                 prox = max(0.0, min(1.0, 1.0 - dist / max_dist))
                 illum = max(0.0, min(1.0, (alt_km - shadow_pad) / max(1.0, alt_km)))
                 scores[i * ny + j] = 0.5 * dark + 0.4 * prox + 0.1 * illum

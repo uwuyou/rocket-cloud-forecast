@@ -905,10 +905,10 @@
     const y = h => mt + (90-h)/180*(H-mt-mb);
     const bands = [
       [90,0,'rgba(255,191,116,.055)'],
-      [0,-4,'rgba(255,196,107,.05)'],
-      [-4,-10,'rgba(226,112,58,.13)'],
-      [-10,-13,'rgba(169,156,224,.07)'],
-      [-13,-90,'rgba(90,105,140,.05)']
+      [0,-1,'rgba(255,196,107,.05)'],
+      [-1,-18,'rgba(226,112,58,.13)'],
+      [-18,-21,'rgba(169,156,224,.07)'],
+      [-21,-90,'rgba(90,105,140,.05)']
     ];
     let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" id="sunchart">
       <defs>
@@ -933,10 +933,10 @@
       s += `<line x1="${ml}" y1="${y(h)}" x2="${W-mr}" y2="${y(h)}" stroke="rgba(236,231,221,.10)"/>`;
       s += `<text x="${ml-8}" y="${y(h)+3}" text-anchor="end" fill="#59627c" font-size="11" font-family="monospace">${l}</text>`;
     });
-    [[0,''],[ -4,'−4°'],[-10,'−10°'],[-13,'']].forEach(([h,l])=>{
-      s += `<line x1="${ml}" y1="${y(h)}" x2="${W-mr}" y2="${y(h)}" stroke="${h===-4||h===-10?'rgba(226,112,58,.45)':'rgba(236,231,221,.2)'}" stroke-dasharray="3 4"/>`;
+    [[0,''],[ -1,'−1°'],[-18,'−18°'],[-21,'']].forEach(([h,l])=>{
+      s += `<line x1="${ml}" y1="${y(h)}" x2="${W-mr}" y2="${y(h)}" stroke="${h===-1||h===-18?'rgba(226,112,58,.45)':'rgba(236,231,221,.2)'}" stroke-dasharray="3 4"/>`;
       if(l){
-        const dy = h===-4 ? -6 : 13;
+        const dy = h===-1 ? -6 : 13;
         s += `<text x="${W-mr+2}" y="${y(h)+dy}" text-anchor="start" fill="#e2703a" font-size="10" font-family="monospace">${l}</text>`;
       }
     });
@@ -961,7 +961,7 @@
       s += `<text x="${x(tm)}" y="${mt-4}" text-anchor="middle" fill="#d9a441" font-size="11" font-family="monospace">${m.time}</text>`;
     }
     // 带内标注
-    s += `<text x="${ml+10}" y="${y(-7)+3}" fill="rgba(226,112,58,.75)" font-size="10.5" font-family="monospace" letter-spacing="1">火箭云带 −4° ~ −10°</text>`;
+    s += `<text x="${ml+10}" y="${y(-9.5)+3}" fill="rgba(226,112,58,.75)" font-size="10.5" font-family="monospace" letter-spacing="1">火箭云带 −1° ~ −18°</text>`;
     s += `<rect x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}" fill="transparent" id="hoverzone"/>`;
     s += `<g id="hoverg" opacity="0"><line id="hvl" y1="${mt}" y2="${H-mb}" stroke="rgba(238,242,255,.35)" stroke-dasharray="2 3"/><circle id="hvd" r="3.5" fill="#ece7dd"/><text id="hvt" fill="#ece7dd" font-size="11" font-family="monospace" text-anchor="middle"></text></g>`;
     s += `</svg>`;
@@ -1312,11 +1312,11 @@
         const lo=lonMin+j*step;
         const hObs=solarElevationJS(d, la, lo);
         const dist=gcKm(padLat,padLon,la,lo);
-        const margin=Math.min(-4-hObs, (alt-shadowPad)/10, (maxDist-dist)/100);
+        const margin=Math.min(-1-hObs, (alt-shadowPad)/10, (maxDist-dist)/100);
         vals[i*ny+j]=margin;
         if(margin>0){
           cells++;
-          const dark=Math.max(0, Math.min(1, (-4-hObs)/8));
+          const dark=Math.max(0, Math.min(1, (-1-hObs)/17));
           const prox=Math.max(0, Math.min(1, 1-dist/maxDist));
           const illum=Math.max(0, Math.min(1, (100-shadowPad)/100));
           scores[i*ny+j]=0.5*dark + 0.4*prox + 0.1*illum;

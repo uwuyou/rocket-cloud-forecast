@@ -147,11 +147,11 @@
         const lo=lonMin+j*step;
         const hObs=solarElevationJS(d, la, lo);
         const dist=gcKm(padLat,padLon,la,lo);
-        const margin=Math.min(-4-hObs, (alt-shadowPad)/10, (maxDist-dist)/100);
+        const margin=Math.min(-1-hObs, (alt-shadowPad)/10, (maxDist-dist)/100);
         vals[i*ny+j]=margin;
         if(margin>0){
           cells++;
-          const dark=Math.max(0, Math.min(1, (-4-hObs)/8));
+          const dark=Math.max(0, Math.min(1, (-1-hObs)/17));
           const prox=Math.max(0, Math.min(1, 1-dist/maxDist));
           const illum=Math.max(0, Math.min(1, (100-shadowPad)/100));
           scores[i*ny+j]=0.5*dark + 0.4*prox + 0.1*illum;
