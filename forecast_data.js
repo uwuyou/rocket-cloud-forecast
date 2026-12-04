@@ -1,18 +1,18 @@
 window.FORECAST = {
- "generated_at": "2026-12-04T08:14:30Z",
+ "generated_at": "2026-12-04T16:16:22Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
  "summary": {
-  "满足": 1,
-  "可能": 1,
+  "满足": 3,
+  "可能": 0,
   "不满足": 10,
-  "时间未定": 90,
+  "时间未定": 89,
   "返回": 2
  },
  "missions": [
   {
-   "id": 15,
+   "id": 22,
    "kind": "return",
    "past": true,
    "level": "返回",
@@ -263,12 +263,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:01",
-     "05:37"
+     "04:07",
+     "05:56"
     ],
     [
-     "19:26",
-     "20:03"
+     "19:08",
+     "20:57"
     ]
    ],
    "faa": null,
@@ -302,7 +302,7 @@ window.FORECAST = {
    "lon": 67.77
   },
   {
-   "id": 16,
+   "id": 23,
    "kind": "return",
    "past": true,
    "level": "返回",
@@ -553,12 +553,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:25",
-     "06:00"
+     "04:33",
+     "06:17"
     ],
     [
-     "20:35",
-     "21:10"
+     "20:17",
+     "22:02"
     ]
    ],
    "faa": null,
@@ -592,7 +592,7 @@ window.FORECAST = {
    "lon": 100.1
   },
   {
-   "id": 17,
+   "id": 24,
    "kind": "return",
    "past": true,
    "level": "返回",
@@ -843,12 +843,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:00",
-     "06:28"
+     "05:20",
+     "06:42"
     ],
     [
-     "19:38",
-     "20:06"
+     "19:24",
+     "20:46"
     ]
    ],
    "faa": null,
@@ -882,7 +882,7 @@ window.FORECAST = {
    "lon": -106.3
   },
   {
-   "id": 18,
+   "id": 25,
    "kind": "return",
    "past": true,
    "level": "返回",
@@ -1133,12 +1133,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:23",
-     "05:58"
+     "04:33",
+     "06:16"
     ],
     [
-     "18:44",
-     "19:19"
+     "18:26",
+     "20:08"
     ]
    ],
    "faa": null,
@@ -1172,7 +1172,7 @@ window.FORECAST = {
    "lon": 67.77
   },
   {
-   "id": 19,
+   "id": 26,
    "kind": "return",
    "past": true,
    "level": "返回",
@@ -1423,12 +1423,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "07:04",
-     "07:36"
+     "06:21",
+     "07:53"
     ],
     [
-     "18:29",
-     "19:01"
+     "18:13",
+     "19:45"
     ]
    ],
    "faa": null,
@@ -1462,7 +1462,7 @@ window.FORECAST = {
    "lon": 100.1
   },
   {
-   "id": 20,
+   "id": 27,
    "kind": "return",
    "past": true,
    "level": "返回",
@@ -1713,12 +1713,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "04:31",
-     "05:10"
+     "03:33",
+     "05:29"
     ],
     [
-     "19:47",
-     "20:25"
+     "19:27",
+     "21:25"
     ]
    ],
    "faa": null,
@@ -1752,7 +1752,7 @@ window.FORECAST = {
    "lon": 67.77
   },
   {
-   "id": 21,
+   "id": 28,
    "kind": "return",
    "past": true,
    "level": "返回",
@@ -2003,12 +2003,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:25",
-     "06:00"
+     "04:33",
+     "06:17"
     ],
     [
-     "20:35",
-     "21:09"
+     "20:17",
+     "22:02"
     ]
    ],
    "faa": null,
@@ -2042,7 +2042,7 @@ window.FORECAST = {
    "lon": 100.1
   },
   {
-   "id": 22,
+   "id": 29,
    "kind": "return",
    "past": true,
    "level": "返回",
@@ -2293,12 +2293,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "07:15",
-     "07:48"
+     "06:31",
+     "08:05"
     ],
     [
-     "18:20",
-     "18:53"
+     "18:03",
+     "19:36"
     ]
    ],
    "faa": null,
@@ -2332,7 +2332,7 @@ window.FORECAST = {
    "lon": 100.1
   },
   {
-   "id": 23,
+   "id": 30,
    "kind": "return",
    "past": true,
    "level": "返回",
@@ -2583,12 +2583,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "07:04",
-     "07:43"
+     "06:14",
+     "08:04"
     ],
     [
-     "16:59",
-     "17:38"
+     "16:38",
+     "18:29"
     ]
    ],
    "faa": null,
@@ -2622,7 +2622,7 @@ window.FORECAST = {
    "lon": 67.77
   },
   {
-   "id": 24,
+   "id": 31,
    "kind": "return",
    "past": true,
    "level": "返回",
@@ -2873,12 +2873,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "07:49",
-     "08:22"
+     "07:05",
+     "08:40"
     ],
     [
-     "18:39",
-     "19:12"
+     "18:21",
+     "19:56"
     ]
    ],
    "faa": null,
@@ -2912,7 +2912,7 @@ window.FORECAST = {
    "lon": 100.1
   },
   {
-   "id": 25,
+   "id": 32,
    "kind": "return",
    "past": true,
    "level": "返回",
@@ -3163,12 +3163,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "04:51",
-     "05:30"
+     "03:49",
+     "05:49"
     ],
     [
-     "21:04",
-     "21:43"
+     "20:45",
+     "22:46"
     ]
    ],
    "faa": null,
@@ -3202,7 +3202,7 @@ window.FORECAST = {
    "lon": 100.1
   },
   {
-   "id": 26,
+   "id": 33,
    "kind": "return",
    "past": true,
    "level": "返回",
@@ -3453,12 +3453,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "03:50",
-     "04:35"
+     "02:30",
+     "04:56"
     ],
     [
-     "20:35",
-     "21:20"
+     "20:14",
+     "22:38"
     ]
    ],
    "faa": null,
@@ -3492,276 +3492,7 @@ window.FORECAST = {
    "lon": 67.77
   },
   {
-   "id": 27,
-   "kind": "launch",
-   "past": true,
-   "level": "不满足",
-   "source": "LL2 历史",
-   "mission": "Falcon 9 Block 5 | BlueBird 11-13 (Block 2 #6-8)",
-   "missionZh": "BlueBird 11-13 (Block 2 #6-8)",
-   "rocket": "Falcon 9 Block 5",
-   "rocketZh": "猎鹰9号 Block 5",
-   "cloud": {
-    "model": "猎鹰9号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 86,
-    "grade": "A",
-    "label": "较佳",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
-    "estimated": false
-   },
-   "vehicle": "falcon9",
-   "payload": "sat",
-   "site": "Cape Canaveral SFS, FL, USA",
-   "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
-   "status": "Success",
-   "statusZh": "成功",
-   "utc": "2026-08-05 07:49",
-   "local": "2026-08-05 03:49",
-   "tzAbbr": "EDT",
-   "tzOffset": "UTC-04:00",
-   "h0": -33.2,
-   "shadow": 1244.0,
-   "sunlit80": "否",
-   "sunlit100": "否",
-   "sunlit200": "否",
-   "reason": "夜间（h0 -33.2°），地影顶 1244 km，80~100 km 羽流不受光",
-   "direction": "无 NOTAM 数据",
-   "web": [],
-   "st": "Success",
-   "wx": null,
-   "wea": null,
-   "obs": 25,
-   "land": null,
-   "orbitName": "Low Earth Orbit",
-   "orbit": "LEO",
-   "incl": null,
-   "desc": "AST SpaceMobile’s Block 2 BlueBird satellites are designed to deliver up to 10 times the bandwidth capacity of the BlueBird Block 1 satellites, required to achieve 24/7 continuous cellular broadband service coverage in the United States, with beams designed to support a capacity of up to 40 MHz, enabling peak data transmission speeds up to 120 Mbps, supporting voice, full data and video applications. The Block 2 BlueBirds, featuring as large as 2400 square foot communications arrays, will be the largest satellites ",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/56a85c82-ea71-449b-828c-b583f6f4a18b/",
-   "date": "2026-08-05",
-   "time": "03:49",
-   "curve": [
-    [
-     "00:00",
-     -39.7
-    ],
-    [
-     "00:30",
-     -42.33
-    ],
-    [
-     "01:00",
-     -43.96
-    ],
-    [
-     "01:30",
-     -44.48
-    ],
-    [
-     "02:00",
-     -43.85
-    ],
-    [
-     "02:30",
-     -42.11
-    ],
-    [
-     "03:00",
-     -39.39
-    ],
-    [
-     "03:30",
-     -35.83
-    ],
-    [
-     "04:00",
-     -31.58
-    ],
-    [
-     "04:30",
-     -26.79
-    ],
-    [
-     "05:00",
-     -21.57
-    ],
-    [
-     "05:30",
-     -16.01
-    ],
-    [
-     "06:00",
-     -10.19
-    ],
-    [
-     "06:30",
-     -4.16
-    ],
-    [
-     "07:00",
-     2.02
-    ],
-    [
-     "07:30",
-     8.34
-    ],
-    [
-     "08:00",
-     14.75
-    ],
-    [
-     "08:30",
-     21.24
-    ],
-    [
-     "09:00",
-     27.78
-    ],
-    [
-     "09:30",
-     34.35
-    ],
-    [
-     "10:00",
-     40.94
-    ],
-    [
-     "10:30",
-     47.5
-    ],
-    [
-     "11:00",
-     54.02
-    ],
-    [
-     "11:30",
-     60.41
-    ],
-    [
-     "12:00",
-     66.56
-    ],
-    [
-     "12:30",
-     72.19
-    ],
-    [
-     "13:00",
-     76.58
-    ],
-    [
-     "13:30",
-     78.25
-    ],
-    [
-     "14:00",
-     76.18
-    ],
-    [
-     "14:30",
-     71.58
-    ],
-    [
-     "15:00",
-     65.87
-    ],
-    [
-     "15:30",
-     59.68
-    ],
-    [
-     "16:00",
-     53.26
-    ],
-    [
-     "16:30",
-     46.74
-    ],
-    [
-     "17:00",
-     40.16
-    ],
-    [
-     "17:30",
-     33.57
-    ],
-    [
-     "18:00",
-     27.0
-    ],
-    [
-     "18:30",
-     20.46
-    ],
-    [
-     "19:00",
-     13.97
-    ],
-    [
-     "19:30",
-     7.56
-    ],
-    [
-     "20:00",
-     1.25
-    ],
-    [
-     "20:30",
-     -4.94
-    ],
-    [
-     "21:00",
-     -10.95
-    ],
-    [
-     "21:30",
-     -16.76
-    ],
-    [
-     "22:00",
-     -22.3
-    ],
-    [
-     "22:30",
-     -27.5
-    ],
-    [
-     "23:00",
-     -32.26
-    ],
-    [
-     "23:30",
-     -36.46
-    ],
-    [
-     "00:00",
-     -39.96
-    ]
-   ],
-   "twilight": [
-    [
-     "06:01",
-     "06:30"
-    ],
-    [
-     "20:26",
-     "20:55"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202608050749",
-   "tle": null,
-   "localFull": "2026-08-05 03:49",
-   "lat": 28.56194122,
-   "lon": -80.57735736
-  },
-  {
-   "id": 28,
+   "id": 34,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -3797,7 +3528,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -45.5°），地影顶 2726 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -45.5°），地影顶 2726 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -4012,12 +3743,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:18",
-     "06:49"
+     "05:36",
+     "07:06"
     ],
     [
-     "17:40",
-     "18:12"
+     "17:24",
+     "18:54"
     ]
    ],
    "faa": null,
@@ -4030,7 +3761,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 29,
+   "id": 35,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -4281,12 +4012,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:30",
-     "06:01"
+     "04:44",
+     "06:17"
     ],
     [
-     "20:15",
-     "20:46"
+     "19:59",
+     "21:31"
     ]
    ],
    "faa": null,
@@ -4302,7 +4033,7 @@ window.FORECAST = {
    "id": 0,
    "kind": "launch",
    "past": true,
-   "level": "可能",
+   "level": "满足",
    "source": "LL2 历史",
    "mission": "Long March 7A | ChinaSat 4B",
    "missionZh": "ChinaSat 4B",
@@ -4335,13 +4066,13 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "是",
-   "reason": "地影顶 164 km，仅更高处上面级羽流受光",
+   "reason": "地面已暗（h0 -12.9°，地影顶 164 km），164 km 以上羽流受光（主发光层已入影）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Failure",
    "wx": null,
    "wea": null,
-   "obs": 65,
+   "obs": 100,
    "land": null,
    "orbitName": "Geostationary Transfer Orbit",
    "orbit": "GTO",
@@ -4550,12 +4281,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:34",
-     "06:00"
+     "04:58",
+     "06:14"
     ],
     [
-     "19:23",
-     "19:48"
+     "19:09",
+     "20:25"
     ]
    ],
    "faa": null,
@@ -4568,10 +4299,10 @@ window.FORECAST = {
    "lon": 110.955356
   },
   {
-   "id": 30,
+   "id": 1,
    "kind": "launch",
    "past": true,
-   "level": "不满足",
+   "level": "满足",
    "source": "LL2 历史",
    "mission": "H3-22 | Michibiki 7 (QZS-7)",
    "missionZh": "Michibiki 7 (QZS-7)",
@@ -4604,13 +4335,13 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -16.0°），地影顶 256 km，80~100 km 羽流不受光；窗口内 08-10 20:23Z（当地 05:23）可达「满足」（h0=-4.2°）",
+   "reason": "地面已暗（h0 -16.0°，地影顶 256 km），256 km 以上羽流受光（主发光层已入影）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
    "wx": null,
    "wea": null,
-   "obs": 25,
+   "obs": 100,
    "land": null,
    "orbitName": "Geostationary Transfer Orbit",
    "orbit": "GTO",
@@ -4819,12 +4550,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "04:55",
-     "05:24"
+     "04:13",
+     "05:39"
     ],
     [
-     "19:18",
-     "19:47"
+     "19:03",
+     "20:29"
     ]
    ],
    "faa": null,
@@ -4837,7 +4568,7 @@ window.FORECAST = {
    "lon": 130.97564
   },
   {
-   "id": 31,
+   "id": 36,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -5088,12 +4819,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:05",
-     "06:34"
+     "05:25",
+     "06:48"
     ],
     [
-     "20:21",
-     "20:49"
+     "20:06",
+     "21:30"
     ]
    ],
    "faa": null,
@@ -5106,7 +4837,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 32,
+   "id": 37,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -5142,7 +4873,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -21.2°），地影顶 464 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -21.2°），地影顶 464 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -5357,12 +5088,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:32",
-     "06:03"
+     "04:47",
+     "06:19"
     ],
     [
-     "20:11",
-     "20:42"
+     "19:56",
+     "21:27"
     ]
    ],
    "faa": null,
@@ -5375,7 +5106,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 34,
+   "id": 38,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -5626,12 +5357,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:36",
-     "06:06"
+     "04:52",
+     "06:22"
     ],
     [
-     "20:07",
-     "20:37"
+     "19:51",
+     "21:21"
     ]
    ],
    "faa": null,
@@ -5644,10 +5375,10 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 33,
+   "id": 2,
    "kind": "launch",
    "past": true,
-   "level": "不满足",
+   "level": "满足",
    "source": "LL2 历史",
    "mission": "Falcon 9 Block 5 | Globalstar 2-R Mission 1 (x 8)",
    "missionZh": "Globalstar 2-R Mission 1 (x 8)",
@@ -5680,13 +5411,13 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -15.4°），地影顶 237 km，80~100 km 羽流不受光",
+   "reason": "地面已暗（h0 -15.4°，地影顶 237 km），237 km 以上羽流受光（主发光层已入影）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
    "wx": null,
    "wea": null,
-   "obs": 25,
+   "obs": 100,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -5895,12 +5626,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:08",
-     "06:36"
+     "05:28",
+     "06:50"
     ],
     [
-     "20:17",
-     "20:45"
+     "20:03",
+     "21:25"
     ]
    ],
    "faa": null,
@@ -5913,7 +5644,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 35,
+   "id": 39,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -6164,12 +5895,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:37",
-     "06:02"
+     "05:00",
+     "06:16"
     ],
     [
-     "19:18",
-     "19:44"
+     "19:05",
+     "20:20"
     ]
    ],
    "faa": null,
@@ -6182,7 +5913,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 36,
+   "id": 40,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -6433,12 +6164,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "04:58",
-     "05:31"
+     "04:10",
+     "05:47"
     ],
     [
-     "19:44",
-     "20:17"
+     "19:28",
+     "21:04"
     ]
    ],
    "faa": null,
@@ -6451,10 +6182,10 @@ window.FORECAST = {
    "lon": 111.589567
   },
   {
-   "id": 38,
+   "id": 3,
    "kind": "launch",
    "past": true,
-   "level": "不满足",
+   "level": "满足",
    "source": "LL2 历史",
    "mission": "Falcon 9 Block 5 | Starlink Group 17-50",
    "missionZh": "Starlink Group 17-50",
@@ -6487,13 +6218,13 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -15.1°），地影顶 227 km，80~100 km 羽流不受光",
+   "reason": "地面已暗（h0 -15.1°，地影顶 227 km），227 km 以上羽流受光（主发光层已入影）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
    "wx": null,
    "wea": null,
-   "obs": 25,
+   "obs": 100,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -6702,12 +6433,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:38",
-     "06:09"
+     "04:55",
+     "06:24"
     ],
     [
-     "20:03",
-     "20:33"
+     "19:48",
+     "21:17"
     ]
    ],
    "faa": null,
@@ -6720,7 +6451,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 37,
+   "id": 41,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -6971,12 +6702,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:40",
-     "06:14"
+     "04:51",
+     "06:31"
     ],
     [
-     "20:30",
-     "21:04"
+     "20:14",
+     "21:54"
     ]
    ],
    "faa": null,
@@ -6989,7 +6720,7 @@ window.FORECAST = {
    "lon": 100.25129
   },
   {
-   "id": 39,
+   "id": 42,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -7025,7 +6756,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -60.6°），地影顶 6621 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -60.6°），地影顶 6621 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -7240,12 +6971,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:00",
-     "06:31"
+     "05:19",
+     "06:47"
     ],
     [
-     "17:53",
-     "18:24"
+     "17:37",
+     "19:05"
     ]
    ],
    "faa": null,
@@ -7258,7 +6989,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 40,
+   "id": 43,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -7509,12 +7240,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:12",
-     "06:39"
+     "05:32",
+     "06:54"
     ],
     [
-     "20:11",
-     "20:39"
+     "19:57",
+     "21:18"
     ]
    ],
    "faa": null,
@@ -7527,7 +7258,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 41,
+   "id": 44,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -7563,7 +7294,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -42.7°），地影顶 2293 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -42.7°），地影顶 2293 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -7778,12 +7509,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:42",
-     "06:12"
+     "04:59",
+     "06:27"
     ],
     [
-     "19:58",
-     "20:28"
+     "19:43",
+     "21:11"
     ]
    ],
    "faa": null,
@@ -7796,7 +7527,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 42,
+   "id": 45,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -8047,12 +7778,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "02:58",
-     "04:09"
+     "00:00",
+     "04:40"
     ],
     [
-     "20:30",
-     "21:40"
+     "20:00",
+     "00:00"
     ]
    ],
    "faa": null,
@@ -8065,10 +7796,10 @@ window.FORECAST = {
    "lon": 40.45
   },
   {
-   "id": 44,
+   "id": 4,
    "kind": "launch",
    "past": true,
-   "level": "不满足",
+   "level": "可能",
    "source": "LL2 历史",
    "mission": "Falcon 9 Block 5 | Starlink Group 10-49",
    "missionZh": "Starlink Group 10-49",
@@ -8101,13 +7832,13 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -18.2°），地影顶 336 km，80~100 km 羽流不受光",
+   "reason": "地影顶 336 km，仅更高处上面级羽流受光；窗口内 08-25 09:49Z（当地 05:49）可达「满足」（h0=-15.1°）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
    "wx": null,
    "wea": null,
-   "obs": 25,
+   "obs": 65,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -8316,12 +8047,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:14",
-     "06:42"
+     "05:35",
+     "06:56"
     ],
     [
-     "20:07",
-     "20:34"
+     "19:53",
+     "21:13"
     ]
    ],
    "faa": null,
@@ -8334,7 +8065,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 43,
+   "id": 46,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -8585,12 +8316,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:07",
-     "05:39"
+     "04:21",
+     "05:55"
     ],
     [
-     "19:32",
-     "20:04"
+     "19:16",
+     "20:50"
     ]
    ],
    "faa": null,
@@ -8603,7 +8334,7 @@ window.FORECAST = {
    "lon": 111.5802
   },
   {
-   "id": 45,
+   "id": 47,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -8639,7 +8370,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -40.1°），地影顶 1963 km，80~100 km 羽流不受光；窗口内 08-26 13:27Z（当地 06:27）可达「可能」（h0=-1.7°）",
+   "reason": "夜间（h0 -40.1°），地影顶 1963 km，羽流不受光；窗口内 08-26 13:27Z（当地 06:27）可达「满足」（h0=-1.7°）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -8854,12 +8585,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:45",
-     "06:15"
+     "05:03",
+     "06:30"
     ],
     [
-     "19:53",
-     "20:22"
+     "19:38",
+     "21:05"
     ]
    ],
    "faa": null,
@@ -8872,7 +8603,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 46,
+   "id": 48,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -8908,7 +8639,7 @@ window.FORECAST = {
    "sunlit80": "是",
    "sunlit100": "是",
    "sunlit200": "是",
-   "reason": "太阳在地平线附近（h0 21.0°），地面受光",
+   "reason": "太阳在地平线附近（h0 21.0°），地面受光；窗口内 08-27 22:40Z（当地 19:40）可达「满足」（h0=-15.6°）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -9123,12 +8854,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:49",
-     "06:12"
+     "05:16",
+     "06:24"
     ],
     [
-     "18:53",
-     "19:17"
+     "18:41",
+     "19:49"
     ]
    ],
    "faa": null,
@@ -9141,7 +8872,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 47,
+   "id": 49,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -9392,12 +9123,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:17",
-     "06:44"
+     "05:39",
+     "06:58"
     ],
     [
-     "20:01",
-     "20:28"
+     "19:47",
+     "21:07"
     ]
    ],
    "faa": null,
@@ -9410,7 +9141,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 48,
+   "id": 50,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -9661,12 +9392,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:56",
-     "06:28"
+     "05:10",
+     "06:45"
     ],
     [
-     "20:10",
-     "20:42"
+     "19:54",
+     "21:29"
     ]
    ],
    "faa": null,
@@ -9679,7 +9410,7 @@ window.FORECAST = {
    "lon": 100.107214
   },
   {
-   "id": 49,
+   "id": 51,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -9715,7 +9446,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -46.5°），地影顶 2880 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -46.5°），地影顶 2880 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -9930,12 +9661,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:51",
-     "06:20"
+     "05:10",
+     "06:35"
     ],
     [
-     "19:43",
-     "20:12"
+     "19:28",
+     "20:54"
     ]
    ],
    "faa": null,
@@ -9948,7 +9679,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 50,
+   "id": 52,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -9984,7 +9715,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -58.5°），地影顶 5821 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -58.5°），地影顶 5821 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -10199,12 +9930,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:42",
-     "06:12"
+     "05:01",
+     "06:28"
     ],
     [
-     "18:05",
-     "18:35"
+     "17:49",
+     "19:16"
     ]
    ],
    "faa": null,
@@ -10217,7 +9948,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 51,
+   "id": 53,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -10253,7 +9984,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -43.6°），地影顶 2428 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -43.6°），地影顶 2428 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -10468,12 +10199,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:20",
-     "05:44"
+     "04:46",
+     "05:57"
     ],
     [
-     "18:32",
-     "18:56"
+     "18:20",
+     "19:30"
     ]
    ],
    "faa": null,
@@ -10486,7 +10217,7 @@ window.FORECAST = {
    "lon": 80.2304
   },
   {
-   "id": 1,
+   "id": 5,
    "kind": "launch",
    "past": true,
    "level": "满足",
@@ -10737,12 +10468,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "03:22",
-     "04:53"
+     "00:00",
+     "05:31"
     ],
     [
-     "20:57",
-     "22:25"
+     "20:19",
+     "00:00"
     ]
    ],
    "faa": null,
@@ -10755,7 +10486,7 @@ window.FORECAST = {
    "lon": 15.5895
   },
   {
-   "id": 52,
+   "id": 54,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -11006,12 +10737,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:54",
-     "06:23"
+     "05:13",
+     "06:38"
     ],
     [
-     "19:38",
-     "20:07"
+     "19:23",
+     "20:47"
     ]
    ],
    "faa": null,
@@ -11024,7 +10755,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 54,
+   "id": 56,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -11275,12 +11006,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:57",
-     "06:26"
+     "05:17",
+     "06:41"
     ],
     [
-     "19:32",
-     "20:01"
+     "19:17",
+     "20:41"
     ]
    ],
    "faa": null,
@@ -11293,7 +11024,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 53,
+   "id": 55,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -11544,12 +11275,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:05",
-     "06:37"
+     "05:20",
+     "06:53"
     ],
     [
-     "19:55",
-     "20:26"
+     "19:38",
+     "21:11"
     ]
    ],
    "faa": null,
@@ -11562,7 +11293,7 @@ window.FORECAST = {
    "lon": 100.298059
   },
   {
-   "id": 55,
+   "id": 57,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -11813,12 +11544,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:30",
-     "06:00"
+     "04:48",
+     "06:15"
     ],
     [
-     "18:12",
-     "18:42"
+     "17:56",
+     "19:23"
     ]
    ],
    "faa": null,
@@ -11831,7 +11562,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 56,
+   "id": 58,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -12082,12 +11813,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:25",
-     "06:51"
+     "05:47",
+     "07:05"
     ],
     [
-     "19:44",
-     "20:11"
+     "19:31",
+     "20:48"
     ]
    ],
    "faa": null,
@@ -12100,7 +11831,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 57,
+   "id": 59,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -12136,7 +11867,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -57.6°），地影顶 5521 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -57.6°），地影顶 5521 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -12351,12 +12082,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:46",
-     "06:09"
+     "05:14",
+     "06:21"
     ],
     [
-     "18:44",
-     "19:07"
+     "18:32",
+     "19:40"
     ]
    ],
    "faa": null,
@@ -12369,7 +12100,7 @@ window.FORECAST = {
    "lon": -52.775
   },
   {
-   "id": 58,
+   "id": 60,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -12620,12 +12351,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:11",
-     "06:42"
+     "05:26",
+     "06:58"
     ],
     [
-     "19:46",
-     "20:17"
+     "19:30",
+     "21:02"
     ]
    ],
    "faa": null,
@@ -12638,7 +12369,7 @@ window.FORECAST = {
    "lon": 100.245488
   },
   {
-   "id": 59,
+   "id": 61,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -12889,12 +12620,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "04:47",
-     "05:14"
+     "04:09",
+     "05:28"
     ],
     [
-     "18:06",
-     "18:33"
+     "17:51",
+     "19:11"
     ]
    ],
    "faa": null,
@@ -12907,7 +12638,7 @@ window.FORECAST = {
    "lon": 123.7
   },
   {
-   "id": 62,
+   "id": 64,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -13158,12 +12889,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:02",
-     "06:30"
+     "05:22",
+     "06:45"
     ],
     [
-     "19:23",
-     "19:52"
+     "19:09",
+     "20:32"
     ]
    ],
    "faa": null,
@@ -13176,7 +12907,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 60,
+   "id": 62,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -13427,12 +13158,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:32",
-     "06:06"
+     "04:43",
+     "06:23"
     ],
     [
-     "19:15",
-     "19:49"
+     "18:57",
+     "20:37"
     ]
    ],
    "faa": null,
@@ -13445,7 +13176,7 @@ window.FORECAST = {
    "lon": 63.564003
   },
   {
-   "id": 61,
+   "id": 63,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -13696,12 +13427,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:46",
-     "06:10"
+     "05:11",
+     "06:23"
     ],
     [
-     "18:51",
-     "19:16"
+     "18:39",
+     "19:50"
     ]
    ],
    "faa": null,
@@ -13714,7 +13445,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 63,
+   "id": 65,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -13965,12 +13696,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:12",
-     "06:43"
+     "05:28",
+     "06:59"
     ],
     [
-     "19:42",
-     "20:14"
+     "19:26",
+     "20:57"
     ]
    ],
    "faa": null,
@@ -13983,7 +13714,7 @@ window.FORECAST = {
    "lon": 100.343333
   },
   {
-   "id": 2,
+   "id": 6,
    "kind": "launch",
    "past": true,
    "level": "满足",
@@ -14234,12 +13965,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "04:24",
-     "05:19"
+     "02:56",
+     "05:46"
     ],
     [
-     "19:05",
-     "20:00"
+     "18:38",
+     "21:26"
     ]
    ],
    "faa": null,
@@ -14252,7 +13983,7 @@ window.FORECAST = {
    "lon": 40.45
   },
   {
-   "id": 64,
+   "id": 66,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -14503,12 +14234,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:17",
-     "05:47"
+     "04:35",
+     "06:02"
     ],
     [
-     "18:19",
-     "18:49"
+     "18:03",
+     "19:31"
     ]
    ],
    "faa": null,
@@ -14521,7 +14252,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 65,
+   "id": 67,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -14772,12 +14503,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:04",
-     "06:33"
+     "05:24",
+     "06:47"
     ],
     [
-     "19:19",
-     "19:47"
+     "19:05",
+     "20:27"
     ]
    ],
    "faa": null,
@@ -14790,10 +14521,10 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 3,
+   "id": 7,
    "kind": "launch",
    "past": true,
-   "level": "可能",
+   "level": "满足",
    "source": "LL2 历史",
    "mission": "Long March 2D | PIESAT-2 13-16",
    "missionZh": "PIESAT-2 13-16",
@@ -14826,13 +14557,13 @@ window.FORECAST = {
    "sunlit80": "是",
    "sunlit100": "是",
    "sunlit200": "是",
-   "reason": "曙暮光较亮（h0 -3.5°，地影顶 12 km），羽流受光但天空偏亮；窗口内 09-19 11:06Z（当地 19:06）可达「满足」（h0=-6.6°）",
+   "reason": "地面已暗（h0 -3.5°，地影顶 12 km），80~100 km 羽流受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
    "wx": null,
    "wea": null,
-   "obs": 65,
+   "obs": 100,
    "land": null,
    "orbitName": "Sun-Synchronous Orbit",
    "orbit": "SSO",
@@ -15041,12 +14772,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:31",
-     "06:01"
+     "04:49",
+     "06:17"
     ],
     [
-     "18:53",
-     "19:23"
+     "18:38",
+     "20:05"
     ]
    ],
    "faa": null,
@@ -15059,7 +14790,7 @@ window.FORECAST = {
    "lon": 111.589567
   },
   {
-   "id": 66,
+   "id": 68,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -15310,12 +15041,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:16",
-     "06:47"
+     "05:32",
+     "07:03"
     ],
     [
-     "19:38",
-     "20:09"
+     "19:22",
+     "20:52"
     ]
    ],
    "faa": null,
@@ -15328,7 +15059,7 @@ window.FORECAST = {
    "lon": 100.22514
   },
   {
-   "id": 67,
+   "id": 69,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -15364,7 +15095,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -42.6°），地影顶 2287 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -42.6°），地影顶 2287 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -15579,12 +15310,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:47",
-     "06:11"
+     "05:13",
+     "06:24"
     ],
     [
-     "18:46",
-     "19:10"
+     "18:33",
+     "19:44"
     ]
    ],
    "faa": null,
@@ -15597,7 +15328,7 @@ window.FORECAST = {
    "lon": 110.930753
   },
   {
-   "id": 68,
+   "id": 70,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -15848,12 +15579,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:36",
-     "06:06"
+     "04:54",
+     "06:21"
     ],
     [
-     "18:45",
-     "19:15"
+     "18:30",
+     "19:57"
     ]
    ],
    "faa": null,
@@ -15866,7 +15597,7 @@ window.FORECAST = {
    "lon": 111.5802
   },
   {
-   "id": 70,
+   "id": 72,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -16117,12 +15848,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:09",
-     "06:38"
+     "05:30",
+     "06:52"
     ],
     [
-     "19:09",
-     "19:37"
+     "18:55",
+     "20:17"
     ]
    ],
    "faa": null,
@@ -16135,7 +15866,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 69,
+   "id": 71,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -16386,12 +16117,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:05",
-     "05:35"
+     "04:23",
+     "05:51"
     ],
     [
-     "18:25",
-     "18:56"
+     "18:10",
+     "19:38"
     ]
    ],
    "faa": null,
@@ -16404,7 +16135,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 71,
+   "id": 73,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -16440,7 +16171,7 @@ window.FORECAST = {
    "sunlit80": "是",
    "sunlit100": "是",
    "sunlit200": "是",
-   "reason": "太阳在地平线附近（h0 5.7°），地面受光；窗口内 09-28 12:15Z（当地 07:15）可达「可能」（h0=-1.9°）",
+   "reason": "太阳在地平线附近（h0 5.7°），地面受光；窗口内 09-28 12:15Z（当地 07:15）可达「满足」（h0=-1.9°）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -16655,12 +16386,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:39",
-     "07:05"
+     "06:04",
+     "07:19"
     ],
     [
-     "19:33",
-     "19:59"
+     "19:20",
+     "20:34"
     ]
    ],
    "faa": null,
@@ -16673,7 +16404,7 @@ window.FORECAST = {
    "lon": -97.15799
   },
   {
-   "id": 72,
+   "id": 74,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -16924,12 +16655,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:34",
-     "07:00"
+     "05:58",
+     "07:14"
     ],
     [
-     "19:23",
-     "19:49"
+     "19:09",
+     "20:26"
     ]
    ],
    "faa": null,
@@ -16942,7 +16673,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 73,
+   "id": 75,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -17193,12 +16924,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:13",
-     "06:41"
+     "05:34",
+     "06:56"
     ],
     [
-     "19:02",
-     "19:30"
+     "18:48",
+     "20:09"
     ]
    ],
    "faa": null,
@@ -17211,7 +16942,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 74,
+   "id": 76,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -17247,7 +16978,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -58.9°），地影顶 5947 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -58.9°），地影顶 5947 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -17462,12 +17193,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:34",
-     "07:01"
+     "05:58",
+     "07:14"
     ],
     [
-     "19:23",
-     "19:49"
+     "19:09",
+     "20:26"
     ]
    ],
    "faa": null,
@@ -17480,7 +17211,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 75,
+   "id": 77,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -17731,12 +17462,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:45",
-     "06:13"
+     "05:06",
+     "06:27"
     ],
     [
-     "18:22",
-     "18:50"
+     "18:08",
+     "19:29"
     ]
    ],
    "faa": null,
@@ -17749,7 +17480,7 @@ window.FORECAST = {
    "lon": 127.535069
   },
   {
-   "id": 77,
+   "id": 79,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -17785,7 +17516,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -62.0°），地影顶 7184 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -62.0°），地影顶 7184 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -18000,12 +17731,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:20",
-     "06:48"
+     "05:41",
+     "07:03"
     ],
     [
-     "18:50",
-     "19:18"
+     "18:35",
+     "19:57"
     ]
    ],
    "faa": null,
@@ -18018,7 +17749,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 76,
+   "id": 78,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -18054,7 +17785,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -43.6°），地影顶 2424 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -43.6°），地影顶 2424 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -18269,12 +18000,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:51",
-     "06:15"
+     "05:17",
+     "06:28"
     ],
     [
-     "18:31",
-     "18:56"
+     "18:18",
+     "19:30"
     ]
    ],
    "faa": null,
@@ -18287,7 +18018,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 78,
+   "id": 80,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -18323,7 +18054,7 @@ window.FORECAST = {
    "sunlit80": "是",
    "sunlit100": "是",
    "sunlit200": "是",
-   "reason": "太阳在地平线附近（h0 11.8°），地面受光",
+   "reason": "太阳在地平线附近（h0 11.8°），地面受光；窗口内 10-13 03:00Z（当地 20:00）可达「可能」（h0=-19.0°）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -18538,12 +18269,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:21",
-     "06:50"
+     "05:43",
+     "07:04"
     ],
     [
-     "18:47",
-     "19:16"
+     "18:33",
+     "19:55"
     ]
    ],
    "faa": null,
@@ -18556,10 +18287,10 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 4,
+   "id": 8,
    "kind": "launch",
    "past": true,
-   "level": "可能",
+   "level": "满足",
    "source": "LL2 历史",
    "mission": "Falcon 9 Block 5 | Dragon CRS-2 SpX-35",
    "missionZh": "Dragon CRS-2 SpX-35",
@@ -18592,13 +18323,13 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "是",
-   "reason": "地影顶 127 km，仅更高处上面级羽流受光",
+   "reason": "地面已暗（h0 -11.4°，地影顶 127 km），127 km 以上羽流受光（主发光层已入影）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
    "wx": null,
    "wea": null,
-   "obs": 65,
+   "obs": 100,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -18807,12 +18538,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:40",
-     "07:07"
+     "06:04",
+     "07:21"
     ],
     [
-     "19:10",
-     "19:36"
+     "18:56",
+     "20:13"
     ]
    ],
    "faa": null,
@@ -18825,10 +18556,10 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 5,
+   "id": 9,
    "kind": "launch",
    "past": true,
-   "level": "可能",
+   "level": "满足",
    "source": "LL2 历史",
    "mission": "Zhuque-2E Block 2 | 10 satellites",
    "missionZh": "10 satellites",
@@ -18861,13 +18592,13 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "是",
-   "reason": "地影顶 142 km，仅更高处上面级羽流受光",
+   "reason": "地面已暗（h0 -12.0°，地影顶 142 km），142 km 以上羽流受光（主发光层已入影）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
    "wx": null,
    "wea": null,
-   "obs": 65,
+   "obs": 100,
    "land": null,
    "orbitName": "Sun-Synchronous Orbit",
    "orbit": "SSO",
@@ -19076,12 +18807,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:40",
-     "07:11"
+     "05:58",
+     "07:27"
     ],
     [
-     "18:58",
-     "19:29"
+     "18:42",
+     "20:11"
     ]
    ],
    "faa": null,
@@ -19094,7 +18825,7 @@ window.FORECAST = {
    "lon": 100.245488
   },
   {
-   "id": 79,
+   "id": 81,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -19345,12 +19076,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:24",
-     "06:52"
+     "05:45",
+     "07:07"
     ],
     [
-     "18:44",
-     "19:12"
+     "18:29",
+     "19:51"
     ]
    ],
    "faa": null,
@@ -19363,7 +19094,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 80,
+   "id": 82,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -19399,7 +19130,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -22.3°），地影顶 516 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -22.3°），地影顶 516 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -19614,12 +19345,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:39",
-     "06:06"
+     "05:02",
+     "06:20"
     ],
     [
-     "17:56",
-     "18:23"
+     "17:41",
+     "19:00"
     ]
    ],
    "faa": null,
@@ -19632,7 +19363,7 @@ window.FORECAST = {
    "lon": 130.97564
   },
   {
-   "id": 6,
+   "id": 10,
    "kind": "launch",
    "past": true,
    "level": "满足",
@@ -19883,12 +19614,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:44",
-     "07:11"
+     "06:08",
+     "07:25"
     ],
     [
-     "19:03",
-     "19:29"
+     "18:49",
+     "20:06"
     ]
    ],
    "faa": null,
@@ -19901,7 +19632,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 81,
+   "id": 83,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -20152,12 +19883,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:28",
-     "05:56"
+     "04:48",
+     "06:11"
     ],
     [
-     "17:36",
-     "18:04"
+     "17:21",
+     "18:44"
     ]
    ],
    "faa": null,
@@ -20170,7 +19901,7 @@ window.FORECAST = {
    "lon": 119.598667
   },
   {
-   "id": 83,
+   "id": 85,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -20206,7 +19937,7 @@ window.FORECAST = {
    "sunlit80": "是",
    "sunlit100": "是",
    "sunlit200": "是",
-   "reason": "太阳在地平线附近（h0 26.7°），地面受光；窗口内 10-24 01:30Z（当地 18:30）可达「可能」（h0=-3.3°）",
+   "reason": "太阳在地平线附近（h0 26.7°），地面受光；窗口内 10-24 01:30Z（当地 18:30）可达「满足」（h0=-3.3°）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -20421,12 +20152,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:30",
-     "06:59"
+     "05:51",
+     "07:14"
     ],
     [
-     "18:34",
-     "19:03"
+     "18:19",
+     "19:42"
     ]
    ],
    "faa": null,
@@ -20439,7 +20170,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 8,
+   "id": 12,
    "kind": "launch",
    "past": true,
    "level": "满足",
@@ -20690,12 +20421,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:03",
-     "06:34"
+     "05:22",
+     "06:49"
     ],
     [
-     "18:02",
-     "18:32"
+     "17:46",
+     "19:13"
     ]
    ],
    "faa": null,
@@ -20747,7 +20478,7 @@ window.FORECAST = {
    "lon": 111.5802
   },
   {
-   "id": 7,
+   "id": 11,
    "kind": "launch",
    "past": true,
    "level": "满足",
@@ -20998,12 +20729,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:21",
-     "05:54"
+     "04:35",
+     "06:10"
     ],
     [
-     "19:53",
-     "20:25"
+     "19:37",
+     "21:12"
     ]
    ],
    "faa": null,
@@ -21016,7 +20747,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 82,
+   "id": 84,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -21052,7 +20783,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -47.2°），地影顶 3014 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -47.2°），地影顶 3014 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -21267,12 +20998,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:51",
-     "07:22"
+     "06:08",
+     "07:38"
     ],
     [
-     "18:43",
-     "19:15"
+     "18:27",
+     "19:57"
     ]
    ],
    "faa": null,
@@ -21285,7 +21016,7 @@ window.FORECAST = {
    "lon": 100.298059
   },
   {
-   "id": 84,
+   "id": 86,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -21536,12 +21267,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:55",
-     "06:20"
+     "05:21",
+     "06:33"
     ],
     [
-     "18:21",
-     "18:45"
+     "18:08",
+     "19:20"
     ]
    ],
    "faa": null,
@@ -21554,7 +21285,7 @@ window.FORECAST = {
    "lon": 110.930753
   },
   {
-   "id": 85,
+   "id": 87,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -21590,7 +21321,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -67.7°），地影顶 10417 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -67.7°），地影顶 10417 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -21805,12 +21536,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:33",
-     "07:02"
+     "05:54",
+     "07:17"
     ],
     [
-     "18:30",
-     "18:59"
+     "18:15",
+     "19:38"
     ]
    ],
    "faa": null,
@@ -21823,7 +21554,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 87,
+   "id": 89,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -21859,7 +21590,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -36.3°），地影顶 1534 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -36.3°），地影顶 1534 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -22074,12 +21805,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:36",
-     "07:05"
+     "05:57",
+     "07:20"
     ],
     [
-     "18:27",
-     "18:56"
+     "18:12",
+     "19:35"
     ]
    ],
    "faa": null,
@@ -22092,7 +21823,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 86,
+   "id": 88,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -22128,7 +21859,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -89.5°），地影顶 765851 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -89.5°），地影顶 765851 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -22343,12 +22074,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:25",
-     "05:49"
+     "04:51",
+     "06:02"
     ],
     [
-     "17:56",
-     "18:21"
+     "17:44",
+     "18:54"
     ]
    ],
    "faa": null,
@@ -22361,10 +22092,10 @@ window.FORECAST = {
    "lon": 80.2304
   },
   {
-   "id": 9,
+   "id": 13,
    "kind": "launch",
    "past": true,
-   "level": "可能",
+   "level": "满足",
    "source": "LL2 历史",
    "mission": "Electron | The Sea God Surveys (iQPS Launch 9)",
    "missionZh": "The Sea God Surveys (iQPS Launch 9)",
@@ -22397,13 +22128,13 @@ window.FORECAST = {
    "sunlit80": "是",
    "sunlit100": "是",
    "sunlit200": "是",
-   "reason": "曙暮光较亮（h0 -3.8°，地影顶 14 km），羽流受光但天空偏亮；窗口内 11-02 16:30Z（当地 05:30）可达「满足」（h0=-5.7°）",
+   "reason": "地面已暗（h0 -3.8°，地影顶 14 km），80~100 km 羽流受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
    "wx": null,
    "wea": null,
-   "obs": 65,
+   "obs": 100,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -22612,12 +22343,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:06",
-     "05:39"
+     "04:16",
+     "05:56"
     ],
     [
-     "20:06",
-     "20:39"
+     "19:49",
+     "21:29"
     ]
    ],
    "faa": null,
@@ -22630,7 +22361,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 88,
+   "id": 90,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -22881,12 +22612,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "07:02",
-     "07:33"
+     "06:19",
+     "07:50"
     ],
     [
-     "18:31",
-     "19:03"
+     "18:15",
+     "19:46"
     ]
    ],
    "faa": null,
@@ -22899,7 +22630,7 @@ window.FORECAST = {
    "lon": 100.21939
   },
   {
-   "id": 89,
+   "id": 91,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -22935,7 +22666,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -71.8°），地影顶 14049 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -71.8°），地影顶 14049 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -23150,12 +22881,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:43",
-     "07:10"
+     "06:06",
+     "07:25"
     ],
     [
-     "18:40",
-     "19:07"
+     "18:26",
+     "19:44"
     ]
    ],
    "faa": null,
@@ -23168,7 +22899,7 @@ window.FORECAST = {
    "lon": 102.029008
   },
   {
-   "id": 90,
+   "id": 92,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -23419,12 +23150,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:42",
-     "06:11"
+     "05:02",
+     "06:26"
     ],
     [
-     "17:21",
-     "17:50"
+     "17:05",
+     "18:29"
     ]
    ],
    "faa": null,
@@ -23437,7 +23168,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 10,
+   "id": 14,
    "kind": "launch",
    "past": true,
    "level": "满足",
@@ -23688,12 +23419,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "07:06",
-     "07:38"
+     "06:23",
+     "07:55"
     ],
     [
-     "18:26",
-     "18:58"
+     "18:09",
+     "19:41"
     ]
    ],
    "faa": null,
@@ -23706,10 +23437,10 @@ window.FORECAST = {
    "lon": 100.343333
   },
   {
-   "id": 11,
+   "id": 15,
    "kind": "launch",
    "past": true,
-   "level": "可能",
+   "level": "满足",
    "source": "LL2 历史",
    "mission": "Soyuz 2.1b/Fregat | Glonass-K1? (Kosmos 2621?)",
    "missionZh": "Glonass-K1? (Kosmos 2621?)",
@@ -23742,13 +23473,13 @@ window.FORECAST = {
    "sunlit80": "是",
    "sunlit100": "是",
    "sunlit200": "是",
-   "reason": "曙暮光较亮（h0 -3.8°，地影顶 14 km），羽流受光但天空偏亮",
+   "reason": "地面已暗（h0 -3.8°，地影顶 14 km），80~100 km 羽流受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
    "wx": null,
    "wea": null,
-   "obs": 65,
+   "obs": 100,
    "land": null,
    "orbitName": "Medium Earth Orbit",
    "orbit": "MEO",
@@ -23957,12 +23688,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:42",
-     "07:38"
+     "05:31",
+     "08:10"
     ],
     [
-     "16:24",
-     "17:20"
+     "15:53",
+     "18:32"
     ]
    ],
    "faa": null,
@@ -23975,7 +23706,7 @@ window.FORECAST = {
    "lon": 40.45
   },
   {
-   "id": 91,
+   "id": 93,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -24011,7 +23742,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -32.3°），地影顶 1164 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -32.3°），地影顶 1164 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -24226,12 +23957,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:01",
-     "06:26"
+     "05:26",
+     "06:40"
     ],
     [
-     "18:13",
-     "18:39"
+     "18:00",
+     "19:14"
     ]
    ],
    "faa": null,
@@ -24244,10 +23975,10 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 92,
+   "id": 16,
    "kind": "launch",
    "past": true,
-   "level": "不满足",
+   "level": "可能",
    "source": "LL2 历史",
    "mission": "Long March 2D | CAS Pathfinder-1",
    "missionZh": "CAS Pathfinder-1",
@@ -24280,13 +24011,13 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -18.5°），地影顶 346 km，80~100 km 羽流不受光",
+   "reason": "地影顶 346 km，仅更高处上面级羽流受光；窗口内 11-11 11:32Z（当地 19:32）可达「满足」（h0=-16.8°）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
    "wx": null,
    "wea": null,
-   "obs": 25,
+   "obs": 65,
    "land": null,
    "orbitName": "Sun-Synchronous Orbit",
    "orbit": "SSO",
@@ -24495,12 +24226,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "07:10",
-     "07:42"
+     "06:27",
+     "07:59"
     ],
     [
-     "18:23",
-     "18:55"
+     "18:06",
+     "19:38"
     ]
    ],
    "faa": null,
@@ -24513,7 +24244,7 @@ window.FORECAST = {
    "lon": 100.298059
   },
   {
-   "id": 93,
+   "id": 94,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -24549,7 +24280,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -44.6°），地影顶 2578 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -44.6°），地影顶 2578 km，羽流不受光；窗口内 11-12 02:35Z（当地 18:35）可达「可能」（h0=-19.7°）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -24764,12 +24495,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:46",
-     "06:16"
+     "05:06",
+     "06:31"
     ],
     [
-     "17:17",
-     "17:46"
+     "17:01",
+     "18:26"
     ]
    ],
    "faa": null,
@@ -24782,7 +24513,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 94,
+   "id": 95,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -25033,12 +24764,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:03",
-     "06:30"
+     "05:27",
+     "06:44"
     ],
     [
-     "17:55",
-     "18:22"
+     "17:41",
+     "18:59"
     ]
    ],
    "faa": null,
@@ -25051,7 +24782,7 @@ window.FORECAST = {
    "lon": -97.15799
   },
   {
-   "id": 95,
+   "id": 96,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -25302,12 +25033,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:39",
-     "07:20"
+     "05:46",
+     "07:42"
     ],
     [
-     "17:01",
-     "17:42"
+     "16:40",
+     "18:35"
     ]
    ],
    "faa": null,
@@ -25320,7 +25051,7 @@ window.FORECAST = {
    "lon": 128.333932
   },
   {
-   "id": 96,
+   "id": 97,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -25571,12 +25302,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "04:53",
-     "05:27"
+     "04:00",
+     "05:45"
     ],
     [
-     "20:19",
-     "20:54"
+     "20:02",
+     "21:47"
     ]
    ],
    "faa": null,
@@ -25589,7 +25320,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 97,
+   "id": 98,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -25840,12 +25571,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:01",
-     "06:29"
+     "05:24",
+     "06:44"
     ],
     [
-     "17:44",
-     "18:12"
+     "17:30",
+     "18:50"
     ]
    ],
    "faa": null,
@@ -25858,7 +25589,7 @@ window.FORECAST = {
    "lon": -80.58303644
   },
   {
-   "id": 12,
+   "id": 17,
    "kind": "launch",
    "past": true,
    "level": "满足",
@@ -26109,12 +25840,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:30",
-     "07:02"
+     "05:48",
+     "07:19"
     ],
     [
-     "17:36",
-     "18:07"
+     "17:19",
+     "18:50"
     ]
    ],
    "faa": null,
@@ -26127,7 +25858,7 @@ window.FORECAST = {
    "lon": 111.589567
   },
   {
-   "id": 98,
+   "id": 99,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -26163,7 +25894,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -28.6°），地影顶 882 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -28.6°），地影顶 882 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -26378,12 +26109,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:06",
-     "06:32"
+     "05:31",
+     "06:46"
     ],
     [
-     "18:11",
-     "18:37"
+     "17:58",
+     "19:12"
     ]
    ],
    "faa": null,
@@ -26396,7 +26127,7 @@ window.FORECAST = {
    "lon": 110.930753
   },
   {
-   "id": 99,
+   "id": 100,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -26432,7 +26163,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -42.1°），地影顶 2219 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -42.1°），地影顶 2219 km，羽流不受光；窗口内 11-21 02:32Z（当地 18:32）可达「可能」（h0=-19.9°）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -26647,12 +26378,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:54",
-     "06:24"
+     "05:14",
+     "06:40"
     ],
     [
-     "17:12",
-     "17:42"
+     "16:56",
+     "18:22"
     ]
    ],
    "faa": null,
@@ -26665,7 +26396,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 100,
+   "id": 101,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -26701,7 +26432,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -28.4°），地影顶 868 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -28.4°），地影顶 868 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -26916,12 +26647,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:56",
-     "06:26"
+     "05:15",
+     "06:42"
     ],
     [
-     "17:11",
-     "17:41"
+     "16:55",
+     "18:22"
     ]
    ],
    "faa": null,
@@ -26934,7 +26665,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 103,
+   "id": 104,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -27185,12 +26916,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:58",
-     "06:28"
+     "05:17",
+     "06:44"
     ],
     [
-     "17:11",
-     "17:41"
+     "16:55",
+     "18:21"
     ]
    ],
    "faa": null,
@@ -27203,7 +26934,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 102,
+   "id": 103,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -27454,12 +27185,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:43",
-     "06:08"
+     "05:09",
+     "06:21"
     ],
     [
-     "18:28",
-     "18:52"
+     "18:15",
+     "19:27"
     ]
    ],
    "faa": null,
@@ -27472,7 +27203,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 101,
+   "id": 102,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -27723,12 +27454,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "07:01",
-     "07:37"
+     "06:13",
+     "07:56"
     ],
     [
-     "17:27",
-     "18:04"
+     "17:08",
+     "18:52"
     ]
    ],
    "faa": null,
@@ -27741,7 +27472,7 @@ window.FORECAST = {
    "lon": 63.564003
   },
   {
-   "id": 104,
+   "id": 105,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -27777,7 +27508,7 @@ window.FORECAST = {
    "sunlit80": "是",
    "sunlit100": "是",
    "sunlit200": "是",
-   "reason": "太阳在地平线附近（h0 -0.6°），地面受光；窗口内 11-25 00:08Z（当地 08:08）可达「可能」（h0=-2.4°）",
+   "reason": "太阳在地平线附近（h0 -0.6°），地面受光；窗口内 11-25 00:08Z（当地 08:08）可达「满足」（h0=-2.4°）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -27992,12 +27723,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "07:25",
-     "07:58"
+     "06:41",
+     "08:16"
     ],
     [
-     "18:13",
-     "18:46"
+     "17:55",
+     "19:30"
     ]
    ],
    "faa": null,
@@ -28010,7 +27741,7 @@ window.FORECAST = {
    "lon": 100.290944
   },
   {
-   "id": 105,
+   "id": 106,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -28261,12 +27992,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:58",
-     "07:26"
+     "06:20",
+     "07:41"
     ],
     [
-     "18:32",
-     "19:00"
+     "18:17",
+     "19:38"
     ]
    ],
    "faa": null,
@@ -28279,7 +28010,7 @@ window.FORECAST = {
    "lon": 102.029008
   },
   {
-   "id": 106,
+   "id": 107,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -28530,12 +28261,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "04:42",
-     "05:18"
+     "03:45",
+     "05:36"
     ],
     [
-     "20:34",
-     "21:11"
+     "20:16",
+     "22:08"
     ]
    ],
    "faa": null,
@@ -28548,7 +28279,7 @@ window.FORECAST = {
    "lon": 177.864469
   },
   {
-   "id": 107,
+   "id": 108,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -28584,7 +28315,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -44.6°），地影顶 2579 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -44.6°），地影顶 2579 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
@@ -28799,12 +28530,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:38",
-     "07:10"
+     "05:55",
+     "07:27"
     ],
     [
-     "17:32",
-     "18:04"
+     "17:15",
+     "18:47"
     ]
    ],
    "faa": null,
@@ -28817,7 +28548,7 @@ window.FORECAST = {
    "lon": 111.5802
   },
   {
-   "id": 109,
+   "id": 110,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -29068,12 +28799,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:12",
-     "06:40"
+     "05:33",
+     "06:55"
     ],
     [
-     "17:41",
-     "18:10"
+     "17:26",
+     "18:48"
     ]
    ],
    "faa": null,
@@ -29086,7 +28817,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 108,
+   "id": 109,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -29337,12 +29068,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:40",
-     "07:12"
+     "05:57",
+     "07:29"
     ],
     [
-     "17:31",
-     "18:04"
+     "17:14",
+     "18:46"
     ]
    ],
    "faa": null,
@@ -29355,7 +29086,7 @@ window.FORECAST = {
    "lon": 111.57956
   },
   {
-   "id": 111,
+   "id": 112,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -29391,7 +29122,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -42.7°），地影顶 2297 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -42.7°），地影顶 2297 km，羽流不受光；窗口内 11-30 02:26Z（当地 18:26）可达「可能」（h0=-19.0°）",
    "direction": "东南（约 155°，GLOBAL NOTAM）",
    "web": [],
    "st": "Success",
@@ -29606,12 +29337,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:02",
-     "06:32"
+     "05:21",
+     "06:48"
     ],
     [
-     "17:09",
-     "17:40"
+     "16:53",
+     "18:20"
     ]
    ],
    "faa": null,
@@ -29685,7 +29416,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 110,
+   "id": 111,
    "kind": "return",
    "past": true,
    "level": "返回",
@@ -29936,12 +29667,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "07:31",
-     "08:05"
+     "06:47",
+     "08:23"
     ],
     [
-     "18:11",
-     "18:45"
+     "17:53",
+     "19:29"
     ]
    ],
    "faa": null,
@@ -29975,7 +29706,7 @@ window.FORECAST = {
    "lon": 100.1
   },
   {
-   "id": 112,
+   "id": 113,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -30226,12 +29957,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:08",
-     "06:35"
+     "05:32",
+     "06:48"
     ],
     [
-     "18:02",
-     "18:28"
+     "17:48",
+     "19:04"
     ]
    ],
    "faa": null,
@@ -30311,7 +30042,7 @@ window.FORECAST = {
    "lon": 112.683333
   },
   {
-   "id": 113,
+   "id": 114,
    "kind": "launch",
    "past": true,
    "level": "不满足",
@@ -30347,7 +30078,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -23.0°），地影顶 551 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -23.0°），地影顶 551 km，羽流不受光",
    "direction": "东（约 98°，GLOBAL NOTAM）",
    "web": [],
    "st": "Success",
@@ -30562,12 +30293,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "07:32",
-     "08:05"
+     "06:47",
+     "08:23"
     ],
     [
-     "18:10",
-     "18:44"
+     "17:53",
+     "19:28"
     ]
    ],
    "faa": null,
@@ -30609,10 +30340,10 @@ window.FORECAST = {
    "lon": 100.343333
   },
   {
-   "id": 114,
+   "id": 18,
    "kind": "launch",
    "past": true,
-   "level": "不满足",
+   "level": "满足",
    "source": "LL2 历史",
    "mission": "Soyuz 2.1b | 16 x Rassvet-3",
    "missionZh": "16 x Rassvet-3",
@@ -30645,13 +30376,13 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -17.0°），地影顶 293 km，80~100 km 羽流不受光",
+   "reason": "地面已暗（h0 -17.0°，地影顶 293 km），293 km 以上羽流受光（主发光层已入影）",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Success",
    "wx": null,
    "wea": null,
-   "obs": 25,
+   "obs": 100,
    "land": null,
    "orbitName": "Polar Orbit",
    "orbit": "PO",
@@ -30860,12 +30591,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "07:38",
-     "08:43"
+     "06:22",
+     "09:22"
     ],
     [
-     "15:32",
-     "16:37"
+     "14:52",
+     "17:52"
     ]
    ],
    "faa": null,
@@ -30880,9 +30611,9 @@ window.FORECAST = {
   {
    "id": 115,
    "kind": "launch",
-   "past": false,
+   "past": true,
    "level": "不满足",
-   "source": "LL2+FAA",
+   "source": "LL2 历史+NOTAM 归档",
    "mission": "Falcon 9 Block 5 | CHORUS",
    "missionZh": "CHORUS",
    "rocket": "Falcon 9 Block 5",
@@ -30903,8 +30634,8 @@ window.FORECAST = {
    "payload": "sat",
    "site": "Cape Canaveral SFS, FL, USA",
    "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
-   "status": "Go",
-   "statusZh": "计划发射 / FAA TFR",
+   "status": "In Flight",
+   "statusZh": "飞行中",
    "utc": "2026-12-04 12:55",
    "local": "2026-12-04 07:55",
    "tzAbbr": "EST",
@@ -30914,39 +30645,14 @@ window.FORECAST = {
    "sunlit80": "是",
    "sunlit100": "是",
    "sunlit200": "是",
-   "reason": "太阳在地平线附近（h0 9.8°），地面受光；FAA TFR 窗口 12/04 07:35–09:17、12/05 07:35–09:17、12/06 07:35–09:17（当地）",
+   "reason": "太阳在地平线附近（h0 9.8°），地面受光",
    "direction": "东北（约 52°，FAA TFR）",
-   "web": [
-    {
-     "url": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM",
-     "title": "MDA Space – MDA CHORUS Mission",
-     "src": "x.com",
-     "pub": "X",
-     "type": {
-      "id": 1,
-      "name": "Official Webcast"
-     }
-    }
-   ],
-   "st": "Go",
-   "wx": {
-    "t": "2026-12-04T13:00",
-    "cloud": 100,
-    "wind": 5.9,
-    "precip": 0.0,
-    "temp": 22.9
-   },
-   "wea": 30,
-   "obs": 17,
-   "land": {
-    "attempt": true,
-    "success": null,
-    "desc": "The Falcon 9 first stage B1090 will land back at the launch site after its 15th flight.",
-    "loc": "Landing Zone 40",
-    "downrange": 0.3,
-    "type": "Core",
-    "reused": true
-   },
+   "web": [],
+   "st": "In Flight",
+   "wx": null,
+   "wea": null,
+   "obs": 25,
+   "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
    "incl": null,
@@ -31154,379 +30860,177 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:15",
-     "06:44"
+     "05:37",
+     "06:59"
     ],
     [
-     "17:42",
-     "18:10"
+     "17:27",
+     "18:48"
     ]
    ],
-   "faa": {
-    "windows": [
-     {
-      "date": "2026-12-04",
-      "utc": "12:35–14:17Z",
-      "local": "12/04 07:35–09:17",
-      "notams": [
-       "6/0518",
-       "6/0513"
-      ]
-     },
-     {
-      "date": "2026-12-05",
-      "utc": "12:35–14:17Z",
-      "local": "12/05 07:35–09:17",
-      "notams": [
-       "6/0515",
-       "6/0514"
-      ]
-     },
-     {
-      "date": "2026-12-06",
-      "utc": "12:35–14:17Z",
-      "local": "12/06 07:35–09:17",
-      "notams": [
-       "6/0517",
-       "6/0516"
-      ]
-     }
-    ],
-    "notams": [
-     "6/0513",
-     "6/0514",
-     "6/0515",
-     "6/0516",
-     "6/0517",
-     "6/0518"
-    ],
-    "polygon": [
-     [
-      28.85444,
-      -80.70528
-     ],
-     [
-      29.125,
-      -80.5
-     ],
-     [
-      29.09917,
-      -80.455
-     ],
-     [
-      29.085,
-      -80.40806
-     ],
-     [
-      29.0675,
-      -80.36222
-     ],
-     [
-      29.04667,
-      -80.31861
-     ],
-     [
-      29.02222,
-      -80.27722
-     ],
-     [
-      28.995,
-      -80.23861
-     ],
-     [
-      28.96472,
-      -80.2025
-     ],
-     [
-      28.93167,
-      -80.16972
-     ],
-     [
-      28.89639,
-      -80.14056
-     ],
-     [
-      28.85917,
-      -80.11472
-     ],
-     [
-      28.82,
-      -80.09278
-     ],
-     [
-      28.77917,
-      -80.07472
-     ],
-     [
-      28.73722,
-      -80.06111
-     ],
-     [
-      28.69417,
-      -80.05139
-     ],
-     [
-      28.65083,
-      -80.04611
-     ],
-     [
-      28.60694,
-      -80.045
-     ],
-     [
-      28.56333,
-      -80.04833
-     ],
-     [
-      28.52,
-      -80.05611
-     ],
-     [
-      28.47778,
-      -80.06778
-     ],
-     [
-      28.43639,
-      -80.08389
-     ],
-     [
-      28.39639,
-      -80.10389
-     ],
-     [
-      28.35806,
-      -80.1275
-     ],
-     [
-      28.32167,
-      -80.155
-     ],
-     [
-      28.2875,
-      -80.18611
-     ],
-     [
-      28.25583,
-      -80.22028
-     ],
-     [
-      28.22694,
-      -80.25722
-     ],
-     [
-      28.225,
-      -80.26667
-     ],
-     [
-      28.41694,
-      -80.50806
-     ],
-     [
-      28.41694,
-      -80.63306
-     ],
-     [
-      28.41694,
-      -80.69556
-     ],
-     [
-      28.5225,
-      -80.73028
-     ],
-     [
-      28.63361,
-      -80.78361
-     ],
-     [
-      28.81944,
-      -80.84556
-     ],
-     [
-      28.85444,
-      -80.78722
-     ]
-    ],
-    "stats": {
-     "bearing": 52.1,
-     "compass": "东北",
-     "span": [
-      6.8,
-      140.9
-     ],
-     "max_km": 63.1,
-     "centroid": [
-      28.6784,
-      -80.4068
-     ]
-    }
-   },
+   "faa": null,
    "dir": {
-    "source": "FAA TFR",
     "bearing": 52.1,
     "compass": "东北",
-    "span": [
-     6.8,
-     140.9
-    ],
-    "max_km": 63.1,
     "confidence": "中",
-    "notams": [
-     "6/0513",
-     "6/0514",
-     "6/0515",
-     "6/0516",
-     "6/0517",
-     "6/0518"
-    ],
     "polygons": [
      [
       [
-       28.85444,
-       -80.70528
+       28.8544,
+       -80.7053
       ],
       [
        29.125,
        -80.5
       ],
       [
-       29.09917,
+       29.0992,
        -80.455
       ],
       [
        29.085,
-       -80.40806
+       -80.4081
       ],
       [
        29.0675,
-       -80.36222
+       -80.3622
       ],
       [
-       29.04667,
-       -80.31861
+       29.0467,
+       -80.3186
       ],
       [
-       29.02222,
-       -80.27722
+       29.0222,
+       -80.2772
       ],
       [
        28.995,
-       -80.23861
+       -80.2386
       ],
       [
-       28.96472,
+       28.9647,
        -80.2025
       ],
       [
-       28.93167,
-       -80.16972
+       28.9317,
+       -80.1697
       ],
       [
-       28.89639,
-       -80.14056
+       28.8964,
+       -80.1406
       ],
       [
-       28.85917,
-       -80.11472
+       28.8592,
+       -80.1147
       ],
       [
        28.82,
-       -80.09278
+       -80.0928
       ],
       [
-       28.77917,
-       -80.07472
+       28.7792,
+       -80.0747
       ],
       [
-       28.73722,
-       -80.06111
+       28.7372,
+       -80.0611
       ],
       [
-       28.69417,
-       -80.05139
+       28.6942,
+       -80.0514
       ],
       [
-       28.65083,
-       -80.04611
+       28.6508,
+       -80.0461
       ],
       [
-       28.60694,
+       28.6069,
        -80.045
       ],
       [
-       28.56333,
-       -80.04833
+       28.5633,
+       -80.0483
       ],
       [
        28.52,
-       -80.05611
+       -80.0561
       ],
       [
-       28.47778,
-       -80.06778
+       28.4778,
+       -80.0678
       ],
       [
-       28.43639,
-       -80.08389
+       28.4364,
+       -80.0839
       ],
       [
-       28.39639,
-       -80.10389
+       28.3964,
+       -80.1039
       ],
       [
-       28.35806,
+       28.3581,
        -80.1275
       ],
       [
-       28.32167,
+       28.3217,
        -80.155
       ],
       [
        28.2875,
-       -80.18611
+       -80.1861
       ],
       [
-       28.25583,
-       -80.22028
+       28.2558,
+       -80.2203
       ],
       [
-       28.22694,
-       -80.25722
+       28.2269,
+       -80.2572
       ],
       [
        28.225,
-       -80.26667
+       -80.2667
       ],
       [
-       28.41694,
-       -80.50806
+       28.4169,
+       -80.5081
       ],
       [
-       28.41694,
-       -80.63306
+       28.4169,
+       -80.6331
       ],
       [
-       28.41694,
-       -80.69556
+       28.4169,
+       -80.6956
       ],
       [
        28.5225,
-       -80.73028
+       -80.7303
       ],
       [
-       28.63361,
-       -80.78361
+       28.6336,
+       -80.7836
       ],
       [
-       28.81944,
-       -80.84556
+       28.8194,
+       -80.8456
       ],
       [
-       28.85444,
-       -80.78722
+       28.8544,
+       -80.7872
       ]
      ]
     ],
-    "note": "FAA TFR 危险区质心方位，FAA 未公布精确射向"
+    "notams": [
+     "6/0513",
+     "6/0514",
+     "6/0515",
+     "6/0516",
+     "6/0517",
+     "6/0518"
+    ],
+    "source": "FAA TFR",
+    "max_km": 63.1
    },
    "reentry": null,
    "launchUrl": "launch.html?id=L202612041255",
@@ -31563,18 +31067,28 @@ window.FORECAST = {
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Go",
    "statusZh": "计划发射",
-   "utc": "2026-12-04 20:02",
-   "local": "2026-12-04 12:02",
+   "utc": "2026-12-04 20:17",
+   "local": "2026-12-04 12:17",
    "tzAbbr": "PST",
    "tzOffset": "UTC-08:00",
-   "h0": 33.0,
+   "h0": 32.7,
    "shadow": "",
    "sunlit80": "是",
    "sunlit100": "是",
    "sunlit200": "是",
-   "reason": "太阳在地平线附近（h0 33.0°），地面受光",
+   "reason": "太阳在地平线附近（h0 32.7°），地面受光",
    "direction": "东南（约 155°，GLOBAL NOTAM）",
    "web": [
+    {
+     "url": "https://www.youtube.com/watch?v=ojZZHkUU55g",
+     "title": "GO! - SpaceX - Falcon 9 - NROL-132 - SLC-4E - Vandenberg Space Force Base, CA - Space Affairs Live",
+     "src": "youtube.com",
+     "pub": "SPACE AFFAIRS",
+     "type": {
+      "id": 4,
+      "name": "Unofficial Re-stream"
+     }
+    },
     {
      "url": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk",
      "title": "NROL-132 Mission",
@@ -31589,13 +31103,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-04T20:00",
-    "cloud": 42,
-    "wind": 31.3,
+    "cloud": 75,
+    "wind": 27.4,
     "precip": 0.0,
-    "temp": 13.0
+    "temp": 13.4
    },
-   "wea": 56,
-   "obs": 20,
+   "wea": 32,
+   "obs": 17,
    "land": {
     "attempt": true,
     "success": null,
@@ -31611,7 +31125,7 @@ window.FORECAST = {
    "desc": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
    "ll2": "https://ll.thespacedevs.com/2.2.0/launch/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
    "date": "2026-12-04",
-   "time": "12:02",
+   "time": "12:17",
    "curve": [
     [
      "00:00",
@@ -31812,12 +31326,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:06",
-     "06:36"
+     "05:25",
+     "06:53"
     ],
     [
-     "17:09",
-     "17:40"
+     "16:53",
+     "18:20"
     ]
    ],
    "faa": null,
@@ -31889,9 +31403,9 @@ window.FORECAST = {
     "note": "B5029/26（单危险区，严格几何校验未通过，按时间+方位近似）"
    },
    "reentry": null,
-   "launchUrl": "launch.html?id=L202612042002",
+   "launchUrl": "launch.html?id=L202612042017",
    "tle": null,
-   "localFull": "2026-12-04 12:02",
+   "localFull": "2026-12-04 12:17",
    "lat": 34.632,
    "lon": -120.611
   },
@@ -31950,7 +31464,7 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-06T16:00",
     "cloud": 0,
-    "wind": 7.6,
+    "wind": 7.5,
     "precip": 0.0,
     "temp": 10.2
    },
@@ -32172,12 +31686,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:07",
-     "06:38"
+     "05:26",
+     "06:54"
     ],
     [
-     "17:09",
-     "17:40"
+     "16:53",
+     "18:21"
     ]
    ],
    "faa": null,
@@ -32190,10 +31704,10 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 14,
+   "id": 21,
    "kind": "launch",
    "past": false,
-   "level": "可能",
+   "level": "满足",
    "source": "LL2",
    "mission": "Falcon 9 Block 5 | NROL-53",
    "missionZh": "NROL-53",
@@ -32226,7 +31740,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "是",
-   "reason": "地影顶 135 km，仅更高处上面级羽流受光",
+   "reason": "地面已暗（h0 -11.7°，地影顶 135 km），135 km 以上羽流受光（主发光层已入影）",
    "direction": "无 NOTAM 数据",
    "web": [
     {
@@ -32243,13 +31757,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-10T14:00",
-    "cloud": 4,
-    "wind": 14.1,
+    "cloud": 6,
+    "wind": 9.9,
     "precip": 0.0,
-    "temp": 10.7
+    "temp": 11.1
    },
-   "wea": 88,
-   "obs": 61,
+   "wea": 93,
+   "obs": 97,
    "land": {
     "attempt": true,
     "success": null,
@@ -32466,12 +31980,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:10",
-     "06:41"
+     "05:29",
+     "06:57"
     ],
     [
-     "17:10",
-     "17:40"
+     "16:53",
+     "18:21"
     ]
    ],
    "faa": null,
@@ -32484,7 +31998,349 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 13,
+   "id": 19,
+   "kind": "launch",
+   "past": false,
+   "level": "满足",
+   "source": "LL2",
+   "mission": "Long March 4B | Unknown Payload",
+   "missionZh": "未知载荷",
+   "rocket": "Long March 4B",
+   "rocketZh": "Long March 4B",
+   "cloud": {
+    "model": "长征四号",
+    "fuel": "一级 偏二甲肼/四氧化二氮 · 末级 偏二甲肼/四氧化二氮",
+    "first": "偏二甲肼/四氧化二氮",
+    "upper": "偏二甲肼/四氧化二氮",
+    "booster": "",
+    "score": 72,
+    "grade": "B",
+    "label": "一般",
+    "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；全肼类推进，烟量大、颜色偏黄棕",
+    "estimated": false
+   },
+   "vehicle": "cz4",
+   "payload": "sat",
+   "site": "Jiuquan Satellite Launch Center, People's Republic of China",
+   "siteZh": "酒泉卫星发射中心（中国·甘肃）",
+   "status": "Go",
+   "statusZh": "计划发射",
+   "utc": "2026-12-09 23:25",
+   "local": "2026-12-10 07:25",
+   "tzAbbr": "北京时间",
+   "tzOffset": "UTC+08:00",
+   "h0": -12.3,
+   "shadow": 150.0,
+   "sunlit80": "否",
+   "sunlit100": "否",
+   "sunlit200": "是",
+   "reason": "地面已暗（h0 -12.3°，地影顶 150 km），150 km 以上羽流受光（主发光层已入影）",
+   "direction": "东（约 106°，GLOBAL NOTAM）",
+   "web": [],
+   "st": "Go",
+   "wx": {
+    "t": "2026-12-09T23:00",
+    "cloud": 0,
+    "wind": 2.8,
+    "precip": 0.0,
+    "temp": -12.6
+   },
+   "wea": 100,
+   "obs": 100,
+   "land": null,
+   "orbitName": "Unknown",
+   "orbit": "N/A",
+   "incl": null,
+   "desc": "Details TBD.",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/269aaac7-1875-4fd8-88df-dadfdea16c50/",
+   "date": "2026-12-10",
+   "time": "07:25",
+   "curve": [
+    [
+     "00:00",
+     -66.52
+    ],
+    [
+     "00:30",
+     -69.93
+    ],
+    [
+     "01:00",
+     -71.75
+    ],
+    [
+     "01:30",
+     -71.48
+    ],
+    [
+     "02:00",
+     -69.21
+    ],
+    [
+     "02:30",
+     -65.49
+    ],
+    [
+     "03:00",
+     -60.9
+    ],
+    [
+     "03:30",
+     -55.79
+    ],
+    [
+     "04:00",
+     -50.39
+    ],
+    [
+     "04:30",
+     -44.84
+    ],
+    [
+     "05:00",
+     -39.2
+    ],
+    [
+     "05:30",
+     -33.54
+    ],
+    [
+     "06:00",
+     -27.9
+    ],
+    [
+     "06:30",
+     -22.32
+    ],
+    [
+     "07:00",
+     -16.82
+    ],
+    [
+     "07:30",
+     -11.45
+    ],
+    [
+     "08:00",
+     -6.23
+    ],
+    [
+     "08:30",
+     -1.2
+    ],
+    [
+     "09:00",
+     3.58
+    ],
+    [
+     "09:30",
+     8.08
+    ],
+    [
+     "10:00",
+     12.23
+    ],
+    [
+     "10:30",
+     15.96
+    ],
+    [
+     "11:00",
+     19.22
+    ],
+    [
+     "11:30",
+     21.93
+    ],
+    [
+     "12:00",
+     24.01
+    ],
+    [
+     "12:30",
+     25.41
+    ],
+    [
+     "13:00",
+     26.08
+    ],
+    [
+     "13:30",
+     25.98
+    ],
+    [
+     "14:00",
+     25.14
+    ],
+    [
+     "14:30",
+     23.57
+    ],
+    [
+     "15:00",
+     21.33
+    ],
+    [
+     "15:30",
+     18.49
+    ],
+    [
+     "16:00",
+     15.11
+    ],
+    [
+     "16:30",
+     11.26
+    ],
+    [
+     "17:00",
+     7.03
+    ],
+    [
+     "17:30",
+     2.46
+    ],
+    [
+     "18:00",
+     -2.39
+    ],
+    [
+     "18:30",
+     -7.47
+    ],
+    [
+     "19:00",
+     -12.73
+    ],
+    [
+     "19:30",
+     -18.13
+    ],
+    [
+     "20:00",
+     -23.66
+    ],
+    [
+     "20:30",
+     -29.26
+    ],
+    [
+     "21:00",
+     -34.91
+    ],
+    [
+     "21:30",
+     -40.57
+    ],
+    [
+     "22:00",
+     -46.19
+    ],
+    [
+     "22:30",
+     -51.72
+    ],
+    [
+     "23:00",
+     -57.07
+    ],
+    [
+     "23:30",
+     -62.09
+    ],
+    [
+     "00:00",
+     -66.53
+    ]
+   ],
+   "twilight": [
+    [
+     "06:54",
+     "08:31"
+    ],
+    [
+     "17:52",
+     "19:29"
+    ]
+   ],
+   "faa": null,
+   "dir": {
+    "source": "GLOBAL NOTAM",
+    "bearing": 106.0,
+    "compass": "东",
+    "span": [
+     104.4,
+     106.9
+    ],
+    "max_km": 855.7,
+    "confidence": "高",
+    "notams": [
+     "A6358/26",
+     "A6359/26"
+    ],
+    "polygons": [
+     [
+      [
+       39.333333,
+       107.166667
+      ],
+      [
+       39.216667,
+       107.583333
+      ],
+      [
+       39.033333,
+       107.5
+      ],
+      [
+       39.15,
+       107.083333
+      ]
+     ],
+     [
+      [
+       38.833333,
+       109.2
+      ],
+      [
+       38.633333,
+       109.85
+      ],
+      [
+       38.366667,
+       109.716667
+      ],
+      [
+       38.55,
+       109.066667
+      ]
+     ]
+    ],
+    "chain": [
+     {
+      "lat": 39.183,
+      "lon": 107.333,
+      "id": "A6358/26",
+      "km": 630.2
+     },
+     {
+      "lat": 38.596,
+      "lon": 109.458,
+      "id": "A6359/26",
+      "km": 825.3
+     }
+    ],
+    "note": "A6358/26、A6359/26（残骸区链，严格射向校验通过）"
+   },
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612092325",
+   "tle": null,
+   "localFull": "2026-12-10 07:25",
+   "lat": 40.960482,
+   "lon": 100.298059
+  },
+  {
+   "id": 20,
    "kind": "launch",
    "past": false,
    "level": "满足",
@@ -32520,7 +32376,7 @@ window.FORECAST = {
    "sunlit80": "是",
    "sunlit100": "是",
    "sunlit200": "是",
-   "reason": "D3775/26 航天活动窗口 12-10 00:00Z–12-15 03:00Z（地面已暗（h0 -6.2°，地影顶 38 km），80~100 km 羽流受光）；LL2 暂无对应任务，发射场按已知任务归属校正；另含 P6086/26",
+   "reason": "P6086/26 航天活动窗口 12-10 00:00Z–12-15 03:00Z（地面已暗（h0 -6.2°，地影顶 38 km），80~100 km 羽流受光）；LL2 暂无对应任务，发射场按已知任务归属校正；另含 P6153/26",
    "direction": "东南偏东（约 109°，GLOBAL NOTAM）",
    "web": [],
    "st": "NOTAM",
@@ -32735,48 +32591,30 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "07:39",
-     "08:13"
+     "06:54",
+     "08:31"
     ],
     [
-     "18:10",
-     "18:44"
+     "17:52",
+     "19:29"
     ]
    ],
    "faa": null,
    "dir": {
     "source": "GLOBAL NOTAM",
-    "bearing": 109.1,
+    "bearing": 109.0,
     "compass": "东南偏东",
     "span": [
-     108.3,
-     109.7
+     108.4,
+     109.8
     ],
-    "max_km": 2562.9,
+    "max_km": 2645.7,
     "confidence": "中",
     "notams": [
-     "D3775/26",
-     "P6086/26"
+     "P6086/26",
+     "P6153/26"
     ],
     "polygons": [
-     [
-      [
-       30.316667,
-       125.383333
-      ],
-      [
-       30.766667,
-       125.75
-      ],
-      [
-       30.721667,
-       125.825556
-      ],
-      [
-       30.221944,
-       125.5425
-      ]
-     ],
      [
       [
        30.25,
@@ -32794,9 +32632,27 @@ window.FORECAST = {
        30.716667,
        125.816667
       ]
+     ],
+     [
+      [
+       30.58333,
+       125.98333
+      ],
+      [
+       30.06667,
+       126.86667
+      ],
+      [
+       29.61667,
+       126.51667
+      ],
+      [
+       30.13333,
+       125.63333
+      ]
      ]
     ],
-    "note": "D3775/26 落区质心方位（GLOBAL）"
+    "note": "P6086/26 落区质心方位（JAPAN）"
    },
    "reentry": null,
    "launchUrl": "launch.html?id=L202612100000",
@@ -32842,7 +32698,7 @@ window.FORECAST = {
    "sunlit80": "是",
    "sunlit100": "是",
    "sunlit200": "是",
-   "reason": "太阳在地平线附近（h0 33.7°），地面受光；窗口内 12-10 10:00Z（当地 18:00）可达「可能」（h0=-1.2°）",
+   "reason": "太阳在地平线附近（h0 33.7°），地面受光；窗口内 12-10 10:00Z（当地 18:00）可达「满足」（h0=-1.2°）",
    "direction": "东南（约 141°，GLOBAL NOTAM）",
    "web": [],
    "st": "TBC",
@@ -33063,12 +32919,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:18",
-     "06:44"
+     "05:42",
+     "06:58"
     ],
     [
-     "18:13",
-     "18:40"
+     "18:00",
+     "19:16"
     ]
    ],
    "faa": null,
@@ -33366,12 +33222,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:50",
-     "07:23"
+     "06:07",
+     "07:40"
     ],
     [
-     "17:31",
-     "18:03"
+     "17:13",
+     "18:47"
     ]
    ],
    "faa": null,
@@ -33460,13 +33316,13 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-13T00:00",
-    "cloud": 7,
-    "wind": 28.5,
+    "cloud": 68,
+    "wind": 30.4,
     "precip": 0.0,
     "temp": 13.6
    },
-   "wea": 80,
-   "obs": 23,
+   "wea": 37,
+   "obs": 18,
    "land": {
     "attempt": true,
     "success": null,
@@ -33683,12 +33539,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:12",
-     "06:42"
+     "05:31",
+     "06:59"
     ],
     [
-     "17:10",
-     "17:41"
+     "16:54",
+     "18:22"
     ]
    ],
    "faa": null,
@@ -33702,6 +33558,317 @@ window.FORECAST = {
   },
   {
    "id": 121,
+   "kind": "launch",
+   "past": false,
+   "level": "不满足",
+   "source": "GLOBAL NOTAM",
+   "mission": "Tanegashima Space Center, Japan aerospace activity",
+   "missionZh": "种子岛宇宙中心（日本） · 航天发射（NOTAM 推定）",
+   "rocket": "",
+   "rocketZh": "待确认",
+   "cloud": {
+    "model": "未知型号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 80,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
+    "estimated": true
+   },
+   "vehicle": "medium",
+   "payload": "sat",
+   "site": "Tanegashima Space Center, Japan",
+   "siteZh": "种子岛宇宙中心（日本）",
+   "status": "NOTAM",
+   "statusZh": "NOTAM 窗口（任务待确认）",
+   "utc": "2026-12-17 02:00",
+   "local": "2026-12-17 11:00",
+   "tzAbbr": "JST",
+   "tzOffset": "UTC+09:00",
+   "h0": 33.5,
+   "shadow": "",
+   "sunlit80": "是",
+   "sunlit100": "是",
+   "sunlit200": "是",
+   "reason": "P6145/26 航天活动窗口 12-17 02:00Z–12-22 06:00Z（太阳在地平线附近（h0 33.5°），地面受光）；LL2 暂无对应任务，按落区反推发射场",
+   "direction": "西南偏南（约 195°，GLOBAL NOTAM）",
+   "web": [],
+   "st": "NOTAM",
+   "wx": null,
+   "wea": null,
+   "obs": 25,
+   "land": null,
+   "orbitName": "",
+   "orbit": "SSO",
+   "incl": null,
+   "desc": "",
+   "ll2": "",
+   "date": "2026-12-17",
+   "time": "11:00",
+   "curve": [
+    [
+     "00:00",
+     -82.46
+    ],
+    [
+     "00:30",
+     -81.85
+    ],
+    [
+     "01:00",
+     -77.15
+    ],
+    [
+     "01:30",
+     -71.22
+    ],
+    [
+     "02:00",
+     -64.93
+    ],
+    [
+     "02:30",
+     -58.52
+    ],
+    [
+     "03:00",
+     -52.06
+    ],
+    [
+     "03:30",
+     -45.59
+    ],
+    [
+     "04:00",
+     -39.15
+    ],
+    [
+     "04:30",
+     -32.75
+    ],
+    [
+     "05:00",
+     -26.41
+    ],
+    [
+     "05:30",
+     -20.15
+    ],
+    [
+     "06:00",
+     -13.98
+    ],
+    [
+     "06:30",
+     -7.94
+    ],
+    [
+     "07:00",
+     -2.04
+    ],
+    [
+     "07:30",
+     3.67
+    ],
+    [
+     "08:00",
+     9.16
+    ],
+    [
+     "08:30",
+     14.37
+    ],
+    [
+     "09:00",
+     19.24
+    ],
+    [
+     "09:30",
+     23.68
+    ],
+    [
+     "10:00",
+     27.62
+    ],
+    [
+     "10:30",
+     30.94
+    ],
+    [
+     "11:00",
+     33.54
+    ],
+    [
+     "11:30",
+     35.31
+    ],
+    [
+     "12:00",
+     36.17
+    ],
+    [
+     "12:30",
+     36.08
+    ],
+    [
+     "13:00",
+     35.03
+    ],
+    [
+     "13:30",
+     33.09
+    ],
+    [
+     "14:00",
+     30.33
+    ],
+    [
+     "14:30",
+     26.88
+    ],
+    [
+     "15:00",
+     22.83
+    ],
+    [
+     "15:30",
+     18.29
+    ],
+    [
+     "16:00",
+     13.35
+    ],
+    [
+     "16:30",
+     8.08
+    ],
+    [
+     "17:00",
+     2.55
+    ],
+    [
+     "17:30",
+     -3.2
+    ],
+    [
+     "18:00",
+     -9.13
+    ],
+    [
+     "18:30",
+     -15.2
+    ],
+    [
+     "19:00",
+     -21.39
+    ],
+    [
+     "19:30",
+     -27.67
+    ],
+    [
+     "20:00",
+     -34.03
+    ],
+    [
+     "20:30",
+     -40.44
+    ],
+    [
+     "21:00",
+     -46.88
+    ],
+    [
+     "21:30",
+     -53.35
+    ],
+    [
+     "22:00",
+     -59.8
+    ],
+    [
+     "22:30",
+     -66.2
+    ],
+    [
+     "23:00",
+     -72.45
+    ],
+    [
+     "23:30",
+     -78.25
+    ],
+    [
+     "00:00",
+     -82.45
+    ]
+   ],
+   "twilight": [
+    [
+     "05:41",
+     "07:05"
+    ],
+    [
+     "17:19",
+     "18:43"
+    ]
+   ],
+   "faa": null,
+   "dir": {
+    "source": "GLOBAL NOTAM",
+    "bearing": 195.0,
+    "compass": "西南偏南",
+    "span": [
+     187.5,
+     203.6
+    ],
+    "max_km": 528.2,
+    "confidence": "中",
+    "notams": [
+     "P6145/26"
+    ],
+    "polygons": [
+     [
+      [
+       26.71667,
+       129.18333
+      ],
+      [
+       26.45,
+       129.41667
+      ],
+      [
+       25.71667,
+       130.08333
+      ],
+      [
+       25.88333,
+       130.31667
+      ],
+      [
+       26.15,
+       130.08333
+      ],
+      [
+       26.88333,
+       129.41667
+      ]
+     ]
+    ],
+    "note": "P6145/26 落区质心方位（RJJJ）"
+   },
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612170200",
+   "tle": null,
+   "localFull": "2026-12-17 11:00",
+   "lat": 30.400938,
+   "lon": 130.97564
+  },
+  {
+   "id": 122,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -33737,7 +33904,7 @@ window.FORECAST = {
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -44.9°），地影顶 2627 km，80~100 km 羽流不受光",
+   "reason": "夜间（h0 -44.9°），地影顶 2627 km，羽流不受光",
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Go",
@@ -33952,12 +34119,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:53",
-     "06:18"
+     "05:18",
+     "06:31"
     ],
     [
-     "18:36",
-     "19:02"
+     "18:23",
+     "19:36"
     ]
    ],
    "faa": null,
@@ -33970,7 +34137,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 122,
+   "id": 123,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -34221,12 +34388,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:28",
-     "06:57"
+     "05:50",
+     "07:13"
     ],
     [
-     "17:50",
-     "18:19"
+     "17:35",
+     "18:58"
     ]
    ],
    "faa": null,
@@ -34239,7 +34406,7 @@ window.FORECAST = {
    "lon": 130.97564
   },
   {
-   "id": 123,
+   "id": 124,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -34490,12 +34657,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:12",
-     "06:42"
+     "05:33",
+     "06:57"
     ],
     [
-     "17:34",
-     "18:04"
+     "17:19",
+     "18:43"
     ]
    ],
    "faa": null,
@@ -34508,7 +34675,7 @@ window.FORECAST = {
    "lon": 135.889502
   },
   {
-   "id": 124,
+   "id": 125,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -34759,12 +34926,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:24",
-     "06:52"
+     "05:46",
+     "07:07"
     ],
     [
-     "18:06",
-     "18:35"
+     "17:52",
+     "19:13"
     ]
    ],
    "faa": null,
@@ -34777,7 +34944,7 @@ window.FORECAST = {
    "lon": 131.0821319
   },
   {
-   "id": 125,
+   "id": 126,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -35028,12 +35195,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:29",
-     "06:58"
+     "05:50",
+     "07:13"
     ],
     [
-     "17:52",
-     "18:21"
+     "17:37",
+     "18:59"
     ]
    ],
    "faa": null,
@@ -35046,7 +35213,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 126,
+   "id": 127,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -35305,12 +35472,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:29",
-     "06:58"
+     "05:51",
+     "07:13"
     ],
     [
-     "17:52",
-     "18:21"
+     "17:37",
+     "18:59"
     ]
    ],
    "faa": null,
@@ -35323,7 +35490,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 127,
+   "id": 128,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -35582,12 +35749,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:21",
-     "06:51"
+     "05:39",
+     "07:08"
     ],
     [
-     "17:19",
-     "17:50"
+     "17:03",
+     "18:31"
     ]
    ],
    "faa": null,
@@ -35600,7 +35767,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 128,
+   "id": 129,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -35880,12 +36047,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:21",
-     "06:51"
+     "05:39",
+     "07:08"
     ],
     [
-     "17:19",
-     "17:50"
+     "17:03",
+     "18:31"
     ]
    ],
    "faa": null,
@@ -35898,7 +36065,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 129,
+   "id": 130,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -36149,12 +36316,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:31",
-     "06:59"
+     "05:54",
+     "07:14"
     ],
     [
-     "18:03",
-     "18:31"
+     "17:49",
+     "19:09"
     ]
    ],
    "faa": null,
@@ -36167,7 +36334,7 @@ window.FORECAST = {
    "lon": -97.15799
   },
   {
-   "id": 130,
+   "id": 131,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -36418,12 +36585,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:59",
-     "06:25"
+     "05:25",
+     "06:38"
     ],
     [
-     "18:43",
-     "19:08"
+     "18:30",
+     "19:43"
     ]
    ],
    "faa": null,
@@ -36436,7 +36603,7 @@ window.FORECAST = {
    "lon": -52.775
   },
   {
-   "id": 133,
+   "id": 134,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -36687,12 +36854,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:21",
-     "06:51"
+     "05:39",
+     "07:08"
     ],
     [
-     "17:19",
-     "17:50"
+     "17:03",
+     "18:31"
     ]
    ],
    "faa": null,
@@ -36705,7 +36872,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 134,
+   "id": 135,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -36956,12 +37123,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:21",
-     "06:51"
+     "05:39",
+     "07:08"
     ],
     [
-     "17:19",
-     "17:50"
+     "17:03",
+     "18:31"
     ]
    ],
    "faa": null,
@@ -36974,7 +37141,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 135,
+   "id": 136,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -37225,12 +37392,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:21",
-     "06:51"
+     "05:39",
+     "07:08"
     ],
     [
-     "17:19",
-     "17:50"
+     "17:03",
+     "18:31"
     ]
    ],
    "faa": null,
@@ -37243,7 +37410,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 136,
+   "id": 137,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -37494,12 +37661,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:21",
-     "06:51"
+     "05:39",
+     "07:08"
     ],
     [
-     "17:19",
-     "17:50"
+     "17:03",
+     "18:31"
     ]
    ],
    "faa": null,
@@ -37512,7 +37679,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 137,
+   "id": 138,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -37763,12 +37930,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:21",
-     "06:51"
+     "05:39",
+     "07:08"
     ],
     [
-     "17:19",
-     "17:50"
+     "17:03",
+     "18:31"
     ]
    ],
    "faa": null,
@@ -37781,7 +37948,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 141,
+   "id": 142,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -38032,12 +38199,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:29",
-     "06:58"
+     "05:50",
+     "07:13"
     ],
     [
-     "17:52",
-     "18:21"
+     "17:37",
+     "18:59"
     ]
    ],
    "faa": null,
@@ -38050,7 +38217,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 143,
+   "id": 144,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -38301,12 +38468,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:26",
-     "06:59"
+     "05:43",
+     "07:16"
     ],
     [
-     "17:11",
-     "17:43"
+     "16:54",
+     "18:26"
     ]
    ],
    "faa": null,
@@ -38319,7 +38486,7 @@ window.FORECAST = {
    "lon": -75.488235
   },
   {
-   "id": 144,
+   "id": 145,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -38570,12 +38737,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:26",
-     "06:59"
+     "05:43",
+     "07:16"
     ],
     [
-     "17:11",
-     "17:43"
+     "16:54",
+     "18:26"
     ]
    ],
    "faa": null,
@@ -38588,7 +38755,7 @@ window.FORECAST = {
    "lon": -75.488235
   },
   {
-   "id": 145,
+   "id": 146,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -38839,12 +39006,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:26",
-     "06:59"
+     "05:43",
+     "07:16"
     ],
     [
-     "17:11",
-     "17:43"
+     "16:54",
+     "18:26"
     ]
    ],
    "faa": null,
@@ -39108,12 +39275,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:19",
-     "06:49"
+     "05:39",
+     "07:05"
     ],
     [
-     "17:27",
-     "17:56"
+     "17:11",
+     "18:37"
     ]
    ],
    "faa": null,
@@ -39398,12 +39565,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:30",
-     "06:58"
+     "05:51",
+     "07:13"
     ],
     [
-     "17:52",
-     "18:21"
+     "17:37",
+     "18:59"
     ]
    ],
    "faa": null,
@@ -39437,7 +39604,7 @@ window.FORECAST = {
    "lon": -80.65
   },
   {
-   "id": 131,
+   "id": 132,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -39688,12 +39855,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "04:46",
-     "05:24"
+     "03:45",
+     "05:43"
     ],
     [
-     "20:58",
-     "21:36"
+     "20:40",
+     "22:37"
     ]
    ],
    "faa": null,
@@ -39706,7 +39873,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 132,
+   "id": 133,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -39957,12 +40124,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "04:46",
-     "05:24"
+     "03:45",
+     "05:43"
     ],
     [
-     "20:58",
-     "21:36"
+     "20:40",
+     "22:37"
     ]
    ],
    "faa": null,
@@ -39975,7 +40142,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 138,
+   "id": 139,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -40234,12 +40401,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "07:52",
-     "09:29"
+     "06:15",
+     "11:23"
     ],
     [
-     "13:47",
-     "15:25"
+     "11:54",
+     "17:02"
     ]
    ],
    "faa": null,
@@ -40252,7 +40419,7 @@ window.FORECAST = {
    "lon": 21.165001
   },
   {
-   "id": 139,
+   "id": 140,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -40503,12 +40670,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "04:46",
-     "05:24"
+     "03:45",
+     "05:43"
     ],
     [
-     "20:58",
-     "21:36"
+     "20:40",
+     "22:37"
     ]
    ],
    "faa": null,
@@ -40521,7 +40688,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 140,
+   "id": 141,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -40772,12 +40939,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "04:46",
-     "05:24"
+     "03:45",
+     "05:43"
     ],
     [
-     "20:58",
-     "21:36"
+     "20:40",
+     "22:37"
     ]
    ],
    "faa": null,
@@ -40790,7 +40957,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 142,
+   "id": 143,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -41041,12 +41208,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:17",
-     "06:49"
+     "05:35",
+     "07:06"
     ],
     [
-     "17:07",
-     "17:39"
+     "16:50",
+     "18:21"
     ]
    ],
    "faa": null,
@@ -41059,7 +41226,7 @@ window.FORECAST = {
    "lon": 121.235103
   },
   {
-   "id": 146,
+   "id": 147,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -41310,12 +41477,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:28",
-     "06:55"
+     "05:52",
+     "07:09"
     ],
     [
-     "18:23",
-     "18:50"
+     "18:09",
+     "19:26"
     ]
    ],
    "faa": null,
@@ -41328,7 +41495,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 147,
+   "id": 148,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -41579,12 +41746,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:28",
-     "06:55"
+     "05:52",
+     "07:09"
     ],
     [
-     "18:23",
-     "18:50"
+     "18:09",
+     "19:26"
     ]
    ],
    "faa": null,
@@ -41597,7 +41764,7 @@ window.FORECAST = {
    "lon": 110.944443
   },
   {
-   "id": 148,
+   "id": 149,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -41856,12 +42023,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "07:50",
-     "08:24"
+     "07:05",
+     "08:42"
     ],
     [
-     "18:20",
-     "18:54"
+     "18:02",
+     "19:39"
     ]
    ],
    "faa": null,
@@ -41874,7 +42041,7 @@ window.FORECAST = {
    "lon": 100.217289
   },
   {
-   "id": 149,
+   "id": 150,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -42125,12 +42292,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "08:55",
-     "09:25"
+     "08:39",
+     "10:05"
     ],
     [
-     "21:50",
-     "22:21"
+     "21:10",
+     "22:37"
     ]
    ],
    "faa": null,
@@ -42143,7 +42310,7 @@ window.FORECAST = {
    "lon": 126.366667
   },
   {
-   "id": 150,
+   "id": 151,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -42394,12 +42561,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:17",
-     "06:49"
+     "05:35",
+     "07:06"
     ],
     [
-     "17:07",
-     "17:39"
+     "16:50",
+     "18:21"
     ]
    ],
    "faa": null,
@@ -42412,7 +42579,7 @@ window.FORECAST = {
    "lon": 121.188333
   },
   {
-   "id": 151,
+   "id": 152,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -42663,12 +42830,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:52",
-     "06:17"
+     "05:16",
+     "06:31"
     ],
     [
-     "18:07",
-     "18:32"
+     "17:53",
+     "19:08"
     ]
    ],
    "faa": null,
@@ -42681,7 +42848,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 152,
+   "id": 153,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -42932,12 +43099,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:52",
-     "06:17"
+     "05:16",
+     "06:31"
     ],
     [
-     "18:07",
-     "18:32"
+     "17:53",
+     "19:08"
     ]
    ],
    "faa": null,
@@ -42950,7 +43117,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 153,
+   "id": 154,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -43201,12 +43368,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:04",
-     "06:30"
+     "05:28",
+     "06:44"
     ],
     [
-     "18:01",
-     "18:28"
+     "17:48",
+     "19:04"
     ]
    ],
    "faa": null,
@@ -43219,7 +43386,7 @@ window.FORECAST = {
    "lon": 56.822
   },
   {
-   "id": 154,
+   "id": 155,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -43478,12 +43645,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:31",
-     "07:00"
+     "05:53",
+     "07:15"
     ],
     [
-     "17:56",
-     "18:25"
+     "17:41",
+     "19:03"
     ]
    ],
    "faa": null,
@@ -43496,7 +43663,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 155,
+   "id": 156,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -43747,12 +43914,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:32",
-     "07:00"
+     "05:54",
+     "07:15"
     ],
     [
-     "18:02",
-     "18:30"
+     "17:47",
+     "19:09"
     ]
    ],
    "faa": null,
@@ -43765,7 +43932,7 @@ window.FORECAST = {
    "lon": -80.58303644
   },
   {
-   "id": 156,
+   "id": 157,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -44016,12 +44183,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:21",
-     "05:56"
+     "04:28",
+     "06:13"
     ],
     [
-     "20:46",
-     "21:21"
+     "20:29",
+     "22:14"
     ]
    ],
    "faa": null,
@@ -44034,7 +44201,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 157,
+   "id": 158,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -44285,12 +44452,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:28",
-     "06:55"
+     "05:51",
+     "07:10"
     ],
     [
-     "18:16",
-     "18:43"
+     "18:01",
+     "19:21"
     ]
    ],
    "faa": null,
@@ -44303,7 +44470,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 158,
+   "id": 159,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -44562,12 +44729,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:28",
-     "06:56"
+     "05:51",
+     "07:10"
     ],
     [
-     "18:16",
-     "18:43"
+     "18:01",
+     "19:21"
     ]
    ],
    "faa": null,
@@ -44580,7 +44747,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 159,
+   "id": 160,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -44831,12 +44998,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:28",
-     "06:55"
+     "05:51",
+     "07:10"
     ],
     [
-     "18:16",
-     "18:43"
+     "18:01",
+     "19:21"
     ]
    ],
    "faa": null,
@@ -44849,7 +45016,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 160,
+   "id": 161,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -45100,12 +45267,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:16",
-     "06:45"
+     "05:36",
+     "07:01"
     ],
     [
-     "17:47",
-     "18:16"
+     "17:31",
+     "18:56"
     ]
    ],
    "faa": null,
@@ -45118,7 +45285,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 161,
+   "id": 162,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -45369,12 +45536,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:28",
-     "06:55"
+     "05:51",
+     "07:10"
     ],
     [
-     "18:16",
-     "18:43"
+     "18:01",
+     "19:21"
     ]
    ],
    "faa": null,
@@ -45387,7 +45554,7 @@ window.FORECAST = {
    "lon": -80.542194
   },
   {
-   "id": 162,
+   "id": 163,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -45638,12 +45805,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:19",
-     "06:50"
+     "05:38",
+     "07:07"
     ],
     [
-     "17:40",
-     "18:11"
+     "17:24",
+     "18:53"
     ]
    ],
    "faa": null,
@@ -45656,7 +45823,7 @@ window.FORECAST = {
    "lon": -75.4594162
   },
   {
-   "id": 163,
+   "id": 164,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -45907,12 +46074,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:04",
-     "06:33"
+     "05:25",
+     "06:48"
     ],
     [
-     "18:01",
-     "18:30"
+     "17:46",
+     "19:09"
     ]
    ],
    "faa": null,
@@ -45925,7 +46092,7 @@ window.FORECAST = {
    "lon": -120.6224
   },
   {
-   "id": 164,
+   "id": 165,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -46176,12 +46343,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:07",
-     "06:30"
+     "05:35",
+     "06:42"
     ],
     [
-     "18:58",
-     "19:21"
+     "18:45",
+     "19:53"
     ]
    ],
    "faa": null,
@@ -46194,7 +46361,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 165,
+   "id": 166,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -46445,12 +46612,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:50",
-     "06:18"
+     "05:11",
+     "06:33"
     ],
     [
-     "18:13",
-     "18:41"
+     "17:58",
+     "19:20"
     ]
    ],
    "faa": null,
@@ -46463,7 +46630,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 166,
+   "id": 167,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -46714,12 +46881,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:08",
-     "06:34"
+     "05:31",
+     "06:48"
     ],
     [
-     "18:36",
-     "19:02"
+     "18:22",
+     "19:39"
     ]
    ],
    "faa": null,
@@ -46732,7 +46899,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 167,
+   "id": 168,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -46983,12 +47150,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:50",
-     "06:18"
+     "05:11",
+     "06:33"
     ],
     [
-     "18:13",
-     "18:41"
+     "17:58",
+     "19:20"
     ]
    ],
    "faa": null,
@@ -47001,7 +47168,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 168,
+   "id": 169,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -47252,12 +47419,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:55",
-     "06:18"
+     "05:22",
+     "06:30"
     ],
     [
-     "18:54",
-     "19:17"
+     "18:42",
+     "19:49"
     ]
    ],
    "faa": null,
@@ -47270,7 +47437,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 169,
+   "id": 170,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -47529,12 +47696,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:33",
-     "07:00"
+     "05:56",
+     "07:14"
     ],
     [
-     "19:54",
-     "20:21"
+     "19:40",
+     "20:58"
     ]
    ],
    "faa": null,
@@ -47547,7 +47714,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 170,
+   "id": 171,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -47798,12 +47965,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:08",
-     "06:36"
+     "05:28",
+     "06:51"
     ],
     [
-     "19:38",
-     "20:07"
+     "19:23",
+     "20:47"
     ]
    ],
    "faa": null,
@@ -47816,7 +47983,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 172,
+   "id": 173,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -48067,12 +48234,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:55",
-     "06:18"
+     "05:22",
+     "06:30"
     ],
     [
-     "18:54",
-     "19:17"
+     "18:42",
+     "19:49"
     ]
    ],
    "faa": null,
@@ -48085,7 +48252,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 175,
+   "id": 176,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -48336,12 +48503,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:33",
-     "07:00"
+     "05:56",
+     "07:13"
     ],
     [
-     "19:54",
-     "20:21"
+     "19:40",
+     "20:58"
     ]
    ],
    "faa": null,
@@ -48354,7 +48521,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 176,
+   "id": 177,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -48613,12 +48780,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:33",
-     "07:00"
+     "05:56",
+     "07:14"
     ],
     [
-     "19:54",
-     "20:21"
+     "19:40",
+     "20:58"
     ]
    ],
    "faa": null,
@@ -48631,7 +48798,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 177,
+   "id": 178,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -48882,12 +49049,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:33",
-     "07:00"
+     "05:56",
+     "07:13"
     ],
     [
-     "19:54",
-     "20:21"
+     "19:40",
+     "20:58"
     ]
    ],
    "faa": null,
@@ -48900,7 +49067,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 178,
+   "id": 179,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -49151,12 +49318,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:33",
-     "07:00"
+     "05:56",
+     "07:13"
     ],
     [
-     "19:54",
-     "20:21"
+     "19:40",
+     "20:58"
     ]
    ],
    "faa": null,
@@ -49169,7 +49336,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 179,
+   "id": 180,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -49420,12 +49587,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:08",
-     "06:36"
+     "05:28",
+     "06:51"
     ],
     [
-     "19:38",
-     "20:07"
+     "19:23",
+     "20:47"
     ]
    ],
    "faa": null,
@@ -49438,7 +49605,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 181,
+   "id": 182,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -49697,12 +49864,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:33",
-     "07:00"
+     "05:56",
+     "07:13"
     ],
     [
-     "19:54",
-     "20:21"
+     "19:40",
+     "20:58"
     ]
    ],
    "faa": null,
@@ -49715,7 +49882,7 @@ window.FORECAST = {
    "lon": -80.542194
   },
   {
-   "id": 182,
+   "id": 183,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -49966,12 +50133,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:33",
-     "07:00"
+     "05:56",
+     "07:13"
     ],
     [
-     "19:54",
-     "20:21"
+     "19:40",
+     "20:58"
     ]
    ],
    "faa": null,
@@ -49984,7 +50151,7 @@ window.FORECAST = {
    "lon": -80.54687
   },
   {
-   "id": 171,
+   "id": 172,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -50235,12 +50402,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:35",
-     "06:10"
+     "04:46",
+     "06:27"
     ],
     [
-     "19:31",
-     "20:06"
+     "19:14",
+     "20:55"
     ]
    ],
    "faa": null,
@@ -50253,7 +50420,7 @@ window.FORECAST = {
    "lon": 63.564003
   },
   {
-   "id": 173,
+   "id": 174,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -50504,12 +50671,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:34",
-     "07:04"
+     "05:53",
+     "07:20"
     ],
     [
-     "19:21",
-     "19:51"
+     "19:05",
+     "20:32"
     ]
    ],
    "faa": null,
@@ -50522,7 +50689,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 174,
+   "id": 175,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -50773,12 +50940,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:36",
-     "06:00"
+     "05:01",
+     "06:13"
     ],
     [
-     "18:23",
-     "18:48"
+     "18:11",
+     "19:22"
     ]
    ],
    "faa": null,
@@ -50791,7 +50958,7 @@ window.FORECAST = {
    "lon": 148.1129553
   },
   {
-   "id": 180,
+   "id": 181,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -51042,12 +51209,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:29",
-     "05:53"
+     "04:55",
+     "06:05"
     ],
     [
-     "18:34",
-     "18:58"
+     "18:22",
+     "19:32"
     ]
    ],
    "faa": null,
@@ -51060,7 +51227,7 @@ window.FORECAST = {
    "lon": 80.2304
   },
   {
-   "id": 183,
+   "id": 184,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -51311,12 +51478,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:29",
-     "05:52"
+     "04:55",
+     "06:05"
     ],
     [
-     "18:34",
-     "18:58"
+     "18:22",
+     "19:32"
     ]
    ],
    "faa": null,
@@ -51329,7 +51496,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 184,
+   "id": 185,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -51580,12 +51747,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:29",
-     "05:52"
+     "04:55",
+     "06:05"
     ],
     [
-     "18:34",
-     "18:58"
+     "18:22",
+     "19:32"
     ]
    ],
    "faa": null,
@@ -51598,7 +51765,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 185,
+   "id": 186,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -51849,12 +52016,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "04:14",
-     "05:32"
+     "00:00",
+     "06:07"
     ],
     [
-     "20:35",
-     "21:54"
+     "19:59",
+     "00:00"
     ]
    ],
    "faa": null,
@@ -51867,7 +52034,7 @@ window.FORECAST = {
    "lon": 15.5895
   },
   {
-   "id": 186,
+   "id": 187,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -52118,12 +52285,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:00",
-     "06:28"
+     "05:19",
+     "06:42"
     ],
     [
-     "20:12",
-     "20:40"
+     "19:58",
+     "21:21"
     ]
    ],
    "faa": null,
@@ -52136,7 +52303,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 187,
+   "id": 188,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -52387,12 +52554,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:00",
-     "06:28"
+     "05:19",
+     "06:42"
     ],
     [
-     "20:12",
-     "20:40"
+     "19:58",
+     "21:21"
     ]
    ],
    "faa": null,
@@ -52405,7 +52572,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 188,
+   "id": 189,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -52656,12 +52823,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:42",
-     "06:06"
+     "05:09",
+     "06:18"
     ],
     [
-     "18:51",
-     "19:15"
+     "18:39",
+     "19:49"
     ]
    ],
    "faa": null,
@@ -52674,7 +52841,7 @@ window.FORECAST = {
    "lon": -52.775
   },
   {
-   "id": 189,
+   "id": 190,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -52925,12 +53092,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:39",
-     "06:09"
+     "04:54",
+     "06:24"
     ],
     [
-     "20:31",
-     "21:01"
+     "20:15",
+     "21:46"
     ]
    ],
    "faa": null,
@@ -52943,7 +53110,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 192,
+   "id": 193,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -53194,12 +53361,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:40",
-     "06:11"
+     "04:54",
+     "06:26"
     ],
     [
-     "20:40",
-     "21:11"
+     "20:25",
+     "21:57"
     ]
    ],
    "faa": null,
@@ -53212,7 +53379,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 193,
+   "id": 194,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -53463,12 +53630,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:40",
-     "06:11"
+     "04:54",
+     "06:26"
     ],
     [
-     "20:40",
-     "21:11"
+     "20:25",
+     "21:57"
     ]
    ],
    "faa": null,
@@ -53481,7 +53648,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 194,
+   "id": 195,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -53732,12 +53899,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "04:59",
-     "05:34"
+     "04:07",
+     "05:51"
     ],
     [
-     "20:38",
-     "21:12"
+     "20:21",
+     "22:05"
     ]
    ],
    "faa": null,
@@ -53750,7 +53917,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 195,
+   "id": 196,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -54001,12 +54168,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:40",
-     "06:11"
+     "04:54",
+     "06:26"
     ],
     [
-     "20:41",
-     "21:12"
+     "20:25",
+     "21:57"
     ]
    ],
    "faa": null,
@@ -54019,7 +54186,7 @@ window.FORECAST = {
    "lon": -80.542194
   },
   {
-   "id": 196,
+   "id": 197,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -54270,12 +54437,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:40",
-     "06:11"
+     "04:54",
+     "06:26"
     ],
     [
-     "20:41",
-     "21:12"
+     "20:26",
+     "21:58"
     ]
    ],
    "faa": null,
@@ -54288,7 +54455,7 @@ window.FORECAST = {
    "lon": -80.62101503
   },
   {
-   "id": 197,
+   "id": 198,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -54539,12 +54706,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:40",
-     "06:11"
+     "04:54",
+     "06:26"
     ],
     [
-     "20:41",
-     "21:12"
+     "20:26",
+     "21:58"
     ]
    ],
    "faa": null,
@@ -54557,7 +54724,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 198,
+   "id": 199,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -54808,12 +54975,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:40",
-     "06:11"
+     "04:54",
+     "06:26"
     ],
     [
-     "20:40",
-     "21:11"
+     "20:25",
+     "21:57"
     ]
    ],
    "faa": null,
@@ -54826,7 +54993,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 199,
+   "id": 200,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -55077,12 +55244,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:40",
-     "06:11"
+     "04:54",
+     "06:26"
     ],
     [
-     "20:40",
-     "21:11"
+     "20:25",
+     "21:57"
     ]
    ],
    "faa": null,
@@ -55095,7 +55262,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 200,
+   "id": 201,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -55346,12 +55513,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:40",
-     "06:11"
+     "04:54",
+     "06:26"
     ],
     [
-     "20:40",
-     "21:11"
+     "20:25",
+     "21:57"
     ]
    ],
    "faa": null,
@@ -55364,7 +55531,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 204,
+   "id": 205,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -55615,12 +55782,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:40",
-     "06:11"
+     "04:54",
+     "06:26"
     ],
     [
-     "20:41",
-     "21:12"
+     "20:26",
+     "21:58"
     ]
    ],
    "faa": null,
@@ -55633,7 +55800,7 @@ window.FORECAST = {
    "lon": -80.58303644
   },
   {
-   "id": 205,
+   "id": 206,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -55884,12 +56051,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:40",
-     "06:11"
+     "04:54",
+     "06:26"
     ],
     [
-     "20:41",
-     "21:12"
+     "20:26",
+     "21:58"
     ]
    ],
    "faa": null,
@@ -55902,7 +56069,7 @@ window.FORECAST = {
    "lon": -80.58303644
   },
   {
-   "id": 206,
+   "id": 207,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -56161,12 +56328,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:40",
-     "06:11"
+     "04:54",
+     "06:26"
     ],
     [
-     "20:41",
-     "21:12"
+     "20:25",
+     "21:57"
     ]
    ],
    "faa": null,
@@ -56179,7 +56346,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 207,
+   "id": 208,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -56430,12 +56597,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:40",
-     "06:11"
+     "04:54",
+     "06:26"
     ],
     [
-     "20:40",
-     "21:11"
+     "20:25",
+     "21:57"
     ]
    ],
    "faa": null,
@@ -56448,7 +56615,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 210,
+   "id": 211,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -56699,12 +56866,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:22",
-     "05:47"
+     "04:47",
+     "06:00"
     ],
     [
-     "18:15",
-     "18:40"
+     "18:02",
+     "19:15"
     ]
    ],
    "faa": null,
@@ -56717,7 +56884,7 @@ window.FORECAST = {
    "lon": -44.36873
   },
   {
-   "id": 211,
+   "id": 212,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -56968,12 +57135,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:00",
-     "05:34"
+     "04:07",
+     "05:51"
     ],
     [
-     "20:38",
-     "21:12"
+     "20:21",
+     "22:04"
     ]
    ],
    "faa": null,
@@ -56986,7 +57153,7 @@ window.FORECAST = {
    "lon": -120.63245
   },
   {
-   "id": 212,
+   "id": 213,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -57237,12 +57404,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:42",
-     "06:08"
+     "05:06",
+     "06:21"
     ],
     [
-     "19:02",
-     "19:27"
+     "18:49",
+     "20:03"
     ]
    ],
    "faa": null,
@@ -57255,7 +57422,7 @@ window.FORECAST = {
    "lon": -52.7758051
   },
   {
-   "id": 213,
+   "id": 214,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -57506,12 +57673,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:42",
-     "06:07"
+     "05:06",
+     "06:21"
     ],
     [
-     "19:02",
-     "19:27"
+     "18:49",
+     "20:03"
     ]
    ],
    "faa": null,
@@ -57524,276 +57691,7 @@ window.FORECAST = {
    "lon": -52.775
   },
   {
-   "id": 214,
-   "kind": "launch",
-   "past": false,
-   "level": "时间未定",
-   "source": "LL2",
-   "mission": "Falcon 9 Block 5 | USSF-149",
-   "missionZh": "USSF-149",
-   "rocket": "Falcon 9 Block 5",
-   "rocketZh": "猎鹰9号 Block 5",
-   "cloud": {
-    "model": "猎鹰9号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 86,
-    "grade": "A",
-    "label": "较佳",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
-    "estimated": false
-   },
-   "vehicle": "falcon9",
-   "payload": "sat",
-   "site": "Cape Canaveral SFS, FL, USA",
-   "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
-   "status": "TBD",
-   "statusZh": "待定",
-   "utc": "",
-   "local": "时间未定",
-   "tzAbbr": "EDT",
-   "tzOffset": "UTC-04:00",
-   "h0": "",
-   "shadow": "",
-   "sunlit80": "",
-   "sunlit100": "",
-   "sunlit200": "",
-   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
-   "direction": "无 NOTAM 数据",
-   "web": [],
-   "st": "TBD",
-   "wx": null,
-   "wea": null,
-   "obs": null,
-   "land": null,
-   "orbitName": "Unknown",
-   "orbit": "N/A",
-   "incl": null,
-   "desc": "Classified payload for the US Space Force.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/c75c006e-43f7-4abd-9c48-2252c2284586/",
-   "date": "2027-06-29",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -34.35
-    ],
-    [
-     "00:30",
-     -36.6
-    ],
-    [
-     "01:00",
-     -37.94
-    ],
-    [
-     "01:30",
-     -38.29
-    ],
-    [
-     "02:00",
-     -37.64
-    ],
-    [
-     "02:30",
-     -36.02
-    ],
-    [
-     "03:00",
-     -33.52
-    ],
-    [
-     "03:30",
-     -30.24
-    ],
-    [
-     "04:00",
-     -26.31
-    ],
-    [
-     "04:30",
-     -21.85
-    ],
-    [
-     "05:00",
-     -16.94
-    ],
-    [
-     "05:30",
-     -11.68
-    ],
-    [
-     "06:00",
-     -6.13
-    ],
-    [
-     "06:30",
-     -0.35
-    ],
-    [
-     "07:00",
-     5.62
-    ],
-    [
-     "07:30",
-     11.74
-    ],
-    [
-     "08:00",
-     17.99
-    ],
-    [
-     "08:30",
-     24.33
-    ],
-    [
-     "09:00",
-     30.76
-    ],
-    [
-     "09:30",
-     37.25
-    ],
-    [
-     "10:00",
-     43.78
-    ],
-    [
-     "10:30",
-     50.36
-    ],
-    [
-     "11:00",
-     56.95
-    ],
-    [
-     "11:30",
-     63.53
-    ],
-    [
-     "12:00",
-     70.07
-    ],
-    [
-     "12:30",
-     76.44
-    ],
-    [
-     "13:00",
-     82.21
-    ],
-    [
-     "13:30",
-     84.66
-    ],
-    [
-     "14:00",
-     80.66
-    ],
-    [
-     "14:30",
-     74.61
-    ],
-    [
-     "15:00",
-     68.17
-    ],
-    [
-     "15:30",
-     61.61
-    ],
-    [
-     "16:00",
-     55.02
-    ],
-    [
-     "16:30",
-     48.43
-    ],
-    [
-     "17:00",
-     41.87
-    ],
-    [
-     "17:30",
-     35.34
-    ],
-    [
-     "18:00",
-     28.87
-    ],
-    [
-     "18:30",
-     22.46
-    ],
-    [
-     "19:00",
-     16.14
-    ],
-    [
-     "19:30",
-     9.93
-    ],
-    [
-     "20:00",
-     3.85
-    ],
-    [
-     "20:30",
-     -2.07
-    ],
-    [
-     "21:00",
-     -7.79
-    ],
-    [
-     "21:30",
-     -13.27
-    ],
-    [
-     "22:00",
-     -18.44
-    ],
-    [
-     "22:30",
-     -23.23
-    ],
-    [
-     "23:00",
-     -27.56
-    ],
-    [
-     "23:30",
-     -31.31
-    ],
-    [
-     "00:00",
-     -34.38
-    ]
-   ],
-   "twilight": [
-    [
-     "05:40",
-     "06:11"
-    ],
-    [
-     "20:40",
-     "21:11"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202706300000-1fcd",
-   "tle": null,
-   "localFull": "",
-   "lat": 28.458,
-   "lon": -80.528
-  },
-  {
-   "id": 190,
+   "id": 191,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -58044,12 +57942,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:37",
-     "07:10"
+     "05:53",
+     "07:28"
     ],
     [
-     "17:14",
-     "17:47"
+     "16:57",
+     "18:31"
     ]
    ],
    "faa": null,
@@ -58062,7 +57960,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 191,
+   "id": 192,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -58313,12 +58211,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "06:37",
-     "07:10"
+     "05:53",
+     "07:28"
     ],
     [
-     "17:14",
-     "17:47"
+     "16:57",
+     "18:31"
     ]
    ],
    "faa": null,
@@ -58331,7 +58229,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 201,
+   "id": 202,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -58582,12 +58480,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "05:03",
-     "05:30"
+     "04:26",
+     "05:44"
     ],
     [
-     "18:55",
-     "19:22"
+     "18:42",
+     "19:59"
     ]
    ],
    "faa": null,
@@ -58600,7 +58498,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 202,
+   "id": 203,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -58860,7 +58758,7 @@ window.FORECAST = {
    "lon": 15.5895
   },
   {
-   "id": 203,
+   "id": 204,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -59112,10 +59010,10 @@ window.FORECAST = {
    "twilight": [
     [
      "00:00",
-     "02:37"
+     "03:31"
     ],
     [
-     "23:35",
+     "22:41",
      "00:00"
     ]
    ],
@@ -59129,7 +59027,7 @@ window.FORECAST = {
    "lon": -0.7692
   },
   {
-   "id": 208,
+   "id": 209,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -59380,12 +59278,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "04:28",
-     "05:00"
+     "03:41",
+     "05:16"
     ],
     [
-     "19:40",
-     "20:11"
+     "19:24",
+     "20:59"
     ]
    ],
    "faa": null,
@@ -59398,7 +59296,7 @@ window.FORECAST = {
    "lon": 130.97564
   },
   {
-   "id": 209,
+   "id": 210,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -59649,12 +59547,12 @@ window.FORECAST = {
    ],
    "twilight": [
     [
-     "04:28",
-     "05:00"
+     "03:41",
+     "05:16"
     ],
     [
-     "19:40",
-     "20:11"
+     "19:24",
+     "20:59"
     ]
    ],
    "faa": null,
@@ -59707,45 +59605,6 @@ window.FORECAST = {
     "d": 3.35
    }
   },
-  "falcon9": {
-   "name": "Falcon 9 Block 5",
-   "zh": "猎鹰9号 Block 5",
-   "country": "美国",
-   "height": 70.0,
-   "diameter": 3.7,
-   "mass": 549,
-   "leo": 22.8,
-   "gto": 8.3,
-   "reuse": "一级回收复用",
-   "note": "9 台梅林 1D，煤油/液氧",
-   "stages": [
-    {
-     "name": "一级",
-     "h": 41.0,
-     "d": 3.7,
-     "prop": "煤油/液氧",
-     "engine": "9 × 梅林 1D",
-     "thrust": 7607,
-     "burn": 162,
-     "color": "#e8eef8"
-    },
-    {
-     "name": "二级",
-     "h": 12.6,
-     "d": 3.7,
-     "prop": "煤油/液氧",
-     "engine": "1 × 梅林 1D 真空",
-     "thrust": 981,
-     "burn": 397,
-     "color": "#c6d2e6"
-    }
-   ],
-   "boosters": null,
-   "fairing": {
-    "h": 13.1,
-    "d": 5.2
-   }
-  },
   "electron": {
    "name": "Electron",
    "zh": "电子号",
@@ -59783,6 +59642,45 @@ window.FORECAST = {
    "fairing": {
     "h": 2.5,
     "d": 1.2
+   }
+  },
+  "falcon9": {
+   "name": "Falcon 9 Block 5",
+   "zh": "猎鹰9号 Block 5",
+   "country": "美国",
+   "height": 70.0,
+   "diameter": 3.7,
+   "mass": 549,
+   "leo": 22.8,
+   "gto": 8.3,
+   "reuse": "一级回收复用",
+   "note": "9 台梅林 1D，煤油/液氧",
+   "stages": [
+    {
+     "name": "一级",
+     "h": 41.0,
+     "d": 3.7,
+     "prop": "煤油/液氧",
+     "engine": "9 × 梅林 1D",
+     "thrust": 7607,
+     "burn": 162,
+     "color": "#e8eef8"
+    },
+    {
+     "name": "二级",
+     "h": 12.6,
+     "d": 3.7,
+     "prop": "煤油/液氧",
+     "engine": "1 × 梅林 1D 真空",
+     "thrust": 981,
+     "burn": 397,
+     "color": "#c6d2e6"
+    }
+   ],
+   "boosters": null,
+   "fairing": {
+    "h": 13.1,
+    "d": 5.2
    }
   },
   "cz7a": {
