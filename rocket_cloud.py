@@ -2021,8 +2021,10 @@ def simulate_launch(row):
     orbit_name_out = row.get("_orbit_name") or ""
     inc_out = row.get("_inclination")
     orbit_estimated = False
+    suborbital = (str(row.get("_mission_type") or "").lower() == "test flight"
+                  or bool(re.search(r"演示飞行|亚轨道|SUBORBITAL|TEST FLIGHT", label_all, re.I)))
     if (str(orbit_out).strip().upper() in ("", "N/A", "NONE", "UNKNOWN", "TBD", "UNK")
-            and res["alt_seco"] >= 120):
+            and res["alt_seco"] >= 120 and not suborbital):
         lat_r = math.radians(pad_lat)
         az_r = math.radians(bearing)
         c = math.cos(lat_r) * math.sin(az_r)
