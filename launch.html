@@ -642,7 +642,7 @@
     if(type === 'SSO') return { kind:'SSO', label:'太阳同步轨道 SSO', alt: altKm >= 300 ? altKm : 550, inc:98, draw:true };
     if(type === 'PO') return { kind:'POLAR', label:'极地轨道 PO', alt: altKm >= 300 ? altKm : 550, inc:90, draw:true };
     if(type === 'LEO'){
-      return { kind:'LEO', label:'低地球轨道 LEO', alt: altKm >= 300 ? altKm : (leoInc === 53 ? 550 : 500), inc:leoInc, draw:true };
+      return { kind:'LEO', label:'低地球轨道 LEO', alt: altKm >= 300 ? altKm : (leoInc === 53 ? 550 : 500), inc:leoInc, draw:true, estimated: !!R.orbitEstimated };
     }
     if(type === 'SUB') return { kind:'SUB', label:'亚轨道 / 试验飞行', draw:false };
     /* 类型缺失时，用轨道名称补判 */

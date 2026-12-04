@@ -2015,6 +2015,23 @@ def simulate_launch(row):
     res = best[1]
     seco_t = res["seco_t"]
 
+    # 目标轨道未公开（N/A / Unknown）时，按射向与发射场纬度反推倾角：
+    # cos i = cos(纬度)·sin(方位角)，给出推定近地轨道，避免前端无轨道可画。
+    orbit_out = row.get("_orbit") or ""
+    orbit_name_out = row.get("_orbit_name") or ""
+    inc_out = row.get("_inclination")
+    orbit_estimated = False
+    if (str(orbit_out).strip().upper() in ("", "N/A", "NONE", "UNKNOWN", "TBD", "UNK")
+            and res["alt_seco"] >= 120):
+        lat_r = math.radians(pad_lat)
+        az_r = math.radians(bearing)
+        c = math.cos(lat_r) * math.sin(az_r)
+        inc_out = round(math.degrees(math.acos(max(-1.0, min(1.0, c)))), 1)
+        orbit_out = "LEO"
+        orbit_name_out = "低地球轨道 LEO"
+        orbit_estimated = True
+        alt_km = max(alt_km, round(res["alt_seco"]))
+
     def ll(xkm):
         return _destination(pad_lat, pad_lon, bearing, xkm)
 
@@ -2095,9 +2112,10 @@ def simulate_launch(row):
         "statusZh": zh_status(row.get("_status") or ""),
         "web": row.get("_web") or [],
         "landing": row.get("_land"),
-        "orbit": row.get("_orbit") or "",
-        "orbitName": row.get("_orbit_name") or "",
-        "inclination": row.get("_inclination"),
+        "orbit": orbit_out,
+        "orbitName": orbit_name_out,
+        "inclination": inc_out,
+        "orbitEstimated": orbit_estimated,
         "apogee": row.get("_apogee"),
         "perigee": row.get("_perigee"),
         "desc": row.get("_desc") or "",
