@@ -129,11 +129,13 @@
     if(!d || m.lat===undefined || m.lon===undefined) return null;
     const padLat = Number(m.lat), padLon = Number(m.lon);
     if(!isFinite(padLat) || !isFinite(padLon)) return null;
-    const R=6371, alt=100;
-    const horizon = R*Math.acos(R/(R+alt));
-    const maxDist = Math.min(horizon, alt/Math.tan(6*Math.PI/180));
+    const R=6371;
     const hPad = solarElevationJS(d, padLat, padLon);
     const shadowPad = hPad >= 0 ? 0 : R*(1/Math.cos(hPad*Math.PI/180)-1);
+    /* 100 km 主发光层入影后，改用 200/400 km 上面级羽流计算可观测范围 */
+    const alt = shadowPad >= 200 ? 400 : (shadowPad >= 100 ? 200 : 100);
+    const horizon = R*Math.acos(R/(R+alt));
+    const maxDist = Math.min(horizon, alt/Math.tan(6*Math.PI/180));
     const step=0.3, latSpan=12, lonSpan=18/Math.max(0.3, Math.cos(padLat*Math.PI/180));
     const latMin=padLat-latSpan, lonMin=padLon-lonSpan;
     const nx=Math.floor(2*latSpan/step)+1;
@@ -153,7 +155,7 @@
           cells++;
           const dark=Math.max(0, Math.min(1, (-1-hObs)/17));
           const prox=Math.max(0, Math.min(1, 1-dist/maxDist));
-          const illum=Math.max(0, Math.min(1, (100-shadowPad)/100));
+          const illum=Math.max(0, Math.min(1, (alt-shadowPad)/alt));
           scores[i*ny+j]=0.5*dark + 0.4*prox + 0.1*illum;
         }else{
           scores[i*ny+j]=-1;
@@ -226,7 +228,8 @@
       padLon: padLon,
       gridBounds: [[latMin,lonMin],[latMin+2*latSpan,lonMin+2*lonSpan]],
       bounds: [[minLa,minLo],[maxLa,maxLo]],
-      horizon: Math.round(maxDist)
+      horizon: Math.round(maxDist),
+      alt: alt
     };
   }
 
@@ -359,7 +362,7 @@
         else map.setView([data.padLat, data.padLon], 5);
         const cover = $('cover');
         if(cover) cover.textContent = data.cells
-          ? data.cells + ' 个网格可观测 · 羽流 100 km 可见半径 ' + data.horizon + ' km'
+          ? data.cells + ' 个网格可观测 · 羽流 ' + data.alt + ' km 可见半径 ' + data.horizon + ' km'
           : '该时刻发射场附近无满足条件的可见区';
         if(!data.cells && note){
           note.textContent = '该时刻太阳高度与距离条件不满足，地面看不到被照亮的羽流。';

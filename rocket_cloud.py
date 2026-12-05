@@ -2034,6 +2034,10 @@ def simulate_launch(row):
         orbit_estimated = True
         alt_km = max(alt_km, round(res["alt_seco"]))
 
+    # 观测范围按当前实际受光的羽流高度计算：100 km 主发光层入影后改用 200/400 km 上面级
+    h_pad = solar_elevation(net, pad_lat, pad_lon)
+    vis_alt = next((a for a in (100, 200, 400) if sunlit_at(h_pad, a)), 100)
+
     def ll(xkm):
         return _destination(pad_lat, pad_lon, bearing, xkm)
 
@@ -2133,7 +2137,7 @@ def simulate_launch(row):
         "tracks": tracks,
         "zones": sorted(zones, key=lambda z: z["distKm"]),
         "impacts": impacts,
-        "visibility": observation_region(net, pad_lat, pad_lon),
+        "visibility": observation_region(net, pad_lat, pad_lon, vis_alt),
         "calibration": calibration,
         "cloud": rocket_cloud_profile(row.get("火箭") or ""),
         "vehicle": vehicle_key_for(row.get("火箭") or ""),
@@ -3539,6 +3543,25 @@ def _related_warnings(L, rows):
                                        {"lat": b["lat"], "lon": b["lon"]})):
                 related.add(id(a))
                 related.add(id(b))
+    # 同窗口且与已知落区同向的远场航天活动区（QXXXX / AEROSPACE FLIGHT ACTIVITY）
+    # 通常是上面级或残骸走廊，一并纳入，避免只画近场两区。
+    if related:
+        pad = (L["lat"], L["lon"])
+        base = min((n for n in time_matched if id(n) in related),
+                   key=lambda n: _dist_km(pad, (n["lat"], n["lon"])))
+        base_b = _bearing(pad, (base["lat"], base["lon"]))
+        for n in time_matched:
+            if id(n) in related:
+                continue
+            d = _dist_km(pad, (n["lat"], n["lon"]))
+            if not (120 < d <= 4500):
+                continue
+            if not re.search(r"AEROSPACE|SPACE ACTIVITY|LAUNCH VEHICLE|ROCKET",
+                             n.get("raw") or "", re.I):
+                continue
+            b = _bearing(pad, (n["lat"], n["lon"]))
+            if abs(((b - base_b + 540) % 360) - 180) <= 10:
+                related.add(id(n))
     return [n for n in rows if id(n) in related]
 
 
