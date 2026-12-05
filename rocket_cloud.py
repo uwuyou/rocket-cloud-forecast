@@ -568,7 +568,8 @@ def observation_region(when_utc, lat, lon, alt_km=100.0):
             dist = _dist_km((lat, lon), (la, lo))
             margin = min(-1.0 - h_obs,
                          (alt_km - shadow_pad) / 10.0,
-                         (max_dist - dist) / 100.0)
+                         (max_dist - dist) / 100.0,
+                         (h_obs + 18.0) / 10.0)
             vals[i * ny + j] = margin
             if margin > 0:
                 cells += 1

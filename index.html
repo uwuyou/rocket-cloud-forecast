@@ -1314,7 +1314,7 @@
         const lo=lonMin+j*step;
         const hObs=solarElevationJS(d, la, lo);
         const dist=gcKm(padLat,padLon,la,lo);
-        const margin=Math.min(-1-hObs, (alt-shadowPad)/10, (maxDist-dist)/100);
+        const margin=Math.min(-1-hObs, (alt-shadowPad)/10, (maxDist-dist)/100, (hObs+18)/10);
         vals[i*ny+j]=margin;
         if(margin>0){
           cells++;

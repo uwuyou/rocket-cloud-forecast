@@ -968,7 +968,7 @@
         const hObs = solarElevationJS(when, la, lo);
         const dx = (la-p.lat)*111, dy = (lo-p.lon)*111*Math.cos(p.lat*Math.PI/180);
         const dist = Math.sqrt(dx*dx + dy*dy);
-        const margin = Math.min(-1 - hObs, (maxDist - dist)/90);
+        const margin = Math.min(-1 - hObs, (maxDist - dist)/90, (hObs + 18)/10);
         vals[i*ny+j] = margin;
         if(margin > 0){
           const dark = Math.max(0, Math.min(1, (-1 - hObs)/17));
