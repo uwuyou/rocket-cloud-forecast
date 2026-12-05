@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-05T00:00:41Z",
+ "generated_at": "2026-12-05T08:14:19Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -31104,11 +31104,11 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-05T20:00",
     "cloud": 0,
-    "wind": 17.6,
+    "wind": 21.3,
     "precip": 0.0,
-    "temp": 13.5
+    "temp": 13.8
    },
-   "wea": 86,
+   "wea": 85,
    "obs": 23,
    "land": {
     "attempt": true,
@@ -31463,12 +31463,12 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-07T16:00",
-    "cloud": 8,
-    "wind": 10.7,
+    "cloud": 12,
+    "wind": 10.3,
     "precip": 0.0,
     "temp": 10.3
    },
-   "wea": 90,
+   "wea": 88,
    "obs": 24,
    "land": {
     "attempt": true,
@@ -31757,13 +31757,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-10T14:00",
-    "cloud": 2,
-    "wind": 9.2,
+    "cloud": 0,
+    "wind": 10.7,
     "precip": 0.0,
-    "temp": 12.8
+    "temp": 12.6
    },
-   "wea": 97,
-   "obs": 99,
+   "wea": 96,
+   "obs": 98,
    "land": {
     "attempt": true,
     "success": null,
@@ -32343,13 +32343,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-09T23:00",
-    "cloud": 0,
-    "wind": 3.5,
+    "cloud": 37,
+    "wind": 6.0,
     "precip": 0.0,
     "temp": -13.7
    },
-   "wea": 100,
-   "obs": 100,
+   "wea": 74,
+   "obs": 88,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -32685,12 +32685,12 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-10T07:00",
-    "cloud": 100,
-    "wind": 11.7,
-    "precip": 0.0,
-    "temp": 27.1
+    "cloud": 86,
+    "wind": 16.5,
+    "precip": 1.0,
+    "temp": 25.4
    },
-   "wea": 24,
+   "wea": 19,
    "obs": 16,
    "land": null,
    "orbitName": "Low Earth Orbit",
@@ -33292,15 +33292,15 @@ window.FORECAST = {
    "sunlit100": "是",
    "sunlit200": "是",
    "reason": "太阳在地平线附近（h0 4.9°），地面受光",
-   "direction": "无 NOTAM 数据",
+   "direction": "南（约 169°，GLOBAL NOTAM）",
    "web": [],
    "st": "TBC",
    "wx": {
     "t": "2026-12-13T00:00",
     "cloud": 0,
-    "wind": 28.2,
+    "wind": 22.0,
     "precip": 0.0,
-    "temp": 14.4
+    "temp": 15.1
    },
    "wea": 85,
    "obs": 23,
@@ -33529,7 +33529,114 @@ window.FORECAST = {
     ]
    ],
    "faa": null,
-   "dir": null,
+   "dir": {
+    "source": "GLOBAL NOTAM",
+    "bearing": 168.8,
+    "compass": "南",
+    "span": [
+     164.2,
+     173.9
+    ],
+    "max_km": 785.2,
+    "confidence": "高",
+    "notams": [
+     "B5396/26",
+     "B5399/26"
+    ],
+    "polygons": [
+     [
+      [
+       29.85,
+       -119.816667
+      ],
+      [
+       30.75,
+       -119.783333
+      ],
+      [
+       30.75,
+       -119.75
+      ],
+      [
+       29.583333,
+       -119.266667
+      ],
+      [
+       29.35,
+       -119.2
+      ]
+     ],
+     [
+      [
+       29.85,
+       -119.816667
+      ],
+      [
+       29.35,
+       -119.2
+      ],
+      [
+       29.233333,
+       -119.183333
+      ],
+      [
+       28.916667,
+       -118.766667
+      ],
+      [
+       28.65,
+       -118.716667
+      ],
+      [
+       28.3,
+       -119.066667
+      ],
+      [
+       28.3,
+       -119.2
+      ],
+      [
+       27.666667,
+       -119.25
+      ],
+      [
+       27.666667,
+       -119.283333
+      ],
+      [
+       28.3,
+       -119.383333
+      ],
+      [
+       28.683333,
+       -119.883333
+      ],
+      [
+       28.95,
+       -119.916667
+      ],
+      [
+       29.083333,
+       -119.783333
+      ]
+     ]
+    ],
+    "chain": [
+     {
+      "lat": 30.057,
+      "lon": -119.563,
+      "id": "B5396/26",
+      "km": 518.2
+     },
+     {
+      "lat": 28.688,
+      "lon": -119.342,
+      "id": "B5399/26",
+      "km": 671.7
+     }
+    ],
+    "note": "B5396/26、B5399/26（残骸区链，严格射向校验通过）"
+   },
    "reentry": null,
    "launchUrl": "launch.html?id=L202612130020",
    "tle": null,
