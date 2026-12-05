@@ -213,5 +213,6 @@ LL2,时间未定,HANBIT-Nano | InnoSat-0,InnoSat-0,HANBIT-Nano,HANBIT-Nano,"Alc�
 LL2,时间未定,Minotaur IV | EWS OD-1,EWS OD-1,Minotaur IV,Minotaur IV,"Vandenberg SFB, CA, USA",范登堡太空军基地（美国·加州）,TBD,待定,,时间未定,PDT UTC-07:00,,,,,,,无 NOTAM 数据,,,仅有日期/粗略时间，无法确定是否落在暮光窗口
 LL2,时间未定,Miura 5 | Maiden Flight,首飞,Miura 5,Miura 5,"Guiana Space Centre, French Guiana",库鲁航天中心（法属圭亚那）,TBD,待定,,时间未定,UTC-03:00,,,,,,,无 NOTAM 数据,,,仅有日期/粗略时间，无法确定是否落在暮光窗口
 LL2,时间未定,Vega-C | CSG-4,CSG-4,Vega-C,织女星-C,"Guiana Space Centre, French Guiana",库鲁航天中心（法属圭亚那）,TBD,待定,,时间未定,UTC-03:00,,,,,,,无 NOTAM 数据,,,仅有日期/粗略时间，无法确定是否落在暮光窗口
+LL2,时间未定,Falcon 9 Block 5 | USSF-149,USSF-149,Falcon 9 Block 5,猎鹰9号 Block 5,"Cape Canaveral SFS, FL, USA",卡纳维拉尔角太空军基地（美国·佛罗里达）,TBD,待定,,时间未定,EDT UTC-04:00,,,,,,,无 NOTAM 数据,,,仅有日期/粗略时间，无法确定是否落在暮光窗口
 LL2 事件,返回,Boeing Starliner-1 Landing,Boeing 星际客机 Starliner-1 返回着陆,载人飞船,载人飞船,White Sands Missile Range,白沙导弹靶场（美国·新墨西哥）,Spacecraft Landing,返回着陆,,时间未定,MST UTC-07:00,,0.9,,是,是,是,无 NOTAM 数据,,,返回/着陆任务，不适用火箭云羽流判据；返回时刻当地太阳高度角 0.9°（天空较亮），仅作天空明暗参考
 LL2 事件,返回,SNC-1 Dream Chaser Landing,SNC-1 追梦者飞船返回着陆,载人飞船,载人飞船,"Kennedy Space Center, FL, USA",肯尼迪航天中心（美国·佛罗里达）,Spacecraft Landing,返回着陆,,时间未定,EST UTC-05:00,,-43.8,2456.0,否,否,否,无 NOTAM 数据,,,返回/着陆任务，不适用火箭云羽流判据；返回时刻当地太阳高度角 -43.8°（夜间），仅作天空明暗参考
