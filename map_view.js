@@ -312,6 +312,7 @@
         note.hidden = false;
       }
     }else{
+      const centers = [];
       polys.forEach(function(poly, i){
         L.polygon(poly, {
           color:'#61f2d6', weight:1.4, opacity:0.9,
@@ -319,16 +320,18 @@
         }).addTo(map);
         let cla = 0, clo = 0;
         poly.forEach(function(q){ cla += q[0]; clo += q[1]; });
-        L.marker([cla/poly.length, clo/poly.length], {interactive:false, icon:L.divIcon({
+        const c = [cla/poly.length, clo/poly.length];
+        centers.push(c);
+        L.marker(c, {interactive:false, icon:L.divIcon({
           className:'notam-num', html:String(i+1), iconSize:[16,16], iconAnchor:[8,8]
         })}).addTo(map);
       });
-      if(d.bearing !== undefined && d.bearing !== null){
-        const br = d.bearing*Math.PI/180, dist = Math.min(d.max_km || 300, 600), R = 6371;
-        const la1 = m.lat*Math.PI/180, lo1 = m.lon*Math.PI/180, ad = dist/R;
-        const la2 = Math.asin(Math.sin(la1)*Math.cos(ad) + Math.cos(la1)*Math.sin(ad)*Math.cos(br));
-        const lo2 = lo1 + Math.atan2(Math.sin(br)*Math.sin(ad)*Math.cos(la1), Math.cos(ad)-Math.sin(la1)*Math.sin(la2));
-        L.polyline([[m.lat,m.lon], [la2*180/Math.PI, ((lo2*180/Math.PI+540)%360)-180]], {
+      /* 弹道线取 NOTAM 危险区中心的连线，由近及远 */
+      if(centers.length){
+        const chain = centers.slice().sort(function(a, b){
+          return gcKm(m.lat, m.lon, a[0], a[1]) - gcKm(m.lat, m.lon, b[0], b[1]);
+        });
+        L.polyline([[m.lat, m.lon]].concat(chain), {
           color:'#ffbf74', weight:1.6, dashArray:'5 6', interactive:false
         }).addTo(map);
       }

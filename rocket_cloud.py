@@ -2039,11 +2039,43 @@ def simulate_launch(row):
     h_pad = solar_elevation(net, pad_lat, pad_lon)
     vis_alt = next((a for a in (100, 200, 400) if sunlit_at(h_pad, a)), 100)
 
+    # 地面投影按 NOTAM 危险区中心连线：由近及远依次穿过各区质心
+    path = [(0.0, pad_lat, pad_lon)]
+    prev_b = bearing
+    for z in sorted(zones, key=lambda z: z["distKm"]):
+        if z["distKm"] < 50:
+            continue
+        b = _bearing((pad_lat, pad_lon), (z["lat"], z["lon"]))
+        if abs(((b - prev_b + 540) % 360) - 180) > 25:
+            continue
+        path.append((z["distKm"], z["lat"], z["lon"]))
+        prev_b = b
+
+    def _path_at(xkm):
+        x = max(0.0, float(xkm))
+        if x <= path[-1][0]:
+            for (d0, la0, lo0), (d1, la1, lo1) in zip(path, path[1:]):
+                if x <= d1:
+                    f = 0.0 if d1 <= d0 else (x - d0) / (d1 - d0)
+                    return (la0 + (la1 - la0) * f, lo0 + (lo1 - lo0) * f)
+            return (path[-1][1], path[-1][2])
+        d0, la0, lo0 = path[-2]
+        d1, la1, lo1 = path[-1]
+        return _destination(la1, lo1, _bearing((la0, lo0), (la1, lo1)), x - d1)
+
     def ll(xkm):
+        if len(path) >= 2:
+            return _path_at(xkm)
         return _destination(pad_lat, pad_lon, bearing, xkm)
 
     samples = []
     pts = _ascent_geo(row, spec, best_k, alt_km, pad_lat, pad_lon, bearing)
+    if len(path) >= 2:
+        remapped = []
+        for p in pts:
+            la, lo = _path_at(_dist_km((pad_lat, pad_lon), (p[1], p[2])))
+            remapped.append([p[0], la, lo] + p[3:])
+        pts = remapped
 
     def track(t0, t1, label, color):
         sub = [p for p in pts if t0 - 1 <= p[0] <= t1 + 1]
