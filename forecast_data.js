@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-05T09:33:32Z",
+ "generated_at": "2026-12-05T12:45:07Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -31104,9 +31104,9 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-05T20:00",
     "cloud": 0,
-    "wind": 21.4,
+    "wind": 22.0,
     "precip": 0.0,
-    "temp": 13.8
+    "temp": 13.6
    },
    "wea": 85,
    "obs": 23,
@@ -31463,10 +31463,10 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-07T16:00",
-    "cloud": 12,
-    "wind": 10.3,
+    "cloud": 6,
+    "wind": 13.1,
     "precip": 0.0,
-    "temp": 10.3
+    "temp": 9.8
    },
    "wea": 88,
    "obs": 24,
@@ -31758,12 +31758,12 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-10T14:00",
     "cloud": 0,
-    "wind": 10.7,
+    "wind": 12.3,
     "precip": 0.0,
-    "temp": 12.6
+    "temp": 13.0
    },
-   "wea": 96,
-   "obs": 98,
+   "wea": 94,
+   "obs": 97,
    "land": {
     "attempt": true,
     "success": null,
@@ -32040,13 +32040,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-09T23:00",
-    "cloud": 37,
-    "wind": 6.0,
+    "cloud": 17,
+    "wind": 5.4,
     "precip": 0.0,
-    "temp": -13.7
+    "temp": -13.4
    },
-   "wea": 74,
-   "obs": 88,
+   "wea": 88,
+   "obs": 95,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -32407,13 +32407,13 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-10T07:00",
-    "cloud": 86,
-    "wind": 16.5,
-    "precip": 1.0,
-    "temp": 25.4
+    "cloud": 100,
+    "wind": 23.9,
+    "precip": 0.1,
+    "temp": 24.3
    },
-   "wea": 19,
-   "obs": 16,
+   "wea": 14,
+   "obs": 15,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -33020,9 +33020,9 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-13T00:00",
     "cloud": 0,
-    "wind": 22.0,
+    "wind": 26.4,
     "precip": 0.0,
-    "temp": 15.1
+    "temp": 15.8
    },
    "wea": 85,
    "obs": 23,
