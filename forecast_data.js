@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-06T13:49:37Z",
+ "generated_at": "2026-12-06T21:38:19Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -7,7 +7,7 @@ window.FORECAST = {
   "满足": 2,
   "可能": 0,
   "不满足": 9,
-  "时间未定": 90,
+  "时间未定": 91,
   "返回": 2
  },
  "missions": [
@@ -31152,15 +31152,9 @@ window.FORECAST = {
     }
    ],
    "st": "Go",
-   "wx": {
-    "t": "2026-12-07T16:00",
-    "cloud": 0,
-    "wind": 13.9,
-    "precip": 0.0,
-    "temp": 8.8
-   },
-   "wea": 91,
-   "obs": 24,
+   "wx": null,
+   "wea": null,
+   "obs": 25,
    "land": {
     "attempt": true,
     "success": null,
@@ -31446,15 +31440,9 @@ window.FORECAST = {
     }
    ],
    "st": "Go",
-   "wx": {
-    "t": "2026-12-10T14:00",
-    "cloud": 0,
-    "wind": 9.7,
-    "precip": 0.0,
-    "temp": 12.8
-   },
-   "wea": 97,
-   "obs": 99,
+   "wx": null,
+   "wea": null,
+   "obs": 100,
    "land": {
     "attempt": true,
     "success": null,
@@ -31729,15 +31717,9 @@ window.FORECAST = {
    "direction": "东（约 106°，GLOBAL NOTAM）",
    "web": [],
    "st": "Go",
-   "wx": {
-    "t": "2026-12-09T23:00",
-    "cloud": 9,
-    "wind": 4.6,
-    "precip": 0.0,
-    "temp": -13.4
-   },
-   "wea": 94,
-   "obs": 97,
+   "wx": null,
+   "wea": null,
+   "obs": 100,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -32096,15 +32078,9 @@ window.FORECAST = {
    "direction": "东南（约 141°，GLOBAL NOTAM）",
    "web": [],
    "st": "TBC",
-   "wx": {
-    "t": "2026-12-10T07:00",
-    "cloud": 100,
-    "wind": 18.5,
-    "precip": 0.9,
-    "temp": 25.2
-   },
-   "wea": 8,
-   "obs": 15,
+   "wx": null,
+   "wea": null,
+   "obs": 25,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -32708,15 +32684,9 @@ window.FORECAST = {
    "direction": "南（约 169°，GLOBAL NOTAM）",
    "web": [],
    "st": "TBC",
-   "wx": {
-    "t": "2026-12-13T00:00",
-    "cloud": 0,
-    "wind": 34.5,
-    "precip": 0.0,
-    "temp": 14.1
-   },
-   "wea": 85,
-   "obs": 23,
+   "wx": null,
+   "wea": null,
+   "obs": 25,
    "land": {
     "attempt": true,
     "success": null,
@@ -38525,7 +38495,7 @@ window.FORECAST = {
    "lon": -75.488235
   },
   {
-   "id": 214,
+   "id": 215,
    "kind": "return",
    "past": false,
    "level": "返回",
@@ -38815,7 +38785,7 @@ window.FORECAST = {
    "lon": -106.3
   },
   {
-   "id": 215,
+   "id": 216,
    "kind": "return",
    "past": false,
    "level": "返回",
@@ -57459,6 +57429,275 @@ window.FORECAST = {
    "localFull": "",
    "lat": 28.458,
    "lon": -80.528
+  },
+  {
+   "id": 214,
+   "kind": "launch",
+   "past": false,
+   "level": "时间未定",
+   "source": "LL2",
+   "mission": "Falcon Heavy | NROL-86",
+   "missionZh": "NROL-86",
+   "rocket": "Falcon Heavy",
+   "rocketZh": "猎鹰重型",
+   "cloud": {
+    "model": "猎鹰重型",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧 · 煤油/液氧助推",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "煤油/液氧",
+    "score": 88,
+    "grade": "S",
+    "label": "极佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；三芯并联，羽流量大",
+    "estimated": false
+   },
+   "vehicle": "falconheavy",
+   "payload": "sat",
+   "site": "Kennedy Space Center, FL, USA",
+   "siteZh": "肯尼迪航天中心（美国·佛罗里达）",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "时间未定",
+   "tzAbbr": "EDT",
+   "tzOffset": "UTC-04:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "web": [],
+   "st": "TBD",
+   "wx": null,
+   "wea": null,
+   "obs": null,
+   "land": null,
+   "orbitName": "Unknown",
+   "orbit": "N/A",
+   "incl": null,
+   "desc": "Classified payload for the US National Reconnaissance Office",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/11e5e716-ba29-4472-815b-0ebf4a126c6e/",
+   "date": "2027-06-29",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -34.18
+    ],
+    [
+     "00:30",
+     -36.44
+    ],
+    [
+     "01:00",
+     -37.78
+    ],
+    [
+     "01:30",
+     -38.15
+    ],
+    [
+     "02:00",
+     -37.51
+    ],
+    [
+     "02:30",
+     -35.9
+    ],
+    [
+     "03:00",
+     -33.42
+    ],
+    [
+     "03:30",
+     -30.15
+    ],
+    [
+     "04:00",
+     -26.24
+    ],
+    [
+     "04:30",
+     -21.79
+    ],
+    [
+     "05:00",
+     -16.89
+    ],
+    [
+     "05:30",
+     -11.65
+    ],
+    [
+     "06:00",
+     -6.11
+    ],
+    [
+     "06:30",
+     -0.34
+    ],
+    [
+     "07:00",
+     5.62
+    ],
+    [
+     "07:30",
+     11.73
+    ],
+    [
+     "08:00",
+     17.97
+    ],
+    [
+     "08:30",
+     24.3
+    ],
+    [
+     "09:00",
+     30.72
+    ],
+    [
+     "09:30",
+     37.2
+    ],
+    [
+     "10:00",
+     43.73
+    ],
+    [
+     "10:30",
+     50.3
+    ],
+    [
+     "11:00",
+     56.88
+    ],
+    [
+     "11:30",
+     63.45
+    ],
+    [
+     "12:00",
+     69.97
+    ],
+    [
+     "12:30",
+     76.33
+    ],
+    [
+     "13:00",
+     82.06
+    ],
+    [
+     "13:30",
+     84.52
+    ],
+    [
+     "14:00",
+     80.63
+    ],
+    [
+     "14:30",
+     74.63
+    ],
+    [
+     "15:00",
+     68.21
+    ],
+    [
+     "15:30",
+     61.67
+    ],
+    [
+     "16:00",
+     55.09
+    ],
+    [
+     "16:30",
+     48.51
+    ],
+    [
+     "17:00",
+     41.95
+    ],
+    [
+     "17:30",
+     35.43
+    ],
+    [
+     "18:00",
+     28.96
+    ],
+    [
+     "18:30",
+     22.56
+    ],
+    [
+     "19:00",
+     16.25
+    ],
+    [
+     "19:30",
+     10.05
+    ],
+    [
+     "20:00",
+     3.97
+    ],
+    [
+     "20:30",
+     -1.94
+    ],
+    [
+     "21:00",
+     -7.66
+    ],
+    [
+     "21:30",
+     -13.13
+    ],
+    [
+     "22:00",
+     -18.29
+    ],
+    [
+     "22:30",
+     -23.08
+    ],
+    [
+     "23:00",
+     -27.4
+    ],
+    [
+     "23:30",
+     -31.15
+    ],
+    [
+     "00:00",
+     -34.22
+    ]
+   ],
+   "twilight": [
+    [
+     "04:54",
+     "06:26"
+    ],
+    [
+     "20:26",
+     "21:58"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202706300000-1c83",
+   "tle": null,
+   "localFull": "",
+   "lat": 28.60822681,
+   "lon": -80.60428186
   },
   {
    "id": 189,
