@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-07T01:38:34Z",
+ "generated_at": "2026-12-07T02:59:59Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -31155,11 +31155,11 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-07T16:00",
     "cloud": 0,
-    "wind": 15.4,
+    "wind": 12.3,
     "precip": 0.0,
-    "temp": 9.0
+    "temp": 8.2
    },
-   "wea": 89,
+   "wea": 94,
    "obs": 24,
    "land": {
     "attempt": true,
