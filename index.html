@@ -190,6 +190,19 @@
   .m-chase.g-B{color:#d9a441;border-color:rgba(255,191,116,.4);background:rgba(255,191,116,.06);}
   .m-chase.g-C{color:#b0a3e0;border-color:rgba(176,163,224,.38);background:rgba(176,163,224,.06);}
   .m-chase.g-D{color:#8b95ad;border-color:rgba(139,149,173,.35);background:rgba(139,149,173,.05);}
+  .my-loc{cursor:pointer;color:var(--cloud);border-color:rgba(226,112,58,.4);}
+  .my-loc.on{background:rgba(226,112,58,.08);}
+  .m-mine{font-family:var(--mono);font-size:9px;letter-spacing:.06em;padding:2px 5px;border-radius:2px;border:1px solid var(--line);white-space:nowrap;}
+  .m-mine.hi{color:#e2703a;border-color:rgba(226,112,58,.5);}
+  .m-mine.mid{color:#d9a441;border-color:rgba(217,164,65,.45);}
+  .m-mine.lo{color:var(--dim);}
+  .my-score{display:flex;align-items:baseline;gap:6px;margin:8px 0 6px;}
+  .my-score b{font-family:var(--mono);font-size:30px;font-weight:500;line-height:1;}
+  .my-score.hi b{color:#e2703a;} .my-score.mid b{color:#d9a441;} .my-score.lo b{color:var(--muted);}
+  .my-score span{font-family:var(--mono);font-size:11px;color:var(--dim);}
+  .my-score em{font-style:normal;font-size:11px;color:var(--muted);margin-left:auto;}
+  .my-facts{display:flex;flex-wrap:wrap;gap:12px;font-size:10.5px;color:var(--muted);}
+  .my-facts b{font-family:var(--mono);color:var(--ink);font-weight:500;}
   .badge-yes{color:var(--yes);border-color:rgba(226,112,58,.45);background:rgba(226,112,58,.08);}
   .badge-maybe{color:var(--maybe);border-color:rgba(255,196,107,.4);background:rgba(255,196,107,.07);}
   .badge-no{color:var(--no);border-color:rgba(115,129,161,.35);}
@@ -605,6 +618,7 @@
       <span class="chip">FAA <b>TFR</b></span>
       <span class="chip">LL2 <b>Launch Library</b></span>
       <span class="chip">更新 <b id="gen">—</b></span>
+      <button class="chip my-loc" id="my-loc" title="用我的位置计算火箭云可见度（0~10）"><span>我的位置</span></button>
     </div>
   </header>
 
@@ -873,6 +887,7 @@
       const [,mm,dd] = (m.date||'').split('-');
       const st = statusKind(m);
       const rel = relTime(m);
+      const ps = (m.past || m.kind === 'return') ? null : personalScore(m);
       el.title = `${m.localFull||m.date} ${m.tzAbbr||''} ${m.tzOffset||''}`;
       el.innerHTML = `
         <div class="m-date"><b>${dd||'--'}.${mm||'--'}</b>${time}${rel?`<span class="m-rel">${rel}</span>`:''}</div>
@@ -882,6 +897,8 @@
         </div>
         <span class="m-tags"><span class="m-stat ${st[1]}">${st[0]}</span><span class="m-badge ${LV[m.level].badge}">${m.level}</span>${
           (!m.past && m.cloud) ? `<span class="m-chase g-${m.cloud.grade}" title="火箭云追击指数">云 ${m.cloud.grade}</span>` : ''
+        }${
+          ps ? `<span class="m-mine ${ps.score>=7?'hi':(ps.score>=4?'mid':'lo')}" title="我的位置可见度 ${ps.score.toFixed(1)}/10${ps.reason?' · '+ps.reason:''}">我 ${ps.score.toFixed(1)}</span>` : ''
         }</span>`;
       el.onclick = ()=>{ state.selected = m.id; renderList(); renderDetail(m); scrollDetail(); };
       list.appendChild(el);
@@ -1219,6 +1236,134 @@
     const dp=p2-p1, dl=(d-b)*Math.PI/180;
     const h=Math.sin(dp/2)**2 + Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;
     return R*2*Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+
+  // ---------------- 我的位置 · 可见度评分（0~10） ----------------
+  let myLoc = null, myWx = null;
+  const MY_LOC_KEY = 'rc_my_loc';
+
+  function setMyLoc(lat, lon){
+    myLoc = {lat:Number(lat), lon:Number(lon)};
+    try{ localStorage.setItem(MY_LOC_KEY, JSON.stringify(myLoc)); }catch(e){}
+    const btn = document.getElementById('my-loc');
+    if(btn){
+      btn.classList.add('on');
+      btn.title = `我的位置 ${myLoc.lat.toFixed(2)}, ${myLoc.lon.toFixed(2)}（点击重新定位）`;
+      const sp = btn.querySelector('span');
+      if(sp) sp.textContent = `我 ${myLoc.lat.toFixed(1)},${myLoc.lon.toFixed(1)}`;
+    }
+    fetchMyWx();
+  }
+
+  function locateMe(){
+    const btn = document.getElementById('my-loc');
+    if(!navigator.geolocation){ promptLoc(); return; }
+    const sp = btn && btn.querySelector('span');
+    if(sp) sp.textContent = '定位中…';
+    navigator.geolocation.getCurrentPosition(
+      p=>setMyLoc(p.coords.latitude, p.coords.longitude),
+      ()=>promptLoc(),
+      {enableHighAccuracy:false, timeout:12000, maximumAge:600000}
+    );
+  }
+
+  function promptLoc(){
+    const btn = document.getElementById('my-loc');
+    const sp = btn && btn.querySelector('span');
+    if(sp) sp.textContent = '我的位置';
+    const s = prompt('无法自动定位，可手动输入经纬度（例：30.6,104.1）：');
+    if(!s) return;
+    const p = s.split(/[,，\s]+/).map(Number);
+    if(p.length >= 2 && isFinite(p[0]) && isFinite(p[1])) setMyLoc(p[0], p[1]);
+  }
+
+  async function fetchMyWx(){
+    if(!myLoc) return;
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${myLoc.lat}&longitude=${myLoc.lon}`
+      + '&hourly=cloud_cover,visibility&forecast_days=10&timezone=UTC';
+    try{
+      const r = await fetch(u);
+      const d = await r.json();
+      const h = d.hourly || {};
+      myWx = {time:h.time||[], cloud:h.cloud_cover||[], vis:h.visibility||[]};
+    }catch(e){ myWx = null; }
+    refreshScores();
+  }
+
+  function refreshScores(){
+    renderList();
+    const sel = (typeof D !== 'undefined' && D.missions ? D.missions : []).find(x=>x.id===state.selected);
+    if(sel) renderDetail(sel);
+  }
+
+  function myWxAt(date){
+    if(!myWx || !myWx.time.length) return null;
+    const t = date.getTime();
+    let bi = 0, bd = Infinity;
+    for(let i=0;i<myWx.time.length;i++){
+      const d = Math.abs(new Date(myWx.time[i]+':00Z').getTime() - t);
+      if(d < bd){ bd = d; bi = i; }
+    }
+    if(bd > 5400000) return null;
+    return {cloud:myWx.cloud[bi], vis:myWx.vis[bi]};
+  }
+
+  function personalScore(m){
+    if(!myLoc || m.lat===undefined || m.lon===undefined || !m.utc) return null;
+    const la = Number(m.lat), lo = Number(m.lon);
+    const t = parseU(m.utc);
+    if(!isFinite(la) || !isFinite(lo) || !isFinite(t)) return null;
+    const d = new Date(t);
+    const h = solarElevationJS(d, myLoc.lat, myLoc.lon);
+    const dist = gcKm(myLoc.lat, myLoc.lon, la, lo);
+    const w = myWxAt(d);
+    const cloud = (w && w.cloud!=null) ? Number(w.cloud) : null;
+    const visM = (w && w.vis!=null) ? Number(w.vis) : null;
+    const out = {h:h, dist:dist, cloud:cloud, visM:visM, score:0, reason:''};
+    if(h >= -1){ out.reason = '你所在位置天空仍亮'; return out; }
+    if(h <= -18){ out.reason = '你所在位置已全黑，羽流难以受光'; return out; }
+    const shadow = 6371*(1/Math.cos(h*Math.PI/180) - 1);
+    const plume = 300;
+    if(plume <= shadow){ out.reason = '羽流低于地影顶，无法被照亮'; return out; }
+    const illum = Math.min(1, 0.30 + (plume - shadow)/80);
+    let ds;
+    if(dist < 40) ds = 0.30;
+    else if(dist < 120) ds = 0.55 + (dist-40)/80*0.45;
+    else if(dist <= 900) ds = 1;
+    else ds = Math.max(0, 1 - (dist-900)/1800);
+    const cs = cloud==null ? 0.75 : Math.max(0, 1 - cloud/100*0.9);
+    const vs = visM==null ? 0.75 : Math.max(0.15, Math.min(1, visM/20000));
+    out.score = 10*(0.45*illum + 0.20*ds + 0.20*cs + 0.15*vs);
+    if(cloud!=null && cloud > 80) out.reason = '你所在位置云量偏高';
+    else if(visM!=null && visM < 6000) out.reason = '你所在位置能见度偏低';
+    return out;
+  }
+
+  function mySection(m){
+    if(!myLoc){
+      return `<div class="reentryblock">
+        <div class="viz-h"><span class="zh">我的位置可见度</span><span class="en">FROM YOUR LOCATION</span></div>
+        <p class="caveat" style="margin-top:8px">点击页头「我的位置」允许浏览器定位，即可按你所在位置计算 0~10 的火箭云可见度。</p>
+      </div>`;
+    }
+    const r = personalScore(m);
+    if(!r) return '';
+    const cls = r.score>=7 ? 'hi' : (r.score>=4 ? 'mid' : 'lo');
+    const wx = r.cloud==null ? '天气待补'
+      : `云 ${Math.round(r.cloud)}% · 能见度 ${r.visM==null?'—':(r.visM/1000).toFixed(0)+' km'}`;
+    return `<div class="reentryblock">
+      <div class="viz-h"><span class="zh">我的位置可见度</span><span class="en">FROM YOUR LOCATION</span></div>
+      <div class="my-score ${cls}">
+        <b>${r.score.toFixed(1)}</b><span>/ 10</span>
+        <em>${r.reason || (r.score>=7?'很适合观测':(r.score>=4?'可以尝试':'条件一般'))}</em>
+      </div>
+      <div class="my-facts">
+        <span>距发射场 <b>${Math.round(r.dist)} km</b></span>
+        <span>太阳高度 <b>${r.h.toFixed(1)}°</b></span>
+        <span>${wx}</span>
+      </div>
+      <p class="caveat" style="margin-top:8px">按距离、太阳高度角、地影顶、云量与能见度估算，仅供参考；请以现场天气和空域管制为准。</p>
+    </div>`;
   }
 
   function chaikin(pts, iter){
@@ -1640,6 +1785,7 @@
       </div>
       ${isRet?reentrySection(m):''}
       ${(!isRet && m.cloud)?cloudSection(m):''}
+      ${(!isRet && !m.past)?mySection(m):''}
       ${(!isRet && m.launchUrl)?`<div class="reentryblock">
         <div class="viz-h"><span class="zh">发射轨迹 · 三维模拟</span><span class="en">CESIUM ASCENT</span></div>
         <p class="caveat" style="margin-top:8px">按发射场、NOTAM 射向与标准上升剖面生成，仅作观测参考。</p>
@@ -1839,6 +1985,16 @@
   const sel = D.missions.find(m=>m.id===state.selected);
   if(sel) renderDetail(sel);
   renderNext(); tickNext(); setInterval(tickNext, 1000);
+
+  // 我的位置：恢复上次定位并绑定按钮
+  (function initMyLoc(){
+    const btn = document.getElementById('my-loc');
+    if(btn) btn.addEventListener('click', locateMe);
+    try{
+      const saved = JSON.parse(localStorage.getItem(MY_LOC_KEY) || 'null');
+      if(saved && isFinite(saved.lat) && isFinite(saved.lon)) setMyLoc(saved.lat, saved.lon);
+    }catch(e){}
+  })();
 
   // ---------------- 手动刷新数据 ----------------
   function toast(msg){
