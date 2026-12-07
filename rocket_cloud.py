@@ -2809,7 +2809,18 @@ def load_local_notams(path="local_notams.json"):
             r["_end"] = dt.datetime.strptime(r["end"], "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
         except (KeyError, ValueError):
             continue
-    return [r for r in rows if r.get("_begin") and r.get("_end") and len(r.get("polygon") or []) >= 3]
+    out = []
+    for r in rows:
+        if not (r.get("_begin") and r.get("_end")):
+            continue
+        polys = r.get("polygons") or ([r["polygon"]] if r.get("polygon") else [])
+        polys = [p for p in polys if len(p) >= 3]
+        if not polys:
+            continue
+        r["polygons"] = polys
+        r["polygon"] = polys[0]
+        out.append(r)
+    return out
 
 
 def match_local_notam(net, pad):
@@ -2817,7 +2828,11 @@ def match_local_notam(net, pad):
     for n in load_local_notams():
         if not (n["_begin"] - dt.timedelta(minutes=5) <= net <= n["_end"] + dt.timedelta(minutes=5)):
             continue
-        st = polygon_stats(pad, n["polygon"])
+        polys = n.get("polygons") or [n["polygon"]]
+        # 只匹配本场次附近的危险区，避免跨发射场误配
+        if min(_dist_km(pad, p) for p in polys[0]) > 1000:
+            continue
+        st = polygon_stats(pad, polys[0])
         if not st:
             continue
         return {
@@ -2826,7 +2841,7 @@ def match_local_notam(net, pad):
             "span": st["span"], "max_km": st["max_km"],
             "confidence": "高",
             "notams": [n["id"]],
-            "polygons": [n["polygon"]],
+            "polygons": polys,
             "note": f"{n['id']} 危险区质心方位（{n['fir']}）",
             "window": {"utc": f"{n['_begin']:%H:%M}–{n['_end']:%H:%M}Z",
                        "start": n["start"], "end": n["end"]},
