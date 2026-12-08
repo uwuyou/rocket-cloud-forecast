@@ -470,15 +470,19 @@
 
   const kmlBtn = document.getElementById('mt-kml');
   if(kmlBtn) kmlBtn.addEventListener('click', function(){
-    if(!obsState || !(obsState.data.polys || []).length){
+    if(!obsState || !obsState.data.cells){
       alert('当前任务没有可导出的观测范围。');
+      return;
+    }
+    if(!(obsState.data.polys || []).length){
+      alert('该任务的范围边界未闭合，KML 无法生成多边形，请改用 KMZ 导出栅格。');
       return;
     }
     exportKml(obsState.m, obsState.data);
   });
   const kmzBtn = document.getElementById('mt-kmz');
   if(kmzBtn) kmzBtn.addEventListener('click', function(){
-    if(!obsState || !(obsState.data.polys || []).length){
+    if(!obsState || !obsState.data.cells){
       alert('当前任务没有可导出的观测范围。');
       return;
     }
