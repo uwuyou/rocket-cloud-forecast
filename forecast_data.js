@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-08T03:56:10Z",
+ "generated_at": "2026-12-08T14:46:33Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -31207,12 +31207,12 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-10T14:00",
     "cloud": 0,
-    "wind": 8.7,
+    "wind": 9.3,
     "precip": 0.0,
-    "temp": 13.4
+    "temp": 13.5
    },
-   "wea": 99,
-   "obs": 100,
+   "wea": 98,
+   "obs": 99,
    "land": {
     "attempt": true,
     "success": null,
@@ -31578,13 +31578,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-09T23:00",
-    "cloud": 33,
-    "wind": 4.9,
+    "cloud": 26,
+    "wind": 3.6,
     "precip": 0.0,
-    "temp": -13.3
+    "temp": -13.4
    },
-   "wea": 77,
-   "obs": 90,
+   "wea": 82,
+   "obs": 92,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -32248,12 +32248,12 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-11T03:00",
-    "cloud": 93,
-    "wind": 5.9,
+    "cloud": 92,
+    "wind": 7.2,
     "precip": 0.0,
-    "temp": -3.0
+    "temp": -3.2
    },
-   "wea": 35,
+   "wea": 36,
    "obs": 18,
    "land": null,
    "orbitName": "Unknown",
@@ -32590,13 +32590,13 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-11T06:00",
-    "cloud": 36,
-    "wind": 24.1,
+    "cloud": 95,
+    "wind": 23.1,
     "precip": 0.0,
-    "temp": 23.2
+    "temp": 22.9
    },
-   "wea": 60,
-   "obs": 20,
+   "wea": 18,
+   "obs": 16,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -32877,9 +32877,9 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-13T00:00",
     "cloud": 0,
-    "wind": 36.5,
+    "wind": 35.7,
     "precip": 0.0,
-    "temp": 13.6
+    "temp": 13.8
    },
    "wea": 85,
    "obs": 23,
@@ -33266,13 +33266,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-14T07:00",
-    "cloud": 27,
-    "wind": 26.2,
+    "cloud": 46,
+    "wind": 21.8,
     "precip": 0.2,
-    "temp": 26.0
+    "temp": 26.4
    },
-   "wea": 64,
-   "obs": 21,
+   "wea": 51,
+   "obs": 19,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -33583,13 +33583,13 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-16T03:00",
-    "cloud": 22,
-    "wind": 19.2,
+    "cloud": 100,
+    "wind": 15.5,
     "precip": 0.0,
-    "temp": 14.1
+    "temp": 14.5
    },
-   "wea": 70,
-   "obs": 56,
+   "wea": 19,
+   "obs": 41,
    "land": {
     "attempt": true,
     "success": null,
