@@ -1651,8 +1651,10 @@
     const cells = [
       ['高度', VEH.height + ' m'], ['直径', VEH.diameter + ' m'],
       ['起飞质量', VEH.mass + ' t'], ['LEO 运力', VEH.leo + ' t'],
-      ['GTO 运力', (VEH.gto || '—') + (VEH.gto ? ' t' : '')], ['复用', VEH.reuse || '—'],
     ];
+    if(VEH.sso) cells.push(['SSO 运力', VEH.sso + ' t']);
+    cells.push(['GTO 运力', (VEH.gto || '—') + (VEH.gto ? ' t' : '')]);
+    cells.push(['复用', VEH.reuse || '—']);
     document.getElementById('mp-specs').innerHTML = cells.map(function(c){
       return '<div><i>' + c[0] + '</i><b>' + c[1] + '</b></div>';
     }).join('');

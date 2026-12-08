@@ -1155,7 +1155,7 @@ VEHICLES = {
     },
     "cz4": {
         "name": "Long March 4B", "zh": "长征四号乙", "country": "中国",
-        "height": 45.8, "diameter": 3.35, "mass": 249, "leo": 4.2, "gto": 2.8,
+        "height": 45.8, "diameter": 3.35, "mass": 250, "leo": 4.2, "gto": 1.5, "sso": 1.9,
         "reuse": "一次性", "note": "三级，常温推进剂，无助推",
         "stages": [
             {"name": "一级", "h": 27.0, "d": 3.35, "prop": "四氧化二氮/偏二甲肼", "engine": "4 × YF-21C",

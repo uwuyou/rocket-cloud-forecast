@@ -1004,6 +1004,7 @@
     if(V.height) tags.push('全长 <b>' + V.height + '</b> m');
     if(V.diameter) tags.push('直径 <b>' + V.diameter + '</b> m');
     if(V.leo) tags.push('LEO <b>' + V.leo + '</b> t');
+    if(V.sso) tags.push('SSO <b>' + V.sso + '</b> t');
     if(V.gto) tags.push('GTO <b>' + V.gto + '</b> t');
     if(V.boosters && V.boosters.count) tags.push('助推 <b>' + V.boosters.count + '</b>');
     tags.push('级数 <b>' + ((V.stages||[]).length) + '</b>');
@@ -1038,9 +1039,10 @@
       ['箭体直径', V.diameter ? V.diameter + ' m' : '—'],
       ['起飞质量', V.mass ? V.mass + ' t' : '—'],
       ['LEO 运力', V.leo ? V.leo + ' t' : '—'],
-      ['GTO 运力', V.gto ? V.gto + ' t' : '—'],
-      ['复用方式', V.reuse || '—']
     ];
+    if(V.sso) rows.push(['SSO 运力', V.sso + ' t']);
+    rows.push(['GTO 运力', V.gto ? V.gto + ' t' : '—']);
+    rows.push(['复用方式', V.reuse || '—']);
     var html = '<h4>' + (V.zh || V.name || '') + ' · 参数</h4>';
     html += rows.map(function(r){ return '<div class="row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('');
     if((V.stages||[]).length){
