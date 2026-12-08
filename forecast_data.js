@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-08T02:15:16Z",
+ "generated_at": "2026-12-08T02:25:44Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -60243,9 +60243,10 @@ window.FORECAST = {
    "country": "中国",
    "height": 45.8,
    "diameter": 3.35,
-   "mass": 249,
+   "mass": 250,
    "leo": 4.2,
-   "gto": 2.8,
+   "gto": 1.5,
+   "sso": 1.9,
    "reuse": "一次性",
    "note": "三级，常温推进剂，无助推",
    "stages": [
