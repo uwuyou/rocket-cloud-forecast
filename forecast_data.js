@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-08T02:05:40Z",
+ "generated_at": "2026-12-08T02:15:16Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -60247,7 +60247,7 @@ window.FORECAST = {
    "leo": 4.2,
    "gto": 2.8,
    "reuse": "一次性",
-   "note": "常温推进剂，无助推",
+   "note": "三级，常温推进剂，无助推",
    "stages": [
     {
      "name": "一级",
@@ -60268,11 +60268,21 @@ window.FORECAST = {
      "thrust": 742,
      "burn": 320,
      "color": "#c2cee2"
+    },
+    {
+     "name": "三级",
+     "h": 4.9,
+     "d": 2.9,
+     "prop": "四氧化二氮/偏二甲肼",
+     "engine": "2 × YF-40",
+     "thrust": 100,
+     "burn": 350,
+     "color": "#d6deec"
     }
    ],
    "boosters": null,
    "fairing": {
-    "h": 10.0,
+    "h": 6.5,
     "d": 3.35
    }
   },
