@@ -293,10 +293,28 @@
 
   const map = L.map('map', {zoomControl:true, attributionControl:true, worldCopyJump:true});
   map.zoomControl.setPosition('bottomright');
-  L.tileLayer('https://webst0{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}',
-    {subdomains:'1234', maxZoom:18, attribution:'影像 © 高德地图'}).addTo(map);
-  L.tileLayer('https://webst0{s}.is.autonavi.com/appmaptile?style=8&x={x}&y={y}&z={z}',
-    {subdomains:'1234', maxZoom:18, opacity:0.9}).addTo(map);
+
+  /* 底图可切换：城市名随底图/注记显示 */
+  const gaode = function(style){
+    return L.tileLayer('https://webst0{s}.is.autonavi.com/appmaptile?style=' + style + '&x={x}&y={y}&z={z}',
+      {subdomains:'1234', maxZoom:18, attribution:'影像 © 高德地图'});
+  };
+  const bases = {
+    '影像 + 注记': L.layerGroup([gaode(6), gaode(8)]),
+    '高德路网': L.tileLayer(
+      'https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}',
+      {subdomains:'1234', maxZoom:18, attribution:'© 高德地图'}),
+    'OpenStreetMap': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      {maxZoom:19, attribution:'© OpenStreetMap contributors'})
+  };
+  let baseName = '影像 + 注记';
+  try{ baseName = localStorage.getItem('rc_map_base') || baseName; }catch(e){}
+  if(!bases[baseName]) baseName = '影像 + 注记';
+  bases[baseName].addTo(map);
+  L.control.layers(bases, null, {position:'topright', collapsed: window.innerWidth < 720}).addTo(map);
+  map.on('baselayerchange', function(e){
+    try{ localStorage.setItem('rc_map_base', e.name); }catch(_){}
+  });
 
   const padTip = {permanent:true, direction:'top', offset:[0,-9], className:'pad-tip'};
   const note = $('note');
@@ -351,7 +369,7 @@
         if(note){ note.textContent = '该任务缺少发射时刻或坐标，无法计算。'; note.hidden = false; }
         map.setView([20,110], 3);
       }else{
-        L.imageOverlay(data.raster, data.gridBounds, {opacity:0.95, interactive:false}).addTo(map);
+        L.imageOverlay(data.raster, data.gridBounds, {opacity:0.72, interactive:false}).addTo(map);
         data.polys.forEach(function(poly){
           L.polygon(poly, {
             fill:false, color:'#ffbf74', weight:1.1, opacity:0.85,
