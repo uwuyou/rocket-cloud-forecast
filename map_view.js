@@ -336,6 +336,20 @@
         img.data[idx+3]=Math.round(alpha*255);
       }
     }
+    /* 沿可观测范围外缘描一圈亮边：颜色渐隐到 0 时仍能看清界限 */
+    const amask=new Uint8Array(RW*RH);
+    for(let i=0;i<RW*RH;i++) amask[i]=img.data[i*4+3];
+    for(let py=0;py<RH;py++){
+      for(let px=0;px<RW;px++){
+        const i=py*RW+px;
+        if(!amask[i]) continue;
+        const edge = px===0 || py===0 || px===RW-1 || py===RH-1 ||
+          !amask[i-1] || !amask[i+1] || !amask[i-RW] || !amask[i+RW];
+        if(!edge) continue;
+        const idx=i*4;
+        img.data[idx]=255; img.data[idx+1]=208; img.data[idx+2]=148; img.data[idx+3]=240;
+      }
+    }
     ctx.putImageData(img,0,0);
     let minLa=padLat-6, maxLa=padLat+6, minLo=padLon-8, maxLo=padLon+8;
     polys.forEach(function(p){
