@@ -1156,14 +1156,14 @@ VEHICLES = {
     "cz4": {
         "name": "Long March 4B", "zh": "长征四号乙", "country": "中国",
         "height": 45.8, "diameter": 3.35, "mass": 249, "leo": 4.2, "gto": 2.8,
-        "reuse": "一次性", "note": "四助推 + 两级，常温推进剂",
+        "reuse": "一次性", "note": "常温推进剂，无助推",
         "stages": [
             {"name": "一级", "h": 27.0, "d": 3.35, "prop": "四氧化二氮/偏二甲肼", "engine": "4 × YF-21C",
              "thrust": 2960, "burn": 170, "color": "#dfe7f4"},
             {"name": "二级", "h": 12.0, "d": 3.35, "prop": "四氧化二氮/偏二甲肼", "engine": "1 × YF-24C",
              "thrust": 742, "burn": 320, "color": "#c2cee2"},
         ],
-        "boosters": {"count": 4, "h": 16.0, "d": 2.25, "color": "#eef3fb"},
+        "boosters": None,
         "fairing": {"h": 10.0, "d": 3.35},
     },
     "cz5": {
