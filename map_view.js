@@ -543,7 +543,7 @@
         if(note){ note.textContent = '该任务缺少发射时刻或坐标，无法计算。'; note.hidden = false; }
         map.setView([20,110], 3);
       }else{
-        L.imageOverlay(data.raster, data.gridBounds, {opacity:0.72, interactive:false}).addTo(map);
+        L.imageOverlay(data.raster, data.gridBounds, {opacity:0.95, interactive:false}).addTo(map);
         data.polys.forEach(function(poly){
           L.polygon(poly, {
             fill:false, color:'#ffbf74', weight:1.1, opacity:0.85,
