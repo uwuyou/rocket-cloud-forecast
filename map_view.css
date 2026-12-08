@@ -98,6 +98,8 @@ h1{
 }
 .mt-group button:first-child{border-left:0;}
 .mt-group button.on{color:var(--cloud);background:rgba(97,242,214,.1);}
+.mt-exp button{color:var(--amber);}
+.mt-exp button:hover{background:rgba(255,191,116,.14);color:#fff1dc;}
 .mt-export{
   background:rgba(255,191,116,.1);border:1px solid rgba(255,191,116,.45);color:var(--amber);
   font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:6px 10px;

@@ -123,8 +123,8 @@
     return Math.abs(a/2);
   }
 
-  /* ---------- 导出 KML（可在 Google Earth / 奥维 / QGIS 等打开） ---------- */
-  function exportKml(mission, data){
+  /* ---------- 导出 KML / KMZ（可在 Google Earth / 奥维 / QGIS 等打开） ---------- */
+  function buildKml(mission, data, rasterHref){
     function esc(s){
       return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
         return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c];
@@ -136,6 +136,15 @@
     const styles = '<Style id="obs"><LineStyle><color>ff74bfff</color><width>2</width></LineStyle>' +
       '<PolyStyle><color>3374bfff</color></PolyStyle></Style>' +
       '<Style id="pad"><IconStyle><color>ff74bfff</color><scale>1</scale></IconStyle></Style>';
+    let overlay = '';
+    if(rasterHref && data.gridBounds){
+      const gb = data.gridBounds;
+      overlay = '<GroundOverlay><name>可观测性栅格</name><visibility>1</visibility>' +
+        '<Icon><href>' + esc(rasterHref) + '</href></Icon><LatLonBox>' +
+        '<north>' + gb[1][0].toFixed(6) + '</north><south>' + gb[0][0].toFixed(6) + '</south>' +
+        '<east>' + gb[1][1].toFixed(6) + '</east><west>' + gb[0][1].toFixed(6) + '</west>' +
+        '<rotation>0</rotation></LatLonBox></GroundOverlay>';
+    }
     let pm = '';
     (data.polys || []).forEach(function(poly, i){
       if(!poly || poly.length < 3) return;
@@ -150,17 +159,94 @@
       '<styleUrl>#pad</styleUrl><Point><coordinates>' +
       Number(data.padLon).toFixed(6) + ',' + Number(data.padLat).toFixed(6) + ',0' +
       '</coordinates></Point></Placemark>';
-    const kml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' +
       '<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>' + esc(title) + '</name>' +
-      '<description>' + desc + '</description>' + styles + pm + '</Document></kml>';
-    const blob = new Blob([kml], {type:'application/vnd.google-earth.kml+xml'});
+      '<description>' + desc + '</description>' + styles + overlay + pm + '</Document></kml>';
+  }
+
+  function downloadBlob(blob, filename){
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'rocket-cloud-' + String(mission.id || 'visibility') + '.kml';
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  }
+
+  function exportKml(mission, data){
+    downloadBlob(new Blob([buildKml(mission, data, null)],
+      {type:'application/vnd.google-earth.kml+xml'}),
+      'rocket-cloud-' + String(mission.id || 'visibility') + '.kml');
+  }
+
+  /* 极简 ZIP（仅存储、不压缩），用于 KMZ 打包 */
+  const CRC_TABLE = (function(){
+    const t = new Uint32Array(256);
+    for(let n = 0; n < 256; n++){
+      let c = n;
+      for(let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(u8){
+    let c = 0xFFFFFFFF;
+    for(let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zipStore(files){
+    const chunks = [], central = [];
+    let offset = 0;
+    files.forEach(function(f){
+      const name = new TextEncoder().encode(f.name), data = f.data, crc = crc32(data);
+      const lh = new Uint8Array(30 + name.length), dv = new DataView(lh.buffer);
+      dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true);
+      dv.setUint16(6, 0x0800, true); dv.setUint16(8, 0, true);
+      dv.setUint16(10, 0, true); dv.setUint16(12, 0x21, true);
+      dv.setUint32(14, crc, true); dv.setUint32(18, data.length, true);
+      dv.setUint32(22, data.length, true); dv.setUint16(26, name.length, true);
+      dv.setUint16(28, 0, true); lh.set(name, 30);
+      chunks.push(lh, data);
+      const cd = new Uint8Array(46 + name.length), cv = new DataView(cd.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true); cv.setUint16(12, 0, true);
+      cv.setUint16(14, 0x21, true); cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+      cv.setUint16(28, name.length, true); cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true); cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true); cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true); cd.set(name, 46);
+      central.push(cd);
+      offset += lh.length + data.length;
+    });
+    const cSize = central.reduce(function(a, x){ return a + x.length; }, 0);
+    const eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+    ev.setUint32(12, cSize, true); ev.setUint32(16, offset, true);
+    const parts = chunks.concat(central, [eocd]);
+    let total = 0;
+    parts.forEach(function(p){ total += p.length; });
+    const out = new Uint8Array(total);
+    let pos = 0;
+    parts.forEach(function(p){ out.set(p, pos); pos += p.length; });
+    return new Blob([out], {type:'application/vnd.google-earth.kmz'});
+  }
+  function dataUrlBytes(url){
+    const bin = atob(String(url).split(',')[1]);
+    const u8 = new Uint8Array(bin.length);
+    for(let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return u8;
+  }
+  function exportKmz(mission, data){
+    if(!data.raster){ exportKml(mission, data); return; }
+    const xml = buildKml(mission, data, 'files/overlay.png');
+    downloadBlob(zipStore([
+      {name:'doc.kml', data:new TextEncoder().encode(xml)},
+      {name:'files/overlay.png', data:dataUrlBytes(data.raster)}
+    ]), 'rocket-cloud-' + String(mission.id || 'visibility') + '.kmz');
   }
 
   /* ---------- 可观测性栅格 ---------- */
@@ -360,7 +446,9 @@
       '<button data-base="高德路网" title="高德路网，含中文城市名">路网</button>' +
       '<button data-base="OpenStreetMap" title="OpenStreetMap，含城市名">OSM</button>' +
     '</div>' +
-    (VIEW === 'obs' ? '<button class="mt-export" id="mt-kml" title="导出可观测范围 KML，可在 Google Earth / 奥维等地图打开">导出 KML</button>' : '');
+    (VIEW === 'obs' ? '<div class="mt-group mt-exp">' +
+      '<button id="mt-kml" title="KML：范围轮廓，可在其它地图打开">KML</button>' +
+      '<button id="mt-kmz" title="KMZ：范围轮廓 + 可观测性栅格图片">KMZ</button></div>' : '');
   $('map').appendChild(tools);
 
   function setBase(name){
@@ -387,6 +475,14 @@
       return;
     }
     exportKml(obsState.m, obsState.data);
+  });
+  const kmzBtn = document.getElementById('mt-kmz');
+  if(kmzBtn) kmzBtn.addEventListener('click', function(){
+    if(!obsState || !(obsState.data.polys || []).length){
+      alert('当前任务没有可导出的观测范围。');
+      return;
+    }
+    exportKmz(obsState.m, obsState.data);
   });
 
   const padTip = {permanent:true, direction:'top', offset:[0,-9], className:'pad-tip'};
