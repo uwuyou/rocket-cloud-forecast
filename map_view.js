@@ -123,6 +123,46 @@
     return Math.abs(a/2);
   }
 
+  /* ---------- 导出 KML（可在 Google Earth / 奥维 / QGIS 等打开） ---------- */
+  function exportKml(mission, data){
+    function esc(s){
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c];
+      });
+    }
+    const title = mission.missionZh || mission.mission || mission.id || '火箭云可观测范围';
+    const desc = esc((mission.utc ? mission.utc + ' UTC' : '') +
+      ' · 羽流 ' + data.alt + ' km · ' + data.cells + ' 个网格');
+    const styles = '<Style id="obs"><LineStyle><color>ff74bfff</color><width>2</width></LineStyle>' +
+      '<PolyStyle><color>3374bfff</color></PolyStyle></Style>' +
+      '<Style id="pad"><IconStyle><color>ff74bfff</color><scale>1</scale></IconStyle></Style>';
+    let pm = '';
+    (data.polys || []).forEach(function(poly, i){
+      if(!poly || poly.length < 3) return;
+      const ring = poly.concat([poly[0]]).map(function(q){
+        return q[1].toFixed(6) + ',' + q[0].toFixed(6) + ',0';
+      }).join(' ');
+      pm += '<Placemark><name>可观测范围 ' + (i+1) + '</name><styleUrl>#obs</styleUrl>' +
+        '<Polygon><outerBoundaryIs><LinearRing><coordinates>' + ring +
+        '</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>';
+    });
+    pm += '<Placemark><name>' + esc(mission.kind === 'return' ? '着陆点' : '发射场') + '</name>' +
+      '<styleUrl>#pad</styleUrl><Point><coordinates>' +
+      Number(data.padLon).toFixed(6) + ',' + Number(data.padLat).toFixed(6) + ',0' +
+      '</coordinates></Point></Placemark>';
+    const kml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>' + esc(title) + '</name>' +
+      '<description>' + desc + '</description>' + styles + pm + '</Document></kml>';
+    const blob = new Blob([kml], {type:'application/vnd.google-earth.kml+xml'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'rocket-cloud-' + String(mission.id || 'visibility') + '.kml';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  }
+
   /* ---------- 可观测性栅格 ---------- */
   function obsMap(m){
     const d = utcDate(m.utc);
@@ -235,6 +275,7 @@
 
   /* ---------- 页面 ---------- */
   const VIEW = window.MAP_VIEW || 'obs';
+  let obsState = null;
   const qs = new URLSearchParams(location.search);
   const MISSIONS = (window.FORECAST && window.FORECAST.missions) || [];
   let m = MISSIONS.find(function(x){ return String(x.id) === String(qs.get('id')); });
@@ -311,9 +352,41 @@
   try{ baseName = localStorage.getItem('rc_map_base') || baseName; }catch(e){}
   if(!bases[baseName]) baseName = '影像 + 注记';
   bases[baseName].addTo(map);
-  L.control.layers(bases, null, {position:'topright', collapsed: window.innerWidth < 720}).addTo(map);
-  map.on('baselayerchange', function(e){
-    try{ localStorage.setItem('rc_map_base', e.name); }catch(_){}
+
+  const tools = document.createElement('div');
+  tools.className = 'map-tools';
+  tools.innerHTML = '<div class="mt-group" id="mt-base">' +
+      '<button data-base="影像 + 注记" title="高德卫星影像 + 注记">影像</button>' +
+      '<button data-base="高德路网" title="高德路网，含中文城市名">路网</button>' +
+      '<button data-base="OpenStreetMap" title="OpenStreetMap，含城市名">OSM</button>' +
+    '</div>' +
+    (VIEW === 'obs' ? '<button class="mt-export" id="mt-kml" title="导出可观测范围 KML，可在 Google Earth / 奥维等地图打开">导出 KML</button>' : '');
+  $('map').appendChild(tools);
+
+  function setBase(name){
+    if(!bases[name]) return;
+    if(name !== baseName){
+      if(bases[baseName]) map.removeLayer(bases[baseName]);
+      bases[name].addTo(map);
+      baseName = name;
+      try{ localStorage.setItem('rc_map_base', name); }catch(_){}
+    }
+    tools.querySelectorAll('[data-base]').forEach(function(b){
+      b.classList.toggle('on', b.dataset.base === name);
+    });
+  }
+  tools.querySelectorAll('[data-base]').forEach(function(b){
+    b.addEventListener('click', function(){ setBase(b.dataset.base); });
+  });
+  setBase(baseName);
+
+  const kmlBtn = document.getElementById('mt-kml');
+  if(kmlBtn) kmlBtn.addEventListener('click', function(){
+    if(!obsState || !(obsState.data.polys || []).length){
+      alert('当前任务没有可导出的观测范围。');
+      return;
+    }
+    exportKml(obsState.m, obsState.data);
   });
 
   const padTip = {permanent:true, direction:'top', offset:[0,-9], className:'pad-tip'};
@@ -365,6 +438,7 @@
       map.setView([m.lat, m.lon], 4);
     }else{
       const data = obsMap(m);
+      obsState = data ? {m:m, data:data} : null;
       if(!data){
         if(note){ note.textContent = '该任务缺少发射时刻或坐标，无法计算。'; note.hidden = false; }
         map.setView([20,110], 3);
