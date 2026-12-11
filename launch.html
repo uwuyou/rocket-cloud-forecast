@@ -69,6 +69,12 @@
   .g-C{color:#b0a3e0;border-color:rgba(176,163,224,.4);background:rgba(176,163,224,.07);}
   .g-D{color:#8b95ad;border-color:rgba(139,149,173,.4);background:rgba(139,149,173,.06);}
   .evlist{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;}
+  .newslist{margin-top:6px;display:flex;flex-direction:column;gap:7px;}
+  .news{display:block;text-decoration:none;border-left:2px solid rgba(147,167,196,.45);padding:2px 0 2px 8px;}
+  .news b{display:block;color:var(--ink);font-size:11px;line-height:1.45;font-weight:500;}
+  .news span{display:block;font-family:var(--mono);font-size:8.5px;color:var(--dim);margin-top:3px;}
+  .news:hover b{color:var(--cloud);}
+  .news:hover{border-left-color:var(--cloud);}
   .ev{
     width:100%;text-align:left;background:none;border:0;color:var(--muted);font-family:inherit;
     display:grid;grid-template-columns:46px 1fr;gap:8px;padding:5px 4px;font-size:11px;cursor:pointer;border-radius:2px;
@@ -270,6 +276,8 @@
   </div>
   <div class="eyebrow">EVENTS</div>
   <div class="evlist" id="evlist"></div>
+  <div class="eyebrow" id="news-eyebrow" hidden>相关报道</div>
+  <div class="newslist" id="newslist" hidden></div>
   <div class="note" id="note"></div>
 </aside>
 
@@ -1739,6 +1747,27 @@
     b.addEventListener('click', function(){ setMet(e.met); });
     evlist.appendChild(b);
   });
+
+  /* ---------- 相关报道 ---------- */
+  if((R.news || []).length){
+    document.getElementById('news-eyebrow').hidden = false;
+    const nl = document.getElementById('newslist');
+    nl.hidden = false;
+    R.news.forEach(function(n){
+      const a = document.createElement('a');
+      a.className = 'news';
+      a.href = n.url || '#';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      const b = document.createElement('b');
+      b.textContent = n.title || '';
+      const s = document.createElement('span');
+      s.textContent = (n.site || '') + (n.published ? ' · ' + n.published : '');
+      a.appendChild(b);
+      a.appendChild(s);
+      nl.appendChild(a);
+    });
+  }
 
   const zoneColor = Cesium.Color.fromCssColorString('#d9a441');
   (R.zones || []).forEach(function(z){

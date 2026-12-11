@@ -31,6 +31,7 @@ import os
 import re
 import sys
 import urllib.request
+import urllib.parse
 from zoneinfo import ZoneInfo
 
 try:
@@ -53,6 +54,9 @@ REENTRY_SITE = "https://exoplanet5.github.io/shenzhou-reentry/"
 FAA_TFR_URL = "https://tfr.faa.gov/tfrapi/getTfrList"
 TLE_URL = "https://celestrak.org/NORAD/elements/gp.php?GROUP=STATIONS&FORMAT=tle"
 TLE_CACHE = "tle_stations.txt"
+NEWS_API = "https://api.spaceflightnewsapi.net/v4/articles/"
+NEWS_CACHE = "news_cache.json"
+NEWS_TTL = 6 * 3600
 UA = "rocket-cloud-checker/1.0 (research)"
 
 R_EARTH = 6371.0
@@ -133,6 +137,55 @@ def fetch_weather(pads, refresh=False):
     with open(WX_CACHE, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False)
     return out
+
+
+def attach_news(rows):
+    """按 LL2 发射 UUID 拉取 Spaceflight News 相关报道，6 小时内复用缓存。"""
+    cache = {}
+    if os.path.exists(NEWS_CACHE):
+        try:
+            with open(NEWS_CACHE, encoding="utf-8") as f:
+                cache = json.load(f)
+        except Exception:
+            cache = {}
+    now = dt.datetime.now(dt.timezone.utc)
+    changed = False
+    for r in rows:
+        m = re.search(r"/launch/([0-9a-f-]{36})/", r.get("_ll2") or "")
+        net = r.get("_net")
+        if not m or not net:
+            continue
+        if not (now - dt.timedelta(days=4) <= net <= now + dt.timedelta(days=14)):
+            continue
+        uid = m.group(1)
+        c = cache.get(uid)
+        if c:
+            try:
+                age = (now - dt.datetime.fromisoformat(c["fetched"].replace("Z", "+00:00"))).total_seconds()
+            except Exception:
+                age = NEWS_TTL + 1
+            if age < NEWS_TTL:
+                r["_news"] = c.get("items") or []
+                continue
+        try:
+            q = urllib.parse.urlencode({"launch": uid, "limit": 4, "ordering": "-published_at"})
+            req = urllib.request.Request(NEWS_API + "?" + q, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.load(resp)
+            items = [{"title": a.get("title") or "",
+                      "url": a.get("url") or "",
+                      "site": a.get("news_site") or "",
+                      "published": (a.get("published_at") or "")[:10]}
+                     for a in (data.get("results") or [])][:4]
+        except Exception as exc:
+            print(f"  ! 相关报道获取失败 {uid[:8]}: {exc}", file=sys.stderr)
+            items = (c or {}).get("items") or []
+        cache[uid] = {"fetched": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "items": items}
+        r["_news"] = items
+        changed = True
+    if changed:
+        with open(NEWS_CACHE, "w", encoding="utf-8") as f:
+            json.dump(cache, f, ensure_ascii=False, indent=1)
 
 
 def wx_lookup(wx, lat, lon, when):
@@ -2161,6 +2214,7 @@ def simulate_launch(row):
         "perigee": row.get("_perigee"),
         "desc": row.get("_desc") or "",
         "ll2": row.get("_ll2") or "",
+        "news": row.get("_news") or [],
         "prob": row.get("_prob"),
         "concerns": row.get("_concerns") or "",
         "missionType": row.get("_mission_type") or "",
@@ -4651,6 +4705,7 @@ def main():
     rows += build_event_rows(prev_events, [], max(args.history_days, return_days), past=True)
     rows.sort(key=lambda x: (x["等级"] not in ("满足", "可能"),
                              x["UTC时间"] or "9999"))
+    attach_news(rows)
     # 归档本次匹配到的 NOTAM 射向，供后续以历史任务查看
     save_notam_history()
 
