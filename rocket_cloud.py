@@ -1069,16 +1069,6 @@ ROCKET_SPECS = {
         "fairing": 800, "payload": 8400, "diameter": 3.35, "cd": 0.32,
         "fairing_t": 200, "pitch_k": 0.50,
     },
-    "Long March 2D": {
-        "stages": [
-            {"thrust_sl": 2962000, "thrust_vac": 3300000, "isp_sl": 261, "isp_vac": 289,
-             "dry": 9500, "prop": 182000, "burn": 165},
-            {"thrust_sl": 742000, "thrust_vac": 742000, "isp_sl": 289, "isp_vac": 300,
-             "dry": 4000, "prop": 60000, "burn": 300},
-        ],
-        "fairing": 400, "payload": 3500, "diameter": 3.35, "cd": 0.32,
-        "fairing_t": 200, "pitch_k": 0.55,
-    },
     "Long March 2C": {
         "stages": [
             {"thrust_sl": 2962000, "thrust_vac": 3300000, "isp_sl": 261, "isp_vac": 289,
