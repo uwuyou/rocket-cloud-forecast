@@ -496,27 +496,6 @@
     return e ? e.met : Infinity;
   })();
 
-  /* ---------- 相关报道（不依赖 Cesium，WebGL 不可用也能显示） ---------- */
-  if((R.news || []).length){
-    document.getElementById('news-eyebrow').hidden = false;
-    const nl = document.getElementById('newslist');
-    nl.hidden = false;
-    R.news.forEach(function(n){
-      const a = document.createElement('a');
-      a.className = 'news';
-      a.href = n.url || '#';
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      const b = document.createElement('b');
-      b.textContent = n.title || '';
-      const s = document.createElement('span');
-      s.textContent = (n.site || '') + (n.published ? ' · ' + n.published : '');
-      a.appendChild(b);
-      a.appendChild(s);
-      nl.appendChild(a);
-    });
-  }
-
   /* ---------- Cesium ---------- */
   Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6InBjQzd5dm9CMGVHX0xEdG0iLCJqdGkiOiJhMWExZjllZi0yNzM1LTQ3ODAtYWJmMS00YzMxODZkOWJjNTUiLCJpZCI6NDg0OTM1LCJzdWIiOiJ1d3V5b3UiLCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoiZWFydGgzZCIsImlhdCI6MTc4ODk1MzIyNH0.Ibr514GpPiUQ2ldGOm1-ks7pBxqetO8FZYCUKn-_3Qk';
   let viewer;
@@ -2346,6 +2325,37 @@
     }catch(e){ console.warn('terrain unavailable', e); }
   }
   setTimeout(loadTerrain, 1200);
+})();
+</script>
+<script>
+/* 相关报道：独立于 Cesium 渲染，即使 Cesium 加载失败或 WebGL 不可用也能显示 */
+(function(){
+  var DB = window.LAUNCHES;
+  if(!DB || !DB.missions) return;
+  var key = new URLSearchParams(location.search).get('id');
+  var R = DB.missions[key];
+  if(!R) R = DB.missions[(DB.order || [])[0]];
+  var items = (R && R.news) || [];
+  if(!items.length) return;
+  var eyebrow = document.getElementById('news-eyebrow');
+  var list = document.getElementById('newslist');
+  if(!eyebrow || !list) return;
+  eyebrow.hidden = false;
+  list.hidden = false;
+  items.forEach(function(n){
+    var a = document.createElement('a');
+    a.className = 'news';
+    a.href = n.url || '#';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    var b = document.createElement('b');
+    b.textContent = n.title || '';
+    var s = document.createElement('span');
+    s.textContent = (n.site || '') + (n.published ? ' · ' + n.published : '');
+    a.appendChild(b);
+    a.appendChild(s);
+    list.appendChild(a);
+  });
 })();
 </script>
 </body>
