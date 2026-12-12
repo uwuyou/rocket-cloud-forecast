@@ -529,8 +529,13 @@
       contextOptions:{webgl:{alpha:false,antialias:true}}
     });
   }catch(err){
-    const e=document.getElementById('err'); e.style.display='grid';
-    e.textContent='当前环境不支持 WebGL，无法渲染三维地球。'; return;
+    const e=document.getElementById('err');
+    e.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;'+
+      'width:min(340px,calc(100vw - 48px));padding:18px 22px;display:block;'+
+      'border:1px solid var(--line);background:rgba(14,14,13,.96);border-radius:3px;'+
+      'color:var(--sun);font-size:12px;text-align:center;line-height:1.8;';
+    e.textContent='当前环境不支持 WebGL，无法渲染三维地球。左侧任务信息与相关报道仍可查看。';
+    return;
   }
   const scene = viewer.scene;
   const lowPower = window.innerWidth < 760;
