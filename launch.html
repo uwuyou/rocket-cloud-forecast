@@ -496,6 +496,27 @@
     return e ? e.met : Infinity;
   })();
 
+  /* ---------- 相关报道（不依赖 Cesium，WebGL 不可用也能显示） ---------- */
+  if((R.news || []).length){
+    document.getElementById('news-eyebrow').hidden = false;
+    const nl = document.getElementById('newslist');
+    nl.hidden = false;
+    R.news.forEach(function(n){
+      const a = document.createElement('a');
+      a.className = 'news';
+      a.href = n.url || '#';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      const b = document.createElement('b');
+      b.textContent = n.title || '';
+      const s = document.createElement('span');
+      s.textContent = (n.site || '') + (n.published ? ' · ' + n.published : '');
+      a.appendChild(b);
+      a.appendChild(s);
+      nl.appendChild(a);
+    });
+  }
+
   /* ---------- Cesium ---------- */
   Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6InBjQzd5dm9CMGVHX0xEdG0iLCJqdGkiOiJhMWExZjllZi0yNzM1LTQ3ODAtYWJmMS00YzMxODZkOWJjNTUiLCJpZCI6NDg0OTM1LCJzdWIiOiJ1d3V5b3UiLCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoiZWFydGgzZCIsImlhdCI6MTc4ODk1MzIyNH0.Ibr514GpPiUQ2ldGOm1-ks7pBxqetO8FZYCUKn-_3Qk';
   let viewer;
@@ -1747,27 +1768,6 @@
     b.addEventListener('click', function(){ setMet(e.met); });
     evlist.appendChild(b);
   });
-
-  /* ---------- 相关报道 ---------- */
-  if((R.news || []).length){
-    document.getElementById('news-eyebrow').hidden = false;
-    const nl = document.getElementById('newslist');
-    nl.hidden = false;
-    R.news.forEach(function(n){
-      const a = document.createElement('a');
-      a.className = 'news';
-      a.href = n.url || '#';
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      const b = document.createElement('b');
-      b.textContent = n.title || '';
-      const s = document.createElement('span');
-      s.textContent = (n.site || '') + (n.published ? ' · ' + n.published : '');
-      a.appendChild(b);
-      a.appendChild(s);
-      nl.appendChild(a);
-    });
-  }
 
   const zoneColor = Cesium.Color.fromCssColorString('#d9a441');
   (R.zones || []).forEach(function(z){
