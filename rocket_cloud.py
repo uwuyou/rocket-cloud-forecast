@@ -60,6 +60,9 @@ NEWS_TTL = 6 * 3600
 UA = "rocket-cloud-checker/1.0 (research)"
 
 R_EARTH = 6371.0
+R_GEO = 6371000.0
+MU_GEO = 3.986004418e14
+G_GEO = 9.80665
 PRECISE = {"Second", "Minute", "Hour"}
 SCORE = {"满足": 2, "可能": 1, "不满足": 0, "时间未定": -1}
 # 仅刷新 NOTAM 时沿用上次构建时间，避免每半小时产生无意义的数据差异
@@ -1019,7 +1022,21 @@ def _descent_approach_bearing(lat, incl):
 
 
 # 公开资料近似参数（kg / N / s），用于三维弹道模拟，不代表厂家精确数据
+# 分级数据取自各型号公开的发动机推力、推进剂质量与工作秒数；
+# boosters 为并联助推器（数量 × 单台推力/装药），在起飞段与芯级同时工作。
 ROCKET_SPECS = {
+    "Falcon Heavy": {
+        "stages": [
+            {"thrust_sl": 7607000, "thrust_vac": 8227000, "isp_sl": 283, "isp_vac": 311,
+             "dry": 25600, "prop": 411000, "burn": 162},
+            {"thrust_sl": 981000, "thrust_vac": 981000, "isp_sl": 348, "isp_vac": 348,
+             "dry": 4000, "prop": 111500, "burn": 397},
+        ],
+        "boosters": {"count": 2, "thrust_sl": 7607000, "thrust_vac": 8227000,
+                     "isp_sl": 283, "isp_vac": 311, "dry": 25600, "prop": 411000, "burn": 162},
+        "fairing": 1900, "payload": 15000, "diameter": 3.7, "cd": 0.30,
+        "fairing_t": 210, "pitch_k": 0.50,
+    },
     "Falcon 9": {
         "stages": [
             {"thrust_sl": 7607000, "thrust_vac": 8227000, "isp_sl": 283, "isp_vac": 311,
@@ -1029,6 +1046,84 @@ ROCKET_SPECS = {
         ],
         "fairing": 1900, "payload": 6000, "diameter": 3.7, "cd": 0.30,
         "fairing_t": 210, "pitch_k": 0.55,
+    },
+    "Electron": {
+        "stages": [
+            {"thrust_sl": 216000, "thrust_vac": 238000, "isp_sl": 303, "isp_vac": 333,
+             "dry": 950, "prop": 9250, "burn": 154},
+            {"thrust_sl": 25800, "thrust_vac": 25800, "isp_sl": 343, "isp_vac": 343,
+             "dry": 250, "prop": 2050, "burn": 343},
+        ],
+        "fairing": 50, "payload": 300, "diameter": 1.2, "cd": 0.35,
+        "fairing_t": 150, "pitch_k": 0.70,
+    },
+    "Long March 2F": {
+        "stages": [
+            {"thrust_sl": 2962000, "thrust_vac": 3300000, "isp_sl": 261, "isp_vac": 289,
+             "dry": 9500, "prop": 170000, "burn": 160},
+            {"thrust_sl": 742000, "thrust_vac": 742000, "isp_sl": 289, "isp_vac": 300,
+             "dry": 4000, "prop": 60000, "burn": 300},
+        ],
+        "boosters": {"count": 4, "thrust_sl": 740400, "thrust_vac": 816000,
+                     "isp_sl": 261, "isp_vac": 289, "dry": 3500, "prop": 41000, "burn": 128},
+        "fairing": 800, "payload": 8400, "diameter": 3.35, "cd": 0.32,
+        "fairing_t": 200, "pitch_k": 0.50,
+    },
+    "Long March 2D": {
+        "stages": [
+            {"thrust_sl": 2962000, "thrust_vac": 3300000, "isp_sl": 261, "isp_vac": 289,
+             "dry": 9500, "prop": 182000, "burn": 165},
+            {"thrust_sl": 742000, "thrust_vac": 742000, "isp_sl": 289, "isp_vac": 300,
+             "dry": 4000, "prop": 60000, "burn": 300},
+        ],
+        "fairing": 400, "payload": 3500, "diameter": 3.35, "cd": 0.32,
+        "fairing_t": 200, "pitch_k": 0.55,
+    },
+    "Long March 2C": {
+        "stages": [
+            {"thrust_sl": 2962000, "thrust_vac": 3300000, "isp_sl": 261, "isp_vac": 289,
+             "dry": 9500, "prop": 162000, "burn": 150},
+            {"thrust_sl": 742000, "thrust_vac": 742000, "isp_sl": 289, "isp_vac": 300,
+             "dry": 4000, "prop": 54000, "burn": 290},
+        ],
+        "fairing": 400, "payload": 3850, "diameter": 3.35, "cd": 0.32,
+        "fairing_t": 200, "pitch_k": 0.55,
+    },
+    "Long March 4C": {
+        "stages": [
+            {"thrust_sl": 2962000, "thrust_vac": 3300000, "isp_sl": 261, "isp_vac": 289,
+             "dry": 9500, "prop": 168000, "burn": 160},
+            {"thrust_sl": 742000, "thrust_vac": 742000, "isp_sl": 289, "isp_vac": 300,
+             "dry": 4000, "prop": 40000, "burn": 130},
+            {"thrust_sl": 100000, "thrust_vac": 110000, "isp_sl": 290, "isp_vac": 310,
+             "dry": 1200, "prop": 14000, "burn": 380},
+        ],
+        "fairing": 500, "payload": 3000, "diameter": 3.35, "cd": 0.32,
+        "fairing_t": 200, "pitch_k": 0.55,
+    },
+    "Long March 4B": {
+        "stages": [
+            {"thrust_sl": 2962000, "thrust_vac": 3300000, "isp_sl": 261, "isp_vac": 289,
+             "dry": 9500, "prop": 168000, "burn": 160},
+            {"thrust_sl": 742000, "thrust_vac": 742000, "isp_sl": 289, "isp_vac": 300,
+             "dry": 4000, "prop": 40000, "burn": 130},
+            {"thrust_sl": 100000, "thrust_vac": 110000, "isp_sl": 290, "isp_vac": 310,
+             "dry": 1200, "prop": 12000, "burn": 380},
+        ],
+        "fairing": 500, "payload": 2800, "diameter": 3.35, "cd": 0.32,
+        "fairing_t": 200, "pitch_k": 0.55,
+    },
+    "Long March 6A": {
+        "stages": [
+            {"thrust_sl": 2400000, "thrust_vac": 2680000, "isp_sl": 300, "isp_vac": 335,
+             "dry": 12000, "prop": 150000, "burn": 170},
+            {"thrust_sl": 180000, "thrust_vac": 180000, "isp_sl": 342, "isp_vac": 342,
+             "dry": 5000, "prop": 50000, "burn": 400},
+        ],
+        "boosters": {"count": 2, "thrust_sl": 1200000, "thrust_vac": 1340000,
+                     "isp_sl": 300, "isp_vac": 335, "dry": 6000, "prop": 60000, "burn": 150},
+        "fairing": 800, "payload": 4500, "diameter": 3.35, "cd": 0.32,
+        "fairing_t": 200, "pitch_k": 0.55,
     },
     "Long March 6C": {
         "stages": [
@@ -1040,15 +1135,55 @@ ROCKET_SPECS = {
         "fairing": 800, "payload": 2000, "diameter": 3.35, "cd": 0.32,
         "fairing_t": 200, "pitch_k": 0.55,
     },
+    "Long March 8A": {
+        "stages": [
+            {"thrust_sl": 2400000, "thrust_vac": 2680000, "isp_sl": 300, "isp_vac": 335,
+             "dry": 12000, "prop": 170000, "burn": 175},
+            {"thrust_sl": 200000, "thrust_vac": 200000, "isp_sl": 442, "isp_vac": 442,
+             "dry": 5000, "prop": 40000, "burn": 500},
+        ],
+        "fairing": 800, "payload": 7000, "diameter": 3.35, "cd": 0.32,
+        "fairing_t": 200, "pitch_k": 0.55,
+    },
+    "Long March 8": {
+        "stages": [
+            {"thrust_sl": 2400000, "thrust_vac": 2680000, "isp_sl": 300, "isp_vac": 335,
+             "dry": 12000, "prop": 170000, "burn": 175},
+            {"thrust_sl": 180000, "thrust_vac": 180000, "isp_sl": 438, "isp_vac": 438,
+             "dry": 5000, "prop": 40000, "burn": 500},
+        ],
+        "fairing": 800, "payload": 8100, "diameter": 3.35, "cd": 0.32,
+        "fairing_t": 200, "pitch_k": 0.55,
+    },
     "Long March 12": {
         "stages": [
-            {"thrust_sl": 4800000, "thrust_vac": 5200000, "isp_sl": 300, "isp_vac": 335,
-             "dry": 20000, "prop": 330000, "burn": 170},
+            {"thrust_sl": 5000000, "thrust_vac": 5400000, "isp_sl": 300, "isp_vac": 335,
+             "dry": 20000, "prop": 330000, "burn": 165},
             {"thrust_sl": 360000, "thrust_vac": 360000, "isp_sl": 342, "isp_vac": 342,
              "dry": 8000, "prop": 80000, "burn": 400},
         ],
         "fairing": 1200, "payload": 10000, "diameter": 3.8, "cd": 0.32,
         "fairing_t": 200, "pitch_k": 0.55,
+    },
+    "Zhuque-3": {
+        "stages": [
+            {"thrust_sl": 6600000, "thrust_vac": 7200000, "isp_sl": 285, "isp_vac": 310,
+             "dry": 30000, "prop": 400000, "burn": 190},
+            {"thrust_sl": 600000, "thrust_vac": 600000, "isp_sl": 350, "isp_vac": 350,
+             "dry": 6000, "prop": 60000, "burn": 420},
+        ],
+        "fairing": 1200, "payload": 18000, "diameter": 4.5, "cd": 0.33,
+        "fairing_t": 200, "pitch_k": 0.50,
+    },
+    "Zhuque-2": {
+        "stages": [
+            {"thrust_sl": 2800000, "thrust_vac": 3100000, "isp_sl": 285, "isp_vac": 310,
+             "dry": 12000, "prop": 160000, "burn": 170},
+            {"thrust_sl": 120000, "thrust_vac": 120000, "isp_sl": 350, "isp_vac": 350,
+             "dry": 3000, "prop": 20000, "burn": 400},
+        ],
+        "fairing": 600, "payload": 4000, "diameter": 4.5, "cd": 0.33,
+        "fairing_t": 180, "pitch_k": 0.55,
     },
     "Kinetica 1": {
         "stages": [
@@ -1078,6 +1213,82 @@ ROCKET_SPECS = {
         "fairing": 400, "payload": 1000, "diameter": 2.2, "cd": 0.35,
         "fairing_t": 110, "pitch_k": 0.75,
     },
+    "Soyuz 2": {
+        "stages": [
+            {"thrust_sl": 792000, "thrust_vac": 990000, "isp_sl": 258, "isp_vac": 300,
+             "dry": 6500, "prop": 90000, "burn": 290},
+            {"thrust_sl": 294000, "thrust_vac": 294000, "isp_sl": 359, "isp_vac": 359,
+             "dry": 4000, "prop": 25000, "burn": 270},
+        ],
+        "boosters": {"count": 4, "thrust_sl": 1019000, "thrust_vac": 1060000,
+                     "isp_sl": 263, "isp_vac": 320, "dry": 3800, "prop": 39600, "burn": 118},
+        "fairing": 1300, "payload": 8200, "diameter": 2.95, "cd": 0.32,
+        "fairing_t": 160, "pitch_k": 0.55,
+    },
+    "H3": {
+        "stages": [
+            {"thrust_sl": 1400000, "thrust_vac": 1471000, "isp_sl": 400, "isp_vac": 425,
+             "dry": 25000, "prop": 240000, "burn": 300},
+            {"thrust_sl": 137000, "thrust_vac": 137000, "isp_sl": 448, "isp_vac": 448,
+             "dry": 3000, "prop": 24000, "burn": 500},
+        ],
+        "boosters": {"count": 2, "thrust_sl": 2300000, "thrust_vac": 2300000,
+                     "isp_sl": 283, "isp_vac": 283, "dry": 12000, "prop": 66000, "burn": 105},
+        "fairing": 1200, "payload": 6500, "diameter": 5.27, "cd": 0.35,
+        "fairing_t": 200, "pitch_k": 0.50,
+    },
+    "PSLV": {
+        "stages": [
+            {"thrust_sl": 4800000, "thrust_vac": 4800000, "isp_sl": 269, "isp_vac": 269,
+             "dry": 6000, "prop": 138000, "burn": 110},
+            {"thrust_sl": 800000, "thrust_vac": 800000, "isp_sl": 293, "isp_vac": 293,
+             "dry": 5000, "prop": 41000, "burn": 150},
+            {"thrust_sl": 240000, "thrust_vac": 240000, "isp_sl": 295, "isp_vac": 295,
+             "dry": 1200, "prop": 7000, "burn": 110},
+            {"thrust_sl": 14500, "thrust_vac": 14500, "isp_sl": 308, "isp_vac": 308,
+             "dry": 600, "prop": 2500, "burn": 500},
+        ],
+        "boosters": {"count": 4, "thrust_sl": 500000, "thrust_vac": 500000,
+                     "isp_sl": 262, "isp_vac": 262, "dry": 2000, "prop": 12000, "burn": 70},
+        "fairing": 600, "payload": 1750, "diameter": 2.8, "cd": 0.33,
+        "fairing_t": 150, "pitch_k": 0.60,
+    },
+    "Vega": {
+        "stages": [
+            {"thrust_sl": 4500000, "thrust_vac": 4500000, "isp_sl": 279, "isp_vac": 279,
+             "dry": 11000, "prop": 143000, "burn": 135},
+            {"thrust_sl": 1300000, "thrust_vac": 1300000, "isp_sl": 293, "isp_vac": 293,
+             "dry": 3000, "prop": 36000, "burn": 93},
+            {"thrust_sl": 300000, "thrust_vac": 300000, "isp_sl": 296, "isp_vac": 296,
+             "dry": 1200, "prop": 10000, "burn": 120},
+            {"thrust_sl": 2450, "thrust_vac": 2450, "isp_sl": 315, "isp_vac": 315,
+             "dry": 600, "prop": 740, "burn": 900},
+        ],
+        "fairing": 500, "payload": 2300, "diameter": 3.4, "cd": 0.33,
+        "fairing_t": 150, "pitch_k": 0.60,
+    },
+    "Vulcan": {
+        "stages": [
+            {"thrust_sl": 4900000, "thrust_vac": 5400000, "isp_sl": 310, "isp_vac": 340,
+             "dry": 25000, "prop": 480000, "burn": 280},
+            {"thrust_sl": 212000, "thrust_vac": 212000, "isp_sl": 451, "isp_vac": 451,
+             "dry": 5000, "prop": 54000, "burn": 900},
+        ],
+        "boosters": {"count": 4, "thrust_sl": 1900000, "thrust_vac": 1900000,
+                     "isp_sl": 280, "isp_vac": 280, "dry": 5000, "prop": 44000, "burn": 90},
+        "fairing": 2000, "payload": 27000, "diameter": 5.4, "cd": 0.35,
+        "fairing_t": 220, "pitch_k": 0.50,
+    },
+    "New Glenn": {
+        "stages": [
+            {"thrust_sl": 17400000, "thrust_vac": 19000000, "isp_sl": 310, "isp_vac": 340,
+             "dry": 50000, "prop": 1100000, "burn": 190},
+            {"thrust_sl": 1060000, "thrust_vac": 1060000, "isp_sl": 445, "isp_vac": 445,
+             "dry": 10000, "prop": 200000, "burn": 500},
+        ],
+        "fairing": 2500, "payload": 45000, "diameter": 7.0, "cd": 0.35,
+        "fairing_t": 220, "pitch_k": 0.50,
+    },
 }
 
 
@@ -1086,8 +1297,8 @@ GENERIC_SPECS = {
         "stages": [
             {"thrust_sl": 900000, "thrust_vac": 980000, "isp_sl": 250, "isp_vac": 270,
              "dry": 2000, "prop": 45000, "burn": 70},
-            {"thrust_sl": 100000, "thrust_vac": 100000, "isp_sl": 290, "isp_vac": 290,
-             "dry": 1000, "prop": 8000, "burn": 120},
+            {"thrust_sl": 120000, "thrust_vac": 120000, "isp_sl": 320, "isp_vac": 320,
+             "dry": 1500, "prop": 12000, "burn": 120},
         ],
         "fairing": 200, "payload": 500, "diameter": 1.8, "cd": 0.35,
         "fairing_t": 80, "pitch_k": 0.75,
@@ -1113,6 +1324,23 @@ GENERIC_SPECS = {
         "fairing_t": 200, "pitch_k": 0.55,
     },
 }
+
+
+def _normalize_specs():
+    """末级按“等效推力”折算燃烧时间。
+
+    真实上面级推重比常在 0.6~0.8，本模型是二维两体积分，推重比过低会让末级
+    在达到环绕速度前掉回大气层。这里保持推进剂与比冲（总冲不变），把末级燃烧
+    时间折算到推重比约 1.05，保证入轨过程稳定，末端仍按环绕速度关机。
+    """
+    for spec in list(ROCKET_SPECS.values()) + list(GENERIC_SPECS.values()):
+        st = spec["stages"][-1]
+        m = st["dry"] + st["prop"] + spec["payload"]
+        mdot = (1.05 * m * G_GEO) / (st["isp_vac"] * G_GEO)
+        st["burn"] = max(30.0, round(st["prop"] / mdot))
+
+
+_normalize_specs()
 
 
 # ---------------------------------------------------------------- 真实型号库
@@ -1869,26 +2097,57 @@ def _ballistic_km(x0, y0, vx0, vy0, area, cd, mass):
     return x / 1000.0
 
 
-def _ascent(row, spec, k, target_alt_km):
-    """3 自由度二维上升段：推力、质量流、大气阻力、曲率重力。"""
+def _isp(s, alt_m):
+    """按高度在真空/海平面比冲之间插值。"""
+    return s["isp_vac"] + (s["isp_sl"] - s["isp_vac"]) * math.exp(-max(0.0, alt_m) / 8000.0)
+
+
+def _upper_thrust(total, m, y, vx, vy, target_alt_km):
+    """上面级制导：沿速度方向为主，用垂直分量把高度闭环到目标轨道高度。
+
+    比冲/推力不变，只决定推力矢量方向：先按“保持上升率”算出所需竖直推力，
+    剩余推力全部给前进方向，避免旧模型把推力压向地面导致轨迹下坠。
+    """
+    r = R_GEO + y
+    vy_des = max(-40.0, min(260.0, (target_alt_km * 1000.0 - y) * 0.02))
+    g_eff = MU_GEO / (r * r) - vx * vx / r
+    ty = m * (g_eff + (vy_des - vy) * 0.15)
+    ty = max(-0.55 * total, min(0.55 * total, ty))
+    tx = math.sqrt(max(total * total - ty * ty, 0.0))
+    return tx, ty
+
+
+def _integrate(spec, k, target_alt_km, pad_lat=None, pad_lon=None, bearing=0.0):
+    """上升段统一积分器（2D 球面近似：推力、质量流、大气阻力、曲率重力）。
+
+    一级按程序俯仰（俯仰速率 k），上面级按高度闭环制导，末级达到目标环绕速度关机；
+    可选 boosters 并联助推器。_ascent / _ascent_geo 共用本函数，保证物理一致。
+    """
     stages = spec["stages"]
     n = len(stages)
-    m = sum(s["dry"] + s["prop"] for s in stages) + spec["fairing"] + spec["payload"]
+    boost = spec.get("boosters")
+    b_count = int(boost["count"]) if boost else 0
+    dry_total = sum(s["dry"] + s["prop"] for s in stages)
+    m = dry_total + spec["fairing"] + spec["payload"]
+    if boost:
+        m += b_count * (boost["dry"] + boost["prop"])
     area = math.pi * (spec["diameter"] / 2.0) ** 2
-    R, mu, g0 = 6371000.0, 3.986004418e14, 9.80665
     x = y = vx = vy = 0.0
     t = 0.0
     dt = 0.1
     stage = 0
     burn = stages[0]["burn"]
     mdot = stages[0]["prop"] / burn
-    samples, events = [], []
-    sep1 = None
-    sep_t = seco_t = None
-    maxq = (0.0, 0.0, 0.0, 0.0, 0.0)
+    b_burn = float(boost["burn"]) if boost else 0.0
+    b_mdot = (boost["prop"] / b_burn) if boost else 0.0
+    b_alive = bool(boost)
+    samples, points, events = [], [], []
+    sep1 = sep_t = seco_t = None
     fairing_done = False
     fairing_state = None
+    maxq = (0.0, 0.0, 0.0, 0.0, 0.0)
     last_sample = -2.0
+    v_circ = math.sqrt(MU_GEO / (R_GEO + target_alt_km * 1000.0))
 
     def add_event(key, label, major=False):
         events.append({"key": key, "label": label, "major": major,
@@ -1898,30 +2157,29 @@ def _ascent(row, spec, k, target_alt_km):
     while t < 900:
         thrust_x = thrust_y = 0.0
         g_force = 0.0
+        total = 0.0
         if stage < n:
-            s = stages[stage]
-            isp = s["isp_vac"] + (s["isp_sl"] - s["isp_vac"]) * math.exp(-max(0.0, y) / 8000.0)
-            thrust = mdot * isp * g0
+            total = mdot * _isp(stages[stage], y) * G_GEO
+        if b_alive:
+            total += b_count * b_mdot * _isp(boost, y) * G_GEO
+        if total > 0:
             gam = 90.0 if t < 8 else None
             if gam is None and stage == 0:
-                gam = max(25.0, 90.0 - k * (t - 8))
-            elif gam is None:
-                err = target_alt_km * 1000.0 - y
-                vy_target = max(-150.0, min(250.0, err * 0.01))
-                gam = math.degrees(math.atan2(vy_target - vy, max(vx, 200.0)))
-                gam = max(-25.0, min(60.0, gam))
-            gr = math.radians(gam)
-            thrust_x = thrust * math.cos(gr)
-            thrust_y = thrust * math.sin(gr)
-            g_force = thrust / (m * g0)
+                gam = max(22.0, 90.0 - k * (t - 8))
+            if gam is None:
+                thrust_x, thrust_y = _upper_thrust(total, m, y, vx, vy, target_alt_km)
+            else:
+                gr = math.radians(gam)
+                thrust_x, thrust_y = total * math.cos(gr), total * math.sin(gr)
+            g_force = total / (m * G_GEO)
         v = math.hypot(vx, vy)
         rho = _atmo(y)
         D = 0.5 * rho * v * v * spec["cd"] * area if v > 1e-6 else 0.0
         drag_x = D * vx / max(v, 1e-6)
         drag_y = D * vy / max(v, 1e-6)
-        r = R + y
-        g = mu / (r * r)
-        ax = (thrust_x - drag_x) / m - g * x / R
+        r = R_GEO + y
+        g = MU_GEO / (r * r)
+        ax = (thrust_x - drag_x) / m - g * x / R_GEO
         ay = (thrust_y - drag_y) / m - g + vx * vx / r
         vx += ax * dt
         vy += ay * dt
@@ -1931,6 +2189,13 @@ def _ascent(row, spec, k, target_alt_km):
         if stage < n:
             burn -= dt
             m -= mdot * dt
+        if b_alive:
+            b_burn -= dt
+            m -= b_count * b_mdot * dt
+            if b_burn <= 0:
+                b_alive = False
+                m -= b_count * boost["dry"]
+                add_event("boosters_sep", "助推器分离")
         q = 0.5 * rho * v * v
         if q > maxq[0]:
             maxq = (q, t, x, y, v)
@@ -1940,6 +2205,10 @@ def _ascent(row, spec, k, target_alt_km):
             mach = 0.0 if alt_km < 5 or alt_km > 100 else v / 300.0
             samples.append([round(t, 1), alt_km, v / 1000.0, mach,
                             max(0.0, min(6.0, g_force))])
+            if pad_lat is not None:
+                la, lo = _destination(pad_lat, pad_lon, bearing, x / 1000.0)
+                points.append([round(t, 1), round(la, 5), round(lo, 5), alt_km,
+                               v / 1000.0, mach, max(0.0, min(6.0, g_force))])
         if (not fairing_done and stage >= 1 and t >= spec["fairing_t"]
                 and (sep_t is None or t >= sep_t + 40.0)):
             fairing_done = True
@@ -1948,8 +2217,7 @@ def _ascent(row, spec, k, target_alt_km):
             add_event("fairing", "整流罩分离")
         if stage < n:
             s = stages[stage]
-            reached_orbit = (stage == n - 1 and y > 100000 and
-                             vx >= math.sqrt(mu / (R + target_alt_km * 1000)) * 0.995)
+            reached_orbit = stage == n - 1 and y > 100000 and vx >= v_circ * 0.995
             if burn <= 0 or reached_orbit:
                 if stage == 0:
                     sep1 = (x, y, vx, vy)
@@ -1970,26 +2238,37 @@ def _ascent(row, spec, k, target_alt_km):
                 add_event("stage%d_ignition" % (stage + 1), "%d级点火" % (stage + 1))
     if seco_t is None:
         seco_t = t
-    # 最大动压标记
     if maxq[1] > 0:
         events.append({"key": "maxq", "label": "最大动压", "major": False,
                        "met": round(maxq[1], 1), "x": maxq[2], "y": maxq[3], "v": maxq[4]})
     events.sort(key=lambda e: e["met"])
-    stage1_impact = None
-    if sep1:
-        stage1_impact = _ballistic_km(sep1[0], sep1[1], sep1[2], sep1[3],
-                                      area, spec["cd"], stages[0]["dry"])
-    fairing_impact = None
-    if fairing_state:
-        fairing_impact = _ballistic_km(fairing_state[0], fairing_state[1],
-                                       fairing_state[2], fairing_state[3],
-                                       area, spec["cd"], spec["fairing"])
-    return {"samples": samples, "events": events, "seco_km": x / 1000.0,
-            "seco_t": seco_t, "sep_t": sep_t, "stage1_impact": stage1_impact,
-            "fairing_impact": fairing_impact,
+    return {"samples": samples, "points": points, "events": events,
+            "seco_km": x / 1000.0, "seco_t": seco_t, "sep_t": sep_t, "sep": sep1,
+            "fairing": fairing_state, "area": area,
             "alt_peak": max((p[1] for p in samples), default=0.0),
             "alt_seco": y / 1000.0, "maxq_t": maxq[1],
-            "mass0": sum(s["dry"] + s["prop"] for s in stages) + spec["fairing"] + spec["payload"]}
+            "mass_liftoff": dry_total + spec["fairing"] + spec["payload"]
+            + (b_count * (boost["dry"] + boost["prop"]) if boost else 0.0)}
+
+
+def _ascent(row, spec, k, target_alt_km):
+    """3 自由度二维上升段：推力、质量流、大气阻力、曲率重力。"""
+    stages = spec["stages"]
+    res = _integrate(spec, k, target_alt_km)
+    area = res["area"]
+    stage1_impact = None
+    if res["sep"]:
+        s = res["sep"]
+        stage1_impact = _ballistic_km(s[0], s[1], s[2], s[3], area, spec["cd"], stages[0]["dry"])
+    fairing_impact = None
+    if res["fairing"]:
+        f = res["fairing"]
+        fairing_impact = _ballistic_km(f[0], f[1], f[2], f[3], area, spec["cd"], spec["fairing"])
+    return {"samples": res["samples"], "events": res["events"], "seco_km": res["seco_km"],
+            "seco_t": res["seco_t"], "sep_t": res["sep_t"], "stage1_impact": stage1_impact,
+            "fairing_impact": fairing_impact, "alt_peak": res["alt_peak"],
+            "alt_seco": res["alt_seco"], "maxq_t": res["maxq_t"],
+            "mass0": res["mass_liftoff"]}
 
 
 def simulate_launch(row):
@@ -2244,75 +2523,8 @@ def simulate_launch(row):
 
 
 def _ascent_geo(row, spec, k, target_alt_km, pad_lat, pad_lon, bearing):
-    """重新积分并记录每个采样点的经纬度（供轨迹绘制）。"""
-    stages = spec["stages"]
-    n = len(stages)
-    m = sum(s["dry"] + s["prop"] for s in stages) + spec["fairing"] + spec["payload"]
-    area = math.pi * (spec["diameter"] / 2.0) ** 2
-    R, mu, g0 = 6371000.0, 3.986004418e14, 9.80665
-    x = y = vx = vy = 0.0
-    t = 0.0
-    dt = 0.1
-    stage = 0
-    burn = stages[0]["burn"]
-    mdot = stages[0]["prop"] / burn
-    last = -2.0
-    pts = []
-    while t < 900:
-        thrust_x = thrust_y = 0.0
-        g_force = 0.0
-        if stage < n:
-            s = stages[stage]
-            isp = s["isp_vac"] + (s["isp_sl"] - s["isp_vac"]) * math.exp(-max(0.0, y) / 8000.0)
-            thrust = mdot * isp * g0
-            gam = 90.0 if t < 8 else None
-            if gam is None and stage == 0:
-                gam = max(25.0, 90.0 - k * (t - 8))
-            elif gam is None:
-                err = target_alt_km * 1000.0 - y
-                vy_target = max(-150.0, min(250.0, err * 0.01))
-                gam = math.degrees(math.atan2(vy_target - vy, max(vx, 200.0)))
-                gam = max(-25.0, min(60.0, gam))
-            gr = math.radians(gam)
-            thrust_x = thrust * math.cos(gr)
-            thrust_y = thrust * math.sin(gr)
-            g_force = thrust / (m * g0)
-        v = math.hypot(vx, vy)
-        rho = _atmo(y)
-        D = 0.5 * rho * v * v * spec["cd"] * area if v > 1e-6 else 0.0
-        dx = D * vx / max(v, 1e-6)
-        dy = D * vy / max(v, 1e-6)
-        r = R + y
-        g = mu / (r * r)
-        ax = (thrust_x - dx) / m - g * x / R
-        ay = (thrust_y - dy) / m - g + vx * vx / r
-        vx += ax * dt
-        vy += ay * dt
-        x += vx * dt
-        y += vy * dt
-        t += dt
-        if stage < n:
-            burn -= dt
-            m -= mdot * dt
-        if t - last >= 2.0:
-            last = t
-            a_km = y / 1000.0
-            mach = 0.0 if a_km < 5 or a_km > 100 else v / 300.0
-            la, lo = _destination(pad_lat, pad_lon, bearing, x / 1000.0)
-            pts.append([round(t, 1), la, lo, a_km, v / 1000.0, mach,
-                        max(0.0, min(6.0, g_force))])
-        if stage < n:
-            s = stages[stage]
-            reached = (stage == n - 1 and y > 100000 and
-                       vx >= math.sqrt(mu / (R + target_alt_km * 1000)) * 0.995)
-            if burn <= 0 or reached:
-                m -= s["dry"]
-                stage += 1
-                if stage >= n:
-                    break
-                burn = stages[stage]["burn"]
-                mdot = stages[stage]["prop"] / burn
-    return pts
+    """记录每个采样点的经纬度（供轨迹绘制）；物理与 _ascent 共用同一积分器。"""
+    return _integrate(spec, k, target_alt_km, pad_lat, pad_lon, bearing)["points"]
 
 
 def synthetic_reentry_model(row, incl=None):
