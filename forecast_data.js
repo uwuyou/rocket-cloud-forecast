@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-16T23:11:00Z",
+ "generated_at": "2026-12-17T03:25:44Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -7,7 +7,7 @@ window.FORECAST = {
   "满足": 3,
   "可能": 0,
   "不满足": 14,
-  "时间未定": 85,
+  "时间未定": 86,
   "返回": 2
  },
  "missions": [
@@ -31626,16 +31626,16 @@ window.FORECAST = {
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Go",
    "statusZh": "计划发射",
-   "utc": "2026-12-17 04:16",
-   "local": "2026-12-16 20:16",
+   "utc": "2026-12-17 06:19",
+   "local": "2026-12-16 22:19",
    "tzAbbr": "PST",
    "tzOffset": "UTC-08:00",
-   "h0": -40.9,
-   "shadow": 2057.0,
+   "h0": -65.7,
+   "shadow": 9083.0,
    "sunlit80": "否",
    "sunlit100": "否",
    "sunlit200": "否",
-   "reason": "夜间（h0 -40.9°），地影顶 2057 km，羽流不受光；窗口内 12-17 02:21Z（当地 18:21）可达「满足」（h0=-17.4°）",
+   "reason": "夜间（h0 -65.7°），地影顶 9083 km，羽流不受光；窗口内 12-17 02:21Z（当地 18:21）可达「满足」（h0=-17.4°）",
    "direction": "东南（约 155°，GLOBAL NOTAM）",
    "web": [
     {
@@ -31661,14 +31661,14 @@ window.FORECAST = {
    ],
    "st": "Go",
    "wx": {
-    "t": "2026-12-17T04:00",
-    "cloud": 1,
-    "wind": 19.5,
+    "t": "2026-12-17T06:00",
+    "cloud": 0,
+    "wind": 7.7,
     "precip": 0.0,
-    "temp": 14.9
+    "temp": 13.7
    },
-   "wea": 84,
-   "obs": 23,
+   "wea": 100,
+   "obs": 25,
    "land": {
     "attempt": true,
     "success": null,
@@ -31684,7 +31684,7 @@ window.FORECAST = {
    "desc": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data ",
    "ll2": "https://ll.thespacedevs.com/2.2.0/launch/05ffd064-8ad7-417e-a36c-905f046c602f/",
    "date": "2026-12-16",
-   "time": "20:16",
+   "time": "22:19",
    "curve": [
     [
      "00:00",
@@ -31962,9 +31962,9 @@ window.FORECAST = {
     "note": "B5591/26（单危险区，严格几何校验未通过，按时间+方位近似）"
    },
    "reentry": null,
-   "launchUrl": "launch.html?id=L202612170416",
+   "launchUrl": "launch.html?id=L202612170619",
    "tle": null,
-   "localFull": "2026-12-16 20:16",
+   "localFull": "2026-12-16 22:19",
    "lat": 34.632,
    "lon": -120.611
   },
@@ -32676,13 +32676,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-18T01:00",
-    "cloud": 41,
-    "wind": 13.4,
+    "cloud": 30,
+    "wind": 11.8,
     "precip": 0.2,
-    "temp": 24.9
+    "temp": 25.1
    },
-   "wea": 62,
-   "obs": 21,
+   "wea": 72,
+   "obs": 22,
    "land": null,
    "orbitName": "Sun-Synchronous Orbit",
    "orbit": "SSO",
@@ -32951,13 +32951,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-18T17:00",
-    "cloud": 93,
-    "wind": 0.6,
+    "cloud": 98,
+    "wind": 1.0,
     "precip": 0.0,
-    "temp": -13.5
+    "temp": -13.6
    },
-   "wea": 35,
-   "obs": 18,
+   "wea": 31,
+   "obs": 17,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -33276,13 +33276,13 @@ window.FORECAST = {
      }
     },
     {
-     "url": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj",
-     "title": "LF-04 Mission",
-     "src": "x.com",
-     "pub": "X",
+     "url": "https://www.youtube.com/watch?v=y1ltvm3biZM",
+     "title": "SpaceX Launches Falcon 9 with Amazon LEO (LF-04)",
+     "src": "youtube.com",
+     "pub": "NASASpaceflight",
      "type": {
-      "id": 1,
-      "name": "Official Webcast"
+      "id": 3,
+      "name": "Unofficial Webcast"
      }
     }
    ],
@@ -33290,12 +33290,12 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-19T09:00",
     "cloud": 100,
-    "wind": 8.0,
+    "wind": 11.6,
     "precip": 0.1,
-    "temp": 17.8
+    "temp": 17.6
    },
-   "wea": 29,
-   "obs": 17,
+   "wea": 24,
+   "obs": 16,
    "land": {
     "attempt": true,
     "success": null,
@@ -33958,7 +33958,7 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-19T17:00",
     "cloud": 0,
-    "wind": 5.5,
+    "wind": 5.9,
     "precip": 0.0,
     "temp": 16.6
    },
@@ -34302,17 +34302,38 @@ window.FORECAST = {
    "sunlit200": "是",
    "reason": "太阳在地平线附近（h0 28.2°），地面受光",
    "direction": "无 NOTAM 数据",
-   "web": [],
+   "web": [
+    {
+     "url": "https://www.youtube.com/watch?v=xf5Wf5uXIdI",
+     "title": "GO! - SpaceX - Starship - Flight 16 - Starlink 31-3 - Pad 2 - Starbase, TX - Space Affairs Live",
+     "src": "youtube.com",
+     "pub": "SPACE AFFAIRS",
+     "type": {
+      "id": 4,
+      "name": "Unofficial Re-stream"
+     }
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=HP8cnsgYsn8",
+     "title": "SPACEX LAUNCHES STARSHIP FLIGHT 16 - Launch & Booster Catch Attempt",
+     "src": "youtube.com",
+     "pub": "NASASpaceflight",
+     "type": {
+      "id": 3,
+      "name": "Unofficial Webcast"
+     }
+    }
+   ],
    "st": "Go",
    "wx": {
     "t": "2026-12-20T21:00",
     "cloud": 100,
-    "wind": 17.7,
+    "wind": 11.0,
     "precip": 0.5,
-    "temp": 18.3
+    "temp": 20.3
    },
-   "wea": 11,
-   "obs": 15,
+   "wea": 22,
+   "obs": 16,
    "land": {
     "attempt": true,
     "success": null,
@@ -34590,9 +34611,9 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-20T23:00",
     "cloud": 100,
-    "wind": 25.5,
+    "wind": 24.7,
     "precip": 0.0,
-    "temp": 16.7
+    "temp": 17.1
    },
    "wea": 15,
    "obs": 62,
@@ -34939,13 +34960,13 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-21T02:00",
-    "cloud": 34,
-    "wind": 24.2,
-    "precip": 0.1,
-    "temp": 20.3
+    "cloud": 71,
+    "wind": 32.8,
+    "precip": 0.0,
+    "temp": 22.5
    },
-   "wea": 60,
-   "obs": 20,
+   "wea": 35,
+   "obs": 18,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -35235,12 +35256,12 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-22T20:00",
-    "cloud": 1,
-    "wind": 22.8,
+    "cloud": 0,
+    "wind": 28.5,
     "precip": 0.0,
-    "temp": 10.4
+    "temp": 10.0
    },
-   "wea": 84,
+   "wea": 85,
    "obs": 23,
    "land": {
     "attempt": true,
@@ -39659,7 +39680,7 @@ window.FORECAST = {
    "lon": -75.488235
   },
   {
-   "id": 215,
+   "id": 216,
    "kind": "return",
    "past": false,
    "level": "返回",
@@ -39949,7 +39970,7 @@ window.FORECAST = {
    "lon": -106.3
   },
   {
-   "id": 216,
+   "id": 217,
    "kind": "return",
    "past": false,
    "level": "返回",
@@ -58854,6 +58875,275 @@ window.FORECAST = {
    "localFull": "",
    "lat": 28.60822681,
    "lon": -80.60428186
+  },
+  {
+   "id": 215,
+   "kind": "launch",
+   "past": false,
+   "level": "时间未定",
+   "source": "LL2",
+   "mission": "Vulcan VC4S | NROL-88",
+   "missionZh": "NROL-88",
+   "rocket": "Vulcan VC4S",
+   "rocketZh": "Vulcan VC4S",
+   "cloud": {
+    "model": "火神",
+    "fuel": "一级 甲烷/液氧 · 末级 液氢/液氧 · 固体推进剂助推",
+    "first": "甲烷/液氧",
+    "upper": "液氢/液氧",
+    "booster": "固体推进剂",
+    "score": 84,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；甲烷芯级 + 氢氧半人马上面级，易成云",
+    "estimated": false
+   },
+   "vehicle": "vulcan",
+   "payload": "sat",
+   "site": "Cape Canaveral SFS, FL, USA",
+   "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "时间未定",
+   "tzAbbr": "EDT",
+   "tzOffset": "UTC-04:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "web": [],
+   "st": "TBD",
+   "wx": null,
+   "wea": null,
+   "obs": null,
+   "land": null,
+   "orbitName": "Unknown",
+   "orbit": "N/A",
+   "incl": null,
+   "desc": "Classified payload for the US National Reconnaissance Office",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/c6cd904e-9770-474d-912a-e7bdfd6ca953/",
+   "date": "2027-06-29",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -34.21
+    ],
+    [
+     "00:30",
+     -36.47
+    ],
+    [
+     "01:00",
+     -37.81
+    ],
+    [
+     "01:30",
+     -38.17
+    ],
+    [
+     "02:00",
+     -37.53
+    ],
+    [
+     "02:30",
+     -35.92
+    ],
+    [
+     "03:00",
+     -33.43
+    ],
+    [
+     "03:30",
+     -30.17
+    ],
+    [
+     "04:00",
+     -26.25
+    ],
+    [
+     "04:30",
+     -21.79
+    ],
+    [
+     "05:00",
+     -16.9
+    ],
+    [
+     "05:30",
+     -11.64
+    ],
+    [
+     "06:00",
+     -6.1
+    ],
+    [
+     "06:30",
+     -0.33
+    ],
+    [
+     "07:00",
+     5.63
+    ],
+    [
+     "07:30",
+     11.74
+    ],
+    [
+     "08:00",
+     17.98
+    ],
+    [
+     "08:30",
+     24.31
+    ],
+    [
+     "09:00",
+     30.73
+    ],
+    [
+     "09:30",
+     37.22
+    ],
+    [
+     "10:00",
+     43.75
+    ],
+    [
+     "10:30",
+     50.31
+    ],
+    [
+     "11:00",
+     56.9
+    ],
+    [
+     "11:30",
+     63.47
+    ],
+    [
+     "12:00",
+     70.0
+    ],
+    [
+     "12:30",
+     76.36
+    ],
+    [
+     "13:00",
+     82.09
+    ],
+    [
+     "13:30",
+     84.55
+    ],
+    [
+     "14:00",
+     80.63
+    ],
+    [
+     "14:30",
+     74.62
+    ],
+    [
+     "15:00",
+     68.2
+    ],
+    [
+     "15:30",
+     61.65
+    ],
+    [
+     "16:00",
+     55.07
+    ],
+    [
+     "16:30",
+     48.49
+    ],
+    [
+     "17:00",
+     41.93
+    ],
+    [
+     "17:30",
+     35.41
+    ],
+    [
+     "18:00",
+     28.94
+    ],
+    [
+     "18:30",
+     22.54
+    ],
+    [
+     "19:00",
+     16.23
+    ],
+    [
+     "19:30",
+     10.02
+    ],
+    [
+     "20:00",
+     3.94
+    ],
+    [
+     "20:30",
+     -1.97
+    ],
+    [
+     "21:00",
+     -7.69
+    ],
+    [
+     "21:30",
+     -13.16
+    ],
+    [
+     "22:00",
+     -18.32
+    ],
+    [
+     "22:30",
+     -23.11
+    ],
+    [
+     "23:00",
+     -27.43
+    ],
+    [
+     "23:30",
+     -31.18
+    ],
+    [
+     "00:00",
+     -34.25
+    ]
+   ],
+   "twilight": [
+    [
+     "04:54",
+     "06:26"
+    ],
+    [
+     "20:26",
+     "21:58"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202706300000-eb78",
+   "tle": null,
+   "localFull": "",
+   "lat": 28.58341025,
+   "lon": -80.58303644
   },
   {
    "id": 187,
