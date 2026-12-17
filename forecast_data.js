@@ -1,12 +1,12 @@
 window.FORECAST = {
- "generated_at": "2026-12-17T10:19:57Z",
+ "generated_at": "2026-12-17T16:47:51Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
  "summary": {
   "满足": 3,
   "可能": 0,
-  "不满足": 14,
+  "不满足": 15,
   "时间未定": 86,
   "返回": 2
  },
@@ -31660,7 +31660,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 117,
+   "id": 116,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -31982,329 +31982,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 116,
-   "kind": "launch",
-   "past": false,
-   "level": "不满足",
-   "source": "GLOBAL NOTAM",
-   "mission": "Jiuquan Satellite Launch Center, People's Republic of China aerospace activity",
-   "missionZh": "酒泉卫星发射中心（中国·甘肃） · 航天发射（NOTAM 推定）",
-   "rocket": "",
-   "rocketZh": "待确认",
-   "cloud": {
-    "model": "未知型号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 80,
-    "grade": "A",
-    "label": "较佳",
-    "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
-    "estimated": true
-   },
-   "vehicle": "medium",
-   "payload": "sat",
-   "site": "Jiuquan Satellite Launch Center, People's Republic of China",
-   "siteZh": "酒泉卫星发射中心（中国·甘肃）",
-   "status": "NOTAM",
-   "statusZh": "NOTAM 窗口（任务待确认）",
-   "utc": "2026-12-17 13:00",
-   "local": "2026-12-17 21:00",
-   "tzAbbr": "北京时间",
-   "tzOffset": "UTC+08:00",
-   "h0": -34.5,
-   "shadow": 1356,
-   "sunlit80": "否",
-   "sunlit100": "否",
-   "sunlit200": "否",
-   "reason": "A6547/26 航天活动窗口 12-17 13:00Z–12-18 04:38Z（夜间（h0 -34.5°），地影顶 1356 km，羽流不受光）；LL2 暂无对应任务，按落区反推发射场；另含 A6548/26",
-   "direction": "东南（约 135°，GLOBAL NOTAM）",
-   "web": [],
-   "st": "NOTAM",
-   "wx": null,
-   "wea": null,
-   "obs": 25,
-   "land": null,
-   "orbitName": "",
-   "orbit": "",
-   "incl": null,
-   "desc": "",
-   "ll2": "",
-   "date": "2026-12-17",
-   "time": "21:00",
-   "curve": [
-    [
-     "00:00",
-     -66.45
-    ],
-    [
-     "00:30",
-     -70.08
-    ],
-    [
-     "01:00",
-     -72.17
-    ],
-    [
-     "01:30",
-     -72.16
-    ],
-    [
-     "02:00",
-     -70.05
-    ],
-    [
-     "02:30",
-     -66.42
-    ],
-    [
-     "03:00",
-     -61.85
-    ],
-    [
-     "03:30",
-     -56.75
-    ],
-    [
-     "04:00",
-     -51.35
-    ],
-    [
-     "04:30",
-     -45.79
-    ],
-    [
-     "05:00",
-     -40.15
-    ],
-    [
-     "05:30",
-     -34.49
-    ],
-    [
-     "06:00",
-     -28.84
-    ],
-    [
-     "06:30",
-     -23.25
-    ],
-    [
-     "07:00",
-     -17.74
-    ],
-    [
-     "07:30",
-     -12.35
-    ],
-    [
-     "08:00",
-     -7.12
-    ],
-    [
-     "08:30",
-     -2.08
-    ],
-    [
-     "09:00",
-     2.72
-    ],
-    [
-     "09:30",
-     7.24
-    ],
-    [
-     "10:00",
-     11.43
-    ],
-    [
-     "10:30",
-     15.2
-    ],
-    [
-     "11:00",
-     18.51
-    ],
-    [
-     "11:30",
-     21.28
-    ],
-    [
-     "12:00",
-     23.43
-    ],
-    [
-     "12:30",
-     24.91
-    ],
-    [
-     "13:00",
-     25.66
-    ],
-    [
-     "13:30",
-     25.66
-    ],
-    [
-     "14:00",
-     24.91
-    ],
-    [
-     "14:30",
-     23.44
-    ],
-    [
-     "15:00",
-     21.29
-    ],
-    [
-     "15:30",
-     18.53
-    ],
-    [
-     "16:00",
-     15.22
-    ],
-    [
-     "16:30",
-     11.44
-    ],
-    [
-     "17:00",
-     7.26
-    ],
-    [
-     "17:30",
-     2.74
-    ],
-    [
-     "18:00",
-     -2.06
-    ],
-    [
-     "18:30",
-     -7.1
-    ],
-    [
-     "19:00",
-     -12.33
-    ],
-    [
-     "19:30",
-     -17.72
-    ],
-    [
-     "20:00",
-     -23.22
-    ],
-    [
-     "20:30",
-     -28.81
-    ],
-    [
-     "21:00",
-     -34.46
-    ],
-    [
-     "21:30",
-     -40.13
-    ],
-    [
-     "22:00",
-     -45.77
-    ],
-    [
-     "22:30",
-     -51.33
-    ],
-    [
-     "23:00",
-     -56.73
-    ],
-    [
-     "23:30",
-     -61.84
-    ],
-    [
-     "00:00",
-     -66.41
-    ]
-   ],
-   "twilight": [
-    [
-     "06:59",
-     "08:36"
-    ],
-    [
-     "17:54",
-     "19:31"
-    ]
-   ],
-   "faa": null,
-   "dir": {
-    "source": "GLOBAL NOTAM",
-    "bearing": 135.4,
-    "compass": "东南",
-    "span": [
-     118.3,
-     152.0
-    ],
-    "max_km": 211.0,
-    "confidence": "中",
-    "notams": [
-     "A6547/26",
-     "A6548/26"
-    ],
-    "polygons": [
-     [
-      [
-       40.182222,
-       101.913056
-      ],
-      [
-       40.195833,
-       101.156389
-      ],
-      [
-       39.522778,
-       101.158889
-      ],
-      [
-       39.520833,
-       101.935
-      ]
-     ],
-     [
-      [
-       40.07,
-       105.68
-      ],
-      [
-       40.088056,
-       105.268611
-      ],
-      [
-       39.464167,
-       105.1975
-      ],
-      [
-       39.45,
-       105.636667
-      ]
-     ]
-    ],
-    "note": "A6547/26 落区质心方位（CHINA）"
-   },
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612171300",
-   "tle": null,
-   "localFull": "2026-12-17 21:00",
-   "lat": 40.891596,
-   "lon": 100.217289
-  },
-  {
-   "id": 118,
+   "id": 117,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -32367,13 +32045,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-18T01:00",
-    "cloud": 73,
-    "wind": 10.8,
-    "precip": 0.2,
-    "temp": 25.4
+    "cloud": 91,
+    "wind": 10.9,
+    "precip": 0.1,
+    "temp": 25.6
    },
-   "wea": 43,
-   "obs": 19,
+   "wea": 31,
+   "obs": 17,
    "land": null,
    "orbitName": "Sun-Synchronous Orbit",
    "orbit": "SSO",
@@ -32600,7 +32278,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 119,
+   "id": 118,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -32643,9 +32321,9 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-18T17:00",
     "cloud": 88,
-    "wind": 0.9,
+    "wind": 0.8,
     "precip": 0.0,
-    "temp": -14.0
+    "temp": -13.6
    },
    "wea": 38,
    "obs": 18,
@@ -32917,7 +32595,7 @@ window.FORECAST = {
    "lon": 111.5802
   },
   {
-   "id": 120,
+   "id": 119,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -32981,12 +32659,12 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-19T09:00",
     "cloud": 100,
-    "wind": 14.7,
+    "wind": 18.7,
     "precip": 0.0,
-    "temp": 17.7
+    "temp": 15.5
    },
-   "wea": 20,
-   "obs": 16,
+   "wea": 15,
+   "obs": 15,
    "land": {
     "attempt": true,
     "success": null,
@@ -33585,7 +33263,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 121,
+   "id": 120,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -33649,9 +33327,9 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-19T17:00",
     "cloud": 0,
-    "wind": 6.5,
+    "wind": 5.1,
     "precip": 0.0,
-    "temp": 16.5
+    "temp": 16.8
    },
    "wea": 100,
    "obs": 25,
@@ -33955,7 +33633,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 122,
+   "id": 121,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -34019,11 +33697,11 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-20T21:00",
     "cloud": 100,
-    "wind": 13.7,
-    "precip": 0.4,
-    "temp": 21.0
+    "wind": 12.7,
+    "precip": 0.5,
+    "temp": 18.4
    },
-   "wea": 18,
+   "wea": 19,
    "obs": 16,
    "land": {
     "attempt": true,
@@ -34296,7 +33974,7 @@ window.FORECAST = {
    "sunlit100": "是",
    "sunlit200": "是",
    "reason": "地面已暗（h0 -2.1°，地影顶 4 km），80~100 km 羽流受光",
-   "direction": "东南（约 140°，GLOBAL NOTAM）",
+   "direction": "无 NOTAM 数据",
    "web": [],
    "st": "TBC",
    "wx": {
@@ -34525,82 +34203,7 @@ window.FORECAST = {
     ]
    ],
    "faa": null,
-   "dir": {
-    "source": "GLOBAL NOTAM",
-    "bearing": 140.1,
-    "compass": "东南",
-    "span": [
-     138.9,
-     141.7
-    ],
-    "max_km": 1743.1,
-    "confidence": "高",
-    "notams": [
-     "B6526/26",
-     "B6527/26"
-    ],
-    "polygons": [
-     [
-      [
-       13.283333,
-       115.916667
-      ],
-      [
-       13.616667,
-       116.35
-      ],
-      [
-       12.766667,
-       117.05
-      ],
-      [
-       12.433333,
-       116.616667
-      ]
-     ],
-     [
-      [
-       8.0,
-       119.966667
-      ],
-      [
-       8.433333,
-       120.533333
-      ],
-      [
-       7.583333,
-       121.2
-      ],
-      [
-       7.466667,
-       121.166667
-      ],
-      [
-       7.15,
-       120.733333
-      ],
-      [
-       7.133333,
-       120.616667
-      ]
-     ]
-    ],
-    "chain": [
-     {
-      "lat": 13.025,
-      "lon": 116.483,
-      "id": "B6526/26",
-      "km": 940.6
-     },
-     {
-      "lat": 7.628,
-      "lon": 120.703,
-      "id": "B6527/26",
-      "km": 1697.6
-     }
-    ],
-    "note": "B6526/26、B6527/26（残骸区链，严格射向校验通过）"
-   },
+   "dir": null,
    "reentry": null,
    "launchUrl": "launch.html?id=L202612202300",
    "tle": null,
@@ -34609,7 +34212,7 @@ window.FORECAST = {
    "lon": 110.930753
   },
   {
-   "id": 123,
+   "id": 122,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -34885,24 +34488,24 @@ window.FORECAST = {
     "polygons": [
      [
       [
-       12.96667,
-       116.13333
+       12.966667,
+       116.133333
       ],
       [
        13.3,
-       116.58333
+       116.583333
       ],
       [
-       12.43333,
-       117.26667
+       12.433333,
+       117.266667
       ],
       [
-       12.08333,
-       116.81667
+       12.083333,
+       116.816667
       ]
      ]
     ],
-    "note": "B6683/26 落区质心方位（RPHI）"
+    "note": "B6683/26 落区质心方位（PHILIPPINES）"
    },
    "reentry": null,
    "launchUrl": "launch.html?id=L202612210035",
@@ -34912,7 +34515,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 124,
+   "id": 123,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -34954,13 +34557,13 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-21T02:00",
-    "cloud": 40,
-    "wind": 29.1,
-    "precip": 0.1,
-    "temp": 20.0
+    "cloud": 60,
+    "wind": 34.0,
+    "precip": 0.0,
+    "temp": 21.9
    },
-   "wea": 56,
-   "obs": 20,
+   "wea": 43,
+   "obs": 19,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -35187,6 +34790,309 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
+   "id": 124,
+   "kind": "launch",
+   "past": false,
+   "level": "不满足",
+   "source": "GLOBAL NOTAM",
+   "mission": "Jiuquan Satellite Launch Center, People's Republic of China aerospace activity",
+   "missionZh": "酒泉卫星发射中心（中国·甘肃） · 航天发射（NOTAM 推定）",
+   "rocket": "",
+   "rocketZh": "待确认",
+   "cloud": {
+    "model": "未知型号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 80,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
+    "estimated": true
+   },
+   "vehicle": "medium",
+   "payload": "sat",
+   "site": "Jiuquan Satellite Launch Center, People's Republic of China",
+   "siteZh": "酒泉卫星发射中心（中国·甘肃）",
+   "status": "NOTAM",
+   "statusZh": "NOTAM 窗口（任务待确认）",
+   "utc": "2026-12-21 18:28",
+   "local": "2026-12-22 02:28",
+   "tzAbbr": "北京时间",
+   "tzOffset": "UTC+08:00",
+   "h0": -67.1,
+   "shadow": 10009,
+   "sunlit80": "否",
+   "sunlit100": "否",
+   "sunlit200": "否",
+   "reason": "A6576/26 航天活动窗口 12-21 18:28Z–12-21 18:50Z（夜间（h0 -67.1°），地影顶 10009 km，羽流不受光）；LL2 暂无对应任务，按落区反推发射场",
+   "direction": "东南（约 134°，GLOBAL NOTAM）",
+   "web": [],
+   "st": "NOTAM",
+   "wx": null,
+   "wea": null,
+   "obs": 25,
+   "land": null,
+   "orbitName": "",
+   "orbit": "",
+   "incl": null,
+   "desc": "",
+   "ll2": "",
+   "date": "2026-12-22",
+   "time": "02:28",
+   "curve": [
+    [
+     "00:00",
+     -66.19
+    ],
+    [
+     "00:30",
+     -69.92
+    ],
+    [
+     "01:00",
+     -72.17
+    ],
+    [
+     "01:30",
+     -72.34
+    ],
+    [
+     "02:00",
+     -70.39
+    ],
+    [
+     "02:30",
+     -66.84
+    ],
+    [
+     "03:00",
+     -62.32
+    ],
+    [
+     "03:30",
+     -57.25
+    ],
+    [
+     "04:00",
+     -51.86
+    ],
+    [
+     "04:30",
+     -46.31
+    ],
+    [
+     "05:00",
+     -40.67
+    ],
+    [
+     "05:30",
+     -35.01
+    ],
+    [
+     "06:00",
+     -29.36
+    ],
+    [
+     "06:30",
+     -23.76
+    ],
+    [
+     "07:00",
+     -18.25
+    ],
+    [
+     "07:30",
+     -12.85
+    ],
+    [
+     "08:00",
+     -7.61
+    ],
+    [
+     "08:30",
+     -2.55
+    ],
+    [
+     "09:00",
+     2.27
+    ],
+    [
+     "09:30",
+     6.82
+    ],
+    [
+     "10:00",
+     11.02
+    ],
+    [
+     "10:30",
+     14.84
+    ],
+    [
+     "11:00",
+     18.18
+    ],
+    [
+     "11:30",
+     20.99
+    ],
+    [
+     "12:00",
+     23.2
+    ],
+    [
+     "12:30",
+     24.73
+    ],
+    [
+     "13:00",
+     25.54
+    ],
+    [
+     "13:30",
+     25.61
+    ],
+    [
+     "14:00",
+     24.92
+    ],
+    [
+     "14:30",
+     23.51
+    ],
+    [
+     "15:00",
+     21.42
+    ],
+    [
+     "15:30",
+     18.7
+    ],
+    [
+     "16:00",
+     15.44
+    ],
+    [
+     "16:30",
+     11.71
+    ],
+    [
+     "17:00",
+     7.56
+    ],
+    [
+     "17:30",
+     3.07
+    ],
+    [
+     "18:00",
+     -1.71
+    ],
+    [
+     "18:30",
+     -6.73
+    ],
+    [
+     "19:00",
+     -11.94
+    ],
+    [
+     "19:30",
+     -17.31
+    ],
+    [
+     "20:00",
+     -22.81
+    ],
+    [
+     "20:30",
+     -28.39
+    ],
+    [
+     "21:00",
+     -34.04
+    ],
+    [
+     "21:30",
+     -39.7
+    ],
+    [
+     "22:00",
+     -45.35
+    ],
+    [
+     "22:30",
+     -50.92
+    ],
+    [
+     "23:00",
+     -56.34
+    ],
+    [
+     "23:30",
+     -61.48
+    ],
+    [
+     "00:00",
+     -66.12
+    ]
+   ],
+   "twilight": [
+    [
+     "07:02",
+     "08:39"
+    ],
+    [
+     "17:56",
+     "19:33"
+    ]
+   ],
+   "faa": null,
+   "dir": {
+    "source": "GLOBAL NOTAM",
+    "bearing": 134.1,
+    "compass": "东南",
+    "span": [
+     128.4,
+     138.8
+    ],
+    "max_km": 207.8,
+    "confidence": "中",
+    "notams": [
+     "A6576/26"
+    ],
+    "polygons": [
+     [
+      [
+       39.783333,
+       101.483333
+      ],
+      [
+       39.95,
+       101.75
+      ],
+      [
+       39.666667,
+       102.066667
+      ],
+      [
+       39.483333,
+       101.8
+      ]
+     ]
+    ],
+    "note": "A6576/26 落区质心方位（CHINA）"
+   },
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612211828",
+   "tle": null,
+   "localFull": "2026-12-22 02:28",
+   "lat": 40.891596,
+   "lon": 100.217289
+  },
+  {
    "id": 125,
    "kind": "launch",
    "past": false,
@@ -35250,13 +35156,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-22T20:00",
-    "cloud": 7,
-    "wind": 28.9,
+    "cloud": 34,
+    "wind": 30.8,
     "precip": 0.0,
-    "temp": 10.9
+    "temp": 10.8
    },
-   "wea": 80,
-   "obs": 23,
+   "wea": 61,
+   "obs": 21,
    "land": {
     "attempt": true,
     "success": null,
@@ -36135,6 +36041,309 @@ window.FORECAST = {
    "lon": -52.775
   },
   {
+   "id": 127,
+   "kind": "launch",
+   "past": false,
+   "level": "不满足",
+   "source": "GLOBAL NOTAM",
+   "mission": "Wenchang Space Launch Site, People's Republic of China aerospace activity",
+   "missionZh": "文昌航天发射场（中国·海南） · 航天发射（NOTAM 推定）",
+   "rocket": "",
+   "rocketZh": "待确认",
+   "cloud": {
+    "model": "未知型号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 80,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "（估算）煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；型号公开资料不足，按推进剂类型估算",
+    "estimated": true
+   },
+   "vehicle": "medium",
+   "payload": "sat",
+   "site": "Wenchang Space Launch Site, People's Republic of China",
+   "siteZh": "文昌航天发射场（中国·海南）",
+   "status": "NOTAM",
+   "statusZh": "NOTAM 窗口（任务待确认）",
+   "utc": "2026-12-24 14:21",
+   "local": "2026-12-24 22:21",
+   "tzAbbr": "北京时间",
+   "tzOffset": "UTC+08:00",
+   "h0": -58.5,
+   "shadow": 5812,
+   "sunlit80": "否",
+   "sunlit100": "否",
+   "sunlit200": "否",
+   "reason": "A6577/26 航天活动窗口 12-24 14:21Z–12-24 14:46Z（夜间（h0 -58.5°），地影顶 5812 km，羽流不受光）；LL2 暂无对应任务，按落区反推发射场",
+   "direction": "东南偏南（约 154°，GLOBAL NOTAM）",
+   "web": [],
+   "st": "NOTAM",
+   "wx": null,
+   "wea": null,
+   "obs": 25,
+   "land": null,
+   "orbitName": "",
+   "orbit": "",
+   "incl": null,
+   "desc": "",
+   "ll2": "",
+   "date": "2026-12-24",
+   "time": "22:21",
+   "curve": [
+    [
+     "00:00",
+     -80.92
+    ],
+    [
+     "00:30",
+     -85.97
+    ],
+    [
+     "01:00",
+     -83.12
+    ],
+    [
+     "01:30",
+     -76.75
+    ],
+    [
+     "02:00",
+     -69.99
+    ],
+    [
+     "02:30",
+     -63.13
+    ],
+    [
+     "03:00",
+     -56.25
+    ],
+    [
+     "03:30",
+     -49.38
+    ],
+    [
+     "04:00",
+     -42.52
+    ],
+    [
+     "04:30",
+     -35.69
+    ],
+    [
+     "05:00",
+     -28.9
+    ],
+    [
+     "05:30",
+     -22.15
+    ],
+    [
+     "06:00",
+     -15.47
+    ],
+    [
+     "06:30",
+     -8.87
+    ],
+    [
+     "07:00",
+     -2.37
+    ],
+    [
+     "07:30",
+     4.02
+    ],
+    [
+     "08:00",
+     10.25
+    ],
+    [
+     "08:30",
+     16.29
+    ],
+    [
+     "09:00",
+     22.09
+    ],
+    [
+     "09:30",
+     27.57
+    ],
+    [
+     "10:00",
+     32.64
+    ],
+    [
+     "10:30",
+     37.19
+    ],
+    [
+     "11:00",
+     41.07
+    ],
+    [
+     "11:30",
+     44.1
+    ],
+    [
+     "12:00",
+     46.12
+    ],
+    [
+     "12:30",
+     46.96
+    ],
+    [
+     "13:00",
+     46.58
+    ],
+    [
+     "13:30",
+     44.99
+    ],
+    [
+     "14:00",
+     42.33
+    ],
+    [
+     "14:30",
+     38.75
+    ],
+    [
+     "15:00",
+     34.44
+    ],
+    [
+     "15:30",
+     29.54
+    ],
+    [
+     "16:00",
+     24.2
+    ],
+    [
+     "16:30",
+     18.52
+    ],
+    [
+     "17:00",
+     12.56
+    ],
+    [
+     "17:30",
+     6.4
+    ],
+    [
+     "18:00",
+     0.07
+    ],
+    [
+     "18:30",
+     -6.4
+    ],
+    [
+     "19:00",
+     -12.97
+    ],
+    [
+     "19:30",
+     -19.62
+    ],
+    [
+     "20:00",
+     -26.34
+    ],
+    [
+     "20:30",
+     -33.12
+    ],
+    [
+     "21:00",
+     -39.93
+    ],
+    [
+     "21:30",
+     -46.78
+    ],
+    [
+     "22:00",
+     -53.65
+    ],
+    [
+     "22:30",
+     -60.53
+    ],
+    [
+     "23:00",
+     -67.4
+    ],
+    [
+     "23:30",
+     -74.22
+    ],
+    [
+     "00:00",
+     -80.82
+    ]
+   ],
+   "twilight": [
+    [
+     "05:49",
+     "07:06"
+    ],
+    [
+     "18:05",
+     "19:22"
+    ]
+   ],
+   "faa": null,
+   "dir": {
+    "source": "GLOBAL NOTAM",
+    "bearing": 153.5,
+    "compass": "东南偏南",
+    "span": [
+     138.3,
+     163.3
+    ],
+    "max_km": 200.9,
+    "confidence": "中",
+    "notams": [
+     "A6577/26"
+    ],
+    "polygons": [
+     [
+      [
+       18.45,
+       111.033333
+      ],
+      [
+       18.883333,
+       111.65
+      ],
+      [
+       18.316667,
+       112.133333
+      ],
+      [
+       17.866667,
+       111.483333
+      ]
+     ]
+    ],
+    "note": "A6577/26 落区质心方位（CHINA）"
+   },
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612241421",
+   "tle": null,
+   "localFull": "2026-12-24 22:21",
+   "lat": 19.59755,
+   "lon": 110.936481
+  },
+  {
    "id": 20,
    "kind": "launch",
    "past": false,
@@ -36438,7 +36647,7 @@ window.FORECAST = {
    "lon": 123.7
   },
   {
-   "id": 127,
+   "id": 128,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -36707,7 +36916,7 @@ window.FORECAST = {
    "lon": 130.97564
   },
   {
-   "id": 128,
+   "id": 129,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -36976,7 +37185,7 @@ window.FORECAST = {
    "lon": 135.889502
   },
   {
-   "id": 129,
+   "id": 130,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -37245,7 +37454,7 @@ window.FORECAST = {
    "lon": 131.0821319
   },
   {
-   "id": 130,
+   "id": 131,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -37522,7 +37731,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 132,
+   "id": 133,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -37791,7 +38000,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 133,
+   "id": 134,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -38060,7 +38269,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 134,
+   "id": 135,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -38329,7 +38538,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 135,
+   "id": 136,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -38598,7 +38807,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 136,
+   "id": 137,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -38867,7 +39076,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 137,
+   "id": 138,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -39136,7 +39345,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 139,
+   "id": 140,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -39405,7 +39614,7 @@ window.FORECAST = {
    "lon": -75.488235
   },
   {
-   "id": 140,
+   "id": 141,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -39674,7 +39883,7 @@ window.FORECAST = {
    "lon": -75.488235
   },
   {
-   "id": 216,
+   "id": 217,
    "kind": "return",
    "past": false,
    "level": "返回",
@@ -39964,7 +40173,7 @@ window.FORECAST = {
    "lon": -106.3
   },
   {
-   "id": 217,
+   "id": 218,
    "kind": "return",
    "past": false,
    "level": "返回",
@@ -40254,7 +40463,7 @@ window.FORECAST = {
    "lon": -80.65
   },
   {
-   "id": 131,
+   "id": 132,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -40523,7 +40732,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 138,
+   "id": 139,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -40792,7 +41001,7 @@ window.FORECAST = {
    "lon": 121.235103
   },
   {
-   "id": 141,
+   "id": 142,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -41061,7 +41270,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 142,
+   "id": 143,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -41330,7 +41539,7 @@ window.FORECAST = {
    "lon": 110.944443
   },
   {
-   "id": 143,
+   "id": 144,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -41607,7 +41816,7 @@ window.FORECAST = {
    "lon": 100.217289
   },
   {
-   "id": 144,
+   "id": 145,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -41876,7 +42085,7 @@ window.FORECAST = {
    "lon": 126.366667
   },
   {
-   "id": 145,
+   "id": 146,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -42145,7 +42354,7 @@ window.FORECAST = {
    "lon": 121.188333
   },
   {
-   "id": 146,
+   "id": 147,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -42414,7 +42623,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 147,
+   "id": 148,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -42683,7 +42892,7 @@ window.FORECAST = {
    "lon": -80.58303644
   },
   {
-   "id": 148,
+   "id": 149,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -42952,7 +43161,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 149,
+   "id": 150,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -43221,7 +43430,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 150,
+   "id": 151,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -43498,7 +43707,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 151,
+   "id": 152,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -43767,7 +43976,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 152,
+   "id": 153,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -44036,7 +44245,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 153,
+   "id": 154,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -44313,7 +44522,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 154,
+   "id": 155,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -44582,7 +44791,7 @@ window.FORECAST = {
    "lon": -80.542194
   },
   {
-   "id": 156,
+   "id": 157,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -44851,7 +45060,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 157,
+   "id": 158,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -45120,7 +45329,7 @@ window.FORECAST = {
    "lon": -75.4594162
   },
   {
-   "id": 155,
+   "id": 156,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -45389,7 +45598,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 158,
+   "id": 159,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -45658,7 +45867,7 @@ window.FORECAST = {
    "lon": -120.6224
   },
   {
-   "id": 159,
+   "id": 160,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -45927,7 +46136,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 160,
+   "id": 161,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -46196,7 +46405,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 161,
+   "id": 162,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -46465,7 +46674,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 162,
+   "id": 163,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -46734,7 +46943,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 163,
+   "id": 164,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -47003,7 +47212,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 164,
+   "id": 165,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -47280,7 +47489,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 165,
+   "id": 166,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -47549,7 +47758,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 167,
+   "id": 168,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -47818,7 +48027,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 170,
+   "id": 171,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -48087,7 +48296,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 171,
+   "id": 172,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -48364,7 +48573,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 172,
+   "id": 173,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -48633,7 +48842,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 173,
+   "id": 174,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -48902,7 +49111,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 174,
+   "id": 175,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -49171,7 +49380,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 177,
+   "id": 178,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -49440,7 +49649,7 @@ window.FORECAST = {
    "lon": -80.542194
   },
   {
-   "id": 178,
+   "id": 179,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -49717,7 +49926,7 @@ window.FORECAST = {
    "lon": -80.542194
   },
   {
-   "id": 179,
+   "id": 180,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -49986,7 +50195,7 @@ window.FORECAST = {
    "lon": -80.54687
   },
   {
-   "id": 166,
+   "id": 167,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -50255,7 +50464,7 @@ window.FORECAST = {
    "lon": 63.564003
   },
   {
-   "id": 168,
+   "id": 169,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -50524,7 +50733,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 169,
+   "id": 170,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -50793,7 +51002,7 @@ window.FORECAST = {
    "lon": 148.1129553
   },
   {
-   "id": 175,
+   "id": 176,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -51062,7 +51271,7 @@ window.FORECAST = {
    "lon": 130.97564
   },
   {
-   "id": 176,
+   "id": 177,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -51331,7 +51540,7 @@ window.FORECAST = {
    "lon": 80.2304
   },
   {
-   "id": 180,
+   "id": 181,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -51600,7 +51809,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 181,
+   "id": 182,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -51869,7 +52078,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 182,
+   "id": 183,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -52138,7 +52347,7 @@ window.FORECAST = {
    "lon": 15.5895
   },
   {
-   "id": 183,
+   "id": 184,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -52407,7 +52616,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 184,
+   "id": 185,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -52676,7 +52885,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 185,
+   "id": 186,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -52945,7 +53154,7 @@ window.FORECAST = {
    "lon": -52.775
   },
   {
-   "id": 186,
+   "id": 187,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -53214,7 +53423,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 189,
+   "id": 190,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -53483,7 +53692,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 190,
+   "id": 191,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -53752,7 +53961,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 191,
+   "id": 192,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -54021,7 +54230,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 192,
+   "id": 193,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -54290,7 +54499,7 @@ window.FORECAST = {
    "lon": -80.542194
   },
   {
-   "id": 193,
+   "id": 194,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -54559,7 +54768,7 @@ window.FORECAST = {
    "lon": -80.62101503
   },
   {
-   "id": 194,
+   "id": 195,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -54828,7 +55037,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 195,
+   "id": 196,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -55097,7 +55306,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 196,
+   "id": 197,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -55366,7 +55575,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 197,
+   "id": 198,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -55635,7 +55844,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 203,
+   "id": 204,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -55904,7 +56113,7 @@ window.FORECAST = {
    "lon": -80.58303644
   },
   {
-   "id": 204,
+   "id": 205,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -56173,7 +56382,7 @@ window.FORECAST = {
    "lon": -80.58303644
   },
   {
-   "id": 205,
+   "id": 206,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -56450,7 +56659,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 206,
+   "id": 207,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -56719,7 +56928,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 207,
+   "id": 208,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -56988,7 +57197,7 @@ window.FORECAST = {
    "lon": -44.36873
   },
   {
-   "id": 208,
+   "id": 209,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -57257,7 +57466,7 @@ window.FORECAST = {
    "lon": -120.63245
   },
   {
-   "id": 209,
+   "id": 210,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -57526,7 +57735,7 @@ window.FORECAST = {
    "lon": -52.7758051
   },
   {
-   "id": 210,
+   "id": 211,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -57795,7 +58004,7 @@ window.FORECAST = {
    "lon": -52.775
   },
   {
-   "id": 211,
+   "id": 212,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -58064,7 +58273,7 @@ window.FORECAST = {
    "lon": -80.528
   },
   {
-   "id": 212,
+   "id": 213,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -58333,7 +58542,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 213,
+   "id": 214,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -58602,7 +58811,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 214,
+   "id": 215,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -58871,7 +59080,7 @@ window.FORECAST = {
    "lon": -80.60428186
   },
   {
-   "id": 215,
+   "id": 216,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -59140,7 +59349,7 @@ window.FORECAST = {
    "lon": -80.58303644
   },
   {
-   "id": 187,
+   "id": 188,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -59409,7 +59618,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 188,
+   "id": 189,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -59678,7 +59887,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 198,
+   "id": 199,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -59947,7 +60156,7 @@ window.FORECAST = {
    "lon": 130.97564
   },
   {
-   "id": 199,
+   "id": 200,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -60216,7 +60425,7 @@ window.FORECAST = {
    "lon": 130.97564
   },
   {
-   "id": 200,
+   "id": 201,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -60485,7 +60694,7 @@ window.FORECAST = {
    "lon": 80.235
   },
   {
-   "id": 201,
+   "id": 202,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -60745,7 +60954,7 @@ window.FORECAST = {
    "lon": 15.5895
   },
   {
-   "id": 202,
+   "id": 203,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
