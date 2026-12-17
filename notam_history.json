@@ -2932,6 +2932,101 @@
    "t0": "2026-12-20T21:00:00Z"
   }
  ],
+ "2026-12-21": [
+  {
+   "bearing": 140.4,
+   "compass": "东南",
+   "confidence": "高",
+   "max_km": 1748.6,
+   "mission": "Long March 8A | SatNet LEO Group TBD?",
+   "notams": [
+    "B6683/26",
+    "B6685/26"
+   ],
+   "polygons": [
+    [
+     [
+      12.9667,
+      116.1333
+     ],
+     [
+      13.3,
+      116.5833
+     ],
+     [
+      12.4333,
+      117.2667
+     ],
+     [
+      12.0833,
+      116.8167
+     ]
+    ],
+    [
+     [
+      7.9667,
+      119.95
+     ],
+     [
+      8.4,
+      120.5333
+     ],
+     [
+      7.5333,
+      121.2167
+     ],
+     [
+      7.4167,
+      121.1833
+     ],
+     [
+      7.0833,
+      120.7333
+     ],
+     [
+      7.0833,
+      120.6167
+     ]
+    ]
+   ],
+   "site": "Wenchang Space Launch Site, People's Republic of China",
+   "source": "GLOBAL NOTAM",
+   "t0": "2026-12-21T00:40:00Z"
+  },
+  {
+   "bearing": 138.4,
+   "compass": "东南",
+   "confidence": "中",
+   "max_km": 184.4,
+   "mission": "Kuaizhou 11 | Unknown Payload",
+   "notams": [
+    "A6576/26"
+   ],
+   "polygons": [
+    [
+     [
+      39.7833,
+      101.4833
+     ],
+     [
+      39.95,
+      101.75
+     ],
+     [
+      39.6667,
+      102.0667
+     ],
+     [
+      39.4833,
+      101.8
+     ]
+    ]
+   ],
+   "site": "Jiuquan Satellite Launch Center, People's Republic of China",
+   "source": "GLOBAL NOTAM",
+   "t0": "2026-12-21T18:35:00Z"
+  }
+ ],
  "2026-12-22": [
   {
    "bearing": 155.2,
@@ -2997,6 +3092,41 @@
    "site": "Vandenberg SFB, CA, USA",
    "source": "GLOBAL NOTAM",
    "t0": "2026-12-22T20:16:00Z"
+  }
+ ],
+ "2026-12-24": [
+  {
+   "bearing": 136.4,
+   "compass": "东南",
+   "confidence": "中",
+   "max_km": 1509.9,
+   "mission": "Long March 2C | Unknown Payload",
+   "notams": [
+    "A6577/26"
+   ],
+   "polygons": [
+    [
+     [
+      18.45,
+      111.0333
+     ],
+     [
+      18.8833,
+      111.65
+     ],
+     [
+      18.3167,
+      112.1333
+     ],
+     [
+      17.8667,
+      111.4833
+     ]
+    ]
+   ],
+   "site": "Xichang Satellite Launch Center, People's Republic of China",
+   "source": "GLOBAL NOTAM",
+   "t0": "2026-12-24T14:25:00Z"
   }
  ]
 }
