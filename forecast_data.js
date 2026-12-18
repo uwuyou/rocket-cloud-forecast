@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-18T05:45:21Z",
+ "generated_at": "2026-12-18T12:00:32Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -7,7 +7,7 @@ window.FORECAST = {
   "满足": 3,
   "可能": 0,
   "不满足": 18,
-  "时间未定": 81,
+  "时间未定": 82,
   "返回": 1
  },
  "missions": [
@@ -31723,13 +31723,13 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-19T01:00",
-    "cloud": 34,
-    "wind": 15.5,
-    "precip": 0.3,
-    "temp": 25.7
+    "cloud": 100,
+    "wind": 16.0,
+    "precip": 0.2,
+    "temp": 26.0
    },
-   "wea": 63,
-   "obs": 21,
+   "wea": 16,
+   "obs": 16,
    "land": null,
    "orbitName": "Sun-Synchronous Orbit",
    "orbit": "SSO",
@@ -31998,13 +31998,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-18T17:00",
-    "cloud": 96,
-    "wind": 0.7,
+    "cloud": 88,
+    "wind": 0.9,
     "precip": 0.0,
-    "temp": -13.5
+    "temp": -14.0
    },
-   "wea": 33,
-   "obs": 17,
+   "wea": 38,
+   "obs": 18,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -32337,12 +32337,12 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-19T09:00",
     "cloud": 100,
-    "wind": 16.0,
+    "wind": 23.2,
     "precip": 0.0,
-    "temp": 15.4
+    "temp": 14.9
    },
-   "wea": 18,
-   "obs": 16,
+   "wea": 15,
+   "obs": 15,
    "land": {
     "attempt": true,
     "success": null,
@@ -33005,7 +33005,7 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-20T21:00",
     "cloud": 0,
-    "wind": 27.1,
+    "wind": 27.0,
     "precip": 0.0,
     "temp": 18.8
    },
@@ -33309,12 +33309,12 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-20T21:00",
     "cloud": 100,
-    "wind": 9.0,
-    "precip": 0.0,
-    "temp": 19.8
+    "wind": 10.8,
+    "precip": 0.2,
+    "temp": 19.3
    },
-   "wea": 28,
-   "obs": 17,
+   "wea": 24,
+   "obs": 16,
    "land": {
     "attempt": true,
     "success": null,
@@ -33681,7 +33681,7 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-21T01:00",
     "cloud": 100,
-    "wind": 24.7,
+    "wind": 24.2,
     "precip": 0.0,
     "temp": 17.3
    },
@@ -34030,13 +34030,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-21T19:00",
-    "cloud": 100,
-    "wind": 11.9,
+    "cloud": 99,
+    "wind": 11.0,
     "precip": 0.0,
-    "temp": -9.8
+    "temp": -9.3
    },
-   "wea": 24,
-   "obs": 16,
+   "wea": 26,
+   "obs": 17,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -34361,9 +34361,9 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-22T20:00",
     "cloud": 6,
-    "wind": 32.8,
+    "wind": 31.5,
     "precip": 0.0,
-    "temp": 10.4
+    "temp": 11.8
    },
    "wea": 81,
    "obs": 23,
@@ -34709,13 +34709,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-22T02:00",
-    "cloud": 74,
-    "wind": 23.2,
-    "precip": 0.1,
-    "temp": 17.6
+    "cloud": 62,
+    "wind": 22.4,
+    "precip": 0.0,
+    "temp": 18.1
    },
-   "wea": 32,
-   "obs": 17,
+   "wea": 42,
+   "obs": 18,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -35287,12 +35287,12 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-23T10:00",
-    "cloud": 90,
-    "wind": 9.1,
-    "precip": 1.2,
-    "temp": 24.0
+    "cloud": 100,
+    "wind": 7.7,
+    "precip": 0.2,
+    "temp": 24.4
    },
-   "wea": 26,
+   "wea": 28,
    "obs": 17,
    "land": null,
    "orbitName": "Low Earth Orbit",
@@ -35562,13 +35562,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-24T14:00",
-    "cloud": 62,
-    "wind": 3.0,
+    "cloud": 43,
+    "wind": 3.8,
     "precip": 0.0,
-    "temp": 9.7
+    "temp": 10.5
    },
-   "wea": 57,
-   "obs": 20,
+   "wea": 70,
+   "obs": 22,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -35879,13 +35879,13 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-26T10:00",
-    "cloud": 100,
-    "wind": 6.9,
+    "cloud": 0,
+    "wind": 13.3,
     "precip": 0.0,
-    "temp": -8.6
+    "temp": -7.8
    },
-   "wea": 30,
-   "obs": 68,
+   "wea": 92,
+   "obs": 96,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -36457,13 +36457,13 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-27T00:00",
-    "cloud": 65,
-    "wind": 14.5,
+    "cloud": 94,
+    "wind": 20.5,
     "precip": 0.0,
-    "temp": -5.8
+    "temp": -4.2
    },
-   "wea": 45,
-   "obs": 19,
+   "wea": 19,
+   "obs": 16,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -49172,7 +49172,7 @@ window.FORECAST = {
    "lon": -80.54687
   },
   {
-   "id": 215,
+   "id": 216,
    "kind": "return",
    "past": false,
    "level": "返回",
@@ -60488,6 +60488,283 @@ window.FORECAST = {
    "localFull": "",
    "lat": 60.8184,
    "lon": -0.7692
+  },
+  {
+   "id": 215,
+   "kind": "launch",
+   "past": false,
+   "level": "时间未定",
+   "source": "LL2",
+   "mission": "Falcon 9 Block 5 | Vast-PAM-1 (Vast ISS Mission 1)",
+   "missionZh": "Vast-PAM-1 (Vast ISS Mission 1)",
+   "rocket": "Falcon 9 Block 5",
+   "rocketZh": "猎鹰9号 Block 5",
+   "cloud": {
+    "model": "猎鹰9号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 86,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
+    "estimated": false
+   },
+   "vehicle": "falcon9",
+   "payload": "sat",
+   "site": "Cape Canaveral SFS, FL, USA",
+   "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "2027-07-12（仅日期）",
+   "tzAbbr": "EDT",
+   "tzOffset": "UTC-04:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "web": [],
+   "st": "TBD",
+   "wx": null,
+   "wea": null,
+   "obs": null,
+   "land": {
+    "attempt": true,
+    "success": null,
+    "desc": "The Falcon 9 first stage will land back at the launch site after its flight.",
+    "loc": "Landing Zone 40",
+    "downrange": 0.3,
+    "type": "Core",
+    "reused": false
+   },
+   "orbitName": "Low Earth Orbit",
+   "orbit": "LEO",
+   "incl": null,
+   "desc": "Vast’s first private crew rotation to the International Space Station aboard a SpaceX Crew Dragon spacecraft, and NASA's 6th Private Astronaut Mission to the ISS.\r\n\r\nThe crew includes ESA/CNES astronaut Thomas Pesquet, who will serve as Commander for the mission, Czech astronaut Aleš Svoboda, and Greek astronaut Adrianos Golemis. The mission will carry 4 astronauts to and from the International Space Station for up to 2 weeks.",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/f3a1a032-5cca-4733-9ca8-04a5a1dba222/",
+   "date": "2027-07-12",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -35.17
+    ],
+    [
+     "00:30",
+     -37.54
+    ],
+    [
+     "01:00",
+     -39.0
+    ],
+    [
+     "01:30",
+     -39.44
+    ],
+    [
+     "02:00",
+     -38.86
+    ],
+    [
+     "02:30",
+     -37.28
+    ],
+    [
+     "03:00",
+     -34.79
+    ],
+    [
+     "03:30",
+     -31.51
+    ],
+    [
+     "04:00",
+     -27.56
+    ],
+    [
+     "04:30",
+     -23.07
+    ],
+    [
+     "05:00",
+     -18.13
+    ],
+    [
+     "05:30",
+     -12.83
+    ],
+    [
+     "06:00",
+     -7.24
+    ],
+    [
+     "06:30",
+     -1.43
+    ],
+    [
+     "07:00",
+     4.57
+    ],
+    [
+     "07:30",
+     10.72
+    ],
+    [
+     "08:00",
+     16.99
+    ],
+    [
+     "08:30",
+     23.36
+    ],
+    [
+     "09:00",
+     29.81
+    ],
+    [
+     "09:30",
+     36.32
+    ],
+    [
+     "10:00",
+     42.87
+    ],
+    [
+     "10:30",
+     49.45
+    ],
+    [
+     "11:00",
+     56.03
+    ],
+    [
+     "11:30",
+     62.59
+    ],
+    [
+     "12:00",
+     69.07
+    ],
+    [
+     "12:30",
+     75.32
+    ],
+    [
+     "13:00",
+     80.84
+    ],
+    [
+     "13:30",
+     83.35
+    ],
+    [
+     "14:00",
+     80.18
+    ],
+    [
+     "14:30",
+     74.5
+    ],
+    [
+     "15:00",
+     68.2
+    ],
+    [
+     "15:30",
+     61.71
+    ],
+    [
+     "16:00",
+     55.14
+    ],
+    [
+     "16:30",
+     48.55
+    ],
+    [
+     "17:00",
+     41.97
+    ],
+    [
+     "17:30",
+     35.43
+    ],
+    [
+     "18:00",
+     28.92
+    ],
+    [
+     "18:30",
+     22.48
+    ],
+    [
+     "19:00",
+     16.12
+    ],
+    [
+     "19:30",
+     9.86
+    ],
+    [
+     "20:00",
+     3.72
+    ],
+    [
+     "20:30",
+     -2.27
+    ],
+    [
+     "21:00",
+     -8.06
+    ],
+    [
+     "21:30",
+     -13.62
+    ],
+    [
+     "22:00",
+     -18.88
+    ],
+    [
+     "22:30",
+     -23.78
+    ],
+    [
+     "23:00",
+     -28.22
+    ],
+    [
+     "23:30",
+     -32.09
+    ],
+    [
+     "00:00",
+     -35.29
+    ]
+   ],
+   "twilight": [
+    [
+     "05:01",
+     "06:32"
+    ],
+    [
+     "20:24",
+     "21:54"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202707130000",
+   "tle": null,
+   "localFull": "",
+   "lat": 28.56194122,
+   "lon": -80.57735736
   }
  ],
  "vehicles": {
