@@ -3304,5 +3304,59 @@
    "source": "GLOBAL NOTAM",
    "t0": "2026-12-24T14:25:00Z"
   }
+ ],
+ "2026-12-26": [
+  {
+   "bearing": 106.0,
+   "compass": "东",
+   "confidence": "高",
+   "max_km": 855.7,
+   "mission": "Long March 4B | Unknown Payload",
+   "notams": [
+    "A6619/26",
+    "A6620/26"
+   ],
+   "polygons": [
+    [
+     [
+      39.3333,
+      107.1667
+     ],
+     [
+      39.2167,
+      107.5833
+     ],
+     [
+      39.0333,
+      107.5
+     ],
+     [
+      39.15,
+      107.0833
+     ]
+    ],
+    [
+     [
+      38.8333,
+      109.2
+     ],
+     [
+      38.6333,
+      109.85
+     ],
+     [
+      38.3667,
+      109.7167
+     ],
+     [
+      38.55,
+      109.0667
+     ]
+    ]
+   ],
+   "site": "Jiuquan Satellite Launch Center, People's Republic of China",
+   "source": "GLOBAL NOTAM",
+   "t0": "2026-12-26T11:40:00Z"
+  }
  ]
 }
