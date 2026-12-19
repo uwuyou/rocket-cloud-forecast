@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-18T21:38:14Z",
+ "generated_at": "2026-12-19T01:01:48Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -31739,10 +31739,10 @@ window.FORECAST = {
      }
     },
     {
-     "url": "https://www.youtube.com/watch?v=y1ltvm3biZM",
-     "title": "SpaceX Launches Falcon 9 with Amazon LEO (LF-04)",
+     "url": "https://www.youtube.com/watch?v=DS0Njsyy3ts",
+     "title": "Live: SpaceX Falcon 9 rocket launches from Cape Canaveral with Amazon Leo satellites",
      "src": "youtube.com",
-     "pub": "NASASpaceflight",
+     "pub": "Spaceflight Now",
      "type": {
       "id": 3,
       "name": "Unofficial Webcast"
@@ -31750,9 +31750,15 @@ window.FORECAST = {
     }
    ],
    "st": "Go",
-   "wx": null,
-   "wea": null,
-   "obs": 25,
+   "wx": {
+    "t": "2026-12-19T09:00",
+    "cloud": 100,
+    "wind": 17.6,
+    "precip": 0.0,
+    "temp": 15.9
+   },
+   "wea": 16,
+   "obs": 16,
    "land": {
     "attempt": true,
     "success": null,
@@ -32659,6 +32665,302 @@ window.FORECAST = {
    "past": false,
    "level": "不满足",
    "source": "LL2",
+   "mission": "Ariane 62 | Metop-SG B1",
+   "missionZh": "Metop-SG B1 气象卫星",
+   "rocket": "Ariane 62",
+   "rocketZh": "阿丽亚娜62",
+   "cloud": {
+    "model": "阿丽亚娜",
+    "fuel": "一级 液氢/液氧 · 末级 液氢/液氧 · 固体推进剂助推",
+    "first": "液氢/液氧",
+    "upper": "液氢/液氧",
+    "booster": "固体推进剂",
+    "score": 92,
+    "grade": "S",
+    "label": "极佳",
+    "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；氢氧芯级/末级 + 固体助推，暮光云显著",
+    "estimated": false
+   },
+   "vehicle": "ariane6",
+   "payload": "sat",
+   "site": "Guiana Space Centre, French Guiana",
+   "siteZh": "库鲁航天中心（法属圭亚那）",
+   "status": "Go",
+   "statusZh": "计划发射",
+   "utc": "2026-12-20 00:36",
+   "local": "2026-12-19 21:36",
+   "tzAbbr": "",
+   "tzOffset": "UTC-03:00",
+   "h0": -44.7,
+   "shadow": 2591.0,
+   "sunlit80": "否",
+   "sunlit100": "否",
+   "sunlit200": "否",
+   "reason": "夜间（h0 -44.7°），地影顶 2591 km，羽流不受光",
+   "direction": "无 NOTAM 数据",
+   "web": [
+    {
+     "url": "https://www.youtube.com/watch?v=mBuMJ2oDjbQ",
+     "title": "Flight VA272 | Metop-SGB1 | Ariane 6 | Arianespace",
+     "src": "youtube.com",
+     "pub": "Arianespace",
+     "type": {
+      "id": 1,
+      "name": "Official Webcast"
+     }
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=PK3ktub36WM",
+     "title": "Vol VA272 | Metop-SGB1 | Ariane 6 I Arianespace",
+     "src": "youtube.com",
+     "pub": "Arianespace",
+     "type": {
+      "id": 1,
+      "name": "Official Webcast"
+     }
+    }
+   ],
+   "st": "Go",
+   "wx": {
+    "t": "2026-12-20T01:00",
+    "cloud": 95,
+    "wind": 12.5,
+    "precip": 0.3,
+    "temp": 25.1
+   },
+   "wea": 24,
+   "obs": 16,
+   "land": null,
+   "orbitName": "Sun-Synchronous Orbit",
+   "orbit": "SSO",
+   "incl": null,
+   "desc": "Second of EUMETSAT's second generation of Metop weather satellites.",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/22e117bf-041c-49d5-9d09-7b180036e143/",
+   "date": "2026-12-19",
+   "time": "21:36",
+   "curve": [
+    [
+     "00:00",
+     -70.63
+    ],
+    [
+     "00:30",
+     -71.84
+    ],
+    [
+     "01:00",
+     -70.28
+    ],
+    [
+     "01:30",
+     -66.5
+    ],
+    [
+     "02:00",
+     -61.37
+    ],
+    [
+     "02:30",
+     -55.49
+    ],
+    [
+     "03:00",
+     -49.18
+    ],
+    [
+     "03:30",
+     -42.63
+    ],
+    [
+     "04:00",
+     -35.93
+    ],
+    [
+     "04:30",
+     -29.14
+    ],
+    [
+     "05:00",
+     -22.29
+    ],
+    [
+     "05:30",
+     -15.42
+    ],
+    [
+     "06:00",
+     -8.54
+    ],
+    [
+     "06:30",
+     -1.67
+    ],
+    [
+     "07:00",
+     5.16
+    ],
+    [
+     "07:30",
+     11.95
+    ],
+    [
+     "08:00",
+     18.65
+    ],
+    [
+     "08:30",
+     25.25
+    ],
+    [
+     "09:00",
+     31.7
+    ],
+    [
+     "09:30",
+     37.93
+    ],
+    [
+     "10:00",
+     43.85
+    ],
+    [
+     "10:30",
+     49.32
+    ],
+    [
+     "11:00",
+     54.14
+    ],
+    [
+     "11:30",
+     57.99
+    ],
+    [
+     "12:00",
+     60.51
+    ],
+    [
+     "12:30",
+     61.32
+    ],
+    [
+     "13:00",
+     60.3
+    ],
+    [
+     "13:30",
+     57.61
+    ],
+    [
+     "14:00",
+     53.63
+    ],
+    [
+     "14:30",
+     48.73
+    ],
+    [
+     "15:00",
+     43.2
+    ],
+    [
+     "15:30",
+     37.24
+    ],
+    [
+     "16:00",
+     30.98
+    ],
+    [
+     "16:30",
+     24.51
+    ],
+    [
+     "17:00",
+     17.9
+    ],
+    [
+     "17:30",
+     11.18
+    ],
+    [
+     "18:00",
+     4.39
+    ],
+    [
+     "18:30",
+     -2.45
+    ],
+    [
+     "19:00",
+     -9.31
+    ],
+    [
+     "19:30",
+     -16.19
+    ],
+    [
+     "20:00",
+     -23.06
+    ],
+    [
+     "20:30",
+     -29.9
+    ],
+    [
+     "21:00",
+     -36.69
+    ],
+    [
+     "21:30",
+     -43.37
+    ],
+    [
+     "22:00",
+     -49.9
+    ],
+    [
+     "22:30",
+     -56.17
+    ],
+    [
+     "23:00",
+     -61.98
+    ],
+    [
+     "23:30",
+     -67.0
+    ],
+    [
+     "00:00",
+     -70.57
+    ]
+   ],
+   "twilight": [
+    [
+     "05:19",
+     "06:32"
+    ],
+    [
+     "18:24",
+     "19:37"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612200036",
+   "tle": null,
+   "localFull": "2026-12-19 21:36",
+   "lat": 5.256319,
+   "lon": -52.786838
+  },
+  {
+   "id": 120,
+   "kind": "launch",
+   "past": false,
+   "level": "不满足",
+   "source": "LL2",
    "mission": "Falcon 9 Block 5 | Starlink Group 15-21",
    "missionZh": "星链 Group 15-21",
    "rocket": "Falcon 9 Block 5",
@@ -32715,13 +33017,19 @@ window.FORECAST = {
     }
    ],
    "st": "Go",
-   "wx": null,
-   "wea": null,
-   "obs": 25,
+   "wx": {
+    "t": "2026-12-20T21:00",
+    "cloud": 5,
+    "wind": 27.4,
+    "precip": 0.0,
+    "temp": 18.4
+   },
+   "wea": 82,
+   "obs": 23,
    "land": {
     "attempt": true,
     "success": null,
-    "desc": "The Falcon 9 first stage B1081 will land on ASDS OCISLY after its 30th flight.",
+    "desc": "The Falcon 9 first stage B1095 will land on ASDS OCISLY after its 10th flight.",
     "loc": "Of Course I Still Love You",
     "downrange": 574.0,
     "type": "Core",
@@ -33045,7 +33353,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 120,
+   "id": 121,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -33106,9 +33414,15 @@ window.FORECAST = {
     }
    ],
    "st": "Go",
-   "wx": null,
-   "wea": null,
-   "obs": 25,
+   "wx": {
+    "t": "2026-12-20T21:00",
+    "cloud": 100,
+    "wind": 10.9,
+    "precip": 1.1,
+    "temp": 18.0
+   },
+   "wea": 17,
+   "obs": 16,
    "land": {
     "attempt": true,
     "success": null,
@@ -33461,7 +33775,7 @@ window.FORECAST = {
    "lon": -97.15799
   },
   {
-   "id": 121,
+   "id": 122,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -33501,9 +33815,15 @@ window.FORECAST = {
    "direction": "东南（约 140°，GLOBAL NOTAM）",
    "web": [],
    "st": "Go",
-   "wx": null,
-   "wea": null,
-   "obs": 25,
+   "wx": {
+    "t": "2026-12-21T01:00",
+    "cloud": 100,
+    "wind": 23.4,
+    "precip": 0.1,
+    "temp": 17.0
+   },
+   "wea": 14,
+   "obs": 15,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -33805,7 +34125,7 @@ window.FORECAST = {
    "lon": 110.930753
   },
   {
-   "id": 122,
+   "id": 123,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -33845,9 +34165,15 @@ window.FORECAST = {
    "direction": "东南（约 138°，GLOBAL NOTAM）",
    "web": [],
    "st": "Go",
-   "wx": null,
-   "wea": null,
-   "obs": 25,
+   "wx": {
+    "t": "2026-12-21T19:00",
+    "cloud": 96,
+    "wind": 12.4,
+    "precip": 0.0,
+    "temp": -10.2
+   },
+   "wea": 26,
+   "obs": 17,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -34106,275 +34432,6 @@ window.FORECAST = {
    "localFull": "2026-12-22 02:35",
    "lat": 40.969117,
    "lon": 100.343333
-  },
-  {
-   "id": 123,
-   "kind": "launch",
-   "past": false,
-   "level": "不满足",
-   "source": "LL2",
-   "mission": "Electron | LOXSAT 1",
-   "missionZh": "LOXSAT 1",
-   "rocket": "Electron",
-   "rocketZh": "电子号",
-   "cloud": {
-    "model": "电子号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 74,
-    "grade": "B",
-    "label": "一般",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
-    "estimated": false
-   },
-   "vehicle": "electron",
-   "payload": "sat",
-   "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
-   "status": "Go",
-   "statusZh": "计划发射",
-   "utc": "2026-12-22 01:45",
-   "local": "2026-12-22 14:45",
-   "tzAbbr": "NZDT",
-   "tzOffset": "UTC+13:00",
-   "h0": 63.9,
-   "shadow": "",
-   "sunlit80": "是",
-   "sunlit100": "是",
-   "sunlit200": "是",
-   "reason": "太阳在地平线附近（h0 63.9°），地面受光",
-   "direction": "无 NOTAM 数据",
-   "web": [],
-   "st": "Go",
-   "wx": null,
-   "wea": null,
-   "obs": 25,
-   "land": null,
-   "orbitName": "Low Earth Orbit",
-   "orbit": "LEO",
-   "incl": null,
-   "desc": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple ",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/599ba2df-7483-4b2f-a083-2b5ddc06e069/",
-   "date": "2026-12-22",
-   "time": "14:45",
-   "curve": [
-    [
-     "00:00",
-     -25.4
-    ],
-    [
-     "00:30",
-     -26.72
-    ],
-    [
-     "01:00",
-     -27.28
-    ],
-    [
-     "01:30",
-     -27.06
-    ],
-    [
-     "02:00",
-     -26.07
-    ],
-    [
-     "02:30",
-     -24.34
-    ],
-    [
-     "03:00",
-     -21.93
-    ],
-    [
-     "03:30",
-     -18.92
-    ],
-    [
-     "04:00",
-     -15.37
-    ],
-    [
-     "04:30",
-     -11.36
-    ],
-    [
-     "05:00",
-     -6.97
-    ],
-    [
-     "05:30",
-     -2.25
-    ],
-    [
-     "06:00",
-     2.74
-    ],
-    [
-     "06:30",
-     7.95
-    ],
-    [
-     "07:00",
-     13.35
-    ],
-    [
-     "07:30",
-     18.88
-    ],
-    [
-     "08:00",
-     24.54
-    ],
-    [
-     "08:30",
-     30.27
-    ],
-    [
-     "09:00",
-     36.06
-    ],
-    [
-     "09:30",
-     41.86
-    ],
-    [
-     "10:00",
-     47.64
-    ],
-    [
-     "10:30",
-     53.34
-    ],
-    [
-     "11:00",
-     58.88
-    ],
-    [
-     "11:30",
-     64.11
-    ],
-    [
-     "12:00",
-     68.77
-    ],
-    [
-     "12:30",
-     72.35
-    ],
-    [
-     "13:00",
-     74.11
-    ],
-    [
-     "13:30",
-     73.43
-    ],
-    [
-     "14:00",
-     70.58
-    ],
-    [
-     "14:30",
-     66.34
-    ],
-    [
-     "15:00",
-     61.32
-    ],
-    [
-     "15:30",
-     55.9
-    ],
-    [
-     "16:00",
-     50.26
-    ],
-    [
-     "16:30",
-     44.51
-    ],
-    [
-     "17:00",
-     38.71
-    ],
-    [
-     "17:30",
-     32.91
-    ],
-    [
-     "18:00",
-     27.15
-    ],
-    [
-     "18:30",
-     21.46
-    ],
-    [
-     "19:00",
-     15.86
-    ],
-    [
-     "19:30",
-     10.4
-    ],
-    [
-     "20:00",
-     5.1
-    ],
-    [
-     "20:30",
-     0.0
-    ],
-    [
-     "21:00",
-     -4.84
-    ],
-    [
-     "21:30",
-     -9.4
-    ],
-    [
-     "22:00",
-     -13.59
-    ],
-    [
-     "22:30",
-     -17.36
-    ],
-    [
-     "23:00",
-     -20.63
-    ],
-    [
-     "23:30",
-     -23.32
-    ],
-    [
-     "00:00",
-     -25.37
-    ]
-   ],
-   "twilight": [
-    [
-     "03:39",
-     "05:37"
-    ],
-    [
-     "20:37",
-     "22:35"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612220145",
-   "tle": null,
-   "localFull": "2026-12-22 14:45",
-   "lat": -39.260881,
-   "lon": 177.865826
   },
   {
    "id": 18,
@@ -34720,9 +34777,15 @@ window.FORECAST = {
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "Go",
-   "wx": null,
-   "wea": null,
-   "obs": 25,
+   "wx": {
+    "t": "2026-12-23T10:00",
+    "cloud": 82,
+    "wind": 9.2,
+    "precip": 0.1,
+    "temp": 24.1
+   },
+   "wea": 40,
+   "obs": 18,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -35010,13 +35073,19 @@ window.FORECAST = {
     }
    ],
    "st": "Go",
-   "wx": null,
-   "wea": null,
-   "obs": 25,
+   "wx": {
+    "t": "2026-12-23T20:00",
+    "cloud": 38,
+    "wind": 16.3,
+    "precip": 0.0,
+    "temp": 11.4
+   },
+   "wea": 61,
+   "obs": 21,
    "land": {
     "attempt": true,
     "success": null,
-    "desc": "The Falcon 9 first stage B1095 will land on ASDS OCISLY after its 10th flight.",
+    "desc": "The Falcon 9 first stage B1097 will land on ASDS OCISLY after its 16th flight.",
     "loc": "Of Course I Still Love You",
     "downrange": 574.0,
     "type": "Core",
@@ -35353,9 +35422,15 @@ window.FORECAST = {
    "direction": "东南（约 136°，GLOBAL NOTAM）",
    "web": [],
    "st": "Go",
-   "wx": null,
-   "wea": null,
-   "obs": 25,
+   "wx": {
+    "t": "2026-12-24T14:00",
+    "cloud": 27,
+    "wind": 3.9,
+    "precip": 0.0,
+    "temp": 10.3
+   },
+   "wea": 81,
+   "obs": 23,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -35664,9 +35739,15 @@ window.FORECAST = {
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "TBC",
-   "wx": null,
-   "wea": null,
-   "obs": 100,
+   "wx": {
+    "t": "2026-12-26T10:00",
+    "cloud": 17,
+    "wind": 12.6,
+    "precip": 0.0,
+    "temp": -5.7
+   },
+   "wea": 81,
+   "obs": 91,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -36236,9 +36317,15 @@ window.FORECAST = {
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "TBC",
-   "wx": null,
-   "wea": null,
-   "obs": 25,
+   "wx": {
+    "t": "2026-12-27T00:00",
+    "cloud": 0,
+    "wind": 15.3,
+    "precip": 0.0,
+    "temp": -4.2
+   },
+   "wea": 89,
+   "obs": 24,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -36791,8 +36878,8 @@ window.FORECAST = {
    "past": false,
    "level": "满足",
    "source": "LL2",
-   "mission": "Falcon 9 Block 5 | USSF-xxx (\"R-9\")",
-   "missionZh": "USSF-xxx (\"R-9\")",
+   "mission": "Falcon 9 Block 5 | USSF-494",
+   "missionZh": "USSF-494",
    "rocket": "Falcon 9 Block 5",
    "rocketZh": "猎鹰9号 Block 5",
    "cloud": {
@@ -36811,8 +36898,8 @@ window.FORECAST = {
    "payload": "sat",
    "site": "Vandenberg SFB, CA, USA",
    "siteZh": "范登堡太空军基地（美国·加州）",
-   "status": "TBC",
-   "statusZh": "待确认",
+   "status": "Go",
+   "statusZh": "计划发射",
    "utc": "2026-12-28 01:48",
    "local": "2026-12-27 17:48",
    "tzAbbr": "PST",
@@ -36824,19 +36911,36 @@ window.FORECAST = {
    "sunlit200": "是",
    "reason": "地面已暗（h0 -9.9°，地影顶 97 km），80~100 km 羽流受光",
    "direction": "无 NOTAM 数据",
-   "web": [],
-   "st": "TBC",
-   "wx": null,
-   "wea": null,
-   "obs": 100,
+   "web": [
+    {
+     "url": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
+     "title": "USSF-494 Mission",
+     "src": "x.com",
+     "pub": "X",
+     "type": {
+      "id": 1,
+      "name": "Official Webcast"
+     }
+    }
+   ],
+   "st": "Go",
+   "wx": {
+    "t": "2026-12-28T02:00",
+    "cloud": 4,
+    "wind": 20.7,
+    "precip": 0.0,
+    "temp": 12.3
+   },
+   "wea": 82,
+   "obs": 92,
    "land": {
     "attempt": true,
     "success": null,
-    "desc": "The Falcon 9 first stage will land on ASDS OCISLY after its flight.",
+    "desc": "The Falcon 9 first stage B1082 will land on ASDS OCISLY after its 28th flight.",
     "loc": "Of Course I Still Love You",
     "downrange": 574.0,
     "type": "Core",
-    "reused": false
+    "reused": true
    },
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -37103,9 +37207,15 @@ window.FORECAST = {
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "TBC",
-   "wx": null,
-   "wea": null,
-   "obs": 25,
+   "wx": {
+    "t": "2026-12-28T20:00",
+    "cloud": 65,
+    "wind": 5.5,
+    "precip": 0.0,
+    "temp": 18.1
+   },
+   "wea": 54,
+   "obs": 20,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -38690,32 +38800,32 @@ window.FORECAST = {
    "past": false,
    "level": "时间未定",
    "source": "LL2",
-   "mission": "Ariane 62 | Metop-SG B1",
-   "missionZh": "Metop-SG B1 气象卫星",
-   "rocket": "Ariane 62",
-   "rocketZh": "阿丽亚娜62",
+   "mission": "Electron | LOXSAT 1",
+   "missionZh": "LOXSAT 1",
+   "rocket": "Electron",
+   "rocketZh": "电子号",
    "cloud": {
-    "model": "阿丽亚娜",
-    "fuel": "一级 液氢/液氧 · 末级 液氢/液氧 · 固体推进剂助推",
-    "first": "液氢/液氧",
-    "upper": "液氢/液氧",
-    "booster": "固体推进剂",
-    "score": 92,
-    "grade": "S",
-    "label": "极佳",
-    "summary": "氢氧末级排出大量水汽，80–200 km 羽流膨胀成云，最易形成大面积暮光云；氢氧芯级/末级 + 固体助推，暮光云显著",
+    "model": "电子号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 74,
+    "grade": "B",
+    "label": "一般",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
     "estimated": false
    },
-   "vehicle": "ariane6",
+   "vehicle": "electron",
    "payload": "sat",
-   "site": "Guiana Space Centre, French Guiana",
-   "siteZh": "库鲁航天中心（法属圭亚那）",
+   "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
    "status": "TBD",
    "statusZh": "待定",
    "utc": "",
    "local": "2026-12（仅月份）",
-   "tzAbbr": "",
-   "tzOffset": "UTC-03:00",
+   "tzAbbr": "NZDT",
+   "tzOffset": "UTC+13:00",
    "h0": "",
    "shadow": "",
    "sunlit80": "",
@@ -38723,246 +38833,225 @@ window.FORECAST = {
    "sunlit200": "",
    "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
    "direction": "无 NOTAM 数据",
-   "web": [
-    {
-     "url": "https://www.youtube.com/watch?v=hVEwA7QldlU",
-     "title": "Flight VA272 | Metop-SGB1 | Ariane 6 | Arianespace",
-     "src": "youtube.com",
-     "pub": "Arianespace",
-     "type": {
-      "id": 1,
-      "name": "Official Webcast"
-     }
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=bb47_l6WIGs",
-     "title": "MetOp-SG-B1 launch on Ariane 6 (Official broadcast)",
-     "src": "youtube.com",
-     "pub": "European Space Agency, ESA",
-     "type": {
-      "id": 1,
-      "name": "Official Webcast"
-     }
-    }
-   ],
+   "web": [],
    "st": "TBD",
    "wx": null,
    "wea": null,
    "obs": null,
    "land": null,
-   "orbitName": "Sun-Synchronous Orbit",
-   "orbit": "SSO",
+   "orbitName": "Low Earth Orbit",
+   "orbit": "LEO",
    "incl": null,
-   "desc": "Second of EUMETSAT's second generation of Metop weather satellites.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/22e117bf-041c-49d5-9d09-7b180036e143/",
-   "date": "2026-12-30",
+   "desc": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple ",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/599ba2df-7483-4b2f-a083-2b5ddc06e069/",
+   "date": "2026-12-31",
    "time": "",
    "curve": [
     [
      "00:00",
-     -70.35
+     -25.42
     ],
     [
      "00:30",
-     -72.07
+     -26.86
     ],
     [
      "01:00",
-     -70.98
+     -27.54
     ],
     [
      "01:30",
-     -67.5
+     -27.44
     ],
     [
      "02:00",
-     -62.51
+     -26.56
     ],
     [
      "02:30",
-     -56.7
+     -24.93
     ],
     [
      "03:00",
-     -50.43
+     -22.6
     ],
     [
      "03:30",
-     -43.89
+     -19.66
     ],
     [
      "04:00",
-     -37.2
+     -16.17
     ],
     [
      "04:30",
-     -30.4
+     -12.22
     ],
     [
      "05:00",
-     -23.55
+     -7.86
     ],
     [
      "05:30",
-     -16.66
+     -3.18
     ],
     [
      "06:00",
-     -9.77
+     1.78
     ],
     [
      "06:30",
-     -2.89
+     6.98
     ],
     [
      "07:00",
-     3.97
+     12.35
     ],
     [
      "07:30",
-     10.78
+     17.88
     ],
     [
      "08:00",
-     17.51
+     23.52
     ],
     [
      "08:30",
-     24.15
+     29.25
     ],
     [
      "09:00",
-     30.65
+     35.03
     ],
     [
      "09:30",
-     36.94
+     40.83
     ],
     [
      "10:00",
-     42.95
+     46.62
     ],
     [
      "10:30",
-     48.55
+     52.33
     ],
     [
      "11:00",
-     53.54
+     57.88
     ],
     [
      "11:30",
-     57.62
+     63.15
     ],
     [
      "12:00",
-     60.44
+     67.88
     ],
     [
      "12:30",
-     61.59
+     71.63
     ],
     [
      "13:00",
-     60.89
+     73.67
     ],
     [
      "13:30",
-     58.46
+     73.37
     ],
     [
      "14:00",
-     54.65
+     70.82
     ],
     [
      "14:30",
-     49.86
+     66.77
     ],
     [
      "15:00",
-     44.39
+     61.87
     ],
     [
      "15:30",
-     38.47
+     56.52
     ],
     [
      "16:00",
-     32.24
+     50.91
     ],
     [
      "16:30",
-     25.78
+     45.18
     ],
     [
      "17:00",
-     19.18
+     39.38
     ],
     [
      "17:30",
-     12.46
+     33.58
     ],
     [
      "18:00",
-     5.66
+     27.81
     ],
     [
      "18:30",
-     -1.18
+     22.1
     ],
     [
      "19:00",
-     -8.06
+     16.48
     ],
     [
      "19:30",
-     -14.96
+     10.98
     ],
     [
      "20:00",
-     -21.85
+     5.64
     ],
     [
      "20:30",
-     -28.71
+     0.5
     ],
     [
      "21:00",
-     -35.53
+     -4.4
     ],
     [
      "21:30",
-     -42.26
+     -9.02
     ],
     [
      "22:00",
-     -48.85
+     -13.28
     ],
     [
      "22:30",
-     -55.21
+     -17.13
     ],
     [
      "23:00",
-     -61.17
+     -20.5
     ],
     [
      "23:30",
-     -66.41
+     -23.3
     ],
     [
      "00:00",
-     -70.37
+     -25.46
     ]
    ],
    "twilight": [
     [
-     "05:25",
-     "06:38"
+     "03:45",
+     "05:43"
     ],
     [
-     "18:30",
-     "19:43"
+     "20:40",
+     "22:37"
     ]
    ],
    "faa": null,
@@ -38971,8 +39060,8 @@ window.FORECAST = {
    "launchUrl": "launch.html?id=L202612310000",
    "tle": null,
    "localFull": "",
-   "lat": 5.256319,
-   "lon": -52.786838
+   "lat": -39.260881,
+   "lon": 177.865826
   },
   {
    "id": 136,
