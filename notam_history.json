@@ -3093,6 +3093,50 @@
    "site": "Vandenberg SFB, CA, USA",
    "source": "GLOBAL NOTAM",
    "t0": "2026-12-20T20:59:29Z"
+  },
+  {
+   "bearing": 73.5,
+   "compass": "东",
+   "confidence": "中",
+   "max_km": 26.7,
+   "mission": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+   "notams": [
+    "6/4156",
+    "6/4157",
+    "6/4158",
+    "6/4159"
+   ],
+   "polygons": [
+    [
+     [
+      25.9333,
+      -97.1667
+     ],
+     [
+      26.0167,
+      -97.2
+     ],
+     [
+      26.0667,
+      -97.1167
+     ],
+     [
+      26.1,
+      -96.9167
+     ],
+     [
+      26.0,
+      -96.9167
+     ],
+     [
+      26.0,
+      -97.0
+     ]
+    ]
+   ],
+   "site": "SpaceX Starbase, TX, USA",
+   "source": "FAA TFR",
+   "t0": "2026-12-20T21:01:29Z"
   }
  ],
  "2026-12-21": [
@@ -3243,7 +3287,7 @@
    "compass": "东南",
    "confidence": "中",
    "max_km": 760.5,
-   "mission": "Falcon 9 Block 5 | Starlink Group 15-19",
+   "mission": "Falcon 9 Block 5 | Starlink Group 15-21",
    "notams": [
     "B5982/26",
     "B5691/26",
