@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-20T02:08:46Z",
+ "generated_at": "2026-12-20T08:35:52Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -31914,13 +31914,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-20T21:00",
-    "cloud": 100,
-    "wind": 19.7,
+    "cloud": 52,
+    "wind": 21.9,
     "precip": 0.0,
-    "temp": 18.3
+    "temp": 18.1
    },
-   "wea": 15,
-   "obs": 15,
+   "wea": 49,
+   "obs": 19,
    "land": {
     "attempt": true,
     "success": null,
@@ -32312,11 +32312,11 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-20T21:00",
     "cloud": 100,
-    "wind": 3.3,
+    "wind": 9.6,
     "precip": 0.0,
-    "temp": 20.1
+    "temp": 19.8
    },
-   "wea": 30,
+   "wea": 28,
    "obs": 17,
    "land": {
     "attempt": true,
@@ -34981,13 +34981,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-23T20:00",
-    "cloud": 81,
-    "wind": 3.3,
+    "cloud": 100,
+    "wind": 6.8,
     "precip": 0.0,
-    "temp": 12.5
+    "temp": 12.3
    },
-   "wea": 43,
-   "obs": 19,
+   "wea": 30,
+   "obs": 17,
    "land": {
     "attempt": true,
     "success": null,
@@ -36967,13 +36967,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-28T02:00",
-    "cloud": 6,
-    "wind": 8.7,
+    "cloud": 4,
+    "wind": 12.9,
     "precip": 0.0,
-    "temp": 13.9
+    "temp": 13.1
    },
-   "wea": 95,
-   "obs": 98,
+   "wea": 90,
+   "obs": 96,
    "land": {
     "attempt": true,
     "success": null,
