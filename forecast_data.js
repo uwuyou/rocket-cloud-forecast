@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-20T08:35:52Z",
+ "generated_at": "2026-12-20T15:03:20Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -7,7 +7,7 @@ window.FORECAST = {
   "满足": 3,
   "可能": 1,
   "不满足": 18,
-  "时间未定": 81,
+  "时间未定": 82,
   "返回": 1
  },
  "missions": [
@@ -31914,13 +31914,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-20T21:00",
-    "cloud": 52,
-    "wind": 21.9,
+    "cloud": 100,
+    "wind": 18.1,
     "precip": 0.0,
-    "temp": 18.1
+    "temp": 17.0
    },
-   "wea": 49,
-   "obs": 19,
+   "wea": 15,
+   "obs": 15,
    "land": {
     "attempt": true,
     "success": null,
@@ -32312,11 +32312,11 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-20T21:00",
     "cloud": 100,
-    "wind": 9.6,
+    "wind": 4.2,
     "precip": 0.0,
-    "temp": 19.8
+    "temp": 19.2
    },
-   "wea": 28,
+   "wea": 30,
    "obs": 17,
    "land": {
     "attempt": true,
@@ -33153,11 +33153,11 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-21T01:00",
     "cloud": 100,
-    "wind": 26.8,
-    "precip": 0.0,
-    "temp": 16.8
+    "wind": 25.0,
+    "precip": 0.1,
+    "temp": 16.1
    },
-   "wea": 15,
+   "wea": 14,
    "obs": 15,
    "land": null,
    "orbitName": "Low Earth Orbit",
@@ -33523,13 +33523,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-22T01:00",
-    "cloud": 41,
-    "wind": 14.0,
-    "precip": 0.1,
-    "temp": 26.3
+    "cloud": 96,
+    "wind": 11.5,
+    "precip": 0.5,
+    "temp": 25.0
    },
-   "wea": 62,
-   "obs": 21,
+   "wea": 24,
+   "obs": 16,
    "land": null,
    "orbitName": "Sun-Synchronous Orbit",
    "orbit": "SSO",
@@ -33799,11 +33799,11 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-21T19:00",
     "cloud": 100,
-    "wind": 7.0,
+    "wind": 8.8,
     "precip": 0.0,
-    "temp": -9.1
+    "temp": -8.4
    },
-   "wea": 30,
+   "wea": 29,
    "obs": 17,
    "land": null,
    "orbitName": "Unknown",
@@ -34108,11 +34108,11 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-22T02:00",
     "cloud": 11,
-    "wind": 22.4,
-    "precip": 0.0,
-    "temp": 17.3
+    "wind": 25.3,
+    "precip": 0.1,
+    "temp": 17.2
    },
-   "wea": 77,
+   "wea": 76,
    "obs": 22,
    "land": null,
    "orbitName": "Low Earth Orbit",
@@ -34685,13 +34685,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-23T10:00",
-    "cloud": 53,
-    "wind": 5.8,
+    "cloud": 88,
+    "wind": 7.4,
     "precip": 0.1,
-    "temp": 23.9
+    "temp": 24.5
    },
-   "wea": 62,
-   "obs": 21,
+   "wea": 38,
+   "obs": 18,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -34981,13 +34981,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-23T20:00",
-    "cloud": 100,
-    "wind": 6.8,
+    "cloud": 19,
+    "wind": 11.4,
     "precip": 0.0,
-    "temp": 12.3
+    "temp": 13.2
    },
-   "wea": 30,
-   "obs": 17,
+   "wea": 82,
+   "obs": 23,
    "land": {
     "attempt": true,
     "success": null,
@@ -35388,13 +35388,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-24T14:00",
-    "cloud": 33,
-    "wind": 5.0,
+    "cloud": 29,
+    "wind": 4.8,
     "precip": 0.0,
-    "temp": 9.2
+    "temp": 9.0
    },
-   "wea": 77,
-   "obs": 22,
+   "wea": 80,
+   "obs": 23,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -36009,12 +36009,12 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-26T12:00",
     "cloud": 0,
-    "wind": 9.5,
+    "wind": 7.2,
     "precip": 0.0,
-    "temp": -6.6
+    "temp": -7.9
    },
-   "wea": 98,
-   "obs": 64,
+   "wea": 100,
+   "obs": 65,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -36351,9 +36351,9 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-27T00:00",
     "cloud": 0,
-    "wind": 6.3,
+    "wind": 8.0,
     "precip": 0.0,
-    "temp": -3.8
+    "temp": -3.4
    },
    "wea": 100,
    "obs": 25,
@@ -36967,13 +36967,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-28T02:00",
-    "cloud": 4,
-    "wind": 12.9,
+    "cloud": 0,
+    "wind": 9.4,
     "precip": 0.0,
-    "temp": 13.1
+    "temp": 15.1
    },
-   "wea": 90,
-   "obs": 96,
+   "wea": 98,
+   "obs": 99,
    "land": {
     "attempt": true,
     "success": null,
@@ -37250,12 +37250,12 @@ window.FORECAST = {
    "st": "TBC",
    "wx": {
     "t": "2026-12-28T20:00",
-    "cloud": 50,
-    "wind": 1.2,
+    "cloud": 45,
+    "wind": 3.1,
     "precip": 0.0,
-    "temp": 19.4
+    "temp": 19.6
    },
-   "wea": 65,
+   "wea": 68,
    "obs": 21,
    "land": null,
    "orbitName": "Low Earth Orbit",
@@ -47231,7 +47231,7 @@ window.FORECAST = {
    "lon": -80.54687
   },
   {
-   "id": 216,
+   "id": 217,
    "kind": "return",
    "past": false,
    "level": "返回",
@@ -60976,6 +60976,275 @@ window.FORECAST = {
    "localFull": "",
    "lat": 28.56194122,
    "lon": -80.57735736
+  },
+  {
+   "id": 216,
+   "kind": "launch",
+   "past": false,
+   "level": "时间未定",
+   "source": "LL2",
+   "mission": "Falcon 9 Block 5 | Telesat Lightspeed 1",
+   "missionZh": "Telesat Lightspeed 1",
+   "rocket": "Falcon 9 Block 5",
+   "rocketZh": "猎鹰9号 Block 5",
+   "cloud": {
+    "model": "猎鹰9号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 86,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
+    "estimated": false
+   },
+   "vehicle": "falcon9",
+   "payload": "sat",
+   "site": "Cape Canaveral SFS, FL, USA",
+   "siteZh": "卡纳维拉尔角太空军基地（美国·佛罗里达）",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "时间未定",
+   "tzAbbr": "EDT",
+   "tzOffset": "UTC-04:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "web": [],
+   "st": "TBD",
+   "wx": null,
+   "wea": null,
+   "obs": null,
+   "land": null,
+   "orbitName": "Low Earth Orbit",
+   "orbit": "LEO",
+   "incl": null,
+   "desc": "First two satellites manufactured by MDA for Canadian satellite operator Telesat's Lightspeed constellation.",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/ce1317de-ec94-4479-9b28-38ebf11f13ae/",
+   "date": "2027-09-29",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -58.63
+    ],
+    [
+     "00:30",
+     -61.95
+    ],
+    [
+     "01:00",
+     -63.69
+    ],
+    [
+     "01:30",
+     -63.54
+    ],
+    [
+     "02:00",
+     -61.54
+    ],
+    [
+     "02:30",
+     -58.03
+    ],
+    [
+     "03:00",
+     -53.44
+    ],
+    [
+     "03:30",
+     -48.14
+    ],
+    [
+     "04:00",
+     -42.37
+    ],
+    [
+     "04:30",
+     -36.29
+    ],
+    [
+     "05:00",
+     -30.0
+    ],
+    [
+     "05:30",
+     -23.58
+    ],
+    [
+     "06:00",
+     -17.06
+    ],
+    [
+     "06:30",
+     -10.5
+    ],
+    [
+     "07:00",
+     -3.91
+    ],
+    [
+     "07:30",
+     2.68
+    ],
+    [
+     "08:00",
+     9.23
+    ],
+    [
+     "08:30",
+     15.73
+    ],
+    [
+     "09:00",
+     22.13
+    ],
+    [
+     "09:30",
+     28.39
+    ],
+    [
+     "10:00",
+     34.46
+    ],
+    [
+     "10:30",
+     40.25
+    ],
+    [
+     "11:00",
+     45.64
+    ],
+    [
+     "11:30",
+     50.47
+    ],
+    [
+     "12:00",
+     54.49
+    ],
+    [
+     "12:30",
+     57.4
+    ],
+    [
+     "13:00",
+     58.88
+    ],
+    [
+     "13:30",
+     58.73
+    ],
+    [
+     "14:00",
+     56.97
+    ],
+    [
+     "14:30",
+     53.84
+    ],
+    [
+     "15:00",
+     49.65
+    ],
+    [
+     "15:30",
+     44.71
+    ],
+    [
+     "16:00",
+     39.23
+    ],
+    [
+     "16:30",
+     33.38
+    ],
+    [
+     "17:00",
+     27.27
+    ],
+    [
+     "17:30",
+     20.97
+    ],
+    [
+     "18:00",
+     14.55
+    ],
+    [
+     "18:30",
+     8.04
+    ],
+    [
+     "19:00",
+     1.47
+    ],
+    [
+     "19:30",
+     -5.12
+    ],
+    [
+     "20:00",
+     -11.72
+    ],
+    [
+     "20:30",
+     -18.29
+    ],
+    [
+     "21:00",
+     -24.8
+    ],
+    [
+     "21:30",
+     -31.23
+    ],
+    [
+     "22:00",
+     -37.5
+    ],
+    [
+     "22:30",
+     -43.57
+    ],
+    [
+     "23:00",
+     -49.3
+    ],
+    [
+     "23:30",
+     -54.53
+    ],
+    [
+     "00:00",
+     -59.01
+    ]
+   ],
+   "twilight": [
+    [
+     "05:56",
+     "07:13"
+    ],
+    [
+     "19:12",
+     "20:28"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202709300000",
+   "tle": null,
+   "localFull": "",
+   "lat": 28.458,
+   "lon": -80.528
   }
  ],
  "vehicles": {
