@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-20T19:27:41Z",
+ "generated_at": "2026-12-20T22:41:55Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -32295,428 +32295,6 @@ window.FORECAST = {
    "kind": "launch",
    "past": false,
    "level": "不满足",
-   "source": "LL2+FAA",
-   "mission": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-   "missionZh": "Starlink Group 31-3 (Starship Flight 16)",
-   "rocket": "Starship V3",
-   "rocketZh": "Starship V3",
-   "cloud": {
-    "model": "星舰",
-    "fuel": "一级 甲烷/液氧 · 末级 甲烷/液氧",
-    "first": "甲烷/液氧",
-    "upper": "甲烷/液氧",
-    "booster": "",
-    "score": 82,
-    "grade": "A",
-    "label": "较佳",
-    "summary": "甲烷燃烧干净、羽流偏蓝偏淡，需要更暗的天空才明显；甲烷全流量发动机，羽流巨大但颜色偏蓝",
-    "estimated": false
-   },
-   "vehicle": "starship",
-   "payload": "starship",
-   "site": "SpaceX Starbase, TX, USA",
-   "siteZh": "SpaceX Starbase, TX, USA",
-   "status": "Go",
-   "statusZh": "计划发射 / FAA TFR",
-   "utc": "2026-12-20 21:01",
-   "local": "2026-12-20 15:01",
-   "tzAbbr": "CST",
-   "tzOffset": "UTC-06:00",
-   "h0": 27.9,
-   "shadow": "",
-   "sunlit80": "是",
-   "sunlit100": "是",
-   "sunlit200": "是",
-   "reason": "太阳在地平线附近（h0 27.9°），地面受光；FAA TFR 窗口 12/20 14:45–16:55、12/21 14:45–16:55、12/22 13:08–16:29（当地）",
-   "direction": "东（约 74°，FAA TFR）",
-   "web": [
-    {
-     "url": "https://www.youtube.com/watch?v=xf5Wf5uXIdI",
-     "title": "GO! - SpaceX - Starship - Flight 16 - Starlink 31-3 - Pad 2 - Starbase, TX - Space Affairs Live",
-     "src": "youtube.com",
-     "pub": "SPACE AFFAIRS",
-     "type": {
-      "id": 4,
-      "name": "Unofficial Re-stream"
-     }
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=kzja17_1Lmc",
-     "title": "Watch Live: SpaceX Starship launch plus double catch planned",
-     "src": "youtube.com",
-     "pub": "Spaceflight Now",
-     "type": {
-      "id": 3,
-      "name": "Unofficial Webcast"
-     }
-    }
-   ],
-   "st": "Go",
-   "wx": {
-    "t": "2026-12-20T21:00",
-    "cloud": 100,
-    "wind": 2.3,
-    "precip": 0.0,
-    "temp": 19.2
-   },
-   "wea": 30,
-   "obs": 17,
-   "land": {
-    "attempt": true,
-    "success": null,
-    "desc": "The Super Heavy Booster 23 will attempt a return back to the launch site at Starbase.",
-    "loc": "Orbital Launch Mount B",
-    "downrange": 0.0,
-    "type": "Core",
-    "reused": false
-   },
-   "orbitName": "Low Earth Orbit",
-   "orbit": "LEO",
-   "incl": null,
-   "desc": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
-   "date": "2026-12-20",
-   "time": "15:01",
-   "curve": [
-    [
-     "00:00",
-     -83.54
-    ],
-    [
-     "00:30",
-     -87.28
-    ],
-    [
-     "01:00",
-     -81.89
-    ],
-    [
-     "01:30",
-     -75.28
-    ],
-    [
-     "02:00",
-     -68.56
-    ],
-    [
-     "02:30",
-     -61.82
-    ],
-    [
-     "03:00",
-     -55.09
-    ],
-    [
-     "03:30",
-     -48.38
-    ],
-    [
-     "04:00",
-     -41.71
-    ],
-    [
-     "04:30",
-     -35.08
-    ],
-    [
-     "05:00",
-     -28.5
-    ],
-    [
-     "05:30",
-     -21.99
-    ],
-    [
-     "06:00",
-     -15.57
-    ],
-    [
-     "06:30",
-     -9.25
-    ],
-    [
-     "07:00",
-     -3.05
-    ],
-    [
-     "07:30",
-     2.99
-    ],
-    [
-     "08:00",
-     8.84
-    ],
-    [
-     "08:30",
-     14.46
-    ],
-    [
-     "09:00",
-     19.77
-    ],
-    [
-     "09:30",
-     24.72
-    ],
-    [
-     "10:00",
-     29.21
-    ],
-    [
-     "10:30",
-     33.12
-    ],
-    [
-     "11:00",
-     36.34
-    ],
-    [
-     "11:30",
-     38.73
-    ],
-    [
-     "12:00",
-     40.16
-    ],
-    [
-     "12:30",
-     40.56
-    ],
-    [
-     "13:00",
-     39.9
-    ],
-    [
-     "13:30",
-     38.23
-    ],
-    [
-     "14:00",
-     35.63
-    ],
-    [
-     "14:30",
-     32.23
-    ],
-    [
-     "15:00",
-     28.16
-    ],
-    [
-     "15:30",
-     23.55
-    ],
-    [
-     "16:00",
-     18.51
-    ],
-    [
-     "16:30",
-     13.11
-    ],
-    [
-     "17:00",
-     7.43
-    ],
-    [
-     "17:30",
-     1.53
-    ],
-    [
-     "18:00",
-     -4.55
-    ],
-    [
-     "18:30",
-     -10.78
-    ],
-    [
-     "19:00",
-     -17.13
-    ],
-    [
-     "19:30",
-     -23.57
-    ],
-    [
-     "20:00",
-     -30.1
-    ],
-    [
-     "20:30",
-     -36.69
-    ],
-    [
-     "21:00",
-     -43.33
-    ],
-    [
-     "21:30",
-     -50.02
-    ],
-    [
-     "22:00",
-     -56.73
-    ],
-    [
-     "22:30",
-     -63.46
-    ],
-    [
-     "23:00",
-     -70.2
-    ],
-    [
-     "23:30",
-     -76.91
-    ],
-    [
-     "00:00",
-     -83.44
-    ]
-   ],
-   "twilight": [
-    [
-     "05:49",
-     "07:10"
-    ],
-    [
-     "17:43",
-     "19:04"
-    ]
-   ],
-   "faa": {
-    "windows": [
-     {
-      "date": "2026-12-20",
-      "utc": "20:45–22:55Z",
-      "local": "12/20 14:45–16:55",
-      "notams": [
-       "6/4159"
-      ]
-     },
-     {
-      "date": "2026-12-21",
-      "utc": "20:45–22:55Z",
-      "local": "12/21 14:45–16:55",
-      "notams": [
-       "6/4157",
-       "6/4156"
-      ]
-     },
-     {
-      "date": "2026-12-22",
-      "utc": "19:08–22:29Z",
-      "local": "12/22 13:08–16:29",
-      "notams": [
-       "6/4158"
-      ]
-     }
-    ],
-    "notams": [
-     "6/4156",
-     "6/4157",
-     "6/4158",
-     "6/4159"
-    ],
-    "polygon": [
-     [
-      25.93333,
-      -97.16667
-     ],
-     [
-      26.01667,
-      -97.2
-     ],
-     [
-      26.06667,
-      -97.11667
-     ],
-     [
-      26.1,
-      -96.91667
-     ],
-     [
-      26.0,
-      -96.91667
-     ],
-     [
-      26.0,
-      -97.0
-     ]
-    ],
-    "stats": {
-     "bearing": 73.5,
-     "compass": "东北偏东",
-     "span": [
-      187.0,
-      449.1
-     ],
-     "max_km": 26.7,
-     "centroid": [
-      26.0242,
-      -97.0547
-     ]
-    }
-   },
-   "dir": {
-    "source": "FAA TFR",
-    "bearing": 73.5,
-    "compass": "东",
-    "span": [
-     187.0,
-     449.1
-    ],
-    "max_km": 26.7,
-    "confidence": "中",
-    "notams": [
-     "6/4156",
-     "6/4157",
-     "6/4158",
-     "6/4159"
-    ],
-    "polygons": [
-     [
-      [
-       25.93333,
-       -97.16667
-      ],
-      [
-       26.01667,
-       -97.2
-      ],
-      [
-       26.06667,
-       -97.11667
-      ],
-      [
-       26.1,
-       -96.91667
-      ],
-      [
-       26.0,
-       -96.91667
-      ],
-      [
-       26.0,
-       -97.0
-      ]
-     ]
-    ],
-    "note": "FAA TFR 危险区质心方位，FAA 未公布精确射向"
-   },
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612202101",
-   "tle": null,
-   "localFull": "2026-12-20 15:01",
-   "lat": 25.99677,
-   "lon": -97.15799
-  },
-  {
-   "id": 119,
-   "kind": "launch",
-   "past": false,
-   "level": "不满足",
    "source": "LL2",
    "mission": "Long March 8A | SatNet LEO Group TBD?",
    "missionZh": "卫星互联网低轨组网（待定）",
@@ -33063,6 +32641,428 @@ window.FORECAST = {
    "lon": 110.930753
   },
   {
+   "id": 120,
+   "kind": "launch",
+   "past": false,
+   "level": "不满足",
+   "source": "LL2+FAA",
+   "mission": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+   "missionZh": "Starlink Group 31-3 (Starship Flight 16)",
+   "rocket": "Starship V3",
+   "rocketZh": "Starship V3",
+   "cloud": {
+    "model": "星舰",
+    "fuel": "一级 甲烷/液氧 · 末级 甲烷/液氧",
+    "first": "甲烷/液氧",
+    "upper": "甲烷/液氧",
+    "booster": "",
+    "score": 82,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "甲烷燃烧干净、羽流偏蓝偏淡，需要更暗的天空才明显；甲烷全流量发动机，羽流巨大但颜色偏蓝",
+    "estimated": false
+   },
+   "vehicle": "starship",
+   "payload": "starship",
+   "site": "SpaceX Starbase, TX, USA",
+   "siteZh": "SpaceX Starbase, TX, USA",
+   "status": "Go",
+   "statusZh": "计划发射 / FAA TFR",
+   "utc": "2026-12-21 21:00",
+   "local": "2026-12-21 15:00",
+   "tzAbbr": "CST",
+   "tzOffset": "UTC-06:00",
+   "h0": 28.2,
+   "shadow": "",
+   "sunlit80": "是",
+   "sunlit100": "是",
+   "sunlit200": "是",
+   "reason": "太阳在地平线附近（h0 28.2°），地面受光；FAA TFR 窗口 12/21 14:45–16:55、12/22 14:45–16:55、12/23 13:08–16:29（当地）",
+   "direction": "东（约 74°，FAA TFR）",
+   "web": [
+    {
+     "url": "https://www.youtube.com/watch?v=xf5Wf5uXIdI",
+     "title": "SCRUBBED - SpaceX - Starship - Flight 16 - Starlink 31-3 - Pad 2 - Starbase, TX - December 20, 2026",
+     "src": "youtube.com",
+     "pub": "SPACE AFFAIRS",
+     "type": {
+      "id": 4,
+      "name": "Unofficial Re-stream"
+     }
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=kzja17_1Lmc",
+     "title": "SpaceX Starship Flight 16 launch scrubbed (Dec. 20, 2026)",
+     "src": "youtube.com",
+     "pub": "Spaceflight Now",
+     "type": {
+      "id": 3,
+      "name": "Unofficial Webcast"
+     }
+    }
+   ],
+   "st": "Go",
+   "wx": {
+    "t": "2026-12-21T21:00",
+    "cloud": 71,
+    "wind": 11.9,
+    "precip": 0.0,
+    "temp": 19.0
+   },
+   "wea": 44,
+   "obs": 19,
+   "land": {
+    "attempt": true,
+    "success": null,
+    "desc": "The Super Heavy Booster 23 will attempt a return back to the launch site at Starbase.",
+    "loc": "Orbital Launch Mount B",
+    "downrange": 0.0,
+    "type": "Core",
+    "reused": false
+   },
+   "orbitName": "Low Earth Orbit",
+   "orbit": "LEO",
+   "incl": null,
+   "desc": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
+   "date": "2026-12-21",
+   "time": "15:00",
+   "curve": [
+    [
+     "00:00",
+     -83.44
+    ],
+    [
+     "00:30",
+     -87.33
+    ],
+    [
+     "01:00",
+     -82.0
+    ],
+    [
+     "01:30",
+     -75.39
+    ],
+    [
+     "02:00",
+     -68.67
+    ],
+    [
+     "02:30",
+     -61.93
+    ],
+    [
+     "03:00",
+     -55.2
+    ],
+    [
+     "03:30",
+     -48.49
+    ],
+    [
+     "04:00",
+     -41.82
+    ],
+    [
+     "04:30",
+     -35.19
+    ],
+    [
+     "05:00",
+     -28.61
+    ],
+    [
+     "05:30",
+     -22.1
+    ],
+    [
+     "06:00",
+     -15.68
+    ],
+    [
+     "06:30",
+     -9.35
+    ],
+    [
+     "07:00",
+     -3.16
+    ],
+    [
+     "07:30",
+     2.89
+    ],
+    [
+     "08:00",
+     8.74
+    ],
+    [
+     "08:30",
+     14.36
+    ],
+    [
+     "09:00",
+     19.68
+    ],
+    [
+     "09:30",
+     24.64
+    ],
+    [
+     "10:00",
+     29.13
+    ],
+    [
+     "10:30",
+     33.06
+    ],
+    [
+     "11:00",
+     36.29
+    ],
+    [
+     "11:30",
+     38.69
+    ],
+    [
+     "12:00",
+     40.14
+    ],
+    [
+     "12:30",
+     40.56
+    ],
+    [
+     "13:00",
+     39.92
+    ],
+    [
+     "13:30",
+     38.26
+    ],
+    [
+     "14:00",
+     35.67
+    ],
+    [
+     "14:30",
+     32.29
+    ],
+    [
+     "15:00",
+     28.23
+    ],
+    [
+     "15:30",
+     23.63
+    ],
+    [
+     "16:00",
+     18.59
+    ],
+    [
+     "16:30",
+     13.2
+    ],
+    [
+     "17:00",
+     7.53
+    ],
+    [
+     "17:30",
+     1.63
+    ],
+    [
+     "18:00",
+     -4.45
+    ],
+    [
+     "18:30",
+     -10.68
+    ],
+    [
+     "19:00",
+     -17.02
+    ],
+    [
+     "19:30",
+     -23.47
+    ],
+    [
+     "20:00",
+     -29.99
+    ],
+    [
+     "20:30",
+     -36.58
+    ],
+    [
+     "21:00",
+     -43.22
+    ],
+    [
+     "21:30",
+     -49.9
+    ],
+    [
+     "22:00",
+     -56.62
+    ],
+    [
+     "22:30",
+     -63.35
+    ],
+    [
+     "23:00",
+     -70.09
+    ],
+    [
+     "23:30",
+     -76.8
+    ],
+    [
+     "00:00",
+     -83.34
+    ]
+   ],
+   "twilight": [
+    [
+     "05:50",
+     "07:10"
+    ],
+    [
+     "17:44",
+     "19:04"
+    ]
+   ],
+   "faa": {
+    "windows": [
+     {
+      "date": "2026-12-21",
+      "utc": "20:45–22:55Z",
+      "local": "12/21 14:45–16:55",
+      "notams": [
+       "6/4157"
+      ]
+     },
+     {
+      "date": "2026-12-22",
+      "utc": "20:45–22:55Z",
+      "local": "12/22 14:45–16:55",
+      "notams": [
+       "6/4613",
+       "6/4158"
+      ]
+     },
+     {
+      "date": "2026-12-23",
+      "utc": "19:08–22:29Z",
+      "local": "12/23 13:08–16:29",
+      "notams": [
+       "6/4612"
+      ]
+     }
+    ],
+    "notams": [
+     "6/4157",
+     "6/4158",
+     "6/4612",
+     "6/4613"
+    ],
+    "polygon": [
+     [
+      25.93333,
+      -97.16667
+     ],
+     [
+      26.01667,
+      -97.2
+     ],
+     [
+      26.06667,
+      -97.11667
+     ],
+     [
+      26.1,
+      -96.91667
+     ],
+     [
+      26.0,
+      -96.91667
+     ],
+     [
+      26.0,
+      -97.0
+     ]
+    ],
+    "stats": {
+     "bearing": 73.5,
+     "compass": "东北偏东",
+     "span": [
+      187.0,
+      449.1
+     ],
+     "max_km": 26.7,
+     "centroid": [
+      26.0242,
+      -97.0547
+     ]
+    }
+   },
+   "dir": {
+    "source": "FAA TFR",
+    "bearing": 73.5,
+    "compass": "东",
+    "span": [
+     187.0,
+     449.1
+    ],
+    "max_km": 26.7,
+    "confidence": "中",
+    "notams": [
+     "6/4157",
+     "6/4158",
+     "6/4612",
+     "6/4613"
+    ],
+    "polygons": [
+     [
+      [
+       25.93333,
+       -97.16667
+      ],
+      [
+       26.01667,
+       -97.2
+      ],
+      [
+       26.06667,
+       -97.11667
+      ],
+      [
+       26.1,
+       -96.91667
+      ],
+      [
+       26.0,
+       -96.91667
+      ],
+      [
+       26.0,
+       -97.0
+      ]
+     ]
+    ],
+    "note": "FAA TFR 危险区质心方位，FAA 未公布精确射向"
+   },
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612212100",
+   "tle": null,
+   "localFull": "2026-12-21 15:00",
+   "lat": 25.99677,
+   "lon": -97.15799
+  },
+  {
    "id": 121,
    "kind": "launch",
    "past": false,
@@ -33359,7 +33359,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 120,
+   "id": 119,
    "kind": "launch",
    "past": false,
    "level": "不满足",
