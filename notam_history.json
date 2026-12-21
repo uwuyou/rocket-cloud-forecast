@@ -3276,6 +3276,66 @@
    "site": "SpaceX Starbase, TX, USA",
    "source": "FAA TFR",
    "t0": "2026-12-21T21:00:00Z"
+  },
+  {
+   "bearing": 140.4,
+   "compass": "东南",
+   "confidence": "高",
+   "max_km": 1748.6,
+   "mission": "Long March 8A | SatNet LEO Group TBD?",
+   "notams": [
+    "B6683/26",
+    "B6685/26"
+   ],
+   "polygons": [
+    [
+     [
+      12.9667,
+      116.1333
+     ],
+     [
+      13.3,
+      116.5833
+     ],
+     [
+      12.4333,
+      117.2667
+     ],
+     [
+      12.0833,
+      116.8167
+     ]
+    ],
+    [
+     [
+      7.9667,
+      119.95
+     ],
+     [
+      8.4,
+      120.5333
+     ],
+     [
+      7.5333,
+      121.2167
+     ],
+     [
+      7.4167,
+      121.1833
+     ],
+     [
+      7.0833,
+      120.7333
+     ],
+     [
+      7.0833,
+      120.6167
+     ]
+    ]
+   ],
+   "site": "Wenchang Space Launch Site, People's Republic of China",
+   "source": "GLOBAL NOTAM",
+   "t0": "2026-12-21T00:46:00Z"
   }
  ],
  "2026-12-22": [
