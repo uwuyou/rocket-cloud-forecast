@@ -3336,6 +3336,50 @@
    "site": "Wenchang Space Launch Site, People's Republic of China",
    "source": "GLOBAL NOTAM",
    "t0": "2026-12-21T00:46:00Z"
+  },
+  {
+   "bearing": 73.5,
+   "compass": "东",
+   "confidence": "中",
+   "max_km": 26.7,
+   "mission": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+   "notams": [
+    "6/4157",
+    "6/4158",
+    "6/4612",
+    "6/4613"
+   ],
+   "polygons": [
+    [
+     [
+      25.9333,
+      -97.1667
+     ],
+     [
+      26.0167,
+      -97.2
+     ],
+     [
+      26.0667,
+      -97.1167
+     ],
+     [
+      26.1,
+      -96.9167
+     ],
+     [
+      26.0,
+      -96.9167
+     ],
+     [
+      26.0,
+      -97.0
+     ]
+    ]
+   ],
+   "site": "SpaceX Starbase, TX, USA",
+   "source": "FAA TFR",
+   "t0": "2026-12-21T21:01:35Z"
   }
  ],
  "2026-12-22": [
@@ -3383,6 +3427,66 @@
    "site": "Vandenberg SFB, CA, USA",
    "source": "GLOBAL NOTAM",
    "t0": "2026-12-22T20:16:00Z"
+  },
+  {
+   "bearing": 317.2,
+   "compass": "西北",
+   "confidence": "低",
+   "max_km": 1405.3,
+   "mission": "Ariane 62 | Metop-SG B1",
+   "notams": [
+    "A2162/26",
+    "A2161/26"
+   ],
+   "polygons": [
+    [
+     [
+      11.8833,
+      -57.1833
+     ],
+     [
+      10.7667,
+      -55.05
+     ],
+     [
+      9.2,
+      -55.4833
+     ],
+     [
+      9.6,
+      -57.0
+     ],
+     [
+      10.1333,
+      -57.0
+     ]
+    ],
+    [
+     [
+      11.95,
+      -62.3
+     ],
+     [
+      12.7833,
+      -61.9667
+     ],
+     [
+      13.3333,
+      -61.6667
+     ],
+     [
+      14.8167,
+      -64.8833
+     ],
+     [
+      12.5167,
+      -63.4333
+     ]
+    ]
+   ],
+   "site": "Guiana Space Centre, French Guiana",
+   "source": "GLOBAL NOTAM",
+   "t0": "2026-12-22T00:36:00Z"
   }
  ],
  "2026-12-23": [
