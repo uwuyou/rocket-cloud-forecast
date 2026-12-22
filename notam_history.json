@@ -3684,6 +3684,78 @@
    "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "source": "GLOBAL NOTAM",
    "t0": "2026-12-23T01:45:00Z"
+  },
+  {
+   "bearing": 103.6,
+   "compass": "东",
+   "confidence": "中",
+   "max_km": 1830.8,
+   "mission": "Electron | LOX'd & Loaded (LOXSAT 1)",
+   "notams": [
+    "B6148/26",
+    "B6161/26",
+    "B6149/26",
+    "B6162/26"
+   ],
+   "polygons": [
+    [
+     [
+      -40.1,
+      -170.7
+     ],
+     [
+      -41.3,
+      -170.9
+     ],
+     [
+      -40.7,
+      -177.2
+     ],
+     [
+      -39.5,
+      -176.9
+     ]
+    ],
+    [
+     [
+      -40.1,
+      -170.7
+     ],
+     [
+      -41.3,
+      -170.9
+     ],
+     [
+      -40.7,
+      -177.2
+     ],
+     [
+      -39.5,
+      -176.9
+     ]
+    ],
+    [
+     [
+      -41.0,
+      -158.25
+     ],
+     [
+      -42.0,
+      -158.3
+     ],
+     [
+      -41.8,
+      -163.1
+     ],
+     [
+      -40.8,
+      -163.0
+     ]
+    ]
+   ],
+   "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "source": "GLOBAL NOTAM",
+   "t0": "2026-12-23T04:45:00Z"
   }
  ],
  "2026-12-24": [
