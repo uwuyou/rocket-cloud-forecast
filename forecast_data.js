@@ -1,13 +1,13 @@
 window.FORECAST = {
- "generated_at": "2026-12-23T15:31:15Z",
+ "generated_at": "2026-12-23T21:05:36Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
  "summary": {
   "满足": 2,
   "可能": 1,
-  "不满足": 12,
-  "时间未定": 85,
+  "不满足": 13,
+  "时间未定": 84,
   "返回": 1
  },
  "missions": [
@@ -25815,7 +25815,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardle",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/",
    "date": "2026-12-04",
    "time": "07:55",
    "curve": [
@@ -26246,7 +26246,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
    "date": "2026-12-05",
    "time": "13:00",
    "curve": [
@@ -26576,7 +26576,7 @@ window.FORECAST = {
    "orbit": "PO",
    "incl": null,
    "desc": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/",
    "date": "2026-12-07",
    "time": "07:50",
    "curve": [
@@ -27233,7 +27233,7 @@ window.FORECAST = {
    "orbit": "N/A",
    "incl": null,
    "desc": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/8fca9e92-5fe8-405e-8713-a4c9ccff9c95/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/8fca9e92-5fe8-405e-8713-a4c9ccff9c95/",
    "date": "2026-12-11",
    "time": "06:00",
    "curve": [
@@ -28196,7 +28196,7 @@ window.FORECAST = {
    "orbit": "PO",
    "incl": null,
    "desc": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/204d06d4-dc38-4551-9f8b-129db30504c5/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/204d06d4-dc38-4551-9f8b-129db30504c5/",
    "date": "2026-12-13",
    "time": "18:10",
    "curve": [
@@ -29764,7 +29764,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data ",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/05ffd064-8ad7-417e-a36c-905f046c602f/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/05ffd064-8ad7-417e-a36c-905f046c602f/",
    "date": "2026-12-16",
    "time": "22:19",
    "curve": [
@@ -31678,16 +31678,16 @@ window.FORECAST = {
    "siteZh": "范登堡太空军基地（美国·加州）",
    "status": "Go",
    "statusZh": "计划发射",
-   "utc": "2026-12-23 20:02",
-   "local": "2026-12-23 12:02",
+   "utc": "2026-12-23 22:49",
+   "local": "2026-12-23 14:49",
    "tzAbbr": "PST",
    "tzOffset": "UTC-08:00",
-   "h0": 31.9,
+   "h0": 19.6,
    "shadow": "",
    "sunlit80": "是",
    "sunlit100": "是",
    "sunlit200": "是",
-   "reason": "太阳在地平线附近（h0 31.9°），地面受光",
+   "reason": "太阳在地平线附近（h0 19.6°），地面受光",
    "direction": "东南（约 155°，GLOBAL NOTAM）",
    "web": [
     {
@@ -31701,25 +31701,19 @@ window.FORECAST = {
      }
     },
     {
-     "url": "https://www.youtube.com/watch?v=Rz3I3dsrDwM",
-     "title": "SpaceX Starlink Group 15-21",
+     "url": "https://www.youtube.com/watch?v=tPTZZkW_K4Y",
+     "title": "SpaceX Falcon 9 rocket launches from California with 27 Starlink satellites",
      "src": "youtube.com",
-     "pub": "The Space Devs",
+     "pub": "Spaceflight Now",
      "type": {
-      "id": 4,
-      "name": "Unofficial Re-stream"
+      "id": 3,
+      "name": "Unofficial Webcast"
      }
     }
    ],
    "st": "Go",
-   "wx": {
-    "t": "2026-12-23T20:00",
-    "cloud": 0,
-    "wind": 9.7,
-    "precip": 0.0,
-    "temp": 13.5
-   },
-   "wea": 97,
+   "wx": null,
+   "wea": null,
    "obs": 25,
    "land": {
     "attempt": true,
@@ -31736,7 +31730,7 @@ window.FORECAST = {
    "desc": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
    "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
    "date": "2026-12-23",
-   "time": "12:02",
+   "time": "14:49",
    "curve": [
     [
      "00:00",
@@ -32014,9 +32008,9 @@ window.FORECAST = {
     "note": "B5691/26（单危险区，严格几何校验未通过，按时间+方位近似）"
    },
    "reentry": null,
-   "launchUrl": "launch.html?id=L202612232002",
+   "launchUrl": "launch.html?id=L202612232249",
    "tle": null,
-   "localFull": "2026-12-23 12:02",
+   "localFull": "2026-12-23 14:49",
    "lat": 34.632,
    "lon": -120.611
   },
@@ -32398,15 +32392,9 @@ window.FORECAST = {
    "direction": "东南（约 136°，GLOBAL NOTAM）",
    "web": [],
    "st": "Go",
-   "wx": {
-    "t": "2026-12-24T14:00",
-    "cloud": 18,
-    "wind": 5.3,
-    "precip": 0.0,
-    "temp": 8.2
-   },
-   "wea": 87,
-   "obs": 24,
+   "wx": null,
+   "wea": null,
+   "obs": 25,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -32675,281 +32663,6 @@ window.FORECAST = {
    "lon": 102.029008
   },
   {
-   "id": 118,
-   "kind": "launch",
-   "past": false,
-   "level": "不满足",
-   "source": "LL2",
-   "mission": "Electron | BlackSky Gen-3 7",
-   "missionZh": "BlackSky Gen-3 7",
-   "rocket": "Electron",
-   "rocketZh": "电子号",
-   "cloud": {
-    "model": "电子号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 74,
-    "grade": "B",
-    "label": "一般",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
-    "estimated": false
-   },
-   "vehicle": "electron",
-   "payload": "sat",
-   "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
-   "status": "TBC",
-   "statusZh": "待确认",
-   "utc": "2026-12-26 05:15",
-   "local": "2026-12-26 18:15",
-   "tzAbbr": "NZDT",
-   "tzOffset": "UTC+13:00",
-   "h0": 24.6,
-   "shadow": "",
-   "sunlit80": "是",
-   "sunlit100": "是",
-   "sunlit200": "是",
-   "reason": "太阳在地平线附近（h0 24.6°），地面受光；窗口内 12-26 15:00Z（当地 04:00）可达「满足」（h0=-15.8°）",
-   "direction": "无 NOTAM 数据",
-   "web": [],
-   "st": "TBC",
-   "wx": {
-    "t": "2026-12-26T05:00",
-    "cloud": 100,
-    "wind": 21.2,
-    "precip": 0.0,
-    "temp": 17.3
-   },
-   "wea": 15,
-   "obs": 15,
-   "land": null,
-   "orbitName": "Low Earth Orbit",
-   "orbit": "LEO",
-   "incl": null,
-   "desc": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC.\r\n\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/5aa3575e-f3ff-48ec-969f-e7e4c669f866/",
-   "date": "2026-12-26",
-   "time": "18:15",
-   "curve": [
-    [
-     "00:00",
-     -25.33
-    ],
-    [
-     "00:30",
-     -26.71
-    ],
-    [
-     "01:00",
-     -27.32
-    ],
-    [
-     "01:30",
-     -27.15
-    ],
-    [
-     "02:00",
-     -26.21
-    ],
-    [
-     "02:30",
-     -24.53
-    ],
-    [
-     "03:00",
-     -22.16
-    ],
-    [
-     "03:30",
-     -19.18
-    ],
-    [
-     "04:00",
-     -15.66
-    ],
-    [
-     "04:30",
-     -11.68
-    ],
-    [
-     "05:00",
-     -7.31
-    ],
-    [
-     "05:30",
-     -2.61
-    ],
-    [
-     "06:00",
-     2.37
-    ],
-    [
-     "06:30",
-     7.57
-    ],
-    [
-     "07:00",
-     12.95
-    ],
-    [
-     "07:30",
-     18.48
-    ],
-    [
-     "08:00",
-     24.13
-    ],
-    [
-     "08:30",
-     29.86
-    ],
-    [
-     "09:00",
-     35.64
-    ],
-    [
-     "09:30",
-     41.44
-    ],
-    [
-     "10:00",
-     47.22
-    ],
-    [
-     "10:30",
-     52.93
-    ],
-    [
-     "11:00",
-     58.48
-    ],
-    [
-     "11:30",
-     63.73
-    ],
-    [
-     "12:00",
-     68.43
-    ],
-    [
-     "12:30",
-     72.1
-    ],
-    [
-     "13:00",
-     74.0
-    ],
-    [
-     "13:30",
-     73.49
-    ],
-    [
-     "14:00",
-     70.76
-    ],
-    [
-     "14:30",
-     66.59
-    ],
-    [
-     "15:00",
-     61.63
-    ],
-    [
-     "15:30",
-     56.23
-    ],
-    [
-     "16:00",
-     50.6
-    ],
-    [
-     "16:30",
-     44.85
-    ],
-    [
-     "17:00",
-     39.06
-    ],
-    [
-     "17:30",
-     33.26
-    ],
-    [
-     "18:00",
-     27.49
-    ],
-    [
-     "18:30",
-     21.79
-    ],
-    [
-     "19:00",
-     16.19
-    ],
-    [
-     "19:30",
-     10.71
-    ],
-    [
-     "20:00",
-     5.4
-    ],
-    [
-     "20:30",
-     0.28
-    ],
-    [
-     "21:00",
-     -4.59
-    ],
-    [
-     "21:30",
-     -9.17
-    ],
-    [
-     "22:00",
-     -13.39
-    ],
-    [
-     "22:30",
-     -17.19
-    ],
-    [
-     "23:00",
-     -20.5
-    ],
-    [
-     "23:30",
-     -23.24
-    ],
-    [
-     "00:00",
-     -25.34
-    ]
-   ],
-   "twilight": [
-    [
-     "03:41",
-     "05:39"
-    ],
-    [
-     "20:38",
-     "22:36"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612260515",
-   "tle": null,
-   "localFull": "2026-12-26 18:15",
-   "lat": -39.260881,
-   "lon": 177.865826
-  },
-  {
    "id": 18,
    "kind": "launch",
    "past": false,
@@ -32990,15 +32703,9 @@ window.FORECAST = {
    "direction": "东（约 106°，GLOBAL NOTAM）",
    "web": [],
    "st": "Go",
-   "wx": {
-    "t": "2026-12-26T12:00",
-    "cloud": 0,
-    "wind": 13.2,
-    "precip": 0.0,
-    "temp": -8.7
-   },
-   "wea": 92,
-   "obs": 63,
+   "wx": null,
+   "wea": null,
+   "obs": 65,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -33317,6 +33024,275 @@ window.FORECAST = {
    "lon": 100.298059
   },
   {
+   "id": 118,
+   "kind": "launch",
+   "past": false,
+   "level": "不满足",
+   "source": "LL2",
+   "mission": "Electron | BlackSky Gen-3 7",
+   "missionZh": "BlackSky Gen-3 7",
+   "rocket": "Electron",
+   "rocketZh": "电子号",
+   "cloud": {
+    "model": "电子号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 74,
+    "grade": "B",
+    "label": "一般",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；小运载，羽流规模有限",
+    "estimated": false
+   },
+   "vehicle": "electron",
+   "payload": "sat",
+   "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "siteZh": "火箭实验室1号发射场（新西兰·马希亚半岛）",
+   "status": "Go",
+   "statusZh": "计划发射",
+   "utc": "2026-12-26 12:45",
+   "local": "2026-12-27 01:45",
+   "tzAbbr": "NZDT",
+   "tzOffset": "UTC+13:00",
+   "h0": -26.8,
+   "shadow": 768.0,
+   "sunlit80": "否",
+   "sunlit100": "否",
+   "sunlit200": "否",
+   "reason": "夜间（h0 -26.8°），地影顶 768 km，羽流不受光；窗口内 12-26 15:00Z（当地 04:00）可达「满足」（h0=-15.8°）",
+   "direction": "无 NOTAM 数据",
+   "web": [],
+   "st": "Go",
+   "wx": null,
+   "wea": null,
+   "obs": 25,
+   "land": null,
+   "orbitName": "Low Earth Orbit",
+   "orbit": "LEO",
+   "incl": null,
+   "desc": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC.\r\n\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/5aa3575e-f3ff-48ec-969f-e7e4c669f866/",
+   "date": "2026-12-27",
+   "time": "01:45",
+   "curve": [
+    [
+     "00:00",
+     -25.34
+    ],
+    [
+     "00:30",
+     -26.72
+    ],
+    [
+     "01:00",
+     -27.35
+    ],
+    [
+     "01:30",
+     -27.2
+    ],
+    [
+     "02:00",
+     -26.27
+    ],
+    [
+     "02:30",
+     -24.6
+    ],
+    [
+     "03:00",
+     -22.24
+    ],
+    [
+     "03:30",
+     -19.27
+    ],
+    [
+     "04:00",
+     -15.75
+    ],
+    [
+     "04:30",
+     -11.78
+    ],
+    [
+     "05:00",
+     -7.41
+    ],
+    [
+     "05:30",
+     -2.71
+    ],
+    [
+     "06:00",
+     2.26
+    ],
+    [
+     "06:30",
+     7.46
+    ],
+    [
+     "07:00",
+     12.84
+    ],
+    [
+     "07:30",
+     18.37
+    ],
+    [
+     "08:00",
+     24.01
+    ],
+    [
+     "08:30",
+     29.74
+    ],
+    [
+     "09:00",
+     35.52
+    ],
+    [
+     "09:30",
+     41.33
+    ],
+    [
+     "10:00",
+     47.11
+    ],
+    [
+     "10:30",
+     52.82
+    ],
+    [
+     "11:00",
+     58.37
+    ],
+    [
+     "11:30",
+     63.63
+    ],
+    [
+     "12:00",
+     68.33
+    ],
+    [
+     "12:30",
+     72.02
+    ],
+    [
+     "13:00",
+     73.95
+    ],
+    [
+     "13:30",
+     73.48
+    ],
+    [
+     "14:00",
+     70.79
+    ],
+    [
+     "14:30",
+     66.64
+    ],
+    [
+     "15:00",
+     61.69
+    ],
+    [
+     "15:30",
+     56.3
+    ],
+    [
+     "16:00",
+     50.67
+    ],
+    [
+     "16:30",
+     44.93
+    ],
+    [
+     "17:00",
+     39.13
+    ],
+    [
+     "17:30",
+     33.33
+    ],
+    [
+     "18:00",
+     27.56
+    ],
+    [
+     "18:30",
+     21.86
+    ],
+    [
+     "19:00",
+     16.25
+    ],
+    [
+     "19:30",
+     10.77
+    ],
+    [
+     "20:00",
+     5.46
+    ],
+    [
+     "20:30",
+     0.34
+    ],
+    [
+     "21:00",
+     -4.54
+    ],
+    [
+     "21:30",
+     -9.12
+    ],
+    [
+     "22:00",
+     -13.35
+    ],
+    [
+     "22:30",
+     -17.16
+    ],
+    [
+     "23:00",
+     -20.48
+    ],
+    [
+     "23:30",
+     -23.24
+    ],
+    [
+     "00:00",
+     -25.35
+    ]
+   ],
+   "twilight": [
+    [
+     "03:42",
+     "05:40"
+    ],
+    [
+     "20:39",
+     "22:37"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612261245",
+   "tle": null,
+   "localFull": "2026-12-27 01:45",
+   "lat": -39.260881,
+   "lon": 177.865826
+  },
+  {
    "id": 119,
    "kind": "launch",
    "past": false,
@@ -33357,15 +33333,9 @@ window.FORECAST = {
    "direction": "东南（约 141°，GLOBAL NOTAM）",
    "web": [],
    "st": "Go",
-   "wx": {
-    "t": "2026-12-27T01:00",
-    "cloud": 0,
-    "wind": 12.3,
-    "precip": 0.0,
-    "temp": -4.7
-   },
-   "wea": 94,
-   "obs": 24,
+   "wx": null,
+   "wea": null,
+   "obs": 25,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -33738,15 +33708,9 @@ window.FORECAST = {
     }
    ],
    "st": "Go",
-   "wx": {
-    "t": "2026-12-28T02:00",
-    "cloud": 34,
-    "wind": 9.0,
-    "precip": 0.0,
-    "temp": 13.7
-   },
-   "wea": 75,
-   "obs": 89,
+   "wx": null,
+   "wea": null,
+   "obs": 100,
    "land": {
     "attempt": true,
     "success": null,
@@ -34289,6 +34253,286 @@ window.FORECAST = {
    "past": false,
    "level": "不满足",
    "source": "LL2",
+   "mission": "Vega-C | IRIDE 1",
+   "missionZh": "IRIDE 1",
+   "rocket": "Vega-C",
+   "rocketZh": "织女星-C",
+   "cloud": {
+    "model": "织女星-C",
+    "fuel": "一级 固体推进剂 · 末级 偏二甲肼/四氧化二氮 · 固体推进剂助推",
+    "first": "固体推进剂",
+    "upper": "偏二甲肼/四氧化二氮",
+    "booster": "固体推进剂",
+    "score": 68,
+    "grade": "C",
+    "label": "偏低",
+    "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；固体为主，羽流亮白但扩散一般",
+    "estimated": false
+   },
+   "vehicle": "vega",
+   "payload": "sat",
+   "site": "Guiana Space Centre, French Guiana",
+   "siteZh": "库鲁航天中心（法属圭亚那）",
+   "status": "Go",
+   "statusZh": "计划发射",
+   "utc": "2026-12-28 09:44",
+   "local": "2026-12-28 06:44",
+   "tzAbbr": "",
+   "tzOffset": "UTC-03:00",
+   "h0": 0.6,
+   "shadow": "",
+   "sunlit80": "是",
+   "sunlit100": "是",
+   "sunlit200": "是",
+   "reason": "太阳在地平线附近（h0 0.6°），地面受光",
+   "direction": "无 NOTAM 数据",
+   "web": [
+    {
+     "url": "https://www.youtube.com/watch?v=Y4-I-_FLO8w",
+     "title": "IRIDE satellite launch on Vega-C (Official broadcast)",
+     "src": "youtube.com",
+     "pub": "European Space Agency, ESA",
+     "type": {
+      "id": 1,
+      "name": "Official Webcast"
+     }
+    }
+   ],
+   "st": "Go",
+   "wx": null,
+   "wea": null,
+   "obs": 25,
+   "land": null,
+   "orbitName": "Low Earth Orbit",
+   "orbit": "LEO",
+   "incl": null,
+   "desc": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/912a8aee-8fc2-47b4-81a5-040fa0e0a36f/",
+   "date": "2026-12-28",
+   "time": "06:44",
+   "curve": [
+    [
+     "00:00",
+     -70.33
+    ],
+    [
+     "00:30",
+     -71.94
+    ],
+    [
+     "01:00",
+     -70.77
+    ],
+    [
+     "01:30",
+     -67.24
+    ],
+    [
+     "02:00",
+     -62.24
+    ],
+    [
+     "02:30",
+     -56.43
+    ],
+    [
+     "03:00",
+     -50.16
+    ],
+    [
+     "03:30",
+     -43.63
+    ],
+    [
+     "04:00",
+     -36.94
+    ],
+    [
+     "04:30",
+     -30.15
+    ],
+    [
+     "05:00",
+     -23.3
+    ],
+    [
+     "05:30",
+     -16.42
+    ],
+    [
+     "06:00",
+     -9.53
+    ],
+    [
+     "06:30",
+     -2.66
+    ],
+    [
+     "07:00",
+     4.19
+    ],
+    [
+     "07:30",
+     10.99
+    ],
+    [
+     "08:00",
+     17.72
+    ],
+    [
+     "08:30",
+     24.35
+    ],
+    [
+     "09:00",
+     30.83
+    ],
+    [
+     "09:30",
+     37.11
+    ],
+    [
+     "10:00",
+     43.1
+    ],
+    [
+     "10:30",
+     48.67
+    ],
+    [
+     "11:00",
+     53.62
+    ],
+    [
+     "11:30",
+     57.66
+    ],
+    [
+     "12:00",
+     60.41
+    ],
+    [
+     "12:30",
+     61.5
+    ],
+    [
+     "13:00",
+     60.74
+    ],
+    [
+     "13:30",
+     58.26
+    ],
+    [
+     "14:00",
+     54.43
+    ],
+    [
+     "14:30",
+     49.62
+    ],
+    [
+     "15:00",
+     44.15
+    ],
+    [
+     "15:30",
+     38.22
+    ],
+    [
+     "16:00",
+     31.99
+    ],
+    [
+     "16:30",
+     25.53
+    ],
+    [
+     "17:00",
+     18.93
+    ],
+    [
+     "17:30",
+     12.22
+    ],
+    [
+     "18:00",
+     5.43
+    ],
+    [
+     "18:30",
+     -1.42
+    ],
+    [
+     "19:00",
+     -8.29
+    ],
+    [
+     "19:30",
+     -15.18
+    ],
+    [
+     "20:00",
+     -22.06
+    ],
+    [
+     "20:30",
+     -28.92
+    ],
+    [
+     "21:00",
+     -35.72
+    ],
+    [
+     "21:30",
+     -42.44
+    ],
+    [
+     "22:00",
+     -49.01
+    ],
+    [
+     "22:30",
+     -55.35
+    ],
+    [
+     "23:00",
+     -61.27
+    ],
+    [
+     "23:30",
+     -66.46
+    ],
+    [
+     "00:00",
+     -70.33
+    ]
+   ],
+   "twilight": [
+    [
+     "05:24",
+     "06:37"
+    ],
+    [
+     "18:29",
+     "19:42"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202612280944",
+   "tle": null,
+   "localFull": "2026-12-28 06:44",
+   "lat": 5.236,
+   "lon": -52.775
+  },
+  {
+   "id": 121,
+   "kind": "launch",
+   "past": false,
+   "level": "不满足",
+   "source": "LL2",
    "mission": "Falcon 9 Block 5 | Starlink Group 15-19",
    "missionZh": "Starlink Group 15-19",
    "rocket": "Falcon 9 Block 5",
@@ -34345,15 +34589,9 @@ window.FORECAST = {
     }
    ],
    "st": "Go",
-   "wx": {
-    "t": "2026-12-30T18:00",
-    "cloud": 100,
-    "wind": 42.1,
-    "precip": 0.2,
-    "temp": 15.0
-   },
-   "wea": 13,
-   "obs": 15,
+   "wx": null,
+   "wea": null,
+   "obs": 25,
    "land": {
     "attempt": true,
     "success": null,
@@ -34654,7 +34892,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 121,
+   "id": 122,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -34931,7 +35169,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 122,
+   "id": 123,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -35200,7 +35438,7 @@ window.FORECAST = {
    "lon": 130.97564
   },
   {
-   "id": 123,
+   "id": 124,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -35503,7 +35741,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 124,
+   "id": 125,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -35772,7 +36010,7 @@ window.FORECAST = {
    "lon": -80.58303644
   },
   {
-   "id": 125,
+   "id": 126,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -36041,7 +36279,7 @@ window.FORECAST = {
    "lon": 135.889502
   },
   {
-   "id": 126,
+   "id": 127,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -36310,7 +36548,7 @@ window.FORECAST = {
    "lon": 131.0821319
   },
   {
-   "id": 127,
+   "id": 128,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -36584,281 +36822,6 @@ window.FORECAST = {
    "past": false,
    "level": "时间未定",
    "source": "LL2",
-   "mission": "Vega-C | IRIDE 1",
-   "missionZh": "IRIDE 1",
-   "rocket": "Vega-C",
-   "rocketZh": "织女星-C",
-   "cloud": {
-    "model": "织女星-C",
-    "fuel": "一级 固体推进剂 · 末级 偏二甲肼/四氧化二氮 · 固体推进剂助推",
-    "first": "固体推进剂",
-    "upper": "偏二甲肼/四氧化二氮",
-    "booster": "固体推进剂",
-    "score": 68,
-    "grade": "C",
-    "label": "偏低",
-    "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；固体为主，羽流亮白但扩散一般",
-    "estimated": false
-   },
-   "vehicle": "vega",
-   "payload": "sat",
-   "site": "Guiana Space Centre, French Guiana",
-   "siteZh": "库鲁航天中心（法属圭亚那）",
-   "status": "TBD",
-   "statusZh": "待定",
-   "utc": "",
-   "local": "2026-12（仅月份）",
-   "tzAbbr": "",
-   "tzOffset": "UTC-03:00",
-   "h0": "",
-   "shadow": "",
-   "sunlit80": "",
-   "sunlit100": "",
-   "sunlit200": "",
-   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
-   "direction": "无 NOTAM 数据",
-   "web": [],
-   "st": "TBD",
-   "wx": {
-    "t": "2026-12-31T00:00",
-    "cloud": 48,
-    "wind": 11.6,
-    "precip": 0.1,
-    "temp": 25.3
-   },
-   "wea": 60,
-   "obs": null,
-   "land": null,
-   "orbitName": "Low Earth Orbit",
-   "orbit": "LEO",
-   "incl": null,
-   "desc": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/912a8aee-8fc2-47b4-81a5-040fa0e0a36f/",
-   "date": "2026-12-30",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -70.34
-    ],
-    [
-     "00:30",
-     -72.05
-    ],
-    [
-     "01:00",
-     -70.96
-    ],
-    [
-     "01:30",
-     -67.47
-    ],
-    [
-     "02:00",
-     -62.49
-    ],
-    [
-     "02:30",
-     -56.68
-    ],
-    [
-     "03:00",
-     -50.41
-    ],
-    [
-     "03:30",
-     -43.87
-    ],
-    [
-     "04:00",
-     -37.18
-    ],
-    [
-     "04:30",
-     -30.38
-    ],
-    [
-     "05:00",
-     -23.53
-    ],
-    [
-     "05:30",
-     -16.65
-    ],
-    [
-     "06:00",
-     -9.75
-    ],
-    [
-     "06:30",
-     -2.87
-    ],
-    [
-     "07:00",
-     3.99
-    ],
-    [
-     "07:30",
-     10.8
-    ],
-    [
-     "08:00",
-     17.53
-    ],
-    [
-     "08:30",
-     24.17
-    ],
-    [
-     "09:00",
-     30.67
-    ],
-    [
-     "09:30",
-     36.97
-    ],
-    [
-     "10:00",
-     42.98
-    ],
-    [
-     "10:30",
-     48.57
-    ],
-    [
-     "11:00",
-     53.56
-    ],
-    [
-     "11:30",
-     57.65
-    ],
-    [
-     "12:00",
-     60.46
-    ],
-    [
-     "12:30",
-     61.61
-    ],
-    [
-     "13:00",
-     60.91
-    ],
-    [
-     "13:30",
-     58.47
-    ],
-    [
-     "14:00",
-     54.66
-    ],
-    [
-     "14:30",
-     49.87
-    ],
-    [
-     "15:00",
-     44.4
-    ],
-    [
-     "15:30",
-     38.47
-    ],
-    [
-     "16:00",
-     32.24
-    ],
-    [
-     "16:30",
-     25.78
-    ],
-    [
-     "17:00",
-     19.18
-    ],
-    [
-     "17:30",
-     12.46
-    ],
-    [
-     "18:00",
-     5.66
-    ],
-    [
-     "18:30",
-     -1.19
-    ],
-    [
-     "19:00",
-     -8.07
-    ],
-    [
-     "19:30",
-     -14.96
-    ],
-    [
-     "20:00",
-     -21.85
-    ],
-    [
-     "20:30",
-     -28.72
-    ],
-    [
-     "21:00",
-     -35.53
-    ],
-    [
-     "21:30",
-     -42.26
-    ],
-    [
-     "22:00",
-     -48.85
-    ],
-    [
-     "22:30",
-     -55.2
-    ],
-    [
-     "23:00",
-     -61.16
-    ],
-    [
-     "23:30",
-     -66.41
-    ],
-    [
-     "00:00",
-     -70.35
-    ]
-   ],
-   "twilight": [
-    [
-     "05:25",
-     "06:38"
-    ],
-    [
-     "18:30",
-     "19:43"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202612310000-5ebe",
-   "tle": null,
-   "localFull": "",
-   "lat": 5.236,
-   "lon": -52.775
-  },
-  {
-   "id": 128,
-   "kind": "launch",
-   "past": false,
-   "level": "时间未定",
-   "source": "LL2",
    "mission": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
    "missionZh": "Kosmos (EKS 7/Tundra 7?)",
    "rocket": "Soyuz 2.1b Fregat",
@@ -36894,14 +36857,8 @@ window.FORECAST = {
    "direction": "无 NOTAM 数据",
    "web": [],
    "st": "TBD",
-   "wx": {
-    "t": "2026-12-31T00:00",
-    "cloud": 100,
-    "wind": 11.4,
-    "precip": 0.0,
-    "temp": -0.3
-   },
-   "wea": 25,
+   "wx": null,
+   "wea": null,
    "obs": null,
    "land": null,
    "orbitName": "Elliptical Orbit",
