@@ -3946,5 +3946,40 @@
    "source": "GLOBAL NOTAM",
    "t0": "2026-12-30T18:21:00Z"
   }
+ ],
+ "2027-01-16": [
+  {
+   "bearing": 141.3,
+   "compass": "东南",
+   "confidence": "中",
+   "max_km": 1471.2,
+   "mission": "Long March 12 | SatNet LEO Group TBD?",
+   "notams": [
+    "B6779/26"
+   ],
+   "polygons": [
+    [
+     [
+      9.2667,
+      118.95
+     ],
+     [
+      9.4667,
+      119.2167
+     ],
+     [
+      8.95,
+      119.6
+     ],
+     [
+      8.75,
+      119.3333
+     ]
+    ]
+   ],
+   "site": "Wenchang Space Launch Site, People's Republic of China",
+   "source": "GLOBAL NOTAM",
+   "t0": "2027-01-16T14:00:00Z"
+  }
  ]
 }
