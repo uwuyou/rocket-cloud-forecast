@@ -3863,6 +3863,39 @@
    "site": "Vandenberg SFB, CA, USA",
    "source": "GLOBAL NOTAM",
    "t0": "2026-12-24T19:47:00Z"
+  },
+  {
+   "bearing": 136.4,
+   "compass": "东南",
+   "confidence": "中",
+   "max_km": 1509.9,
+   "mission": "Long March 2C | Yaogan 51-01 to 03",
+   "notams": [
+    "A6577/26"
+   ],
+   "polygons": [
+    [
+     [
+      18.45,
+      111.0333
+     ],
+     [
+      18.8833,
+      111.65
+     ],
+     [
+      18.3167,
+      112.1333
+     ],
+     [
+      17.8667,
+      111.4833
+     ]
+    ]
+   ],
+   "site": "Xichang Satellite Launch Center, People's Republic of China",
+   "source": "GLOBAL NOTAM",
+   "t0": "2026-12-24T14:27:00Z"
   }
  ],
  "2026-12-26": [
