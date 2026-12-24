@@ -3936,6 +3936,58 @@
    "site": "Jiuquan Satellite Launch Center, People's Republic of China",
    "source": "GLOBAL NOTAM",
    "t0": "2026-12-26T11:40:00Z"
+  },
+  {
+   "bearing": 65.7,
+   "compass": "东北",
+   "confidence": "高",
+   "max_km": 1030.6,
+   "mission": "Electron | BlackSky Gen-3 7",
+   "notams": [
+    "B6211/26",
+    "B6215/26"
+   ],
+   "polygons": [
+    [
+     [
+      -34.6,
+      -172.1
+     ],
+     [
+      -35.6,
+      -171.5
+     ],
+     [
+      -37.9,
+      -176.9
+     ],
+     [
+      -36.8,
+      -177.5
+     ]
+    ],
+    [
+     [
+      -34.6,
+      -172.1
+     ],
+     [
+      -35.6,
+      -171.5
+     ],
+     [
+      -37.9,
+      -176.9
+     ],
+     [
+      -36.8,
+      -177.5
+     ]
+    ]
+   ],
+   "site": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "source": "GLOBAL NOTAM",
+   "t0": "2026-12-26T12:45:00Z"
   }
  ],
  "2026-12-27": [
