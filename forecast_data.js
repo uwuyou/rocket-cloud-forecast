@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-25T08:37:10Z",
+ "generated_at": "2026-12-25T16:15:18Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -7,7 +7,7 @@ window.FORECAST = {
   "满足": 2,
   "可能": 1,
   "不满足": 11,
-  "时间未定": 86,
+  "时间未定": 87,
   "返回": 1
  },
  "missions": [
@@ -14300,7 +14300,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Dedicated rideshare flight to a mid-inclination orbit with dozens of small microsatellites and nanosatellites for commercial and government customers.\r\n\r\nThis launch also carries the second demonstration mission for SpaceX’s Project Starfall, which aims to mass-produce reentry capsules designed to autonomously transport valuable customer experiments and other payloads safely back from space to Earth, including for in-orbit manufacturing. \r\n\r\nStarfall is a cylindrical shaped capsule approximately 0.75 meters tall wi",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3b430f81-0ff1-4d85-8a1a-cef0de326198/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3b430f81-0ff1-4d85-8a1a-cef0de326198/",
    "date": "2026-10-20",
    "time": "07:04",
    "curve": [
@@ -14569,7 +14569,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "0.5 meter resolution Earth observation satellite for the city of Guangzhou government and Guangzhou University with multi-spectral imaging capability. Prototype of a proposed 25 satellites constellation.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/c6f8b6b0-6bae-460a-99bb-c12a3d29effd/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/c6f8b6b0-6bae-460a-99bb-c12a3d29effd/",
    "date": "2026-10-21",
    "time": "11:39",
    "curve": [
@@ -14838,7 +14838,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/f6af629d-39b5-4f86-bc0c-f8776444a858/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/f6af629d-39b5-4f86-bc0c-f8776444a858/",
    "date": "2026-10-23",
    "time": "15:48",
    "curve": [
@@ -15107,7 +15107,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "The Yaogan 50-03 is a Chinese military “remote sensing” satellite of unknown purposes.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/9648124f-8568-46d2-86d7-4b4d6f12187f/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/9648124f-8568-46d2-86d7-4b4d6f12187f/",
    "date": "2026-10-23",
    "time": "18:15",
    "curve": [
@@ -15415,7 +15415,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "HawkEye 360 is a a space-based civil global intelligence satellite network using radio frequency (RF) technology to help monitor transportation across air, land and sea and assist with emergencies, and to provide civil SIGINT (Signal Intelligence) mission.\r\n\r\nThe constellation of small satellites (named Hawk ) will collect information on specific radio signals worldwide to provide high-precision radio frequency mapping and analytics from Low Earth orbit (LEO).",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/7766f3bb-674c-4c71-b986-963bd633fcfe/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/7766f3bb-674c-4c71-b986-963bd633fcfe/",
    "date": "2026-10-23",
    "time": "20:11",
    "curve": [
@@ -15684,7 +15684,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "6 Chinese military “remote sensing” satellite of unknown purposes.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3621085f-deae-4f89-bd54-c0f96ee44421/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3621085f-deae-4f89-bd54-c0f96ee44421/",
    "date": "2026-10-24",
    "time": "03:25",
    "curve": [
@@ -15953,7 +15953,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/6b95bcc8-1f88-4539-84fe-f63630138766/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/6b95bcc8-1f88-4539-84fe-f63630138766/",
    "date": "2026-10-25",
    "time": "10:03",
    "curve": [
@@ -16222,7 +16222,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/e2886a96-5ce9-4f45-872f-4e25a00be837/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/e2886a96-5ce9-4f45-872f-4e25a00be837/",
    "date": "2026-10-27",
    "time": "00:25",
    "curve": [
@@ -16491,7 +16491,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/57ce0a39-d035-4f16-a418-bd6108f78199/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/57ce0a39-d035-4f16-a418-bd6108f78199/",
    "date": "2026-10-30",
    "time": "21:04",
    "curve": [
@@ -16760,7 +16760,7 @@ window.FORECAST = {
    "orbit": "GTO",
    "incl": null,
    "desc": "This is a replacement satellite for the Indian Regional Navigation Satellite System. The constellation will provide India with an alternative to GPS and will be used for military and civilian use. Located at a geosynchronous orbit, the system will be operated by the Indian government.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/20d5676e-111b-40e3-8923-b218c3665ca2/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/20d5676e-111b-40e3-8923-b218c3665ca2/",
    "date": "2026-10-30",
    "time": "23:51",
    "curve": [
@@ -32080,13 +32080,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-26T19:00",
-    "cloud": 78,
-    "wind": 21.3,
+    "cloud": 48,
+    "wind": 16.3,
     "precip": 0.0,
-    "temp": 17.0
+    "temp": 16.6
    },
-   "wea": 30,
-   "obs": 17,
+   "wea": 54,
+   "obs": 20,
    "land": {
     "attempt": true,
     "success": null,
@@ -32430,12 +32430,12 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-26T12:00",
     "cloud": 0,
-    "wind": 10.7,
+    "wind": 11.9,
     "precip": 0.0,
-    "temp": -9.7
+    "temp": -9.5
    },
-   "wea": 96,
-   "obs": 64,
+   "wea": 94,
+   "obs": 63,
    "land": null,
    "orbitName": "Unknown",
    "orbit": "N/A",
@@ -32797,7 +32797,7 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-27T01:00",
     "cloud": 0,
-    "wind": 14.0,
+    "wind": 14.1,
     "precip": 0.0,
     "temp": -3.6
    },
@@ -33156,13 +33156,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-27T12:00",
-    "cloud": 9,
-    "wind": 5.2,
+    "cloud": 0,
+    "wind": 4.1,
     "precip": 0.0,
-    "temp": 14.4
+    "temp": 14.3
    },
-   "wea": 94,
-   "obs": 24,
+   "wea": 100,
+   "obs": 25,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -33812,13 +33812,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-28T10:00",
-    "cloud": 81,
-    "wind": 4.5,
+    "cloud": 100,
+    "wind": 6.7,
     "precip": 0.0,
-    "temp": 25.2
+    "temp": 25.5
    },
-   "wea": 43,
-   "obs": 19,
+   "wea": 30,
+   "obs": 17,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -34109,12 +34109,12 @@ window.FORECAST = {
    "wx": {
     "t": "2026-12-30T01:00",
     "cloud": 100,
-    "wind": 21.3,
-    "precip": 0.0,
-    "temp": 14.0
+    "wind": 16.2,
+    "precip": 0.1,
+    "temp": 13.1
    },
-   "wea": 15,
-   "obs": 62,
+   "wea": 17,
+   "obs": 63,
    "land": {
     "attempt": true,
     "success": null,
@@ -34478,13 +34478,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2027-01-02T18:00",
-    "cloud": 2,
-    "wind": 32.1,
-    "precip": 0.0,
-    "temp": 11.3
+    "cloud": 100,
+    "wind": 29.7,
+    "precip": 0.5,
+    "temp": 12.1
    },
-   "wea": 84,
-   "obs": 23,
+   "wea": 11,
+   "obs": 15,
    "land": {
     "attempt": true,
     "success": null,
@@ -45175,7 +45175,7 @@ window.FORECAST = {
    "lon": -80.54687
   },
   {
-   "id": 213,
+   "id": 214,
    "kind": "return",
    "past": false,
    "level": "返回",
@@ -59996,6 +59996,275 @@ window.FORECAST = {
    "localFull": "",
    "lat": 28.458,
    "lon": -80.528
+  },
+  {
+   "id": 213,
+   "kind": "launch",
+   "past": false,
+   "level": "时间未定",
+   "source": "LL2",
+   "mission": "Vega-C | PLATiNO 2",
+   "missionZh": "PLATiNO 2",
+   "rocket": "Vega-C",
+   "rocketZh": "织女星-C",
+   "cloud": {
+    "model": "织女星-C",
+    "fuel": "一级 固体推进剂 · 末级 偏二甲肼/四氧化二氮 · 固体推进剂助推",
+    "first": "固体推进剂",
+    "upper": "偏二甲肼/四氧化二氮",
+    "booster": "固体推进剂",
+    "score": 68,
+    "grade": "C",
+    "label": "偏低",
+    "summary": "自燃推进剂羽流黄棕、烟量大，亮度与扩散中等；固体为主，羽流亮白但扩散一般",
+    "estimated": false
+   },
+   "vehicle": "vega",
+   "payload": "sat",
+   "site": "Guiana Space Centre, French Guiana",
+   "siteZh": "库鲁航天中心（法属圭亚那）",
+   "status": "TBD",
+   "statusZh": "待定",
+   "utc": "",
+   "local": "2027-11（仅月份）",
+   "tzAbbr": "",
+   "tzOffset": "UTC-03:00",
+   "h0": "",
+   "shadow": "",
+   "sunlit80": "",
+   "sunlit100": "",
+   "sunlit200": "",
+   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
+   "direction": "无 NOTAM 数据",
+   "web": [],
+   "st": "TBD",
+   "wx": null,
+   "wea": null,
+   "obs": null,
+   "land": null,
+   "orbitName": "Sun-Synchronous Orbit",
+   "orbit": "SSO",
+   "incl": null,
+   "desc": "PLATiNO-2 is an Earth observation satellite developed for the Italian Space Agency (ASI), making use of the PLATiNO minisatellite platform - a versatile and modular small satellite system - to support a variety of space missions for Earth observation, telecommunications, and scientific research. The platform offers a scalable and cost-effective solution for payload integration in support of diverse mission requirements and orbital configurations, with a focus on high performance, flexibility, and reliability, for b",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/5756f935-71f4-44de-a5e9-ecf1fb04ca3c/",
+   "date": "2027-11-29",
+   "time": "",
+   "curve": [
+    [
+     "00:00",
+     -73.16
+    ],
+    [
+     "00:30",
+     -73.6
+    ],
+    [
+     "01:00",
+     -71.03
+    ],
+    [
+     "01:30",
+     -66.41
+    ],
+    [
+     "02:00",
+     -60.7
+    ],
+    [
+     "02:30",
+     -54.43
+    ],
+    [
+     "03:00",
+     -47.85
+    ],
+    [
+     "03:30",
+     -41.09
+    ],
+    [
+     "04:00",
+     -34.23
+    ],
+    [
+     "04:30",
+     -27.3
+    ],
+    [
+     "05:00",
+     -20.34
+    ],
+    [
+     "05:30",
+     -13.36
+    ],
+    [
+     "06:00",
+     -6.38
+    ],
+    [
+     "06:30",
+     0.57
+    ],
+    [
+     "07:00",
+     7.49
+    ],
+    [
+     "07:30",
+     14.36
+    ],
+    [
+     "08:00",
+     21.15
+    ],
+    [
+     "08:30",
+     27.83
+    ],
+    [
+     "09:00",
+     34.36
+    ],
+    [
+     "09:30",
+     40.66
+    ],
+    [
+     "10:00",
+     46.65
+    ],
+    [
+     "10:30",
+     52.16
+    ],
+    [
+     "11:00",
+     56.95
+    ],
+    [
+     "11:30",
+     60.66
+    ],
+    [
+     "12:00",
+     62.84
+    ],
+    [
+     "12:30",
+     63.13
+    ],
+    [
+     "13:00",
+     61.46
+    ],
+    [
+     "13:30",
+     58.14
+    ],
+    [
+     "14:00",
+     53.62
+    ],
+    [
+     "14:30",
+     48.29
+    ],
+    [
+     "15:00",
+     42.42
+    ],
+    [
+     "15:30",
+     36.2
+    ],
+    [
+     "16:00",
+     29.73
+    ],
+    [
+     "16:30",
+     23.09
+    ],
+    [
+     "17:00",
+     16.33
+    ],
+    [
+     "17:30",
+     9.48
+    ],
+    [
+     "18:00",
+     2.58
+    ],
+    [
+     "18:30",
+     -4.37
+    ],
+    [
+     "19:00",
+     -11.33
+    ],
+    [
+     "19:30",
+     -18.31
+    ],
+    [
+     "20:00",
+     -25.27
+    ],
+    [
+     "20:30",
+     -32.2
+    ],
+    [
+     "21:00",
+     -39.08
+    ],
+    [
+     "21:30",
+     -45.87
+    ],
+    [
+     "22:00",
+     -52.5
+    ],
+    [
+     "22:30",
+     -58.86
+    ],
+    [
+     "23:00",
+     -64.74
+    ],
+    [
+     "23:30",
+     -69.73
+    ],
+    [
+     "00:00",
+     -72.98
+    ]
+   ],
+   "twilight": [
+    [
+     "05:11",
+     "06:23"
+    ],
+    [
+     "18:16",
+     "19:28"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202711300000-b986",
+   "tle": null,
+   "localFull": "",
+   "lat": 5.236,
+   "lon": -52.775
   }
  ],
  "vehicles": {
