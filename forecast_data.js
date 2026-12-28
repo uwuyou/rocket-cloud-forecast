@@ -1,5 +1,5 @@
 window.FORECAST = {
- "generated_at": "2026-12-28T01:28:35Z",
+ "generated_at": "2026-12-28T08:44:59Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
@@ -26582,7 +26582,7 @@ window.FORECAST = {
    "orbit": "PO",
    "incl": null,
    "desc": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/204d06d4-dc38-4551-9f8b-129db30504c5/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/204d06d4-dc38-4551-9f8b-129db30504c5/?format=json",
    "date": "2026-12-13",
    "time": "18:10",
    "curve": [
@@ -28778,7 +28778,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/9b9db235-8ffb-4569-b09b-0e852ad231a0/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/9b9db235-8ffb-4569-b09b-0e852ad231a0/?format=json",
    "date": "2026-12-19",
    "time": "06:18",
    "curve": [
@@ -29209,7 +29209,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/?format=json",
    "date": "2026-12-21",
    "time": "08:46",
    "curve": [
@@ -29478,7 +29478,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/82873f6f-dc68-46bd-a3cb-456a3871ed27/?format=json",
    "date": "2026-12-21",
    "time": "15:13",
    "curve": [
@@ -30989,7 +30989,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/?format=json",
    "date": "2026-12-26",
    "time": "14:28",
    "curve": [
@@ -31319,7 +31319,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "6 Chinese military “remote sensing” satellite of unknown purposes.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/?format=json",
    "date": "2026-12-26",
    "time": "19:40",
    "curve": [
@@ -31655,7 +31655,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "12 LEO communications satellites for Chinese car manufacturer Geely Automotive for testing autonomous driving/inter-vehicle communication services. They also carry payloads for ocean observation.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/?format=json",
    "date": "2026-12-27",
    "time": "08:51",
    "curve": [
@@ -32625,13 +32625,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-28T10:00",
-    "cloud": 67,
-    "wind": 6.1,
-    "precip": 1.1,
-    "temp": 24.9
+    "cloud": 92,
+    "wind": 8.0,
+    "precip": 0.0,
+    "temp": 25.9
    },
-   "wea": 44,
-   "obs": 19,
+   "wea": 36,
+   "obs": 18,
    "land": null,
    "orbitName": "Low Earth Orbit",
    "orbit": "LEO",
@@ -32921,13 +32921,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2026-12-30T01:00",
-    "cloud": 100,
-    "wind": 21.7,
-    "precip": 0.2,
-    "temp": 13.5
+    "cloud": 98,
+    "wind": 18.3,
+    "precip": 0.0,
+    "temp": 11.8
    },
-   "wea": 13,
-   "obs": 61,
+   "wea": 16,
+   "obs": 62,
    "land": {
     "attempt": true,
     "success": null,
@@ -33291,13 +33291,13 @@ window.FORECAST = {
    "st": "Go",
    "wx": {
     "t": "2027-01-02T18:00",
-    "cloud": 100,
-    "wind": 23.1,
-    "precip": 0.1,
-    "temp": 12.4
+    "cloud": 98,
+    "wind": 42.7,
+    "precip": 0.0,
+    "temp": 13.3
    },
-   "wea": 14,
-   "obs": 15,
+   "wea": 16,
+   "obs": 16,
    "land": {
     "attempt": true,
     "success": null,
@@ -34487,7 +34487,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "Demonstration satellite for Space Domain Awareness (SDA) observations of objects in low and high Earth orbits for the Japanese Ministry of Defense.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/7149bbf6-bf27-4115-bb19-8c7c7b93fad9/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/7149bbf6-bf27-4115-bb19-8c7c7b93fad9/",
    "date": "2027-01-22",
    "time": "15:00",
    "curve": [
@@ -34756,7 +34756,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "Demonstration flight of the Epsilon S launch vehicle. It will carry the Satellite Laser Ranging (SLR) payload, an orbit verification payload consisting of a passive satellite with laser reflecting mirrors for precise tracking of the orbit of the SLR.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/cb0c27fd-496c-4f74-aa04-9c0e5af33e3c/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/cb0c27fd-496c-4f74-aa04-9c0e5af33e3c/",
    "date": "2027-02-01",
    "time": "12:30",
    "curve": [
@@ -35025,7 +35025,7 @@ window.FORECAST = {
    "orbit": "GTO",
    "incl": null,
    "desc": "Dedicated Space Domain Awareness (SDA) satellite for the Japan Self-Defense Forces (JSDF) for monitoring other in-orbit spacecraft, developed in collaboration with JAXA.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/2cbdca30-7ede-47c3-bc09-61edc815dfb8/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/2cbdca30-7ede-47c3-bc09-61edc815dfb8/",
    "date": "2027-02-27",
    "time": "15:50",
    "curve": [
@@ -35294,7 +35294,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Aspera houses an ultraviolet telescope and will examine hot gas in the  intergalactic medium, thought to be contributing to the birth of stars and planets. Aspera will be the first NASA astrophysics mission to gather and map these ultraviolet light signatures, potentially unlocking a deeper understanding of the origins of stars, planets, and life in the universe.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/0d6ad64c-3aed-4041-b095-e1d951bc6d29/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/0d6ad64c-3aed-4041-b095-e1d951bc6d29/",
    "date": "2027-01-29",
    "time": "",
    "curve": [
@@ -35584,7 +35584,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "Second of EUMETSAT's second generation of Metop weather satellites.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/22e117bf-041c-49d5-9d09-7b180036e143/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/22e117bf-041c-49d5-9d09-7b180036e143/",
    "date": "2027-01-30",
    "time": "",
    "curve": [
@@ -35853,7 +35853,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/c277ebf9-3ce3-49d6-b212-2f350a2b89ee/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/c277ebf9-3ce3-49d6-b212-2f350a2b89ee/?format=json",
    "date": "2027-01-30",
    "time": "",
    "curve": [
@@ -36122,7 +36122,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/602dd99f-c8da-43cb-b984-424ce57a50de/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/602dd99f-c8da-43cb-b984-424ce57a50de/?format=json",
    "date": "2027-01-30",
    "time": "",
    "curve": [
@@ -36399,7 +36399,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/?format=json",
    "date": "2027-01-30",
    "time": "",
    "curve": [
@@ -36937,7 +36937,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "First flight of Astra Space's second generation small satellite launch vehicle.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3ac1bd74-bf9a-4afe-ae00-3e1d180142dd/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3ac1bd74-bf9a-4afe-ae00-3e1d180142dd/",
    "date": "2027-01-30",
    "time": "",
    "curve": [
@@ -37744,7 +37744,7 @@ window.FORECAST = {
    "orbit": "MEO",
    "incl": null,
    "desc": "Payload consists of two satellites for Europe's Galileo navigation system.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/0b85fcca-5252-48d7-9ccb-c10b1da9d183/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/0b85fcca-5252-48d7-9ccb-c10b1da9d183/",
    "date": "2027-02-27",
    "time": "",
    "curve": [
@@ -38828,7 +38828,7 @@ window.FORECAST = {
    "orbit": "GTO",
    "incl": null,
    "desc": "The first mission of Raven (formerly known as Blue Ring), Blue Origin's all-in-one, high-powered hybrid solar electric and chemical propelled spacecraft, will test the spacecraft's operations in Geostationary Transfer Orbit (GTO), as well as subsequent operations after reaching Geostationary Orbit (GEO).\r\n\r\nIt will carry one of Scout Space's flagship next-generation space domain awareness (SDA) Owl sensors, which is designed to enhance real-time tracking, characterization, and assessment of space objects by integra",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/a5e81552-ecdd-4d89-b6bd-b594e22ca891/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/a5e81552-ecdd-4d89-b6bd-b594e22ca891/?format=json",
    "date": "2027-02-27",
    "time": "",
    "curve": [
@@ -39374,7 +39374,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "SpaceX Crew-14 is the fourteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/a5556e79-a01f-48c6-b822-69bbadb4460d/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/a5556e79-a01f-48c6-b822-69bbadb4460d/",
    "date": "2027-03-30",
    "time": "",
    "curve": [
@@ -39912,7 +39912,7 @@ window.FORECAST = {
    "orbit": "GTO",
    "incl": null,
    "desc": "Five Astranis MicroGEO communications satellite to be inserted in a custom geostationary orbit, from where they conduct on-orbit maneuvers to reach their individual slots.\r\n\r\nThe 5 satellites include:\r\n\r\n* Apco 1 & Apco 2 (Mexico)\r\n\r\n* Thaicom-9 (Thailand)\r\n\r\n* 1x for Chunghwa Telecom (Taiwan)\r\n\r\n* 1x for MB Group (Oman)",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/9bfa0324-db74-444f-8dc3-1c7d373ca659/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/9bfa0324-db74-444f-8dc3-1c7d373ca659/",
    "date": "2027-03-30",
    "time": "",
    "curve": [
@@ -40189,7 +40189,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "AST SpaceMobile’s Block 2 BlueBird satellites are designed to deliver up to 10 times the bandwidth capacity of the BlueBird Block 1 satellites, required to achieve 24/7 continuous cellular broadband service coverage in the United States, with beams designed to support a capacity of up to 40 MHz, enabling peak data transmission speeds up to 120 Mbps, supporting voice, full data and video applications. The Block 2 BlueBirds, featuring as large as 2400 square foot communications arrays, will be the largest satellites ",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/11b218b1-5e40-4b9d-854e-50320299239d/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/11b218b1-5e40-4b9d-854e-50320299239d/",
    "date": "2027-03-30",
    "time": "",
    "curve": [
@@ -40466,7 +40466,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation. The constellation operates in a 1410 km orbit inclined at 52 degrees.\r\n\r\nIn early 2022, Globalstar contracted with MDA for the construction of 17 new 2nd generation refresh satellites to replenish the existing constellation. Rocket Lab is sub-contracted to build the satellites' buses and the launch dispensers.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/e61d353c-db55-4a57-8184-0fab187231e6/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/e61d353c-db55-4a57-8184-0fab187231e6/",
    "date": "2027-03-30",
    "time": "",
    "curve": [
@@ -40735,7 +40735,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Commercial space station developed by Vast",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/4cc61288-6f94-41de-8fd5-7fe4d72aedfb/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/4cc61288-6f94-41de-8fd5-7fe4d72aedfb/",
    "date": "2027-03-30",
    "time": "",
    "curve": [
@@ -41004,7 +41004,7 @@ window.FORECAST = {
    "orbit": "LO",
    "incl": null,
    "desc": "This is the third mission to the Moon for Intuitive Machines with its Nova-C lunar lander. It is to deliver 130 kg of payloads to the lunar surface. This mission also includes a rideshare possibility due to available excess capacity on the launch vehicle.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/0c26b3d4-43e3-4c1a-8976-592ff319bc51/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/0c26b3d4-43e3-4c1a-8976-592ff319bc51/",
    "date": "2027-03-30",
    "time": "",
    "curve": [
@@ -41273,7 +41273,7 @@ window.FORECAST = {
    "orbit": "PO",
    "incl": null,
    "desc": "Second Weather System Follow-on (WSF) satellite.\r\n\r\nWSF-M (Weather System Follow-on - Microwave) is the next-generation operational environmental satellite system for the Department of Defense (DoD), to replace the microwave wavelength weather forecasting capabilities of the DMSP satellites.\r\n\r\nBall Aerospace has been selected in late November 2017 to be the prime contractor for 2 Low Earth Orbit (LEO) weather satellites with a passive microwave imaging radiometer instrument and hosted Government furnished energeti",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/bb34dbf6-9b46-400a-94d6-a0b6dbd6cb03/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/bb34dbf6-9b46-400a-94d6-a0b6dbd6cb03/",
    "date": "2027-03-30",
    "time": "",
    "curve": [
@@ -43454,7 +43454,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "First uncrewed orbital test flight of the Gaganyaan capsule.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/dfac5ab7-7017-454f-b6cf-eeed277a97b5/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/dfac5ab7-7017-454f-b6cf-eeed277a97b5/?format=json",
    "date": "2027-03-31",
    "time": "",
    "curve": [
@@ -43723,7 +43723,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "Oceansat-3A is a part of ISRO's Oceansat program. Its main purpose is ocean observation, which includes gathering ocean color data, sea surface temperature measurements and wind vector data.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/90232cff-15ff-4755-8a56-4ed544767665/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/90232cff-15ff-4755-8a56-4ed544767665/?format=json",
    "date": "2027-03-31",
    "time": "",
    "curve": [
@@ -43992,7 +43992,7 @@ window.FORECAST = {
    "orbit": "GTO",
    "incl": null,
    "desc": "TDS-01 (Technology Demonstration Satellite-01) is an Indian geostationary orbit technology demonstration satellite carrying payloads for the Indian Space Research Organisation (ISRO)’s Institute of Plasma Research, Gandhinagar and the CSIR-CEERI, Pilani. \r\n\r\nPayloads to be tested included an internally developed 300 mN electric powered thrusters, atomic clocks, travelling wave tube amplifiers (TWTA) & a quantum communication suite (QuTDS).",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/b5a9bccb-30d7-4af6-8ad1-fabb563be53c/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/b5a9bccb-30d7-4af6-8ad1-fabb563be53c/?format=json",
    "date": "2027-03-31",
    "time": "",
    "curve": [
@@ -44799,7 +44799,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Dedicated rideshare flight to a mid-inclination orbit with dozens of small microsatellites and nanosatellites for commercial and government customers.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/d89815f1-7cc8-4dad-b3c4-5db80a9f4c01/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/d89815f1-7cc8-4dad-b3c4-5db80a9f4c01/",
    "date": "2027-04-29",
    "time": "",
    "curve": [
@@ -45068,7 +45068,7 @@ window.FORECAST = {
    "orbit": "LO",
    "incl": null,
    "desc": "Turkish Lunar Mission-1 (TLM-1) is the first Turkish lunar exploration spacecraft mission. The TLM-1 spacecraft will operate for at least 3 months (possibly extended to 6) in a 100-km circular lunar orbit above the lunar surface before concluding its mission with a controlled crash landing. It will test the 1st Turkish spacecraft hybrid propulsion system and collect data about the Moon's water, magnetic activity and radiation.\r\n\r\nScientific payload are as follows:\r\n* Lunar Neutrals Telescope (LNT)\r\n* Lunar Narrow F",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/0d7dd3ae-0750-49be-a6ef-db40fd6ec5a5/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/0d7dd3ae-0750-49be-a6ef-db40fd6ec5a5/",
    "date": "2027-04-29",
    "time": "",
    "curve": [
@@ -45606,7 +45606,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "KOMPSAT-7 and 7A are the follow-up satellites of KOMPSAT-3A, whose mission is to provide high-resolution satellite images to satisfy South-Korea's governmental and institutional needs.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/9642cfef-4687-495a-af2e-2ac81fa1e12a/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/9642cfef-4687-495a-af2e-2ac81fa1e12a/",
    "date": "2027-06-29",
    "time": "",
    "curve": [
@@ -45875,7 +45875,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "Dedicated rideshare flight to a sun-synchronous orbit with dozens of small microsatellites and nanosatellites for commercial and government customers.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/7e8171b8-5c83-4cac-85a3-fe83f276034c/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/7e8171b8-5c83-4cac-85a3-fe83f276034c/",
    "date": "2027-06-29",
    "time": "",
    "curve": [
@@ -46951,7 +46951,7 @@ window.FORECAST = {
    "orbit": "GTO",
    "incl": null,
    "desc": "Trinity is a three-spacecraft mission from US satellite manufacturer K2 Space, with each satellite deploying to a different orbital regime to prove out K2 Space’s multi-orbit satellite platform. 2 satellites will be dropped off in LEO, 1 remaining in LEO for a period before raising itself to MEO, while the other will immediately begin climbing to MEO and will aim to complete orbit raising within 90 days. The 3rd satellite will be launched directly into a geostationary transfer orbit.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/02e34864-4363-4056-b884-9d4a7a9cd5e8/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/02e34864-4363-4056-b884-9d4a7a9cd5e8/",
    "date": "2027-06-29",
    "time": "",
    "curve": [
@@ -47766,7 +47766,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "36th commercial resupply services mission to the International Space Station operated by SpaceX. The flight will be conducted under the second Commercial Resupply Services contract with NASA.\r\n\r\nCargo Dragon 2 brings supplies and payloads, including critical materials to directly support science and research investigations that occur onboard the orbiting laboratory.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/e30e5e42-5612-4352-a99c-3168b75160e0/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/e30e5e42-5612-4352-a99c-3168b75160e0/",
    "date": "2027-06-29",
    "time": "",
    "curve": [
@@ -48035,7 +48035,7 @@ window.FORECAST = {
    "orbit": "PO",
    "incl": null,
    "desc": "Tranche 1 Tracking Layer A is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/2d0472b9-463d-49c8-afb1-7925e49a3368/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/2d0472b9-463d-49c8-afb1-7925e49a3368/",
    "date": "2027-06-29",
    "time": "",
    "curve": [
@@ -48304,7 +48304,7 @@ window.FORECAST = {
    "orbit": "PO",
    "incl": null,
    "desc": "Tranche 1 Tracking Layer C is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/dca8749f-1552-485a-8061-f1ad79055b8d/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/dca8749f-1552-485a-8061-f1ad79055b8d/",
    "date": "2027-06-29",
    "time": "",
    "curve": [
@@ -51532,7 +51532,7 @@ window.FORECAST = {
    "orbit": "GTO",
    "incl": null,
    "desc": "Twelfth Wideband Global SATCOM (WGS) encrypted military communication satellite",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/06648c69-704b-439b-bcf5-cb394809b3b0/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/06648c69-704b-439b-bcf5-cb394809b3b0/?format=json",
    "date": "2027-06-29",
    "time": "",
    "curve": [
@@ -53146,7 +53146,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Astroscale's ISSA-J1 (In-situ Space Situational Awareness-Japan 1) mission will diagnose and inspect two large satellite debris in orbit by imaging and diagnosing them in close proximity after rendezvous. The satellite is built on Astroscale’s heritage in rendezvous and proximity operations, inspection and characterization capabilities",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/13db71e3-2f7e-4a95-8d51-b096bac36e74/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/13db71e3-2f7e-4a95-8d51-b096bac36e74/?format=json",
    "date": "2027-06-30",
    "time": "",
    "curve": [
