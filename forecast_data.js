@@ -1,13 +1,13 @@
 window.FORECAST = {
- "generated_at": "2026-12-29T23:51:33Z",
+ "generated_at": "2026-12-30T05:03:35Z",
  "days": 365,
  "history_days": 240,
  "history_count": 113,
  "summary": {
   "满足": 0,
   "可能": 0,
-  "不满足": 8,
-  "时间未定": 79,
+  "不满足": 9,
+  "时间未定": 78,
   "返回": 1
  },
  "missions": [
@@ -3540,7 +3540,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/153ef8ef-b12b-43f4-a4bf-05b225c0cd37/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/153ef8ef-b12b-43f4-a4bf-05b225c0cd37/?format=json",
    "date": "2026-09-06",
    "time": "07:26",
    "curve": [
@@ -3809,7 +3809,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data ",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3e0456da-14b1-4ac3-b59e-35fefb1d1530/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3e0456da-14b1-4ac3-b59e-35fefb1d1530/?format=json",
    "date": "2026-09-10",
    "time": "08:42",
    "curve": [
@@ -4616,7 +4616,7 @@ window.FORECAST = {
    "orbit": "MEO",
    "incl": null,
    "desc": "3 high-throughput communications satellites in Medium Earth Orbit (MEO) built by Boeing and operated by SES.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/ad358a4d-c541-409b-9366-9c2f2da4aeb9/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/ad358a4d-c541-409b-9366-9c2f2da4aeb9/?format=json",
    "date": "2026-09-13",
    "time": "14:49",
    "curve": [
@@ -5692,7 +5692,7 @@ window.FORECAST = {
    "orbit": "PO",
    "incl": null,
    "desc": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/17c71937-dd80-406f-bb47-0c9ee9a24276/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/17c71937-dd80-406f-bb47-0c9ee9a24276/?format=json",
    "date": "2026-09-16",
    "time": "18:07",
    "curve": [
@@ -7306,7 +7306,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/d1471f9d-e9d0-4146-8e97-90863e48bfc8/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/d1471f9d-e9d0-4146-8e97-90863e48bfc8/?format=json",
    "date": "2026-09-19",
    "time": "18:47",
    "curve": [
@@ -8651,7 +8651,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data ",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/7330d83b-c478-426c-8859-f9e3a335876d/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/7330d83b-c478-426c-8859-f9e3a335876d/?format=json",
    "date": "2026-09-26",
    "time": "07:00",
    "curve": [
@@ -9458,7 +9458,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "SpaceX Crew-13 is the thirteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/18441371-8b2e-457c-afb5-1ec1b11ab630/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/18441371-8b2e-457c-afb5-1ec1b11ab630/?format=json",
    "date": "2026-10-01",
    "time": "11:10",
    "curve": [
@@ -9727,7 +9727,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "Dedicated rideshare flight to a sun-synchronous orbit with dozens of small microsatellites and nanosatellites for commercial and government customers.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/67213393-7983-4c06-8b44-b8c785a5ed79/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/67213393-7983-4c06-8b44-b8c785a5ed79/?format=json",
    "date": "2026-10-01",
    "time": "11:32",
    "curve": [
@@ -10803,7 +10803,7 @@ window.FORECAST = {
    "orbit": "PO",
    "incl": null,
    "desc": "Tranche 1 Transport Layer A is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over ",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/da43dc2c-00af-4cc1-8ef1-90a60b2eb9e5/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/da43dc2c-00af-4cc1-8ef1-90a60b2eb9e5/?format=json",
    "date": "2026-10-10",
    "time": "00:39",
    "curve": [
@@ -11341,7 +11341,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/97c6f5e1-299e-4652-b72d-9618ac047076/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/97c6f5e1-299e-4652-b72d-9618ac047076/?format=json",
    "date": "2026-10-12",
    "time": "17:28",
    "curve": [
@@ -11610,7 +11610,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "35th commercial resupply services mission to the International Space Station operated by SpaceX. The flight will be conducted under the second Commercial Resupply Services contract with NASA.\r\n\r\nCargo Dragon 2 brings supplies and payloads, including critical materials to directly support science and research investigations that occur onboard the orbiting laboratory.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/bf2c3027-a314-403e-a416-2bfd5d165ad1/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/bf2c3027-a314-403e-a416-2bfd5d165ad1/?format=json",
    "date": "2026-10-13",
    "time": "06:33",
    "curve": [
@@ -12148,7 +12148,7 @@ window.FORECAST = {
    "orbit": "PO",
    "incl": null,
    "desc": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/df88cfbf-f504-4e11-8370-e33dd6280b5b/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/df88cfbf-f504-4e11-8370-e33dd6280b5b/?format=json",
    "date": "2026-10-15",
    "time": "17:01",
    "curve": [
@@ -12686,7 +12686,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Dedicated rideshare flight to a mid-inclination orbit with dozens of small microsatellites and nanosatellites for commercial and government customers.\r\n\r\nThis launch also carries the second demonstration mission for SpaceX’s Project Starfall, which aims to mass-produce reentry capsules designed to autonomously transport valuable customer experiments and other payloads safely back from space to Earth, including for in-orbit manufacturing. \r\n\r\nStarfall is a cylindrical shaped capsule approximately 0.75 meters tall wi",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3b430f81-0ff1-4d85-8a1a-cef0de326198/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3b430f81-0ff1-4d85-8a1a-cef0de326198/?format=json",
    "date": "2026-10-20",
    "time": "07:04",
    "curve": [
@@ -13224,7 +13224,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/f6af629d-39b5-4f86-bc0c-f8776444a858/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/f6af629d-39b5-4f86-bc0c-f8776444a858/?format=json",
    "date": "2026-10-23",
    "time": "15:48",
    "curve": [
@@ -14608,7 +14608,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/e2886a96-5ce9-4f45-872f-4e25a00be837/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/e2886a96-5ce9-4f45-872f-4e25a00be837/?format=json",
    "date": "2026-10-27",
    "time": "00:25",
    "curve": [
@@ -14877,7 +14877,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/57ce0a39-d035-4f16-a418-bd6108f78199/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/57ce0a39-d035-4f16-a418-bd6108f78199/?format=json",
    "date": "2026-10-30",
    "time": "21:04",
    "curve": [
@@ -16222,7 +16222,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data ",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/54d471e8-695c-4fa7-a3cf-dbd8b389e8ae/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/54d471e8-695c-4fa7-a3cf-dbd8b389e8ae/?format=json",
    "date": "2026-11-06",
    "time": "16:48",
    "curve": [
@@ -17029,7 +17029,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/a2423132-f965-423f-8b03-6891b775dc54/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/a2423132-f965-423f-8b03-6891b775dc54/?format=json",
    "date": "2026-11-09",
    "time": "04:24",
    "curve": [
@@ -17298,7 +17298,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "The Chinese Academy of Science (CAS)' Pathfinder-1 satellites is built for in-orbit validation of critical technologies for the upcoming main missions of CAS' \"Origins” Space Science Program, which consists of 4 upcoming astronomical observatory missions to be launched by 2030:\r\n\r\n* Discovering the Sky at the Longest wavelength (DSL\r\n* Solar Polar Orbit Observatory (SPO)\r\n* Earth 2.0 (ET)\r\n* Enhanced X-ray Timing and Polarimetry (eXTP)\r\n\r\nThe mission consists of a main satellite and 3 sub-satellites, the later of w",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/d66590ab-b273-47ff-b85a-608b62851b4b/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/d66590ab-b273-47ff-b85a-608b62851b4b/?format=json",
    "date": "2026-11-11",
    "time": "19:41",
    "curve": [
@@ -18105,7 +18105,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "Share-ride of multiple satellites, including dual-use optical Earth observation satellites and drone-guiding satellites:\r\n\r\n* MKA Kinosputnik\r\n* KOEN, KA MT-LAB\r\n* NPO Kaisant 6U cubesat with a Germes modem\r\n* NPO Kaisant 16U cubesat with Gonets modems",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/bff2fc91-eddd-4dfc-af26-ac0674cfab4d/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/bff2fc91-eddd-4dfc-af26-ac0674cfab4d/?format=json",
    "date": "2026-11-14",
    "time": "10:16",
    "curve": [
@@ -18374,7 +18374,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Synthetic aperture radar Earth observation satellite for Japanese Earth imaging company iQPS.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/db3500ac-965b-4ad8-b417-cb8d8d005586/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/db3500ac-965b-4ad8-b417-cb8d8d005586/?format=json",
    "date": "2026-11-14",
    "time": "18:30",
    "curve": [
@@ -18643,7 +18643,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit that will offer broadband internet access, this constellation will be managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\n45 satellites will be carried on each Vulcan launch.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/ef9850ad-1096-425b-9d27-f7bbd186e61a/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/ef9850ad-1096-425b-9d27-f7bbd186e61a/?format=json",
    "date": "2026-11-15",
    "time": "12:40",
    "curve": [
@@ -18912,7 +18912,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "Experimental Chinese satellite of unknown purposes.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/e0a11eb1-0bda-4872-b36b-140247fd5c60/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/e0a11eb1-0bda-4872-b36b-140247fd5c60/?format=json",
    "date": "2026-11-19",
    "time": "06:51",
    "curve": [
@@ -19181,7 +19181,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/a2975167-7c6f-4403-99e1-b40df17c8140/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/a2975167-7c6f-4403-99e1-b40df17c8140/?format=json",
    "date": "2026-11-20",
    "time": "19:59",
    "curve": [
@@ -22409,7 +22409,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data ",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/b0d27def-0a88-44c3-a947-1fd5b8503e2c/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/b0d27def-0a88-44c3-a947-1fd5b8503e2c/?format=json",
    "date": "2026-11-29",
    "time": "20:22",
    "curve": [
@@ -23932,7 +23932,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardle",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/?format=json",
    "date": "2026-12-04",
    "time": "07:55",
    "curve": [
@@ -25350,7 +25350,7 @@ window.FORECAST = {
    "orbit": "N/A",
    "incl": null,
    "desc": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/8fca9e92-5fe8-405e-8713-a4c9ccff9c95/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/8fca9e92-5fe8-405e-8713-a4c9ccff9c95/?format=json",
    "date": "2026-12-11",
    "time": "06:00",
    "curve": [
@@ -26313,7 +26313,7 @@ window.FORECAST = {
    "orbit": "PO",
    "incl": null,
    "desc": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/204d06d4-dc38-4551-9f8b-129db30504c5/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/204d06d4-dc38-4551-9f8b-129db30504c5/?format=json",
    "date": "2026-12-13",
    "time": "18:10",
    "curve": [
@@ -26968,7 +26968,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Note: Payload and customer identities were not publicly announced.\r\n\r\n6th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/548df42c-ae26-4cc9-921a-f0042941911a/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/548df42c-ae26-4cc9-921a-f0042941911a/?format=json",
    "date": "2026-12-15",
    "time": "01:34",
    "curve": [
@@ -27566,7 +27566,7 @@ window.FORECAST = {
    "orbit": "Sub",
    "incl": null,
    "desc": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program. This launch was the first HASTE launch conducted for the U.S. Space Force’s Space Systems Command’s System Delta 80's Rocket Systems Launch Program (RSLP) in support of missile defense.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/04522dea-1450-48f5-bc9d-2d7f1e637f9b/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/04522dea-1450-48f5-bc9d-2d7f1e637f9b/?format=json",
    "date": "2026-12-16",
    "time": "15:39",
    "curve": [
@@ -27881,7 +27881,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data ",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/05ffd064-8ad7-417e-a36c-905f046c602f/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/05ffd064-8ad7-417e-a36c-905f046c602f/?format=json",
    "date": "2026-12-16",
    "time": "22:19",
    "curve": [
@@ -28211,7 +28211,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "The Yaogan 50-05 is a Chinese military “remote sensing” satellite of unknown purposes.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/71b49ac5-941f-4804-9943-e9346877914a/?format=json",
    "date": "2026-12-19",
    "time": "01:12",
    "curve": [
@@ -28940,7 +28940,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/b6d8c3ba-e676-4366-b3fe-5769486a91ce/?format=json",
    "date": "2026-12-21",
    "time": "08:46",
    "curve": [
@@ -29518,7 +29518,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "2 Chinese commercial small satellites by Beijing-based company Future Navigation for providing GNSS augmentation signals services from LEO. They are part of a planned 160 satellites constellation.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/ee7f3050-0123-4b3b-a7c7-514a9745f8fb/?format=json",
    "date": "2026-12-22",
    "time": "02:37",
    "curve": [
@@ -29816,7 +29816,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple ",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/599ba2df-7483-4b2f-a083-2b5ddc06e069/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/599ba2df-7483-4b2f-a083-2b5ddc06e069/?format=json",
    "date": "2026-12-23",
    "time": "18:16",
    "curve": [
@@ -30153,7 +30153,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "3 Chinese military “remote sensing” satellite of unknown purposes.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/113d7d42-1e9d-4431-87a7-ccdf61580f4e/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/113d7d42-1e9d-4431-87a7-ccdf61580f4e/?format=json",
    "date": "2026-12-24",
    "time": "22:27",
    "curve": [
@@ -30451,7 +30451,7 @@ window.FORECAST = {
    "orbit": "Elliptical",
    "incl": null,
    "desc": "Note: Payload identity and launch time are tentative, based on actual orbit parameters. Kosmos designation uncertain.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/82949491-5117-4e7c-8d48-10304d2868ca/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/82949491-5117-4e7c-8d48-10304d2868ca/?format=json",
    "date": "2026-12-26",
    "time": "06:06",
    "curve": [
@@ -30720,7 +30720,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/?format=api",
    "date": "2026-12-26",
    "time": "14:28",
    "curve": [
@@ -31050,7 +31050,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "6 Chinese military “remote sensing” satellite of unknown purposes.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/517a5db1-26e7-499c-9b1b-67a81d88e7bd/?format=json",
    "date": "2026-12-26",
    "time": "19:40",
    "curve": [
@@ -31386,7 +31386,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "12 LEO communications satellites for Chinese car manufacturer Geely Automotive for testing autonomous driving/inter-vehicle communication services. They also carry payloads for ocean observation.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/fa12ae06-9a43-447b-836b-977e5a3fdc97/?format=json",
    "date": "2026-12-27",
    "time": "08:51",
    "curve": [
@@ -31721,7 +31721,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Note: Payload and customer identities were not publicly announced.\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/5aa3575e-f3ff-48ec-969f-e7e4c669f866/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/5aa3575e-f3ff-48ec-969f-e7e4c669f866/?format=json",
    "date": "2026-12-28",
    "time": "02:56",
    "curve": [
@@ -32038,7 +32038,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/912a8aee-8fc2-47b4-81a5-040fa0e0a36f/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/912a8aee-8fc2-47b4-81a5-040fa0e0a36f/?format=json",
    "date": "2026-12-28",
    "time": "06:44",
    "curve": [
@@ -32310,9 +32310,9 @@ window.FORECAST = {
     },
     {
      "url": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa",
-     "title": "Starlink Mission",
+     "title": "Livestream on X",
      "src": "x.com",
-     "pub": "SpaceX",
+     "pub": "X",
      "type": {
       "id": 1,
       "name": "Official Webcast"
@@ -32342,7 +32342,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/935c53f8-218c-425f-9644-6d083e9aa2fc/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/935c53f8-218c-425f-9644-6d083e9aa2fc/",
    "date": "2027-01-02",
    "time": "09:38",
    "curve": [
@@ -32634,6 +32634,310 @@ window.FORECAST = {
    "past": false,
    "level": "不满足",
    "source": "LL2",
+   "mission": "Falcon 9 Block 5 | USSF-494",
+   "missionZh": "USSF-494",
+   "rocket": "Falcon 9 Block 5",
+   "rocketZh": "猎鹰9号 Block 5",
+   "cloud": {
+    "model": "猎鹰9号",
+    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
+    "first": "煤油/液氧",
+    "upper": "煤油/液氧",
+    "booster": "",
+    "score": 86,
+    "grade": "A",
+    "label": "较佳",
+    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
+    "estimated": false
+   },
+   "vehicle": "falcon9",
+   "payload": "sat",
+   "site": "Vandenberg SFB, CA, USA",
+   "siteZh": "范登堡太空军基地（美国·加州）",
+   "status": "Go",
+   "statusZh": "计划发射",
+   "utc": "2027-01-04 00:11",
+   "local": "2027-01-03 16:11",
+   "tzAbbr": "PST",
+   "tzOffset": "UTC-08:00",
+   "h0": 8.5,
+   "shadow": "",
+   "sunlit80": "是",
+   "sunlit100": "是",
+   "sunlit200": "是",
+   "reason": "太阳在地平线附近（h0 8.5°），地面受光",
+   "direction": "无 NOTAM 数据",
+   "web": [
+    {
+     "url": "https://www.youtube.com/watch?v=uIQvVStUl_k",
+     "title": "SpaceX USSF-494",
+     "src": "youtube.com",
+     "pub": "The Space Devs",
+     "type": {
+      "id": 4,
+      "name": "Unofficial Re-stream"
+     }
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=kHD2ATjdk3g",
+     "title": "SpaceX Falcon 9 rocket launches from California on secretive mission for U.S. Space Force",
+     "src": "youtube.com",
+     "pub": "Spaceflight Now",
+     "type": {
+      "id": 3,
+      "name": "Unofficial Webcast"
+     }
+    }
+   ],
+   "st": "Go",
+   "wx": {
+    "t": "2027-01-04T00:00",
+    "cloud": 100,
+    "wind": 16.2,
+    "precip": 0.1,
+    "temp": 13.5
+   },
+   "wea": 17,
+   "obs": 16,
+   "land": {
+    "attempt": true,
+    "success": null,
+    "desc": "The Falcon 9 first stage B1097 will land on ASDS OCISLY after its 16th flight.",
+    "loc": "Of Course I Still Love You",
+    "downrange": 574.0,
+    "type": "Core",
+    "reused": true
+   },
+   "orbitName": "Low Earth Orbit",
+   "orbit": "LEO",
+   "incl": null,
+   "desc": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data ",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/0825dab9-0f0f-4855-818e-3e88038d5799/",
+   "date": "2027-01-03",
+   "time": "16:11",
+   "curve": [
+    [
+     "00:00",
+     -78.11
+    ],
+    [
+     "00:30",
+     -77.15
+    ],
+    [
+     "01:00",
+     -73.43
+    ],
+    [
+     "01:30",
+     -68.34
+    ],
+    [
+     "02:00",
+     -62.64
+    ],
+    [
+     "02:30",
+     -56.67
+    ],
+    [
+     "03:00",
+     -50.57
+    ],
+    [
+     "03:30",
+     -44.41
+    ],
+    [
+     "04:00",
+     -38.24
+    ],
+    [
+     "04:30",
+     -32.1
+    ],
+    [
+     "05:00",
+     -26.0
+    ],
+    [
+     "05:30",
+     -19.98
+    ],
+    [
+     "06:00",
+     -14.06
+    ],
+    [
+     "06:30",
+     -8.27
+    ],
+    [
+     "07:00",
+     -2.64
+    ],
+    [
+     "07:30",
+     2.8
+    ],
+    [
+     "08:00",
+     8.0
+    ],
+    [
+     "08:30",
+     12.9
+    ],
+    [
+     "09:00",
+     17.44
+    ],
+    [
+     "09:30",
+     21.56
+    ],
+    [
+     "10:00",
+     25.15
+    ],
+    [
+     "10:30",
+     28.14
+    ],
+    [
+     "11:00",
+     30.42
+    ],
+    [
+     "11:30",
+     31.92
+    ],
+    [
+     "12:00",
+     32.56
+    ],
+    [
+     "12:30",
+     32.33
+    ],
+    [
+     "13:00",
+     31.23
+    ],
+    [
+     "13:30",
+     29.3
+    ],
+    [
+     "14:00",
+     26.64
+    ],
+    [
+     "14:30",
+     23.32
+    ],
+    [
+     "15:00",
+     19.44
+    ],
+    [
+     "15:30",
+     15.08
+    ],
+    [
+     "16:00",
+     10.34
+    ],
+    [
+     "16:30",
+     5.27
+    ],
+    [
+     "17:00",
+     -0.06
+    ],
+    [
+     "17:30",
+     -5.6
+    ],
+    [
+     "18:00",
+     -11.32
+    ],
+    [
+     "18:30",
+     -17.19
+    ],
+    [
+     "19:00",
+     -23.16
+    ],
+    [
+     "19:30",
+     -29.22
+    ],
+    [
+     "20:00",
+     -35.35
+    ],
+    [
+     "20:30",
+     -41.51
+    ],
+    [
+     "21:00",
+     -47.67
+    ],
+    [
+     "21:30",
+     -53.8
+    ],
+    [
+     "22:00",
+     -59.85
+    ],
+    [
+     "22:30",
+     -65.69
+    ],
+    [
+     "23:00",
+     -71.11
+    ],
+    [
+     "23:30",
+     -75.59
+    ],
+    [
+     "00:00",
+     -78.0
+    ]
+   ],
+   "twilight": [
+    [
+     "05:40",
+     "07:08"
+    ],
+    [
+     "17:06",
+     "18:34"
+    ]
+   ],
+   "faa": null,
+   "dir": null,
+   "reentry": null,
+   "launchUrl": "launch.html?id=L202701040011",
+   "tle": null,
+   "localFull": "2027-01-03 16:11",
+   "lat": 34.632,
+   "lon": -120.611
+  },
+  {
+   "id": 115,
+   "kind": "launch",
+   "past": false,
+   "level": "不满足",
+   "source": "LL2",
    "mission": "H3-30 | IGS Optical Time Diversification 1",
    "missionZh": "IGS Optical Time Diversification 1",
    "rocket": "H3-30",
@@ -32898,7 +33202,7 @@ window.FORECAST = {
    "lon": 130.97564
   },
   {
-   "id": 115,
+   "id": 116,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -32975,7 +33279,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/cde8d0ac-6b26-4da7-8c96-58666b0ab26d/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/cde8d0ac-6b26-4da7-8c96-58666b0ab26d/",
    "date": "2027-01-12",
    "time": "10:20",
    "curve": [
@@ -33196,7 +33500,7 @@ window.FORECAST = {
    "lon": -120.611
   },
   {
-   "id": 116,
+   "id": 117,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -33499,7 +33803,7 @@ window.FORECAST = {
    "lon": 110.936481
   },
   {
-   "id": 117,
+   "id": 118,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -33768,7 +34072,7 @@ window.FORECAST = {
    "lon": -80.58303644
   },
   {
-   "id": 118,
+   "id": 119,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -34037,7 +34341,7 @@ window.FORECAST = {
    "lon": 135.889502
   },
   {
-   "id": 119,
+   "id": 120,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -34306,7 +34610,7 @@ window.FORECAST = {
    "lon": 131.0821319
   },
   {
-   "id": 120,
+   "id": 121,
    "kind": "launch",
    "past": false,
    "level": "不满足",
@@ -34575,7 +34879,7 @@ window.FORECAST = {
    "lon": 130.97564
   },
   {
-   "id": 121,
+   "id": 122,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -34844,7 +35148,7 @@ window.FORECAST = {
    "lon": 177.865826
   },
   {
-   "id": 122,
+   "id": 123,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -34913,7 +35217,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "Second of EUMETSAT's second generation of Metop weather satellites.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/22e117bf-041c-49d5-9d09-7b180036e143/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/22e117bf-041c-49d5-9d09-7b180036e143/?format=json",
    "date": "2027-01-30",
    "time": "",
    "curve": [
@@ -35134,7 +35438,7 @@ window.FORECAST = {
    "lon": -52.786838
   },
   {
-   "id": 123,
+   "id": 124,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -35403,7 +35707,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 124,
+   "id": 125,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -35672,7 +35976,7 @@ window.FORECAST = {
    "lon": -80.57735736
   },
   {
-   "id": 125,
+   "id": 126,
    "kind": "launch",
    "past": false,
    "level": "时间未定",
@@ -35943,304 +36247,6 @@ window.FORECAST = {
    "dir": null,
    "reentry": null,
    "launchUrl": "launch.html?id=L202701310000-a42e",
-   "tle": null,
-   "localFull": "",
-   "lat": 34.632,
-   "lon": -120.611
-  },
-  {
-   "id": 126,
-   "kind": "launch",
-   "past": false,
-   "level": "时间未定",
-   "source": "LL2",
-   "mission": "Falcon 9 Block 5 | USSF-494",
-   "missionZh": "USSF-494",
-   "rocket": "Falcon 9 Block 5",
-   "rocketZh": "猎鹰9号 Block 5",
-   "cloud": {
-    "model": "猎鹰9号",
-    "fuel": "一级 煤油/液氧 · 末级 煤油/液氧",
-    "first": "煤油/液氧",
-    "upper": "煤油/液氧",
-    "booster": "",
-    "score": 86,
-    "grade": "A",
-    "label": "较佳",
-    "summary": "煤油富燃产生碳烟，羽流亮橙，尾迹与凝结尾明显；煤油两级，二级尾迹是常见“太空水母”来源",
-    "estimated": false
-   },
-   "vehicle": "falcon9",
-   "payload": "sat",
-   "site": "Vandenberg SFB, CA, USA",
-   "siteZh": "范登堡太空军基地（美国·加州）",
-   "status": "TBD",
-   "statusZh": "待定",
-   "utc": "",
-   "local": "2027-01（仅月份）",
-   "tzAbbr": "PST",
-   "tzOffset": "UTC-08:00",
-   "h0": "",
-   "shadow": "",
-   "sunlit80": "",
-   "sunlit100": "",
-   "sunlit200": "",
-   "reason": "仅有日期/粗略时间，无法确定是否落在暮光窗口",
-   "direction": "无 NOTAM 数据",
-   "web": [
-    {
-     "url": "https://www.youtube.com/watch?v=uIQvVStUl_k",
-     "title": "SpaceX USSF-494",
-     "src": "youtube.com",
-     "pub": "The Space Devs",
-     "type": {
-      "id": 4,
-      "name": "Unofficial Re-stream"
-     }
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=kHD2ATjdk3g",
-     "title": "SpaceX Falcon 9 rocket launches from California on secretive mission for U.S. Space Force",
-     "src": "youtube.com",
-     "pub": "Spaceflight Now",
-     "type": {
-      "id": 3,
-      "name": "Unofficial Webcast"
-     }
-    }
-   ],
-   "st": "TBD",
-   "wx": null,
-   "wea": null,
-   "obs": null,
-   "land": {
-    "attempt": true,
-    "success": null,
-    "desc": "The Falcon 9 first stage B1097 will land on ASDS OCISLY after its 16th flight.",
-    "loc": "Of Course I Still Love You",
-    "downrange": 574.0,
-    "type": "Core",
-    "reused": true
-   },
-   "orbitName": "Low Earth Orbit",
-   "orbit": "LEO",
-   "incl": null,
-   "desc": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data ",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/0825dab9-0f0f-4855-818e-3e88038d5799/",
-   "date": "2027-01-30",
-   "time": "",
-   "curve": [
-    [
-     "00:00",
-     -72.7
-    ],
-    [
-     "00:30",
-     -72.75
-    ],
-    [
-     "01:00",
-     -70.38
-    ],
-    [
-     "01:30",
-     -66.3
-    ],
-    [
-     "02:00",
-     -61.24
-    ],
-    [
-     "02:30",
-     -55.65
-    ],
-    [
-     "03:00",
-     -49.76
-    ],
-    [
-     "03:30",
-     -43.71
-    ],
-    [
-     "04:00",
-     -37.58
-    ],
-    [
-     "04:30",
-     -31.41
-    ],
-    [
-     "05:00",
-     -25.24
-    ],
-    [
-     "05:30",
-     -19.11
-    ],
-    [
-     "06:00",
-     -13.05
-    ],
-    [
-     "06:30",
-     -7.07
-    ],
-    [
-     "07:00",
-     -1.22
-    ],
-    [
-     "07:30",
-     4.47
-    ],
-    [
-     "08:00",
-     9.96
-    ],
-    [
-     "08:30",
-     15.19
-    ],
-    [
-     "09:00",
-     20.1
-    ],
-    [
-     "09:30",
-     24.61
-    ],
-    [
-     "10:00",
-     28.64
-    ],
-    [
-     "10:30",
-     32.07
-    ],
-    [
-     "11:00",
-     34.79
-    ],
-    [
-     "11:30",
-     36.69
-    ],
-    [
-     "12:00",
-     37.68
-    ],
-    [
-     "12:30",
-     37.71
-    ],
-    [
-     "13:00",
-     36.78
-    ],
-    [
-     "13:30",
-     34.93
-    ],
-    [
-     "14:00",
-     32.25
-    ],
-    [
-     "14:30",
-     28.86
-    ],
-    [
-     "15:00",
-     24.87
-    ],
-    [
-     "15:30",
-     20.39
-    ],
-    [
-     "16:00",
-     15.5
-    ],
-    [
-     "16:30",
-     10.29
-    ],
-    [
-     "17:00",
-     4.81
-    ],
-    [
-     "17:30",
-     -0.86
-    ],
-    [
-     "18:00",
-     -6.7
-    ],
-    [
-     "18:30",
-     -12.67
-    ],
-    [
-     "19:00",
-     -18.73
-    ],
-    [
-     "19:30",
-     -24.85
-    ],
-    [
-     "20:00",
-     -31.01
-    ],
-    [
-     "20:30",
-     -37.18
-    ],
-    [
-     "21:00",
-     -43.31
-    ],
-    [
-     "21:30",
-     -49.35
-    ],
-    [
-     "22:00",
-     -55.23
-    ],
-    [
-     "22:30",
-     -60.82
-    ],
-    [
-     "23:00",
-     -65.88
-    ],
-    [
-     "23:30",
-     -69.98
-    ],
-    [
-     "00:00",
-     -72.42
-    ]
-   ],
-   "twilight": [
-    [
-     "05:36",
-     "07:01"
-    ],
-    [
-     "17:31",
-     "18:56"
-    ]
-   ],
-   "faa": null,
-   "dir": null,
-   "reentry": null,
-   "launchUrl": "launch.html?id=L202701310000-f9d0",
    "tle": null,
    "localFull": "",
    "lat": 34.632,
@@ -36564,7 +36570,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "First flight of Astra Space's second generation small satellite launch vehicle.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3ac1bd74-bf9a-4afe-ae00-3e1d180142dd/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/3ac1bd74-bf9a-4afe-ae00-3e1d180142dd/?format=json",
    "date": "2027-01-30",
    "time": "",
    "curve": [
@@ -39001,7 +39007,7 @@ window.FORECAST = {
    "orbit": "MEO",
    "incl": null,
    "desc": "Payload consists of two satellites for Europe's Galileo navigation system.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/c73425e7-d668-4b80-b123-39cff09b31d7/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/c73425e7-d668-4b80-b123-39cff09b31d7/?format=json",
    "date": "2027-03-30",
    "time": "",
    "curve": [
@@ -39270,7 +39276,7 @@ window.FORECAST = {
    "orbit": "GTO",
    "incl": null,
    "desc": "Five Astranis MicroGEO communications satellite to be inserted in a custom geostationary orbit, from where they conduct on-orbit maneuvers to reach their individual slots.\r\n\r\nThe 5 satellites include:\r\n\r\n* Apco 1 & Apco 2 (Mexico)\r\n\r\n* Thaicom-9 (Thailand)\r\n\r\n* 1x for Chunghwa Telecom (Taiwan)\r\n\r\n* 1x for MB Group (Oman)",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/9bfa0324-db74-444f-8dc3-1c7d373ca659/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/9bfa0324-db74-444f-8dc3-1c7d373ca659/",
    "date": "2027-03-30",
    "time": "",
    "curve": [
@@ -39547,7 +39553,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "AST SpaceMobile’s Block 2 BlueBird satellites are designed to deliver up to 10 times the bandwidth capacity of the BlueBird Block 1 satellites, required to achieve 24/7 continuous cellular broadband service coverage in the United States, with beams designed to support a capacity of up to 40 MHz, enabling peak data transmission speeds up to 120 Mbps, supporting voice, full data and video applications. The Block 2 BlueBirds, featuring as large as 2400 square foot communications arrays, will be the largest satellites ",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/11b218b1-5e40-4b9d-854e-50320299239d/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/11b218b1-5e40-4b9d-854e-50320299239d/",
    "date": "2027-03-30",
    "time": "",
    "curve": [
@@ -40093,7 +40099,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Commercial space station developed by Vast",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/4cc61288-6f94-41de-8fd5-7fe4d72aedfb/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/4cc61288-6f94-41de-8fd5-7fe4d72aedfb/",
    "date": "2027-03-30",
    "time": "",
    "curve": [
@@ -40362,7 +40368,7 @@ window.FORECAST = {
    "orbit": "LO",
    "incl": null,
    "desc": "This is the third mission to the Moon for Intuitive Machines with its Nova-C lunar lander. It is to deliver 130 kg of payloads to the lunar surface.\r\n\r\nThe launch will also carry Altus-1, Intuitive Machines' first lunar data‑relay satellite designed to relay data between Earth and landers on the Moon's surface. It will also carry 3 NASA payloads.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/0c26b3d4-43e3-4c1a-8976-592ff319bc51/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/0c26b3d4-43e3-4c1a-8976-592ff319bc51/",
    "date": "2027-03-30",
    "time": "",
    "curve": [
@@ -40631,7 +40637,7 @@ window.FORECAST = {
    "orbit": "PO",
    "incl": null,
    "desc": "Second Weather System Follow-on (WSF) satellite.\r\n\r\nWSF-M (Weather System Follow-on - Microwave) is the next-generation operational environmental satellite system for the Department of Defense (DoD), to replace the microwave wavelength weather forecasting capabilities of the DMSP satellites.\r\n\r\nBall Aerospace has been selected in late November 2017 to be the prime contractor for 2 Low Earth Orbit (LEO) weather satellites with a passive microwave imaging radiometer instrument and hosted Government furnished energeti",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/bb34dbf6-9b46-400a-94d6-a0b6dbd6cb03/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/bb34dbf6-9b46-400a-94d6-a0b6dbd6cb03/",
    "date": "2027-03-30",
    "time": "",
    "curve": [
@@ -42274,7 +42280,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "The Total and Spectral Solar Irradiance Sensor 2 (TSIS-2) is a satellite designed by NASA to measure the Sun's energy input to Earth. TSIS-2 comprises two instruments, the Total Irradiance Monitor (TIM), and the spectral Irradiance Monitor (SIM). TIM measures total brightness and SIM measures spectral irradiance over a wavelength range that includes 96% of the energy in the solar spectrum. Both instruments are similar to those used for the TSIS-1 mission onboard the International Space Station.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/eda0f3bb-3a5e-438f-bdba-9dab2a86c281/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/eda0f3bb-3a5e-438f-bdba-9dab2a86c281/?format=json",
    "date": "2027-03-31",
    "time": "",
    "curve": [
@@ -42812,7 +42818,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "First uncrewed orbital test flight of the Gaganyaan capsule.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/dfac5ab7-7017-454f-b6cf-eeed277a97b5/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/dfac5ab7-7017-454f-b6cf-eeed277a97b5/?format=json",
    "date": "2027-03-31",
    "time": "",
    "curve": [
@@ -43081,7 +43087,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "Oceansat-3A is a part of ISRO's Oceansat program. Its main purpose is ocean observation, which includes gathering ocean color data, sea surface temperature measurements and wind vector data.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/90232cff-15ff-4755-8a56-4ed544767665/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/90232cff-15ff-4755-8a56-4ed544767665/?format=json",
    "date": "2027-03-31",
    "time": "",
    "curve": [
@@ -43350,7 +43356,7 @@ window.FORECAST = {
    "orbit": "GTO",
    "incl": null,
    "desc": "TDS-01 (Technology Demonstration Satellite-01) is an Indian geostationary orbit technology demonstration satellite carrying payloads for the Indian Space Research Organisation (ISRO)’s Institute of Plasma Research, Gandhinagar and the CSIR-CEERI, Pilani. \r\n\r\nPayloads to be tested included an internally developed 300 mN electric powered thrusters, atomic clocks, travelling wave tube amplifiers (TWTA) & a quantum communication suite (QuTDS).",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/b5a9bccb-30d7-4af6-8ad1-fabb563be53c/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/b5a9bccb-30d7-4af6-8ad1-fabb563be53c/?format=json",
    "date": "2027-03-31",
    "time": "",
    "curve": [
@@ -43619,7 +43625,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "Third test flight of the Isar Spectrum launch vehicle. This launch will carry various satellites including R-Space’s AT-Astra/IOD-01, which will perform in-orbit demonstrations for ENPULSION, SUNBOOSTER GmbH, and Synopsis Planet.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/dff42a2e-f047-48d7-b260-3888d3a4fe33/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/dff42a2e-f047-48d7-b260-3888d3a4fe33/?format=json",
    "date": "2027-03-31",
    "time": "",
    "curve": [
@@ -43888,7 +43894,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Second launch of Skyroot Aerospace's Vikram-I launch vehicle. \r\n\r\n2 payloads will be launched on board:\r\n- HEX20 (India)'s NILA III satellite (4U cubesat), which will test OhmSpace (Italy)'s high-temperature resistojet/3D-printed electric propulsion system for high-thrust orbital manoeuvres\r\n- Skyroot's own SCOPE satellite (4U cubesat)\r\n\r\nExolaunch of Germany will provide the cubesat deployer.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/cf2647a7-e99a-4cbe-acab-a206a2f2fc3a/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/cf2647a7-e99a-4cbe-acab-a206a2f2fc3a/?format=json",
    "date": "2027-03-31",
    "time": "",
    "curve": [
@@ -44157,7 +44163,7 @@ window.FORECAST = {
    "orbit": "L2",
    "incl": null,
    "desc": "Plato, for PLAnetary Transits and Oscillations of stars, is a European Space Agency (ESA) mission with 26 cameras to study terrestrial exoplanets in orbits up to the habitable zone of Sun-like stars. Its goal is to measure the sizes of exoplanets and discover exomoons and rings around them, as well as characterise planets' host stars by studying tiny light variations in the starlight it receives.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/526b4a0f-f0c9-4a20-9066-e9fc8c79307b/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/526b4a0f-f0c9-4a20-9066-e9fc8c79307b/?format=json",
    "date": "2027-04-29",
    "time": "",
    "curve": [
@@ -44964,7 +44970,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "Korean Multi-purpose Satellite 6 (KOMPSAT-6) is the sixth South Korean Earth observation satellite of the KOMPSAT series. It is equipped with a synthetic aperture radar with a ground resolution between 0.5 and 20 meters.\r\n\r\nPLATiNO 1 is an experimental X-band SAR earth observation satellite project by the Italian Space Agency (ASI), with a radar payload from Thales Alenia Space Italia. The X-band SAR will first operate in passive mode at 619 km altitude, then in active mode after the satellites moves lower to a 410",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/91f5f940-da5a-44de-a10a-b44c59066285/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/91f5f940-da5a-44de-a10a-b44c59066285/?format=json",
    "date": "2027-04-29",
    "time": "",
    "curve": [
@@ -45771,7 +45777,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "The Blue Moon HLS pathfinder spacecraft in support of NASA's Artemis III mission in Low Earth Orbit will be a modified Blue Moon Mark 1 vehicle equipped with a docking mechanism, a crew cabin and environmental control systems on board. This Blue Moon HLS will launch before the Artemis III Orion has launched into LEO aboard SLS. Once docked, Orion and Blue Moon will spend about two days docked together for tests and technology demonstrations, with the Artemis III crew scheduled to enter the lander.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/48a578ae-7a03-4597-9348-6ec95b4c01d3/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/48a578ae-7a03-4597-9348-6ec95b4c01d3/?format=json",
    "date": "2027-06-29",
    "time": "",
    "curve": [
@@ -46040,7 +46046,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "Artemis III is the second crew mission as part of the Artemis program. Artemis III will send a crew of 4 on a Low Earth Orbit mission, with the Orion rendezvous and dock with one or both commercial lunar landers in development by SpaceX and Blue Origin, performing in-space tests of the docked vehicles, integrated checkout of life support, communications, and propulsion systems, as well as tests of the new Extravehicular Activity (xEVA) suits.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/8034d81b-af96-460c-a7b7-5c8e7f1a1d86/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/8034d81b-af96-460c-a7b7-5c8e7f1a1d86/?format=json",
    "date": "2027-06-29",
    "time": "",
    "curve": [
@@ -46847,7 +46853,7 @@ window.FORECAST = {
    "orbit": "MEO",
    "incl": null,
    "desc": "First satellite of a medium Earth orbit missile-warning and missile-tracking constellation.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/6ef4751b-ac96-450c-8072-ac1ef368d2ec/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/6ef4751b-ac96-450c-8072-ac1ef368d2ec/?format=json",
    "date": "2027-06-29",
    "time": "",
    "curve": [
@@ -47116,7 +47122,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "First flight of the Dream Chaser Spaceplane, on a free-flying mission in Low Earth Orbit.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/a67b40f9-cfcc-4614-a355-a156280b4bb3/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/a67b40f9-cfcc-4614-a355-a156280b4bb3/?format=json",
    "date": "2027-06-29",
    "time": "",
    "curve": [
@@ -47662,7 +47668,7 @@ window.FORECAST = {
    "orbit": "PO",
    "incl": null,
    "desc": "Tranche 1 Tracking Layer A is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/2d0472b9-463d-49c8-afb1-7925e49a3368/?format=json",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/2d0472b9-463d-49c8-afb1-7925e49a3368/",
    "date": "2027-06-29",
    "time": "",
    "curve": [
@@ -49545,7 +49551,7 @@ window.FORECAST = {
    "orbit": "SSO",
    "incl": null,
    "desc": "The Electro-Optical/Infrared Weather System (EWS) Operational Demonstration-1 (OD-1) is a weather satellite for the United States Space Force. It is a prototype satellite made by General Atomics that will be place in LEO for a three-year demonstration mission of new EO/IR sensor technologies to various US military branches, and to act as a stop-gap for Defense Department needs for weather data.",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/63b7d43c-2711-4191-aa1e-344f9339ff34/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/63b7d43c-2711-4191-aa1e-344f9339ff34/?format=json",
    "date": "2027-06-29",
    "time": "",
    "curve": [
@@ -51428,7 +51434,7 @@ window.FORECAST = {
    "orbit": "N/A",
    "incl": null,
    "desc": "Classified payload for the US National Reconnaissance Office",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/c6cd904e-9770-474d-912a-e7bdfd6ca953/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/c6cd904e-9770-474d-912a-e7bdfd6ca953/?format=json",
    "date": "2027-06-29",
    "time": "",
    "curve": [
@@ -51697,7 +51703,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "The PoISIR (Polarized Submillimeter Ice-cloud Radiometer) mission will help provide a better understanding of ice clouds that form at high altitudes throughout tropical and subtropical regions.\r\n\r\nConsisting of two small satellites, both of PoISIR’s 16U CubeSats have a scientific instrument designed to measure a specific spectrum of electromagnetic radiation, which will determine how the amount of ice in tropical clouds rises and falls during the day, as well as how the ice changes connect to larger storms. The ins",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/00e88b18-f8d1-4dbc-84e1-5e5067fdf0c6/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/00e88b18-f8d1-4dbc-84e1-5e5067fdf0c6/?format=json",
    "date": "2027-06-30",
    "time": "",
    "curve": [
@@ -51966,7 +51972,7 @@ window.FORECAST = {
    "orbit": "LEO",
    "incl": null,
    "desc": "The PoISIR (Polarized Submillimeter Ice-cloud Radiometer) mission will help provide a better understanding of ice clouds that form at high altitudes throughout tropical and subtropical regions.\r\n\r\nConsisting of two small satellites, both of PoISIR’s 16U CubeSats have a scientific instrument designed to measure a specific spectrum of electromagnetic radiation, which will determine how the amount of ice in tropical clouds rises and falls during the day, as well as how the ice changes connect to larger storms. The ins",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/b40f5810-e8b6-4f2c-8686-8bde7ab950a1/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/b40f5810-e8b6-4f2c-8686-8bde7ab950a1/?format=json",
    "date": "2027-06-30",
    "time": "",
    "curve": [
@@ -55462,7 +55468,7 @@ window.FORECAST = {
    "orbit": "GTO",
    "incl": null,
    "desc": "SICRAL 3A and 3B are next generation communication satellites for the Italian Ministry of Defence, providing UHF and SHF communications services in replacement of SICRAL 2 and adding Ka-band capacities. One of the satellites will provide UHF and SHF band communications, while the other carries a Ka-band payload. These 2 geostationary satellites will provide confidential strategic and tactical communications, to support defense missions both in Italy and abroad, as well as supporting security, public rescue and civi",
-   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/2b33643b-681b-4616-96a2-f1e986e03615/",
+   "ll2": "https://ll.thespacedevs.com/2.2.0/launch/2b33643b-681b-4616-96a2-f1e986e03615/?format=json",
    "date": "2027-11-29",
    "time": "",
    "curve": [
